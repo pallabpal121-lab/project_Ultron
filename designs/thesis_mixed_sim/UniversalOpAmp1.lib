@@ -1,0 +1,37 @@
+* Standard SPICE single-pole opamp model for ngspice
+.func limit(val, low, high) { val > high ? high : (val < low ? low : val) }
+
+.subckt level1 inp inm vcc vee out
+* Pin inp: In+
+* Pin inm: In-
+* Pin vcc: V+
+* Pin vee: V-
+* Pin out: OUT
+
+* Parameters passed from instantiation
+.param Avol=1000 GBW=10Meg Vos=0 Rin=500Meg Rout=100 rail=0.1
+
+* Input impedance
+Rin_diff inp inm {Rin}
+Rin_gnd1 inp 0 10G
+Rin_gnd2 inm 0 10G
+
+* Open-loop gain stage (clamped to rails to prevent voltage windup)
+Bgain 6 0 V=limit( (V(inp,inm) - {Vos}) * {Avol}, V(vee) + {rail}, V(vcc) - {rail} )
+
+* Frequency roll-off (Pole set to high-frequency to damp high-frequency feedback loop oscillations)
+Rp 6 7 {Rout}
+Cp 7 0 100p
+
+* Output stage (linear buffer)
+Eout out 0 7 0 1
+
+* Quiescent current from VCC to VEE
+Iq vcc vee 150u
+
+* Draw output sourcing current from VCC
+B_vcc vcc 0 I = max(0, -i(Eout))
+* Draw output sinking current to VEE
+B_vee 0 vee I = max(0, i(Eout))
+
+.ends level1

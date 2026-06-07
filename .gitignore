@@ -1,0 +1,14 @@
+# Ignore simulation waveforms and raw outputs
+*.raw
+*.vcd
+*.log
+
+# Ignore Verilator / C++ compilation directories and precompiled headers
+obj_dir/
+*.gch
+*.a
+*.so
+*.o
+
+# Ignore temporary TeX/Tectonic build outputs
+tectonic_temp/

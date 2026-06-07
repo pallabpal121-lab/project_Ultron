@@ -1,0 +1,16 @@
+# Exclude all dynamically generated tool workspaces
+**/work/
+**/runs/
+
+# Exclude simulator binary files and waveforms
+*.vvp
+*.vcd
+*.log
+*.ys
+*.tcl
+
+# Exclude common system and editor files
+.DS_Store
+.vscode/
+*.swp
+*~

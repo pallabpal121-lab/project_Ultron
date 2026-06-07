@@ -1,0 +1,1 @@
+"tb_control_capture" -debug "typical" -s "control_capture_sim" 

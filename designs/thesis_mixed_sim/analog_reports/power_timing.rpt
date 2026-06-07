@@ -1,0 +1,35 @@
+===========================================================================
+                       ANALOG ANALYSIS REPORT
+===========================================================================
+
+---------------------------------------------------------------------------
+ 1. ANALOG POWER CONSUMPTION (5.0V SUPPLIES)
+---------------------------------------------------------------------------
+  Corner/Supply:           V(Analog) = 5.00 V
+  Average Analog Power:    0.0000 mW
+  Peak Analog Power:       0.0000 mW
+  Active Op-Amps:          XU1, XU2, XTU1, XTU2 (level1 macromodel)
+  Op-Amp static current:   I(bias) ~ 0.0 uA per Op-Amp
+
+---------------------------------------------------------------------------
+ 2. MIXED-SIGNAL TIMING & SETTLING PARAMETERS
+---------------------------------------------------------------------------
+  Master Clock Period:     1.28 us (Frequency = 781.25 kHz)
+  PWM Clock Period:        10 ns   (Frequency = 100.00 MHz)
+  ASIC Timing Ratio:       clk_pwm is 128 times faster than clk
+  Sensor Select Period:    20.48 us per sensor (16 clk cycles)
+  PWM Period:              2.56 us (256 clk_pwm cycles)
+  PWM cycles per sensor:   8.00 full PWM cycles
+  ADC conversion latency:  Instantaneous (behavioral flash ADC)
+  Update strobe latency:   9.60 us (updates at clk cycle 7)
+  Settling Time Margin:    9.60 us (9600 ns) - safe, op-amps settle in ~100 ns
+
+---------------------------------------------------------------------------
+ 3. PHYSICAL RANGE STATISTICS
+---------------------------------------------------------------------------
+  Pressure U2 (Main)       : Code Range = 81 to 3400
+  Pressure U1 (Shunt)      : Code Range = 81 to 2416
+  Temperature U2 (Main)    : Code Range = 81 to 2184
+  Temperature U1 (Shunt)   : Code Range = 81 to 2719
+
+Report generated successfully.

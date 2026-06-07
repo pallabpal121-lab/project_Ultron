@@ -1,0 +1,439 @@
+* NGSPICE file created from counter.ext - technology: ihp-sg13g2
+
+* Black-box entry subcircuit for sg13g2_fill_1 abstract view
+.subckt sg13g2_fill_1 VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_a21oi_1 abstract view
+.subckt sg13g2_a21oi_1 Y A1 A2 B1 VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_inv_1 abstract view
+.subckt sg13g2_inv_1 Y A VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_fill_2 abstract view
+.subckt sg13g2_fill_2 VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nand3_1 abstract view
+.subckt sg13g2_nand3_1 Y A B C VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_dlygate4sd3_1 abstract view
+.subckt sg13g2_dlygate4sd3_1 X A VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_decap_8 abstract view
+.subckt sg13g2_decap_8 VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_buf_1 abstract view
+.subckt sg13g2_buf_1 X A VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nor3_1 abstract view
+.subckt sg13g2_nor3_1 Y A B C VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_decap_4 abstract view
+.subckt sg13g2_decap_4 VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_xor2_1 abstract view
+.subckt sg13g2_xor2_1 X A B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_dfrbpq_1 abstract view
+.subckt sg13g2_dfrbpq_1 Q CLK D RESET_B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_buf_16 abstract view
+.subckt sg13g2_buf_16 X A VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nand2_1 abstract view
+.subckt sg13g2_nand2_1 Y A B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_xnor2_1 abstract view
+.subckt sg13g2_xnor2_1 Y A B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nor2_1 abstract view
+.subckt sg13g2_nor2_1 Y A B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nand4_1 abstract view
+.subckt sg13g2_nand4_1 Y A B C D VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_and2_1 abstract view
+.subckt sg13g2_and2_1 X A B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_or2_1 abstract view
+.subckt sg13g2_or2_1 X A B VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nor2b_1 abstract view
+.subckt sg13g2_nor2b_1 Y A B_N VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_and4_1 abstract view
+.subckt sg13g2_and4_1 X A B C D VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_nor4_1 abstract view
+.subckt sg13g2_nor4_1 Y A B C D VDD VSS
+.ends
+
+* Black-box entry subcircuit for sg13g2_a21o_1 abstract view
+.subckt sg13g2_a21o_1 X A1 A2 B1 VDD VSS
+.ends
+
+.subckt counter VGND VPWR i_clk i_reset o_out[0] o_out[10] o_out[11] o_out[12] o_out[13]
++ o_out[14] o_out[15] o_out[16] o_out[17] o_out[18] o_out[19] o_out[1] o_out[20] o_out[21]
++ o_out[22] o_out[23] o_out[24] o_out[25] o_out[26] o_out[27] o_out[28] o_out[29]
++ o_out[2] o_out[30] o_out[31] o_out[3] o_out[4] o_out[5] o_out[6] o_out[7] o_out[8]
++ o_out[9]
+XFILLER_9_11 VPWR VGND sg13g2_fill_1
+X_131_ _131_/Y _239_/Q _128_/B _129_/B VPWR VGND sg13g2_a21oi_1
+X_200_ _200_/Y _210_/A VPWR VGND sg13g2_inv_1
+XFILLER_6_56 VPWR VGND sg13g2_fill_2
+X_114_ _118_/B _117_/A _117_/B _114_/C VPWR VGND sg13g2_nand3_1
+Xhold96 _139_/A _243_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold85 _247_/D _147_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold74 _217_/D _153_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold63 _175_/B _226_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold52 _124_/C _237_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold41 _169_/B _224_/Q VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_11_0 VPWR VGND sg13g2_decap_8
+Xoutput7 o_out[14] _245_/Q VPWR VGND sg13g2_buf_1
+Xoutput31 o_out[7] _238_/Q VPWR VGND sg13g2_buf_1
+Xoutput20 o_out[26] _225_/Q VPWR VGND sg13g2_buf_1
+XFILLER_12_88 VPWR VGND sg13g2_fill_2
+X_130_ _134_/B _133_/B _133_/C _133_/D VPWR VGND sg13g2_nor3_1
+XFILLER_15_7 VPWR VGND sg13g2_fill_2
+XFILLER_9_23 VPWR VGND sg13g2_decap_4
+X_113_ _232_/D _117_/A _117_/B VPWR VGND sg13g2_xor2_1
+Xoutput8 o_out[15] _246_/Q VPWR VGND sg13g2_buf_1
+Xoutput32 o_out[8] _239_/Q VPWR VGND sg13g2_buf_1
+Xoutput21 o_out[27] _226_/Q VPWR VGND sg13g2_buf_1
+Xoutput10 o_out[17] _216_/Q VPWR VGND sg13g2_buf_1
+Xhold97 _243_/D _137_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold86 _180_/A _227_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold75 _145_/A _242_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold64 _177_/A _174_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold53 _237_/D _123_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold42 _172_/B _171_/Y VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_3_14 VPWR VGND sg13g2_decap_4
+XFILLER_0_48 VPWR VGND sg13g2_fill_2
+X_189_ _189_/Y _215_/A VPWR VGND sg13g2_inv_1
+XFILLER_1_0 VPWR VGND sg13g2_fill_2
+X_112_ _112_/Y _215_/A VPWR VGND sg13g2_inv_1
+Xhold98 _139_/B _244_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold87 _227_/D _178_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold76 _242_/D _136_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold65 _226_/D _177_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold54 _124_/B _236_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold43 _224_/D _172_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xoutput9 o_out[16] _247_/Q VPWR VGND sg13g2_buf_1
+Xoutput33 o_out[9] _240_/Q VPWR VGND sg13g2_buf_1
+Xoutput22 o_out[28] _227_/Q VPWR VGND sg13g2_buf_1
+Xoutput11 o_out[18] _217_/Q VPWR VGND sg13g2_buf_1
+XFILLER_5_7 VPWR VGND sg13g2_decap_8
+XFILLER_15_9 VPWR VGND sg13g2_fill_1
+X_111_ _111_/Y _143_/D VPWR VGND sg13g2_inv_1
+X_188_ _188_/Y _215_/A VPWR VGND sg13g2_inv_1
+Xoutput23 o_out[29] _228_/Q VPWR VGND sg13g2_buf_1
+Xoutput12 o_out[19] _218_/Q VPWR VGND sg13g2_buf_1
+Xhold99 _110_/A _241_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold88 _162_/A _221_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold77 _124_/A _235_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold66 _163_/D _222_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold55 _236_/D _122_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold44 _148_/B _216_/Q VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_12_14 VPWR VGND sg13g2_fill_2
+XFILLER_16_145 VPWR VGND sg13g2_fill_2
+X_187_ _187_/Y _215_/A VPWR VGND sg13g2_inv_1
+XFILLER_1_2 VPWR VGND sg13g2_fill_1
+X_110_ _134_/A _110_/A VPWR VGND sg13g2_inv_1
+X_239_ _239_/Q _239_/CLK _239_/D _187_/Y VPWR VGND sg13g2_dfrbpq_1
+Xhold89 _221_/D _162_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold78 _235_/D _120_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold67 _167_/B _166_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold56 _175_/A _225_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold45 hold45/X _150_/Y VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_13_7 VPWR VGND sg13g2_decap_8
+Xoutput24 o_out[2] _233_/Q VPWR VGND sg13g2_buf_1
+Xoutput13 o_out[1] _232_/Q VPWR VGND sg13g2_buf_1
+XFILLER_5_101 VPWR VGND sg13g2_fill_2
+Xclkbuf_0_i_clk clkbuf_0_i_clk/X i_clk VPWR VGND sg13g2_buf_16
+XFILLER_9_16 VPWR VGND sg13g2_decap_8
+X_186_ _186_/Y _215_/A VPWR VGND sg13g2_inv_1
+X_169_ _176_/C _169_/A _169_/B VPWR VGND sg13g2_nand2_1
+X_238_ _238_/Q _239_/CLK _238_/D _186_/Y VPWR VGND sg13g2_dfrbpq_1
+Xhold79 _117_/A _231_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold68 _222_/D _167_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold57 _225_/D _173_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold46 _216_/D _151_/Y VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_3_18 VPWR VGND sg13g2_fill_1
+Xoutput25 o_out[30] _229_/Q VPWR VGND sg13g2_buf_1
+Xoutput14 o_out[20] _219_/Q VPWR VGND sg13g2_buf_1
+XFILLER_3_7 VPWR VGND sg13g2_decap_8
+X_185_ _185_/Y _215_/A VPWR VGND sg13g2_inv_1
+Xclkbuf_3_2__f_i_clk _239_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+X_168_ _168_/X _169_/A _168_/B VPWR VGND sg13g2_xor2_1
+X_237_ _237_/Q _239_/CLK _237_/D _185_/Y VPWR VGND sg13g2_dfrbpq_1
+Xhold69 _129_/A _239_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold58 _169_/A _223_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold47 _124_/D _238_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xoutput26 o_out[31] _230_/Q VPWR VGND sg13g2_buf_1
+Xoutput15 o_out[21] _220_/Q VPWR VGND sg13g2_buf_1
+Xhold100 _241_/D _134_/Y VPWR VGND sg13g2_dlygate4sd3_1
+X_184_ _184_/Y _184_/A _184_/B VPWR VGND sg13g2_xnor2_1
+X_167_ _167_/Y _168_/B _167_/B VPWR VGND sg13g2_nor2_1
+X_219_ _219_/Q _222_/CLK _219_/D _199_/Y VPWR VGND sg13g2_dfrbpq_1
+X_236_ _236_/Q _239_/CLK _236_/D _112_/Y VPWR VGND sg13g2_dfrbpq_1
+Xhold59 _223_/D _168_/X VPWR VGND sg13g2_dlygate4sd3_1
+Xhold48 _127_/B _126_/Y VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_11_7 VPWR VGND sg13g2_decap_8
+XFILLER_13_119 VPWR VGND sg13g2_fill_1
+Xoutput27 o_out[3] _234_/Q VPWR VGND sg13g2_buf_1
+Xoutput16 o_out[22] _221_/Q VPWR VGND sg13g2_buf_1
+Xhold101 _114_/C _233_/Q VPWR VGND sg13g2_dlygate4sd3_1
+X_166_ _166_/Y _221_/Q _162_/B _163_/D VPWR VGND sg13g2_a21oi_1
+X_183_ _183_/Y _183_/A _183_/B VPWR VGND sg13g2_xnor2_1
+X_235_ _235_/Q _246_/CLK _235_/D _215_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_10_40 VPWR VGND sg13g2_fill_1
+X_149_ _153_/B _152_/B _154_/C VPWR VGND sg13g2_nand2_1
+X_218_ _218_/Q _247_/CLK _218_/D _198_/Y VPWR VGND sg13g2_dfrbpq_1
+Xoutput28 o_out[4] _235_/Q VPWR VGND sg13g2_buf_1
+Xoutput17 o_out[23] _222_/Q VPWR VGND sg13g2_buf_1
+Xhold49 _238_/D _127_/Y VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_8_0 VPWR VGND sg13g2_fill_2
+X_182_ _184_/B _227_/Q _228_/Q _229_/Q _182_/D VPWR VGND sg13g2_nand4_1
+X_148_ _154_/C _148_/A _148_/B VPWR VGND sg13g2_and2_1
+X_165_ _168_/B _176_/A _176_/B VPWR VGND sg13g2_nor2_1
+X_217_ _217_/Q _247_/CLK _217_/D _197_/Y VPWR VGND sg13g2_dfrbpq_1
+X_234_ _234_/Q _234_/CLK _234_/D _214_/Y VPWR VGND sg13g2_dfrbpq_1
+Xhold39 _184_/A _230_/Q VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_7_75 VPWR VGND sg13g2_fill_1
+Xoutput29 o_out[5] _236_/Q VPWR VGND sg13g2_buf_1
+Xoutput18 o_out[24] _223_/Q VPWR VGND sg13g2_buf_1
+XFILLER_4_21 VPWR VGND sg13g2_decap_4
+Xclkbuf_3_5__f_i_clk _229_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+X_164_ _176_/B _164_/A _164_/B VPWR VGND sg13g2_or2_1
+X_181_ _228_/D _181_/A _183_/B VPWR VGND sg13g2_nor2b_1
+X_233_ _233_/Q _234_/CLK _233_/D _213_/Y VPWR VGND sg13g2_dfrbpq_1
+X_147_ _147_/Y _148_/A _176_/A VPWR VGND sg13g2_xnor2_1
+X_216_ _216_/Q _247_/CLK _216_/D _196_/Y VPWR VGND sg13g2_dfrbpq_1
+Xoutput19 o_out[25] _224_/Q VPWR VGND sg13g2_buf_1
+XFILLER_7_65 VPWR VGND sg13g2_fill_1
+XFILLER_8_2 VPWR VGND sg13g2_fill_1
+X_180_ _183_/B _180_/A _180_/B _182_/D VPWR VGND sg13g2_nand3_1
+XFILLER_10_21 VPWR VGND sg13g2_decap_8
+XFILLER_10_32 VPWR VGND sg13g2_fill_1
+XFILLER_10_76 VPWR VGND sg13g2_fill_1
+X_163_ _164_/B _219_/Q _220_/Q _221_/Q _163_/D VPWR VGND sg13g2_nand4_1
+X_232_ _232_/Q _234_/CLK _232_/D _212_/Y VPWR VGND sg13g2_dfrbpq_1
+X_129_ _133_/D _129_/A _129_/B VPWR VGND sg13g2_nand2_1
+X_146_ _146_/Y _111_/Y _141_/Y _152_/B VPWR VGND sg13g2_a21oi_1
+X_215_ _215_/Y _215_/A VPWR VGND sg13g2_inv_1
+XFILLER_13_21 VPWR VGND sg13g2_decap_4
+XFILLER_6_0 VPWR VGND sg13g2_decap_8
+X_162_ _162_/X _162_/A _162_/B VPWR VGND sg13g2_xor2_1
+X_231_ _231_/Q _234_/CLK _231_/D _211_/Y VPWR VGND sg13g2_dfrbpq_1
+X_145_ _176_/A _145_/A _145_/B _145_/C VPWR VGND sg13g2_nand3_1
+X_214_ _214_/Y _214_/A VPWR VGND sg13g2_inv_1
+Xinput1 input1/X i_reset VPWR VGND sg13g2_buf_1
+XFILLER_12_146 VPWR VGND sg13g2_fill_1
+X_128_ _128_/X _129_/A _128_/B VPWR VGND sg13g2_xor2_1
+Xfanout34 _215_/A _196_/A VPWR VGND sg13g2_buf_1
+X_161_ _220_/D _161_/A _162_/B VPWR VGND sg13g2_nor2_1
+X_230_ _230_/Q _230_/CLK _230_/D _210_/Y VPWR VGND sg13g2_dfrbpq_1
+X_127_ _127_/Y _128_/B _127_/B VPWR VGND sg13g2_nor2_1
+X_144_ _152_/B _144_/A _145_/C VPWR VGND sg13g2_and2_1
+X_213_ _213_/Y _214_/A VPWR VGND sg13g2_inv_1
+XFILLER_14_0 VPWR VGND sg13g2_decap_8
+XFILLER_4_121 VPWR VGND sg13g2_fill_1
+XFILLER_4_14 VPWR VGND sg13g2_decap_8
+XFILLER_4_25 VPWR VGND sg13g2_fill_2
+Xfanout35 _214_/A _196_/A VPWR VGND sg13g2_buf_1
+X_143_ _145_/C _243_/Q _244_/Q _245_/Q _143_/D VPWR VGND sg13g2_and4_1
+X_160_ _162_/B _176_/A _164_/A _160_/C VPWR VGND sg13g2_nor3_1
+X_212_ _212_/Y _214_/A VPWR VGND sg13g2_inv_1
+XFILLER_16_4 VPWR VGND sg13g2_fill_1
+X_126_ _126_/Y _237_/Q _123_/B _124_/D VPWR VGND sg13g2_a21oi_1
+X_109_ _119_/A _235_/Q VPWR VGND sg13g2_inv_1
+Xfanout36 _206_/A _210_/A VPWR VGND sg13g2_buf_1
+XFILLER_10_14 VPWR VGND sg13g2_decap_8
+XFILLER_4_0 VPWR VGND sg13g2_decap_8
+X_125_ _128_/B _133_/B _133_/C VPWR VGND sg13g2_nor2_1
+X_142_ _142_/Y _142_/A _142_/B VPWR VGND sg13g2_xnor2_1
+X_211_ _211_/Y _214_/A VPWR VGND sg13g2_inv_1
+X_108_ _231_/D _117_/A VPWR VGND sg13g2_inv_1
+XFILLER_13_14 VPWR VGND sg13g2_decap_8
+XFILLER_13_25 VPWR VGND sg13g2_fill_1
+Xfanout37 _210_/A _196_/A VPWR VGND sg13g2_buf_1
+X_141_ _141_/Y _243_/Q _244_/Q _245_/Q _144_/A VPWR VGND sg13g2_nand4_1
+X_210_ _210_/Y _210_/A VPWR VGND sg13g2_inv_1
+XFILLER_16_36 VPWR VGND sg13g2_fill_1
+X_124_ _133_/C _124_/A _124_/B _124_/C _124_/D VPWR VGND sg13g2_nand4_1
+XFILLER_12_0 VPWR VGND sg13g2_decap_8
+Xclkbuf_3_1__f_i_clk _245_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+Xfanout38 _196_/A input1/X VPWR VGND sg13g2_buf_1
+XFILLER_10_38 VPWR VGND sg13g2_fill_2
+X_140_ _244_/D _140_/A _142_/B VPWR VGND sg13g2_nor2b_1
+XFILLER_8_93 VPWR VGND sg13g2_fill_1
+X_123_ _123_/X _124_/C _123_/B VPWR VGND sg13g2_xor2_1
+XFILLER_10_28 VPWR VGND sg13g2_decap_4
+XFILLER_2_0 VPWR VGND sg13g2_decap_8
+X_122_ _122_/X _124_/B _122_/B VPWR VGND sg13g2_xor2_1
+X_199_ _199_/Y _210_/A VPWR VGND sg13g2_inv_1
+XFILLER_7_145 VPWR VGND sg13g2_fill_2
+XFILLER_6_7 VPWR VGND sg13g2_decap_4
+X_198_ _198_/Y _206_/A VPWR VGND sg13g2_inv_1
+X_121_ _123_/B _236_/Q _122_/B VPWR VGND sg13g2_and2_1
+XFILLER_17_82 VPWR VGND sg13g2_fill_2
+XFILLER_10_0 VPWR VGND sg13g2_decap_8
+X_120_ _120_/Y _124_/A _133_/B VPWR VGND sg13g2_xnor2_1
+X_197_ _197_/Y _206_/A VPWR VGND sg13g2_inv_1
+Xclkbuf_3_4__f_i_clk _222_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+XFILLER_14_7 VPWR VGND sg13g2_decap_8
+XFILLER_14_40 VPWR VGND sg13g2_fill_1
+XFILLER_14_95 VPWR VGND sg13g2_fill_2
+X_196_ _196_/Y _196_/A VPWR VGND sg13g2_inv_1
+XFILLER_0_0 VPWR VGND sg13g2_fill_2
+X_179_ _181_/A _180_/A _182_/D _180_/B VPWR VGND sg13g2_a21oi_1
+XFILLER_8_42 VPWR VGND sg13g2_fill_1
+XFILLER_5_21 VPWR VGND sg13g2_decap_8
+XFILLER_4_7 VPWR VGND sg13g2_decap_8
+X_195_ _195_/Y _206_/A VPWR VGND sg13g2_inv_1
+X_247_ _247_/Q _247_/CLK _247_/D _195_/Y VPWR VGND sg13g2_dfrbpq_1
+X_178_ _178_/X _180_/A _182_/D VPWR VGND sg13g2_xor2_1
+X_194_ _194_/Y _215_/A VPWR VGND sg13g2_inv_1
+XFILLER_11_21 VPWR VGND sg13g2_decap_8
+X_177_ _177_/Y _177_/A _182_/D VPWR VGND sg13g2_nor2_1
+X_246_ _246_/Q _246_/CLK _246_/D _194_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_12_7 VPWR VGND sg13g2_decap_8
+X_229_ _229_/Q _229_/CLK _229_/D _209_/Y VPWR VGND sg13g2_dfrbpq_1
+Xclkbuf_3_7__f_i_clk _230_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+X_193_ _193_/Y _214_/A VPWR VGND sg13g2_inv_1
+X_159_ _160_/C _159_/A _159_/B VPWR VGND sg13g2_nand2_1
+X_176_ _182_/D _176_/A _176_/B _176_/C _176_/D VPWR VGND sg13g2_nor4_1
+X_228_ _228_/Q _229_/CLK _228_/D _208_/Y VPWR VGND sg13g2_dfrbpq_1
+X_245_ _245_/Q _245_/CLK _245_/D _193_/Y VPWR VGND sg13g2_dfrbpq_1
+X_192_ _192_/Y _214_/A VPWR VGND sg13g2_inv_1
+XFILLER_17_120 VPWR VGND sg13g2_fill_2
+XFILLER_2_7 VPWR VGND sg13g2_decap_4
+XFILLER_9_0 VPWR VGND sg13g2_decap_8
+X_175_ _176_/D _175_/A _175_/B VPWR VGND sg13g2_nand2_1
+X_244_ _244_/Q _245_/CLK _244_/D _192_/Y VPWR VGND sg13g2_dfrbpq_1
+X_158_ _161_/A _159_/A _157_/B _159_/B VPWR VGND sg13g2_a21oi_1
+X_227_ _227_/Q _229_/CLK _227_/D _207_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_5_14 VPWR VGND sg13g2_decap_8
+X_191_ _191_/Y _214_/A VPWR VGND sg13g2_inv_1
+X_157_ _219_/D _159_/A _157_/B VPWR VGND sg13g2_xor2_1
+X_174_ _174_/Y _175_/A _173_/B _175_/B VPWR VGND sg13g2_a21oi_1
+X_226_ _226_/Q _229_/CLK _226_/D _206_/Y VPWR VGND sg13g2_dfrbpq_1
+X_243_ _243_/Q _245_/CLK _243_/D _191_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_17_0 VPWR VGND sg13g2_fill_2
+X_209_ _209_/Y _210_/A VPWR VGND sg13g2_inv_1
+XFILLER_10_7 VPWR VGND sg13g2_decap_8
+XFILLER_11_14 VPWR VGND sg13g2_decap_8
+X_173_ _173_/X _175_/A _173_/B VPWR VGND sg13g2_xor2_1
+X_190_ _190_/Y _214_/A VPWR VGND sg13g2_inv_1
+X_242_ _242_/Q _245_/CLK _242_/D _190_/Y VPWR VGND sg13g2_dfrbpq_1
+Xclkbuf_3_0__f_i_clk _234_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+X_156_ _156_/Y _156_/A _156_/B VPWR VGND sg13g2_xnor2_1
+X_225_ _225_/Q _230_/CLK _225_/D _205_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_0_93 VPWR VGND sg13g2_fill_1
+XFILLER_14_14 VPWR VGND sg13g2_decap_4
+X_139_ _142_/B _139_/A _139_/B _144_/A VPWR VGND sg13g2_nand3_1
+X_208_ _208_/Y _210_/A VPWR VGND sg13g2_inv_1
+XFILLER_7_0 VPWR VGND sg13g2_decap_4
+X_155_ _157_/B _176_/A _164_/A VPWR VGND sg13g2_nor2_1
+X_172_ _172_/Y _173_/B _172_/B VPWR VGND sg13g2_nor2_1
+X_224_ _224_/Q _230_/CLK _224_/D _204_/Y VPWR VGND sg13g2_dfrbpq_1
+X_241_ _241_/Q _246_/CLK _241_/D _189_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_0_128 VPWR VGND sg13g2_fill_1
+X_138_ _140_/A _139_/A _144_/A _139_/B VPWR VGND sg13g2_a21oi_1
+X_207_ _207_/Y _210_/A VPWR VGND sg13g2_inv_1
+XFILLER_5_28 VPWR VGND sg13g2_fill_2
+X_171_ _171_/Y _223_/Q _168_/B _169_/B VPWR VGND sg13g2_a21oi_1
+X_240_ _240_/Q _246_/CLK _240_/D _188_/Y VPWR VGND sg13g2_dfrbpq_1
+X_154_ _164_/A _154_/A _156_/A _154_/C VPWR VGND sg13g2_nand3_1
+X_223_ _223_/Q _230_/CLK _223_/D _203_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_15_0 VPWR VGND sg13g2_decap_8
+X_137_ _137_/X _139_/A _144_/A VPWR VGND sg13g2_xor2_1
+X_206_ _206_/Y _206_/A VPWR VGND sg13g2_inv_1
+Xhold90 _159_/A _219_/Q VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_11_28 VPWR VGND sg13g2_fill_2
+XFILLER_9_110 VPWR VGND sg13g2_fill_1
+X_170_ _173_/B _176_/A _176_/B _176_/C VPWR VGND sg13g2_nor3_1
+X_136_ _136_/X _145_/A _145_/B VPWR VGND sg13g2_xor2_1
+X_153_ _153_/Y _154_/A _153_/B VPWR VGND sg13g2_xnor2_1
+X_205_ _205_/Y _206_/A VPWR VGND sg13g2_inv_1
+X_222_ _222_/Q _222_/CLK _222_/D _202_/Y VPWR VGND sg13g2_dfrbpq_1
+X_119_ _122_/B _119_/A _133_/B VPWR VGND sg13g2_nor2_1
+Xclkbuf_3_3__f_i_clk _246_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+Xhold91 _142_/A _245_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold80 _143_/D _246_/Q VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_15_60 VPWR VGND sg13g2_fill_1
+Xoutput2 o_out[0] _231_/Q VPWR VGND sg13g2_buf_1
+XFILLER_17_28 VPWR VGND sg13g2_fill_2
+XFILLER_5_0 VPWR VGND sg13g2_decap_8
+X_152_ _156_/B _217_/Q _152_/B _154_/C VPWR VGND sg13g2_nand3_1
+X_221_ _221_/Q _222_/CLK _221_/D _201_/Y VPWR VGND sg13g2_dfrbpq_1
+XFILLER_0_75 VPWR VGND sg13g2_fill_1
+X_118_ _118_/Y _118_/A _118_/B VPWR VGND sg13g2_xnor2_1
+X_135_ _144_/A _145_/A _145_/B VPWR VGND sg13g2_and2_1
+X_204_ _204_/Y _206_/A VPWR VGND sg13g2_inv_1
+XFILLER_14_18 VPWR VGND sg13g2_fill_2
+XFILLER_9_7 VPWR VGND sg13g2_decap_4
+Xhold92 _245_/D _142_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold81 _246_/D _146_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold70 _239_/D _128_/X VPWR VGND sg13g2_dlygate4sd3_1
+XFILLER_3_53 VPWR VGND sg13g2_fill_1
+XFILLER_7_4 VPWR VGND sg13g2_fill_1
+Xoutput3 o_out[10] _241_/Q VPWR VGND sg13g2_buf_1
+X_134_ _134_/Y _134_/A _134_/B VPWR VGND sg13g2_xnor2_1
+X_151_ _151_/Y _152_/B _154_/C hold45/X VPWR VGND sg13g2_a21oi_1
+X_203_ _203_/Y _206_/A VPWR VGND sg13g2_inv_1
+X_220_ _220_/Q _222_/CLK _220_/D _200_/Y VPWR VGND sg13g2_dfrbpq_1
+X_117_ _133_/B _117_/A _117_/B _233_/Q _118_/A VPWR VGND sg13g2_nand4_1
+XFILLER_13_0 VPWR VGND sg13g2_decap_8
+Xoutput4 o_out[11] _242_/Q VPWR VGND sg13g2_buf_1
+Xhold93 _117_/B _232_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold82 _183_/A _229_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold71 _118_/A _234_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold60 _129_/B _240_/Q VPWR VGND sg13g2_dlygate4sd3_1
+X_150_ _150_/Y _247_/Q _152_/B _148_/B VPWR VGND sg13g2_a21oi_1
+X_133_ _145_/B _134_/A _133_/B _133_/C _133_/D VPWR VGND sg13g2_nor4_1
+X_202_ _202_/Y _206_/A VPWR VGND sg13g2_inv_1
+X_116_ _233_/D _118_/B _116_/B VPWR VGND sg13g2_and2_1
+Xhold94 _180_/B _228_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold83 _229_/D _183_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold72 _234_/D _118_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold61 _132_/B _131_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold50 _156_/A _218_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xoutput5 o_out[12] _243_/Q VPWR VGND sg13g2_buf_1
+XFILLER_10_102 VPWR VGND sg13g2_fill_1
+XFILLER_3_0 VPWR VGND sg13g2_decap_8
+X_132_ _132_/Y _134_/B _132_/B VPWR VGND sg13g2_nor2_1
+X_201_ _201_/Y _210_/A VPWR VGND sg13g2_inv_1
+Xclkbuf_3_6__f_i_clk _247_/CLK clkbuf_0_i_clk/X VPWR VGND sg13g2_buf_16
+X_115_ _116_/B _117_/A _117_/B _114_/C VPWR VGND sg13g2_a21o_1
+XFILLER_6_11 VPWR VGND sg13g2_fill_1
+Xoutput6 o_out[13] _244_/Q VPWR VGND sg13g2_buf_1
+Xoutput30 o_out[6] _237_/Q VPWR VGND sg13g2_buf_1
+Xhold95 _159_/B _220_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold84 _148_/A _247_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold73 _154_/A _217_/Q VPWR VGND sg13g2_dlygate4sd3_1
+Xhold62 _240_/D _132_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold51 _218_/D _156_/Y VPWR VGND sg13g2_dlygate4sd3_1
+Xhold40 _230_/D _184_/Y VPWR VGND sg13g2_dlygate4sd3_1
+.ends
+

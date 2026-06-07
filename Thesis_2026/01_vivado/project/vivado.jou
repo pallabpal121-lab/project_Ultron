@@ -1,0 +1,32 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat May 23 11:26:08 2026
+# Process ID: 21112
+# Current directory: C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/project
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent30024 C:\Users\palla\OneDrive\Desktop\Thesis_2026\01_vivado\project\asic_16_sensor_project_6.xpr
+# Log file: C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/project/vivado.log
+# Journal file: C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/project\vivado.jou
+# Running On: pallab, OS: Windows, CPU Frequency: 2304 MHz, CPU Physical cores: 16, Host memory: 16886 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/project/asic_16_sensor_project_6.xpr
+update_compile_order -fileset sources_1
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_asic [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+# Disabling source management mode.  This is to allow the top design properties to be set without GUI intervention.
+set_property source_mgmt_mode None [current_project]
+set_property top tb_control_capture [get_filesets sim_1]
+set_property top_lib xil_defaultlib [get_filesets sim_1]
+# Re-enabling previously disabled source management mode.
+set_property source_mgmt_mode All [current_project]
+update_compile_order -fileset sim_1
+launch_simulation
+source tb_control_capture.tcl
+close_sim

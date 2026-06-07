@@ -1,0 +1,1 @@
+"tb_asic_256_sensor_tile" -s "tb_asic_256_sensor_tile_sim" --debug "typical" 

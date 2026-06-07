@@ -1,0 +1,247 @@
+
+
+
+\documentclass[conference]{IEEEtran}
+
+\ifCLASSINFOpdf
+    
+\else
+ 
+\fi
+
+\usepackage{graphicx}
+\usepackage{stfloats}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{subcaption}
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+
+\title{EMG-Based Prosthetic Control Using Minimal FFT Feature Extraction}
+
+
+\author{
+\IEEEauthorblockN{Yogesh Dangi}
+\IEEEauthorblockA{
+Department of Electronics Engineering \\
+Indian Institute of Technology (BHU), Varanasi, India \\
+yogeshdangi.ece24@itbhu.ac.in}
+
+\and
+
+\IEEEauthorblockN{Dr. Oppili Prasad Thanjai L.}
+\IEEEauthorblockA{
+Department of Electronics Engineering \\
+Indian Institute of Technology (BHU), Varanasi, India \\
+oppiliprasad.ece@iitbhu.ac.in}
+}
+
+
+\maketitle
+
+
+\begin{abstract}
+This study primarily focuses on using surface electromyographic(sEMG) signals for driving a prosthetic arm as it is a non-invasive technique and user friendly. We have used a combination of one time domain feature(mean square) and 16 frequency domain features(128-point fast Fourier transform) from two different channels. Different gestures influence the EMG signals in different ways which can be used to drive the multiple actions in a prosthetic arm. Real time data was collected on different days so as to increase the reliability of the system. Further, machine learning model, “Support Vector Machine”(SVM) for data analysis and pattern recognizing for different gestures. An overall accuracy of ~90 percent was achieved. Finally, 4 gestures were neatly classified. Arm was designed like a state machine which stores two gestures and then depending on the combination of two stored gestures, final action was performed.
+\end{abstract}
+
+
+%%\IEEEpeerreviewmaketitle
+
+
+\section{Introduction}
+
+
+One of the most active part of external human body which are subjected to day to day activities are ‘Arms’. Losing an arm, especially the right one (most of us are right handed) is a major setback for any individual. A prosthetic arm is a relieving idea for an amputee. However, unlike the lower limbs which have limited functionalities, a prosthetic for upper limbs is a very difficult task to achieve.
+
+Surface EMG signals can be used to control a prosthetic arm for an amputee [1], [2]. A complete replacement is not yet possible with sEMG signals due to low reliability and high sensitivity towards noise but constant improvements in signal acquisition, processing and control systems are making prosthetic systems more functional [3].
+
+Various signal processing techniques are utilized in sEMG based prosthetics with each having their own pros and cons. Time domain features are simpler to compute but are limited in classification capability, whereas frequency domain methods like Fast Fourier Transform (FFT) and wavelet transform provide better accuracy at the cost of higher computation [4], [5].
+
+With the advancement of machine learning, hybrid feature extraction techniques combining time, frequency and spatial features have been widely used to improve classification accuracy [6]. Deep learning approaches further eliminate the need for manual feature extraction but require high computational resources [7].
+
+Prosthetic systems aim to be low-power and low-latency devices. Computational complexity directly affects both power consumption and response time. Large FFT sizes and complex models increase memory and latency requirements [8]. Therefore, an optimized approach balancing accuracy and computational efficiency is essential.
+
+\section{Literature Survey}
+
+Previous studies have used a large number of EMG channels, even up to 32 electrodes, to improve gesture recognition accuracy [9]. Multi-channel systems combined with time-domain features such as Mean Absolute Value (MAV), Root Mean Square (RMS), Zero Crossing (ZC) and Waveform Length (WL) have demonstrated high classification accuracy [10].
+
+Advanced systems further incorporate frequency-domain and hybrid features along with machine learning models such as Support Vector Machines (SVM), Linear Discriminant Analysis (LDA), and Random Forests [11]. These systems are capable of classifying a large number of gestures, sometimes exceeding 50 gestures with high accuracy [6].
+
+However, increasing the number of features and channels significantly increases computational complexity, latency, and hardware requirements [8]. Some studies have focused on reducing feature space using dimensionality reduction techniques such as Principal Component Analysis (PCA) and Independent Component Analysis (ICA), improving accuracy while reducing redundancy [12].
+
+Recent research has also explored deep learning techniques such as Convolutional Neural Networks (CNNs) and Temporal Convolutional Networks (TCNs) for automatic feature learning, achieving high accuracy but requiring significant computational resources [7], [13].
+
+Low-cost systems using minimal channels and simplified feature extraction methods have also been proposed, demonstrating that acceptable accuracy can be achieved with optimized feature selection and lightweight models [14]. This highlights the importance of balancing system complexity with real-time performance requirements.
+
+\section{Proposed Model}
+
+Our model works in three steps:
+\subsection{Data Acquisition}
+Real time signals were acquired from two channels(fore arm and biceps)
+using DF Robot gravity sensor and processing 
+
+\begin{figure*}[!t]
+    %%\centering
+    \includegraphics[width=\textwidth,height=8cm]{proposed_design.jpg}
+    \caption{Block Diagram of Proposed Model}
+    \label{fig:proposed_model1}
+\end{figure*}
+
+
+
+
+and analog to digital conversion was done in microcontroller ESP32  as shown in figure 2.
+
+Samples were stored in memory card in csv data format. Push buttons begins the sample collection and LEDs indicate that csv files are stored in SD card module.
+
+%%Signal Acquisition
+
+\subsection{Data Analysis using Machine Learning}
+
+\begin{figure}[!t]
+   \centering
+   \includegraphics[width=\columnwidth]{confusion_mat.jpg}
+   \caption{Confusion matrix}
+   \label{fig:confusion}
+\end{figure}
+
+A training dataset of 60 samples per channel was collected in four days, to ensure reliability of signals is maintained. Machine learning was restricted to data analysis only. A linear classifier, namely Support Vector Machine (SVM), was used.
+
+
+
+FFT was utilized for feature extraction. However, unlike conventional approaches that use the power spectral density (PSD) of the signal, the first 8 FFT bins (excluding the zeroth bin, which represents the DC offset) from each channel were used as features. This choice was based on the observation that most of the signal energy is concentrated in the lower frequency bins, while the higher bins contain relatively low energy as shown in Fig 4.
+
+
+
+The machine learning model successfully classified four gestures: Relaxed\_Hands, Fist\_open\_Arm\_90, Fist\_closed\_Arm\_90, and Index\_fingers as shown in Fig. 5. The confusion matrix and achieved accuracy are shown in Fig. 3.
+
+
+%%Actions
+
+\subsection{Hardware Implementation}
+
+\begin{figure}[!t]
+    %%\centering
+   \includegraphics[width=0.9\columnwidth]{flow.jpg}
+    \caption{Flow Chart}
+    \label{fig: Flow chart}
+\end{figure}
+
+To implement the proposed model, ESP32 was chosen as it has inbuilt ADC that can sample two-channel EMG data for low-frequency components, low power requirements, easy of coding and correction and data acquired from the same hardware gives better reliability.
+
+Since we only have four clear gestures, these can be used for four different actions. To increase the functionality of the arm, we took a pair of gestures, the previous gesture and the current gesture. Using a combination of two out of three can give us nine actions, with the fourth gesture acting as the hold state. A detailed flow chart is shown in Fig. 6.
+
+Implementation on Hardware includes both MS threshold and FFT first 8 bins. Two thresholds upper and lower are set in the condition. If upper threshold is crossed then straight away Fist\_Closed\_Arm\_90 is detected. If lower threshold is not crossed then gesture detected is Relaxed\_Hands. If Mean Square lies between the two thresholds then FFT is calculated and it detects the two other gestures: Fist\_Open\_Arm\_90 and Index\_Finger. 
+
+\begin{figure}[!t]
+    %%\centering
+   \includegraphics[width=0.9\columnwidth]{final_circuti.jpg}
+    \caption{Final Demo Circuit}
+    \label{fig: Circuit}
+\end{figure}
+\   section{Demo}
+For demo of different pair of gestures performing separate actions, we performed pick up and drop using a robotic arm. We kept most of the circuit same as the one used for acquiring the signal to ensure that reliability due to change of hardware is not impacted. Robotic Arm used was a normal pick and drop arm. On a bionic arm with proper fingers and wrist movement, the same model can perform other useful action. Action performed by the pickup and drop arm used corresponding to pair of gestures is mentioned in the table - TABLE I.
+
+The original circuit includes ESP32 as microcontroller, PCA9685 Pulse Width Modulator(PWM) for driving the servo motors, power supply for PCA9685, one Blue and one Red LEDs with 220 ohm resistance for each one of those and finally DF-Robot EMG sensor.
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.3}
+\caption{Gesture Pair and Corresponding Actions}
+\label{table:gesture_action}
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Previous Gesture} & \textbf{Current Gesture} & \textbf{Action Performed} \\
+\hline
+Index\_Finger & Fist\_Open & Arm bent down \\
+\hline
+Index\_Finger & Fist\_Closed & Grab \\
+\hline
+Fist\_Open & Index\_Finger & Move away \\
+\hline
+Fist\_Open & Fist\_Closed & Put down \\
+\hline
+Fist\_Closed & Index\_Finger & Release \\
+\hline
+Fist\_Closed & Fist\_Open & Back to original position \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+Blue LED remains ON when hand is in relaxed position and when we perform the gesture, Red LED turns ON and blue turns OFF indicating that gesture has been detected. A 2 seconds delay is introduced in the red LED before it moves back to relaxed position with blue turning ON. Same for relaxed hand position, a delay of 2 seconds is given before next set of samples are extracted. This delay helps in reducing the confusion between performing two different gestures.
+
+Actual latency is limited to sampling, FFT, RMS and  weight code multiplications and comparisons. With ESP32, 128 samples are collected in 64ms. Calculating 128 point FFT around 4ms and combined mean square(MS) and other algorithmic calculation takes  1-2ms. So, overall we get a total expected latency of around 70ms. This will be lesser for Relaxed\_Hands and Fist\_Closed\_Arm\_90 as they are identified on the basis of MS values only.
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{Action_Demo.jpg}
+    \caption{Demonstration of gesture-based robotic arm actions}
+    \label{fig:emg_sensor}
+\end{figure*}
+
+\section{Conclusion and Future Scope}
+
+This research shows that even with lesser number of features and channels, we can improve functionality. To reduce the number of calculations, we tried multiple signal processing techniques including wavelet and Fast Fourier Transforms. Further work can be done with FFT by testing different sets of bins apart from the first 8 bins that we took in our research. 
+
+To make arm lightweight and low power consuming, Application Specific Integrated Circuits can be designed for the complete hardware starting from sensors to servo driver. 
+
+The combination of two or more gestures can be engineered properly to reduce the complexity of hardware and increase number of actions to be performed. 
+
+Reliability of EMG sensors decreases over time, so detection of gestures, especially with FFT, it was found that accuracy dropped over time. This problem needs to be addressed. One way is to collect data for 10-15 days at least instead of 3 days. In our research, we took 25 samples per day for each gesture. The amount of data need not be increased. 10 samples per gesture per day for 10 days can prove to be a good idea for resolving the issue of accuracy drop.
+
+EMG signals are peculiar and thus, prosthetic arms designed by signals from one user does not work on other users. With better machine learning algorithms, some standard, non-customized prosthetic arm can be designed. 
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+M. Uygun \emph{et al.}, "An EMG Controlled Bionic Arm with Machine Learning," IEEE, 2023.
+
+\bibitem{ref2}
+A. Adetunla \emph{et al.}, "Integration of EMG and Machine Learning for Real-Time Control of a 3D-Printed Prosthetic Arm," Prosthesis, 2025.
+
+\bibitem{ref3}
+Y. Liu \emph{et al.}, "Human-Centered Evaluation of EMG-Based Upper-Limb Prosthetic Control Modes," IEEE, 2024.
+
+\bibitem{ref4}
+F. Tenore \emph{et al.}, "Towards the Control of Individual Fingers Using Surface EMG Signals," IEEE EMBS, 2007.
+
+\bibitem{ref5}
+J. Hailma and S. Prakash, "Signal Decomposition of EMG Signals using PCA and ICA," IEEE ICEARS, 2025.
+
+\bibitem{ref6}
+A. Anulunko \emph{et al.}, "EMG-Based Prosthetic Arm using Machine Learning," 2025.
+
+\bibitem{ref7}
+K. Murugan \emph{et al.}, "Electromyography Controlled Smart Prosthetic Arm using Deep Learning," IEEE, 2024.
+
+\bibitem{ref8}
+ECNN-CS Paper, "CNN-Based Gesture Recognition using sEMG Signals," 2024.
+
+\bibitem{ref9}
+High Density EMG Study, "32-channel EMG for Finger Movement Classification," IEEE.
+
+\bibitem{ref10}
+LDA-based Prosthetic Control Study, "Time-Domain Feature Based EMG Classification," IEEE.
+
+\bibitem{ref11}
+Active EMG Band Study, "Feature-Rich EMG Gesture Classification using Spectral and Time Domain Features," 2024.
+
+\bibitem{ref12}
+J. Hailma \emph{et al.}, "PCA and ICA based Crosstalk Reduction in EMG," IEEE, 2025.
+
+\bibitem{ref13}
+XAI-based EMG Gesture Recognition, "Multi-stream Deep Learning for EMG," IEEE Access, 2025.
+
+\bibitem{ref14}
+Low-cost EMG Prosthetic System, "Single Channel EMG with FFT Features," 2025.
+
+\end{thebibliography}
+
+
+
+\end{document}

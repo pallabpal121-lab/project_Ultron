@@ -1,0 +1,7 @@
+0.7
+2020.2
+Oct 14 2022
+05:20:55
+C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/asic.v,1779516623,systemVerilog,,C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/asic_256_sensor_tile.v,,actuator_pwm_gen;addr_type_4;addr_type_8;asic;clk_prescaler;controller;reconfigurable_sensor_system_16;reconfigurable_signal_fixed_actuators,,,,,,,,
+C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/asic_256_sensor_tile.v,1780556676,systemVerilog,,C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/simulation_sources/tb_asic_256_sensor_tile.sv,,asic_256_sensor_tile,,,,,,,,
+C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/simulation_sources/tb_asic_256_sensor_tile.sv,1780556716,systemVerilog,,,,tb_asic_256_sensor_tile,,,,,,,,

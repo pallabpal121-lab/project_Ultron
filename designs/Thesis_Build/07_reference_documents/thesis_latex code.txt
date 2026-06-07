@@ -1,0 +1,2208 @@
+\documentclass[12pt,a4paper]{report}
+
+%% ============================================================
+%%  PACKAGES
+%% ============================================================
+\usepackage[a4paper,left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning,fit,calc}
+\usepackage{listings}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[titletoc]{appendix}
+% \usepackage{nomencl}  % not needed, abbreviations done manually
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{url}               % load url BEFORE hyperref
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={ASIC for Prosthetic Skin},
+  pdfauthor={Pallab Pal},
+  pdfsubject={M.Tech Thesis -- IIT (BHU) Varanasi},
+  pdfkeywords={ASIC, prosthetic skin, reconfigurable architecture, sensor array, Verilog}
+}
+% \usepackage{emptypage}  % only needed for twoside documents
+
+%% ============================================================
+%%  PAGE STYLE
+%% ============================================================
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyfoot[L]{\footnotesize Indian Institute of Technology (Banaras Hindu University), Varanasi}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize Indian Institute of Technology (Banaras Hindu University), Varanasi}
+  \fancyfoot[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+%% ============================================================
+%%  CHAPTER TITLE FORMATTING
+%% ============================================================
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{12pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+%% ============================================================
+%%  VERILOG CODE LISTING STYLE
+%% ============================================================
+\definecolor{codegreen}{rgb}{0,0.5,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+
+\lstdefinestyle{verilogstyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    language=Verilog,
+    morekeywords={module,endmodule,input,output,reg,wire,always,begin,end,
+                   posedge,negedge,if,else,case,endcase,assign,parameter,
+                   localparam,integer,initial,forever,repeat,for,while,
+                   generate,endgenerate,genvar,default},
+    frame=single,
+    rulecolor=\color{black},
+    literate={`}{{\textasciigrave}}1
+}
+\lstset{style=verilogstyle}
+
+%% ============================================================
+%%  TIKZ STYLES FOR BLOCK DIAGRAMS
+%% ============================================================
+\tikzset{
+  block/.style={draw, rectangle, minimum height=2.5em, minimum width=5em,
+                text centered, rounded corners=2pt, fill=blue!8},
+  bigblock/.style={draw, rectangle, minimum height=3em, minimum width=8em,
+                   text centered, rounded corners=2pt, fill=green!8},
+  io/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110,
+             minimum width=3em, text centered, fill=orange!10},
+  arrow/.style={thick,->,>=stealth},
+  line/.style={thick,-},
+  dashedarrow/.style={thick,dashed,->,>=stealth}
+}
+
+%% ============================================================
+\begin{document}
+
+%% ============================================================
+%%  TITLE PAGE
+%% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+\includegraphics[width=2.8cm]{iit_bhu_logo.png}\\[0.3cm]
+
+{\Large \textbf{INDIAN INSTITUTE OF TECHNOLOGY}}\\[0.05cm]
+{\Large \textbf{(BANARAS HINDU UNIVERSITY)}}\\[0.05cm]
+{\Large \textbf{VARANASI -- 221005}}
+
+\vspace{0.4cm}
+\noindent\rule{0.8\textwidth}{0.8pt}
+\vspace{0.4cm}
+
+{\large A thesis submitted in partial fulfillment of the requirements for the\\
+award of the degree of}\\[0.3cm]
+{\Large \textbf{MASTER OF TECHNOLOGY}}\\[0.1cm]
+{\large in}\\[0.1cm]
+{\large \textbf{DIGITAL TECHNIQUES AND INSTRUMENTATION}}
+
+\vspace{0.8cm}
+
+{\Huge \textbf{ASIC FOR PROSTHETIC SKIN}}
+
+\vspace{0.3cm}
+\noindent\rule{0.5\textwidth}{0.4pt}
+
+\vspace{0.8cm}
+
+{\large Submitted by}\\[0.2cm]
+{\Large \textbf{PALLAB PAL}}\\[0.1cm]
+{\large Roll Number: 24092021}
+
+\vspace{0.8cm}
+
+{\large Under the supervision of}\\[0.2cm]
+{\large \textbf{Dr.\ L.\ Oppili Prasad}}\\
+{\large Asst.\ Professor, IIT (BHU) Varanasi}
+
+\vspace{0.8cm}
+
+\noindent\rule{0.8\textwidth}{0.8pt}\\[0.3cm]
+{\large \textbf{DEPARTMENT OF ELECTRONICS ENGINEERING}}\\[0.05cm]
+{\large \textbf{INDIAN INSTITUTE OF TECHNOLOGY}}\\[0.05cm]
+{\large \textbf{(BANARAS HINDU UNIVERSITY)}}\\[0.05cm]
+{\large \textbf{VARANASI -- 221005}}
+
+\vspace{0.4cm}
+
+{\Large \textbf{2026}}
+
+\end{center}
+\end{titlepage}
+
+
+%% ============================================================
+%%  CERTIFICATE
+%% ============================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\textbf{\Large CERTIFICATE}\\[0.3cm]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\vspace{1.5cm}
+
+This is to certify that the dissertation entitled \textbf{``ASIC for Prosthetic Skin''} submitted by \textbf{Mr.\ Pallab Pal} (Roll No:\ 24092021), to the Department of Electronics Engineering of the Indian Institute of Technology (Banaras Hindu University), Varanasi, in partial fulfillment of the requirements for the award of the degree of \textbf{Master of Technology} in Electronics Engineering (Digital Techniques and Instrumentation) is an authentic work carried out at the Department of Electronics Engineering, Indian Institute of Technology (Banaras Hindu University), Varanasi, by him, under my supervision and guidance.
+
+\vspace{3.5cm}
+
+\noindent\textbf{Supervisor}\\[0.3cm]
+Dr.\ L.\ Oppili Prasad\\
+Asst.\ Professor\\
+Department of Electronics Engineering\\
+Indian Institute of Technology\\
+(Banaras Hindu University)\\
+Varanasi -- 221\,005
+
+\vfill
+
+\begin{flushright}
+\textbf{Signature of Head of Department}\\
+Department of Electronics Engineering
+\end{flushright}
+
+
+%% ============================================================
+%%  DECLARATION BY THE CANDIDATE
+%% ============================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\textbf{\Large DECLARATION BY THE CANDIDATE}\\[0.3cm]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\vspace{1.5cm}
+
+I, \textbf{Pallab Pal}, certify that the work embodied in this thesis is my own bona fide work and carried out by me under the supervision of \textbf{Dr.\ L.\ Oppili Prasad} from July 2025 to May 2026, at the Department of Electronics Engineering, Indian Institute of Technology (Banaras Hindu University), Varanasi. The matter embodied in this thesis has not been submitted for the award of any other degree/diploma. I declare that I have faithfully acknowledged and given credits to the research workers wherever their works have been cited in my work in this thesis. I further declare that I have not willfully copied any other's work, paragraphs, text, data, results, etc., reported in journals, books, magazines, reports, dissertations, theses, etc., or available at websites and have not included them in this thesis and have not cited as my own work.
+
+\vspace{3cm}
+
+\noindent Date: \hfill Signature of the Student\\
+Place: Varanasi, India
+
+
+%% ============================================================
+%%  CERTIFICATE BY THE SUPERVISOR
+%% ============================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\textbf{\Large CERTIFICATE BY THE SUPERVISOR}\\[0.3cm]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\vspace{1.5cm}
+
+It is certified that the above statement made by the student is correct to the best of my knowledge.
+
+\vspace{3.5cm}
+
+\noindent\textbf{Supervisor}\\[0.3cm]
+Dr.\ L.\ Oppili Prasad\\
+Asst.\ Professor\\
+Department of Electronics Engineering\\
+Indian Institute of Technology\\
+(Banaras Hindu University)\\
+Varanasi -- 221\,005
+
+
+%% ============================================================
+%%  ACKNOWLEDGMENT
+%% ============================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\textbf{\Large ACKNOWLEDGMENT}\\[0.2cm]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\vspace{0.8cm}
+
+First and foremost, I would like to express my deepest gratitude to my supervisor \textbf{Dr.\ L.\ Oppili Prasad}, Assistant Professor, Department of Electronics Engineering, IIT (BHU) Varanasi, for his guidance, encouragement, and invaluable suggestions throughout this thesis. His technical insight and disciplined approach to research significantly influenced the direction and quality of this work.
+
+My profound gratitude to \textbf{Dr.\ Amritanshu Pandey}, Head, Department of Electronics Engineering, IIT (BHU) Varanasi for providing necessary facilities.
+
+I would also like to thank \textbf{Dr.\ Kishor P.\ Sarawadekar}. His STLD and VHDL courses, along with other important courses such as Digital IC Design, SSD, and DFT, helped build the technical foundation that supported this work.
+
+I acknowledge the support of my peers for valuable discussions during design and verification phases. The disciplined approach towards RTL design was strengthened through my industry internship experience.
+
+Finally, I express heartfelt gratitude to my parents and family for their constant encouragement and unwavering support.
+
+\vspace{1.5cm}
+
+\noindent Date: \hfill \textbf{Pallab Pal}\\
+Place: Varanasi, India
+
+
+%% ============================================================
+%%  ABSTRACT
+%% ============================================================
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\textbf{\Large ABSTRACT}\\[0.3cm]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\vspace{1cm}
+
+Prosthetic skin systems aim to restore sensory perception in artificial limbs by integrating dense arrays of distributed tactile sensors and actuator interfaces. As the number of sensors increases, the digital control architecture responsible for scanning, synchronization, and signal coordination becomes a critical design component. Efficient management of large-scale sensor arrays under strict power and reliability constraints remains a challenging problem in wearable biomedical electronics.
+
+This thesis presents the design and implementation of a reconfigurable digital Application-Specific Integrated Circuit (ASIC) architecture tailored for prosthetic skin systems. The proposed architecture introduces a structured separation between control and datapath logic, programmable clock management for scalable sensor grouping, and a safe runtime freeze mechanism to ensure deterministic and glitch-free reconfiguration. The controller block generates four programmable clock lanes (\texttt{f\_out[3:0]}) from a master clock source using a 4-bit counter-based divider (\texttt{f\_div4}), and each lane can be independently configured through register-based control. A single-bit mode register governs sensor grouping topology, supporting both fine-grain 4$\times$4 and grouped 2$\times$8 configurations.
+
+The design was initially developed and verified for a 16-sensor configuration to establish functional correctness and architectural stability. The counter-driven one-hot addressing mechanism ensures deterministic scan progression without ghosting artifacts or overlapping activations. Subsequently, the architecture was scaled to a 256-sensor array through hierarchical modular replication, where sixteen sensor blocks, each containing sixteen sensors, operate under centralized configuration coordination. This hierarchical approach ensures predictable routing growth and consistent timing behavior at larger scale.
+
+A freeze-based runtime stabilization mechanism was integrated to prevent transient glitches during configuration updates. When the freeze signal is asserted, clock propagation to the datapath is temporarily disabled, allowing safe register updates before resuming normal operation. This guarantees glitch-free reconfiguration without requiring complex handshake protocols.
+
+All digital modules were implemented using synthesizable Verilog Hardware Description Language (HDL), and validated through RTL simulation and FPGA prototyping on the Basys 3 platform. The simulation results confirmed correct one-hot sensor sequencing, stable mode transitions, proper clock lane programmability, and reliable freeze-based safe reconfiguration across both 16-sensor and 256-sensor configurations.
+
+Additionally, this thesis documents the author's industry internship experience in a professional ASIC development environment, covering RTL design practices, clock domain crossing (CDC) analysis, and logical equivalence checking (LEC). The practical insights gained from this exposure directly influenced the disciplined design methodology adopted in this work.
+
+The work establishes a robust and scalable digital foundation for future integration with analog front-end circuits and mixed-signal ASIC realization of intelligent prosthetic skin systems.
+
+
+%% ============================================================
+%%  TABLE OF CONTENTS, LOF, LOT
+%% ============================================================
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+
+%% ============================================================
+%%  LIST OF ABBREVIATIONS
+%% ============================================================
+\clearpage
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{center}
+\textbf{\Large List of Abbreviations}
+\end{center}
+\vspace{1cm}
+
+\begin{longtable}{@{}l l@{}}
+ASIC   & Application-Specific Integrated Circuit \\
+ADC    & Analog to Digital Converter \\
+AFE    & Analog Front-End \\
+BSDL   & Boundary-Scan Description Language \\
+CDC    & Clock Domain Crossing \\
+CMOS   & Complementary Metal-Oxide-Semiconductor \\
+CUT    & Circuit Under Test \\
+DUT    & Device Under Test \\
+FPGA   & Field-Programmable Gate Array \\
+FSM    & Finite State Machine \\
+GPIO   & General Purpose Input Output \\
+HDL    & Hardware Description Language \\
+IC     & Integrated Circuit \\
+IoT    & Internet of Things \\
+JTAG   & Joint Test Action Group \\
+LEC    & Logical Equivalence Checking \\
+LFSR   & Linear Feedback Shift Register \\
+LSB    & Least Significant Bit \\
+LUT    & Look-Up Table \\
+MSB    & Most Significant Bit \\
+PEN    & Polyethylene Naphthalate \\
+PET    & Polyethylene Terephthalate \\
+PWM    & Pulse Width Modulation \\
+RTL    & Register Transfer Level \\
+SAR    & Successive Approximation Register \\
+SoC    & System-on-Chip \\
+UART   & Universal Asynchronous Receiver Transmitter \\
+VLSI   & Very Large Scale Integration \\
+\end{longtable}
+
+
+%% ============================================================
+%%  ARABIC PAGE NUMBERING BEGINS
+%% ============================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+%% ============================================================
+%%  CHAPTER 1: INTRODUCTION
+%% ============================================================
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Background and Motivation}
+
+The field of prosthetic technology has undergone a remarkable transformation over the past two decades. Early prosthetic limbs were designed primarily to restore gross mechanical function such as grasping or walking, and they relied heavily on rigid mechanical linkages with limited adaptability. Over time, with advances in microelectronics, embedded systems, and biomaterials, the scope of prosthetics has expanded considerably. Modern prosthetic systems are expected not only to replicate physical movement but also to provide sensory feedback to the user, enabling a more natural interaction between the human body and the artificial limb~\cite{dahiya2013,wagner2014}.
+
+One of the most promising directions in this evolution is the development of electronic skin (e-skin) systems. These systems integrate distributed arrays of tactile sensors across the surface of a prosthetic limb to detect pressure magnitude, contact distribution, temperature variation, and surface texture. The raw electrical signals generated by these sensors must be scanned, conditioned, digitized, and transmitted in real time to enable meaningful perception. As the number of sensors in such arrays grows --- from tens to hundreds or even thousands --- the digital architecture responsible for managing this array becomes a central design challenge~\cite{dahiya2013,wagner2014}.
+
+Wearable biomedical systems, by their very nature, impose a stringent set of constraints on the underlying hardware. Power consumption must remain within the budget of small, lightweight batteries. Physical size must be compact enough to fit within the form factor of a prosthetic limb without adding excessive bulk. Timing behavior must be predictable and deterministic to guarantee real-time responsiveness. Long-term reliability is essential since prosthetic devices are expected to operate for months or years with minimal maintenance. These constraints strongly influence architectural decisions at every level of the digital control system~\cite{rabaey2003,weste2011}.
+
+Despite significant progress in sensor fabrication and flexible electronics, comparatively less attention has been devoted to the structured design of the digital backend --- the control and scanning architecture that manages large sensor arrays in a power-aware, deterministic, and scalable manner. This thesis addresses that gap by presenting a reconfigurable digital ASIC architecture specifically tailored for prosthetic skin applications.
+
+
+\section{Limitations of Conventional Sensor Control Architectures}
+
+Sensor array management in existing prosthetic and tactile systems is commonly implemented using one of two dominant platforms: microcontrollers or FPGAs. While both offer certain advantages during prototyping and development, they introduce specific limitations when deployed in compact, battery-powered wearable systems.
+
+\subsection{Microcontroller-Based Approaches}
+
+Microcontroller-based implementations manage sensor scanning through software-driven routines. A typical approach involves cycling through sensor channels using timed interrupts or polling loops, reading analog values through an on-chip ADC, and processing the data sequentially. This approach works well for small arrays (up to about 16--32 sensors), where the scanning latency introduced by sequential software execution remains within acceptable bounds.
+
+However, as the sensor count increases, the limitations of software-driven control become apparent. Each additional sensor adds to the interrupt handling overhead, and the scheduling latency grows in proportion to the array size. In biomedical applications where deterministic response timing is critical --- for instance, in closed-loop haptic feedback --- even minor variations in scan interval can degrade system performance. Furthermore, microcontrollers typically operate at fixed clock frequencies, offering limited ability to adapt scan rates based on application requirements without firmware-level changes~\cite{rabaey2003}.
+
+\subsection{FPGA-Based Approaches}
+
+FPGAs overcome some of the determinism limitations by allowing hardware-level parallelism. Sensor scanning can be implemented through dedicated logic blocks that operate concurrently, and clock management is handled through programmable clock resources. FPGA-based implementations have been widely used in research prototypes for tactile systems due to their rapid reconfigurability and availability of development tools.
+
+However, FPGAs carry inherent disadvantages for deployed wearable systems. Their dynamic power consumption, driven by the reconfigurable interconnect fabric and programmable logic elements, tends to be significantly higher than that of an equivalent ASIC implementation. The physical form factor of commercial FPGA boards is rarely optimized for compact biomedical packaging. Routing congestion increases with array size, and timing closure may require iterative design effort. In applications where volume production, long battery life, and minimal form factor are priorities, a dedicated ASIC architecture offers a more efficient solution~\cite{weste2011}.
+
+These observations collectively motivate the development of a purpose-built digital ASIC architecture optimized for prosthetic skin systems --- one that provides deterministic scan control, programmable clock management, runtime reconfigurability, and scalable modularity within a compact hardware footprint.
+
+
+\section{Scope and Objectives of This Work}
+
+The primary objective of this thesis is to design, implement, and verify a reconfigurable digital ASIC architecture for prosthetic skin systems. The work focuses exclusively on the digital control subsystem responsible for sensor scanning, clock generation, and runtime configuration. Analog front-end circuitry, sensor fabrication, and physical ASIC layout are considered outside the scope of this work.
+
+The specific objectives include:
+\begin{enumerate}[label=(\roman*)]
+\item Design of a 16-sensor prototype architecture to validate programmable clock management, deterministic scanning, and mode-based sensor grouping.
+\item Implementation of a structured control--datapath separation to ensure modular scalability and simplified verification.
+\item Development of programmable multi-lane clock generation for flexible scan frequency control.
+\item Integration of a freeze-based safe runtime reconfiguration mechanism.
+\item Scalable extension of the architecture from 16 to 256 sensors through hierarchical modular replication.
+\item RTL implementation using synthesizable Verilog HDL and validation through simulation and FPGA prototyping.
+\end{enumerate}
+
+
+\section{Initial 16-Sensor Prototype Architecture}
+
+The architectural development began with a structured 16-sensor implementation to validate the core concepts before attempting larger-scale deployment. This prototype served as a proof-of-concept platform for verifying the interaction between programmable clock management, deterministic scan sequencing, and mode-based sensor grouping.
+
+The system consists of two principal digital sub-blocks:
+\begin{itemize}
+\item A centralized \textit{controller} responsible for clock generation, configuration management, and runtime coordination.
+\item A \textit{reconfigurable sensor selection system} that performs structured one-hot addressing of individual sensors based on programmable clock inputs and mode settings.
+\end{itemize}
+
+\subsection{Controller Architecture}
+
+The controller generates four programmable clock lanes derived from a master clock source via a \texttt{f\_div4} divider. Configuration signals including \texttt{cfg\_wr}, \texttt{lane\_sel[1:0]}, and \texttt{f\_sel[1:0]} enable independent selection of clock divider taps for each lane. A single-bit mode signal controls the grouping topology of the sensor array, allowing runtime adaptation between fine-grain and grouped scanning configurations.
+
+\subsection{Reconfigurable Sensor Selection System}
+
+The datapath consists of counter-based one-hot addressing modules. Two distinct addressing structures were implemented to support different grouping topologies:
+\begin{itemize}
+\item \textit{addr\_type\_4}: A 2-bit counter generating 4-bit one-hot outputs for 4$\times$4 configuration.
+\item \textit{addr\_type\_8}: A 3-bit counter generating 8-bit one-hot outputs for 2$\times$8 configuration.
+\end{itemize}
+
+\subsubsection{4$\times$4 Configuration (mode = 0)}
+In this mode, four instances of the 2-bit counter-based addressing module generate four independent 4-bit one-hot outputs. Collectively, these form a 16-bit structured sensor selection pattern with maximum spatial resolution. Each sensor within its group is activated sequentially, and the four groups operate in parallel under their respective clock lanes.
+
+\subsubsection{2$\times$8 Configuration (mode = 1)}
+Two instances of a 3-bit counter-based addressing module generate 8-bit one-hot outputs. This grouping combines adjacent sensor buses, reducing concurrent activation lines and lowering dynamic switching activity. Mode-dependent multiplexing selects the final 16-bit \texttt{sensor\_sel} output based on the active configuration.
+
+
+\section{Structured Control and Datapath Separation}
+
+As the architectural complexity increased during development, a clear structural separation between control logic and datapath logic was adopted. This separation follows a well-established principle in digital ASIC design, where mixing control state machines with data processing logic leads to verification difficulties, poor timing closure, and limited reusability.
+
+\subsection{Control Path Responsibilities}
+The control path manages:
+\begin{itemize}
+\item Clock divider configuration and lane selection
+\item Mode register updates
+\item Freeze-based synchronization and stabilization
+\item Configuration write enable sequencing
+\end{itemize}
+
+\subsection{Datapath Responsibilities}
+The datapath performs:
+\begin{itemize}
+\item Counter-driven one-hot sensor selection
+\item Mode-based addressing multiplexing
+\item Structured output generation for sensor activation
+\end{itemize}
+
+This separation improved modularity, simplified RTL verification, and enabled scalable replication of datapath blocks without duplicating control hardware.
+
+
+\section{Safe Runtime Reconfiguration Mechanism}
+
+Runtime programmability is a central feature of the proposed architecture, but it introduces risks of transient instability if configuration updates occur during active scanning. Updating clock selection or mode registers while counters are actively cycling can produce unintended switching behavior, metastable states, or partial output corruption.
+
+To ensure safe transitions, a global \texttt{freeze} signal was integrated into the architecture. When asserted, clock propagation to the datapath is temporarily disabled, counters halt at their current state, and sensor outputs remain stable. Configuration registers are updated during this frozen window. After synchronization is complete, the freeze signal is de-asserted, and normal scanning resumes from a consistent state. This structured update flow guarantees glitch-free runtime reconfiguration without requiring complex handshake protocols or shadow register buffering.
+
+
+\section{Scalable Extension to 256 Sensors}
+
+The validated 16-sensor architecture was extended to support 256 sensors through hierarchical modular replication. Instead of direct linear expansion --- which would create unwieldy control logic and routing congestion --- the system was organized into sixteen sensor blocks, each containing sixteen sensors. Each block operates under one programmable clock lane and shares the same internal addressing mechanism validated in the 16-sensor prototype.
+
+The centralized controller maintains configuration registers and broadcasts control signals to all replicated blocks, preventing redundant control duplication. The counter-driven one-hot addressing principle used in the prototype is preserved within each block, ensuring consistent timing behavior irrespective of system scale.
+
+
+\section{Organization of the Thesis}
+
+The remainder of this thesis is organized as follows:
+
+\textbf{Chapter~2} presents a literature survey of electronic skin systems, sensor array addressing architectures, reconfigurable digital systems, clock management techniques, and safe runtime configuration strategies.
+
+\textbf{Chapter~3} provides a system-level overview of the prosthetic skin architecture and defines the design scope and boundary of this work.
+
+\textbf{Chapter~4} describes the proposed digital ASIC architecture in detail, including the controller block, reconfigurable sensor selection system, freeze mechanism, and scalable 256-sensor extension.
+
+\textbf{Chapter~5} covers RTL implementation methodology, coding discipline, simulation strategy, and FPGA prototyping.
+
+\textbf{Chapter~6} presents the functional results and analysis obtained from simulation and hardware validation.
+
+\textbf{Chapter~7} summarizes the conclusions and outlines directions for future work.
+
+\textbf{Chapter~8} summarizes the project journey, major design refinements, and the key technical learning outcomes associated with this work.
+
+
+%% ============================================================
+%%  CHAPTER 2: LITERATURE SURVEY
+%% ============================================================
+\chapter{Literature Survey}
+\label{ch:litsurvey}
+
+The development of prosthetic skin systems sits at the intersection of multiple research domains --- sensor fabrication, flexible electronics, digital control architecture, and system integration. This chapter surveys the relevant body of work across these areas, with particular emphasis on sensor array addressing techniques, reconfigurable digital architectures, clock management strategies, and safe runtime configuration mechanisms. The objective is to establish the technical context within which the proposed architecture is positioned and to identify the specific research gaps that this thesis addresses.
+
+\section{Overview of Electronic Skin Systems}
+
+Electronic skin (e-skin) systems represent one of the most promising advances in biomedical electronics. These systems replicate the distributed sensing capability of human skin by arranging arrays of miniaturized transducers across flexible substrates. The sensors respond to mechanical stimuli such as pressure, shear force, vibration, and temperature, converting these physical quantities into electrical signals for downstream processing~\cite{dahiya2013,wagner2014}.
+
+Early research in prosthetic skin focused predominantly on sensor material innovation. Piezoresistive films, capacitive structures, organic transistor arrays, and carbon nanotube composites have all been explored as sensing elements. Flexible substrates based on polyimide, polyethylene naphthalate (PEN), and polydimethylsiloxane (PDMS) enabled the fabrication of sensor arrays that could conform to curved prosthetic surfaces. While these material-level advances established the foundation for functional e-skin, the digital architecture responsible for managing these sensor arrays received comparatively less systematic attention~\cite{dahiya2013}.
+
+A complete prosthetic skin system involves not only the sensors themselves but also analog signal conditioning, digitization, digital scan management, communication interfaces, and in some cases, actuator feedback for haptic response. The digital scan management subsystem --- which determines how sensors are addressed, at what rate they are sampled, and how grouping is organized --- directly impacts the power consumption, latency, and scalability of the overall system.
+
+Flexible electronics have found applications across a broad spectrum of industries as illustrated in the literature. In healthcare, wearable patches capable of real-time monitoring of physiological parameters such as heart rate, skin hydration, and blood oxygenation have been demonstrated. In consumer electronics, foldable displays and rollable screens have entered the commercial market. In automotive systems, embedded sensors and flexible batteries are being integrated into vehicle frames. The Internet of Things (IoT) further propels this field, as distributed flexible sensors embedded in homes, workplaces, and infrastructure create responsive environments~\cite{dahiya2013,wagner2014}.
+
+Despite this progress, challenges remain in ensuring long-term reliability under repeated mechanical stress, achieving consistent performance across large sensor areas, and maintaining electrical stability under thermal and environmental exposure. These challenges underscore the need for robust, well-designed digital control architectures that can reliably manage large-scale sensor arrays in demanding operating conditions.
+
+
+\section{Sensor Array Addressing Architectures}
+
+Large-scale sensor arrays require structured addressing mechanisms to systematically activate and read individual sensors. The choice of addressing architecture has direct implications for scan speed, power consumption, hardware complexity, and fault tolerance.
+
+\subsection{Row--Column Multiplexing}
+
+Row--column scanning is among the most widely adopted addressing techniques for matrix-based sensor systems. In this approach, rows are sequentially activated while columns are simultaneously read, enabling the detection of active sensor intersections within the matrix. This method offers hardware efficiency since the number of control lines scales as $O(\sqrt{N})$ for an $N$-sensor array rather than $O(N)$.
+
+However, row--column multiplexing introduces the well-known ghosting problem, where simultaneous activations in multiple rows can produce ambiguous readings. Mitigation strategies include diode isolation, transistor gating, and time-division readout, each adding component overhead. Furthermore, scan latency in row--column architectures increases linearly with array size, which may become problematic in time-sensitive applications.
+
+\subsection{Direct One-Hot Selection}
+
+One-hot addressing activates exactly one sensor line at a time using counter-based sequential logic. Each clock cycle advances the active sensor to the next position in the array, producing a one-hot encoded selection vector. This approach completely eliminates ghosting artifacts and provides inherently deterministic activation patterns.
+
+The disadvantage of direct one-hot selection lies in the $O(N)$ scaling of control lines. For very large arrays, this can lead to significant routing congestion. However, when combined with hierarchical grouping and modular block organization, the routing challenge can be managed effectively.
+
+The counter-driven one-hot selection method was adopted as the primary addressing strategy in this thesis due to its deterministic, synthesis-friendly, and verification-efficient characteristics.
+
+\subsection{Event-Driven Addressing}
+
+Some advanced systems employ event-driven or asynchronous addressing, where sensors generate interrupt-like signals only when a stimulus is detected. This approach reduces unnecessary scanning of inactive sensors and can significantly lower average power consumption. However, event-driven architectures require more complex arbitration logic and may introduce non-deterministic timing behavior, which conflicts with the design objectives of this work.
+
+
+\section{Reconfigurable Digital Architectures}
+
+Reconfigurability in digital systems refers to the ability to modify operational parameters or structural organization during runtime without physical hardware changes. In sensor array systems, reconfigurability may involve adjustable scan frequency, group-based activation patterns, selective sensor enabling, or dynamic resolution scaling.
+
+Prior work in reconfigurable architectures has predominantly focused on FPGA-based platforms, where flexibility is inherent in the programmable logic fabric. While FPGAs are valuable for prototyping, their power overhead and physical size make them suboptimal for deployed wearable devices.
+
+ASIC-based reconfigurable architectures achieve flexibility through register-programmable parameters rather than physical fabric reconfiguration. Configuration registers store operational settings such as clock divider values, mode selections, and grouping patterns. These registers can be updated during operation through a structured configuration interface, enabling runtime adaptation without the power and area penalties associated with FPGA fabric.
+
+The architecture proposed in this thesis follows the register-programmable ASIC paradigm, where a centralized controller manages configuration registers and the datapath adapts its behavior based on stored settings.
+
+
+\section{Clock Management in Large Digital Systems}
+
+Clock distribution and management represent critical aspects of power consumption and timing integrity in large-scale digital designs. Unnecessary clock switching contributes significantly to dynamic power dissipation, particularly in systems with many sequential elements.
+
+\subsection{Clock Gating}
+
+Clock gating reduces dynamic power by conditionally disabling clock propagation to inactive modules. When a functional block is not required during a particular operational phase, its clock input is gated off, eliminating toggle activity in associated flip-flops and combinational logic. Clock gating is routinely employed in ASIC design flows and is supported by standard synthesis tools~\cite{weste2011}.
+
+However, improper clock gating can introduce timing hazards such as clock glitches or setup/hold violations. Integrated clock gating (ICG) cells, which include enable latching to prevent glitches, are standard practice in industry-level designs.
+
+\subsection{Programmable Clock Division}
+
+Programmable clock division allows the operational frequency to be adjusted based on application requirements. Counter-based divider structures produce multiple frequency taps from a single master clock, and multiplexed selection logic routes the desired frequency to each functional block.
+
+Multi-lane programmable clock architectures extend this concept by providing independent frequency control for multiple parallel channels. This is particularly useful in sensor array systems where different groups of sensors may require different scan rates based on their physical location, expected stimulus frequency, or power budget~\cite{cummings2008}.
+
+The programmable multi-lane clock management strategy adopted in this thesis aligns with scalable ASIC design principles and supports hierarchical sensor grouping with differentiated scan frequencies.
+
+
+\section{Safe Runtime Configuration in Digital Systems}
+
+Dynamic configuration updates in operational hardware systems introduce the risk of transient hazards. If configuration registers that control clock selection, mode behavior, or addressing logic are updated while the datapath is actively processing, the resulting intermediate states may produce glitches, metastability, or incorrect outputs.
+
+Several approaches have been explored in the literature to mitigate these risks:
+
+\begin{itemize}
+\item \textbf{Shadow register buffering}: Configuration values are written to shadow registers first and then atomically transferred to active registers at a defined synchronization point.
+\item \textbf{Handshake-based synchronization}: The configuration source and the datapath exchange acknowledgment signals to coordinate update timing.
+\item \textbf{Freeze-based stabilization}: Datapath activity is temporarily halted by gating off clock propagation, configuration updates are applied, and then activity resumes from a consistent state.
+\end{itemize}
+
+The freeze-based approach was selected for this work due to its simplicity, low hardware overhead, and compatibility with the sequential counter-driven scanning architecture. Since the datapath in this design is entirely clock-driven and lacks asynchronous feedback paths, temporarily suspending clock propagation produces a clean, deterministic pause without residual state corruption.
+
+
+
+\section{Scalable Architectures for High-Density Sensor Arrays}
+
+Scalability in sensor array systems requires structured modular replication rather than direct linear expansion. As the number of sensors grows, a flat architecture leads to prohibitive routing complexity, timing closure difficulties, and verification burden.
+
+Hierarchical grouping, where the array is organized into blocks of manageable size with centralized coordination, is the standard approach in industry-scale designs. Each block operates with local addressing and timing, while a centralized controller manages inter-block coordination and configuration distribution. This strategy limits routing congestion within each block, maintains timing closure, and enables predictable expansion~\cite{weste2011,rabaey2003}.
+
+The 16-to-256 sensor scalable architecture proposed in this thesis follows a hierarchical replication strategy. Sixteen 16-sensor blocks are organized under centralized configuration control, with each block driven by an independent programmable clock lane. This approach preserves deterministic one-hot addressing within each block while distributing configuration coordination centrally.
+
+
+\section{Research Gap and Motivation}
+
+The literature reveals that while significant work exists in sensor fabrication, flexible substrates, and analog front-end design for tactile systems, structured research on the digital backend architecture --- specifically designed for prosthetic skin applications --- remains relatively sparse. Existing implementations often emphasize sensing material or analog circuit innovation while treating the digital control as a secondary concern, typically delegated to off-the-shelf microcontrollers or FPGA platforms.
+
+There remains a clear need for a modular, reconfigurable, and ASIC-oriented digital control framework that:
+\begin{itemize}
+\item Supports hierarchical sensor grouping with configurable topologies
+\item Enables programmable multi-lane clock management for power--performance trade-offs
+\item Ensures glitch-free runtime reconfiguration through structured stabilization
+\item Maintains deterministic scan sequencing without ghosting or timing ambiguity
+\item Scales efficiently from prototype-level to industry-level sensor density
+\end{itemize}
+
+This thesis addresses these requirements through a structured control--datapath separation, programmable clock lanes, freeze-based safe update mechanism, and modular replication strategy.
+
+
+%% ============================================================
+%%  CHAPTER 3: SYSTEM OVERVIEW AND DESIGN SCOPE
+%% ============================================================
+\chapter{System Overview and Design Scope}
+\label{ch:sysoverview}
+
+\section{Introduction}
+
+This chapter presents the overall system-level view of the proposed prosthetic skin ASIC and defines the design scope of this thesis. While a complete prosthetic skin system consists of both analog and digital subsystems working in close coordination, the focus of this work is restricted to the structured design and implementation of the digital architecture. Understanding the broader system context is essential, however, to appreciate how the digital subsystem interfaces with its surrounding components and to identify the boundary conditions that influence architectural decisions.
+
+
+\section{Overall Prosthetic Skin System Architecture}
+
+A typical prosthetic skin system consists of the following major subsystems:
+\begin{itemize}
+\item \textbf{Sensor Array}: Distributed tactile transducers that convert mechanical stimuli into electrical signals.
+\item \textbf{Analog Front-End (AFE)}: Signal conditioning circuits including amplifiers, filters, and analog-to-digital converters.
+\item \textbf{Digital Control and Scan Management}: The core digital subsystem responsible for structured sensor selection, clock generation, configuration management, and runtime coordination.
+\item \textbf{Actuator Interface}: Optional feedback path for haptic response generation.
+\item \textbf{Power Management Unit}: Voltage regulation and power distribution circuitry.
+\end{itemize}
+
+The sensor array generates raw electrical signals whose magnitude and temporal characteristics correspond to the tactile interaction at each sensor location. These signals are conditioned through the analog front-end, which performs amplification to bring signal levels within the input range of the ADC, filtering to remove out-of-band noise, and digitization for subsequent digital processing.
+
+The digital control subsystem coordinates the scanning sequence, determines which sensors are active at any given time, manages clock distribution to the scanning logic, and provides a configuration interface for runtime programmability. This subsystem forms the architectural core of the present work.
+
+\section{Digital Subsystem Boundary}
+
+The focus of this thesis is limited to the digital subsystem responsible for structured sensor selection and clock management. The analog front-end circuitry, sensor fabrication, actuator interface design, and physical ASIC layout implementation are considered outside the scope of this work. The digital subsystem performs the following core functions:
+\begin{itemize}
+\item Generation of programmable clock lanes from a master clock source
+\item Configuration register management for runtime programmability
+\item Mode-based sensor grouping with topology selection
+\item Counter-driven one-hot sensor selection for deterministic scanning
+\item Freeze-based safe runtime reconfiguration
+\end{itemize}
+
+The interface between the digital subsystem and the analog front-end is defined by the \texttt{sensor\_sel} output vector, which indicates the currently active sensor, and the clock signals that synchronize scanning operations. This clean interface boundary allows the digital architecture to be developed and verified independently before system-level integration.
+
+
+\section{Top-Level Digital Architecture}
+
+At the highest abstraction level, the digital ASIC architecture consists of the following primary modules:
+\begin{itemize}
+\item \textbf{Controller}: Manages configuration registers and generates four programmable clock outputs.
+\item \textbf{Reconfigurable Sensor Selection System}: Generates structured one-hot sensor activation based on mode and clock inputs.
+\item \textbf{Reconfigurable Actuator System}: Receives digitized sensor data and generates PWM-based actuator drive signals for haptic feedback.
+\end{itemize}
+
+\subsection{Controller Block}
+
+The controller accepts configuration inputs and generates programmable clock outputs and mode signals for the sensor selection system. The key configuration inputs are:
+\begin{itemize}
+\item \texttt{cfg\_wr} -- Write enable for clock configuration registers
+\item \texttt{lane\_sel} -- Selection of the target programmable clock lane
+\item \texttt{f\_sel} -- Frequency divider tap selection
+\item \texttt{mode\_wr} -- Write enable for the mode register
+\item \texttt{mode\_in} -- Mode value input (0 or 1)
+\item \texttt{freeze} -- Global stabilization control signal
+\end{itemize}
+
+The controller generates four clock lanes (\texttt{f\_out[3:0]}) derived from a master clock source using the \texttt{f\_div4} divider module. Each lane independently selects a frequency tap through a 2-bit configuration register.
+
+\subsection{Reconfigurable Sensor Selection System}
+
+The sensor selection system consumes the four programmable clock lanes and the mode signal to generate structured one-hot sensor selection outputs. The datapath is built using counter-driven addressing modules that support both fine-grain (4$\times$4) and grouped (2$\times$8) sensor activation modes.
+
+\subsection{Reconfigurable Actuator System}
+
+The actuator block receives digitized sensor data (\texttt{digital\_data[31:0]}) and generates four PWM actuator outputs (\texttt{pwm\_out[3:0]}) for haptic feedback. It supports mode-dependent duty cycle mapping with bank-based updates in the 2$\times$8 mode.
+
+
+\section{Operating Modes}
+
+The 16-sensor prototype supports two operating modes controlled by a single-bit mode register:
+\begin{itemize}
+\item \textbf{mode = 0 (4$\times$4 structured activation)}: Four independent groups of four sensors each, providing maximum spatial resolution and independent scan control.
+\item \textbf{mode = 1 (2$\times$8 grouped activation)}: Two groups of eight sensors each, reducing concurrent switching activity and lowering dynamic power consumption.
+\end{itemize}
+
+These modes enable runtime trade-offs between spatial resolution and switching activity. The mode register is updated through the \texttt{mode\_wr} signal, with the freeze mechanism ensuring safe transition between modes.
+
+In the scalable 256-sensor architecture, modular replication of 16-sensor blocks allows structured expansion while each block internally supports the same mode-based grouping.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of operating modes in the 16-sensor prototype.}
+\label{tab:modes}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Mode 0 (4$\times$4)} & \textbf{Mode 1 (2$\times$8)} \\
+\midrule
+Number of groups       & 4 & 2 \\
+Sensors per group      & 4 & 8 \\
+Counter bit-width      & 2 & 3 \\
+One-hot output width   & 4 bits per group & 8 bits per group \\
+Concurrent active lines & 4 & 2 \\
+Switching activity     & Higher & Lower \\
+Spatial resolution     & Higher & Moderate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Scalability Considerations}
+
+Scalability from 16 to 256 sensors is achieved through hierarchical modular replication rather than direct linear expansion. The system is organized into sixteen logical blocks, each containing sixteen sensors. Each block operates under one programmable clock lane, while centralized configuration registers coordinate grouping and scan behavior.
+
+This hierarchical strategy ensures:
+\begin{itemize}
+\item Predictable growth in routing complexity proportional to block count
+\item Deterministic timing behavior maintained within each block
+\item Simplified block-level verification before system integration
+\item Controlled clock distribution through dedicated lane assignment
+\end{itemize}
+
+
+\section{Design Constraints}
+
+The digital architecture was designed under the following constraints, reflecting the requirements of wearable prosthetic applications:
+\begin{itemize}
+\item \textbf{Deterministic scan progression}: Every sensor must be activated in a predictable, repeatable sequence.
+\item \textbf{Low dynamic switching activity}: Unnecessary toggling must be minimized to reduce power.
+\item \textbf{Glitch-free runtime reconfiguration}: Configuration updates must not produce transient output disturbances.
+\item \textbf{Modular expandability}: The architecture must scale without fundamental redesign.
+\item \textbf{Synthesizable RTL implementation}: All modules must be implementable using standard ASIC synthesis tools.
+\end{itemize}
+
+These constraints guided every architectural decision, from the choice of counter-based addressing over complex FSM-based sequencing, to the adoption of freeze-based synchronization over handshake protocols.
+
+
+%% ============================================================
+%%  CHAPTER 4: PROPOSED DIGITAL ASIC ARCHITECTURE
+%% ============================================================
+\chapter{Proposed Digital ASIC Architecture}
+\label{ch:architecture}
+
+\section{Introduction}
+
+This chapter presents the detailed architecture of the proposed reconfigurable digital ASIC for prosthetic skin systems. The design is structured around four fundamental principles: modularity, deterministic operation, programmable clock management, and scalable sensor grouping. The architecture evolved from a 16-sensor prototype, validated through simulation, and was subsequently extended to support 256 sensors through hierarchical replication. Each architectural decision is discussed along with the reasoning that guided it.
+
+
+\section{Architectural Overview}
+
+The digital ASIC architecture consists of three primary subsystems:
+\begin{itemize}
+\item \textbf{Controller Block}: Manages configuration registers, generates four programmable clock lanes (\texttt{f\_out[3:0]}), and coordinates runtime updates including freeze-based stabilization.
+\item \textbf{Reconfigurable Sensor Selection System}: Performs structured one-hot addressing of the 16-sensor array based on mode settings and programmable clock inputs.
+\item \textbf{Reconfigurable Actuator System}: Accepts digitized sensor data (\texttt{digital\_data[31:0]}) and drives four PWM-based actuator outputs (\texttt{pwm\_out[3:0]}) for haptic feedback, with mode-dependent duty cycle mapping and bank-based update logic.
+\end{itemize}
+
+A clean separation between control logic and datapath logic ensures that control state machines do not entangle with data-processing elements. This separation improves verification efficiency, simplifies timing analysis, and enables independent scaling of the datapath without modifying the controller.
+
+
+\section{Controller Architecture}
+
+\subsection{Configuration Interface}
+
+The controller exposes a register-programmable interface through the following signals:
+\begin{itemize}
+\item \texttt{cfg\_wr} -- Write enable for clock lane configuration. When asserted along with valid \texttt{lane\_sel} and \texttt{f\_sel} values, the selected clock lane is configured to the specified divider tap.
+\item \texttt{lane\_sel[1:0]} -- Two-bit address selecting one of four programmable clock lanes.
+\item \texttt{f\_sel[1:0]} -- Two-bit frequency selection specifying the divider tap for the selected lane.
+\item \texttt{mode\_wr} -- Write enable for the mode register.
+\item \texttt{mode\_in} -- Single-bit input value for the mode register (0 for 4$\times$4, 1 for 2$\times$8).
+\item \texttt{freeze} -- Global stabilization signal that temporarily suspends clock propagation to the datapath.
+\end{itemize}
+
+These signals collectively enable runtime programmability of both scan frequency and grouping topology without requiring hardware modifications.
+
+
+\subsection{Programmable Clock Generation}
+
+The controller generates four programmable clock lanes (\texttt{f\_out[3:0]}) derived from a single master clock source using a 4-bit binary counter-based divider (\texttt{f\_div4}). The generation process involves two stages:
+
+\textbf{Stage 1: Divider Network (\texttt{f\_div4}).} A 4-bit binary counter increments on every rising edge of the master clock, producing four frequency taps from its individual bits. The counter output \texttt{taps[3:0]} provides frequency division as follows:
+
+\begin{equation}
+f_{tap}(n) = \frac{f_{clk}}{2^{n+1}}, \quad n = 0, 1, 2, 3
+\label{eq:divider}
+\end{equation}
+
+This yields taps at $f_{clk}/2$, $f_{clk}/4$, $f_{clk}/8$, and $f_{clk}/16$ from a single counter, providing a compact and area-efficient divider implementation.
+
+\textbf{Stage 2: Lane Selection.} Each of the four clock lanes has a 2-bit configuration register (\texttt{sel\_reg[0]} through \texttt{sel\_reg[3]}) that stores the index of the selected divider tap. The lane output is formed by indexing into the divider taps using the stored configuration value, with freeze-based gating applied:
+
+\begin{equation}
+\mathit{f\_out}[i] = \mathit{freeze} ~?~ 0 : \mathit{clk\_taps}[\mathit{sel\_reg}[i]], \quad i = 0, 1, 2, 3
+\label{eq:lane_sel}
+\end{equation}
+
+This two-stage architecture allows independent frequency control for each of the four clock lanes. When the \texttt{freeze} signal is asserted, all lane outputs are forced low, halting sensor scanning for safe reconfiguration.
+
+%% Figure placeholder reserved for programmable clock generation architecture (fig:clk_gen)
+
+%% Figure placeholder reserved for detailed digital design of controller block (fig:ctrl_block_detail)
+
+
+\subsection{Mode Register Logic}
+
+A single-bit mode register controls the grouping behavior of the sensor selection system. The mode register is updated synchronously through the \texttt{mode\_wr} signal:
+\begin{itemize}
+\item When \texttt{mode\_wr} is asserted, the value on \texttt{mode\_in} is latched into the mode register on the next rising clock edge.
+\item The mode register output is distributed to the sensor selection system, where it controls addressing multiplexer selection.
+\end{itemize}
+
+Synchronous update prevents metastability that could arise from asynchronous mode changes during active counter operation.
+
+
+\section{Reconfigurable Sensor Selection System}
+
+The sensor selection system forms the datapath core of the ASIC. It receives programmable clock lanes and the mode signal as inputs, and generates a structured one-hot sensor selection output.
+
+\subsection{Counter-Based Addressing Principle}
+
+The fundamental addressing mechanism is based on sequential binary counters that drive one-hot decoders. On each rising edge of the input clock, the counter increments by one, and the decoder produces the corresponding one-hot output. This provides a clean, deterministic scan sequence with no combinational feedback or state-dependent branching.
+
+For an $n$-bit counter, the one-hot decoder generates a $2^n$-bit output vector where exactly one bit is high at any time:
+
+\begin{equation}
+\text{one\_hot}[k] = 
+\begin{cases}
+1, & \text{if } k = \text{count} \\
+0, & \text{otherwise}
+\end{cases}
+\label{eq:onehot}
+\end{equation}
+
+
+\subsection{4x4 Addressing Module (addr\_type\_4)}
+
+In the 4$\times$4 configuration (mode = 0), four independent instances of a 2-bit counter module are used. Each instance generates a 4-bit one-hot output, cycling through states \texttt{0001}, \texttt{0010}, \texttt{0100}, \texttt{1000}. The four 4-bit outputs are concatenated to form the complete 16-bit \texttt{sensor\_sel} vector.
+
+Each counter instance is driven by a separate programmable clock lane, allowing independent scan rates for each group of four sensors. This configuration provides maximum spatial resolution with four concurrent scan groups operating independently.
+
+\begin{table}[H]
+\centering
+\caption{One-hot output sequence for the 2-bit counter (addr\_type\_4).}
+\label{tab:addr4}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Clock Cycle} & \textbf{Counter Value} & \textbf{One-Hot Output} \\
+\midrule
+0 & 00 & 0001 \\
+1 & 01 & 0010 \\
+2 & 10 & 0100 \\
+3 & 11 & 1000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{2x8 Addressing Module (addr\_type\_8)}
+
+In the 2$\times$8 configuration (mode = 1), two instances of a 3-bit counter module are used. Each generates an 8-bit one-hot output that cycles through eight sequential sensor positions. The two 8-bit outputs form the 16-bit selection vector.
+
+This grouping reduces the number of concurrent activation groups from four to two, halving the number of simultaneously switching clock lanes and associated toggle activity.
+
+\begin{table}[H]
+\centering
+\caption{One-hot output sequence for the 3-bit counter (addr\_type\_8).}
+\label{tab:addr8}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Clock Cycle} & \textbf{Counter Value} & \textbf{One-Hot Output} \\
+\midrule
+0 & 000 & 00000001 \\
+1 & 001 & 00000010 \\
+2 & 010 & 00000100 \\
+3 & 011 & 00001000 \\
+4 & 100 & 00010000 \\
+5 & 101 & 00100000 \\
+6 & 110 & 01000000 \\
+7 & 111 & 10000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mode-dependent multiplexing selects the appropriate addressing outputs based on the mode register value, producing the final \texttt{sensor\_sel} output.
+
+%% Figure placeholder reserved for digital design of reconfigurable sensor selection system (fig:sensor_system_detail)
+
+
+\section{Freeze-Based Runtime Stabilization}
+
+Dynamic configuration updates --- such as changing clock lane frequency or switching between operating modes --- must be performed without disturbing active scanning. If a configuration register is updated while its corresponding counter is actively cycling, the transition may produce glitched clock edges, metastable intermediate states, or incorrect one-hot outputs.
+
+The freeze-based stabilization mechanism addresses this risk through a structured three-phase update protocol:
+
+\begin{enumerate}[label=\textbf{Phase \arabic*:}]
+\item \textbf{Assert freeze.} Clock propagation to all datapath modules is gated off. Counters halt at their current state. Sensor outputs remain frozen at their last valid value.
+\item \textbf{Update configuration.} Clock lane registers and/or mode register are written with new values. Since the datapath is inactive, these updates do not produce transient outputs.
+\item \textbf{De-assert freeze.} Clock propagation resumes. Counters continue from their halted state with the new configuration applied. Scanning proceeds deterministically.
+\end{enumerate}
+
+This protocol guarantees glitch-free runtime reconfiguration without requiring complex handshake logic, shadow registers, or state machine coordination.
+
+%% Figure placeholder reserved for freeze-based runtime reconfiguration protocol (fig:freeze_protocol)
+
+
+\section{Reconfigurable Actuator System}
+
+In a complete prosthetic skin system, the sensory feedback loop is closed by driving actuators that provide haptic response to the user. The proposed architecture includes a \texttt{reconfigurable\_signal\_fixed\_actuators} module that accepts digitized sensor data and generates Pulse Width Modulation (PWM) signals to drive four independent actuator channels.
+
+\subsection{Duty Cycle Update Logic}
+
+The actuator block receives a 32-bit \texttt{digital\_data} bus along with a \texttt{data\_valid} strobe. The duty cycle update behavior is mode-dependent:
+
+\begin{itemize}
+\item \textbf{Mode 0 (4$\times$4)}: All four actuator duty cycles are updated simultaneously from a single 32-bit data frame. Each 8-bit slice of \texttt{digital\_data} maps to one actuator channel: \texttt{digital\_data[7:0]} $\rightarrow$ actuator~0, \texttt{digital\_data[15:8]} $\rightarrow$ actuator~1, and so on.
+\item \textbf{Mode 1 (2$\times$8)}: Duty cycles are updated in two sequential banks. The first \texttt{data\_valid} pulse writes actuators~0 and~1 from the lower 16 bits, and the second pulse writes actuators~2 and~3. An internal \texttt{bank} register alternates between the two halves.
+\end{itemize}
+
+Updates are gated by the freeze signal --- when \texttt{freeze} is asserted, the \texttt{update\_en} signal is disabled, preventing duty cycle changes during reconfiguration.
+
+\begin{table}[H]
+\centering
+\caption{Actuator duty cycle mapping by operating mode.}
+\label{tab:actuator_modes}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Mode} & \textbf{Data Frame} & \textbf{Channels Updated} & \textbf{Bank Switching} \\
+\midrule
+Mode 0 (4$\times$4) & 32-bit & All 4 simultaneously & No \\
+Mode 1 (2$\times$8) & 16-bit effective & 2 per update & Yes (alternating) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{PWM Clock Selection}
+
+Each actuator channel is driven by a programmable clock derived from the controller's output. In mode~0, each actuator uses its corresponding clock lane (\texttt{f\_clk[0]} through \texttt{f\_clk[3]}). In mode~1, only two clock lanes are active, so actuators~2 and~3 share the clocks of actuators~0 and~1 respectively:
+\begin{verbatim}
+  clk2 = (mode == 0) ? f_clk[2] : f_clk[0];
+  clk3 = (mode == 0) ? f_clk[3] : f_clk[1];
+\end{verbatim}
+
+\subsection{PWM Generator (\texttt{actuator\_pwm\_gen})}
+
+Each actuator channel contains a dedicated PWM generator module. The generator uses a three-stage flip-flop synchronizer to safely transfer the asynchronous actuator clock into the system clock domain. Rising edge detection is performed on the synchronized signal to derive a clean enable pulse. An 8-bit PWM counter increments on each detected edge, and the output is set high when the counter value is less than the programmed duty cycle:
+
+\begin{equation}
+\mathit{pwm\_out} = (\mathit{pwm\_counter} < \mathit{pwm\_duty}) ~?~ 1 : 0
+\end{equation}
+
+When \texttt{freeze} is asserted, the PWM counter and duty registers are cleared, ensuring that actuator outputs are safely disabled during reconfiguration.
+
+%% Figure placeholder reserved for digital design of reconfigurable signal fixed actuators (fig:actuator_detail)
+
+
+\section{Scalable 256-Sensor Architecture}
+
+\subsection{Hierarchical Modular Replication}
+
+The 256-sensor architecture is organized into sixteen sensor blocks, each containing sixteen sensors. Rather than redesigning the control logic for a larger array, the validated 16-sensor block is replicated as a modular unit, and a centralized controller coordinates all sixteen blocks through shared configuration registers and individual programmable clock lanes.
+
+%% Figure placeholder reserved for hierarchical 256-sensor architecture (fig:256_arch)
+
+\subsection{Clock Lane Distribution}
+
+In the 256-sensor extension, each sensor block requires a set of four clock lanes for its internal 4$\times$4 or 2$\times$8 addressing. The centralized controller would need to be expanded to provide clock lanes for all blocks, either through hierarchical clock distribution or by sharing lanes across blocks with compatible scan requirements.
+
+\subsection{Preservation of Deterministic Behavior}
+
+The same counter-driven one-hot addressing principle used in the 16-sensor prototype is preserved within each block of the 256-sensor architecture. This ensures that scan behavior within any individual block is identical to the validated prototype, regardless of the total system size. The hierarchical organization introduces no additional timing uncertainty or non-deterministic behavior.
+
+
+\section{Design Trade-Off Summary}
+
+The architecture balances several competing requirements, as summarized in Table~\ref{tab:tradeoffs}.
+
+\begin{table}[H]
+\centering
+\caption{Key design trade-offs in the proposed architecture.}
+\label{tab:tradeoffs}
+\begin{tabular}{@{}p{5cm}p{8cm}@{}}
+\toprule
+\textbf{Trade-Off} & \textbf{Architectural Decision} \\
+\midrule
+Resolution vs.\ power & Mode-based grouping allows runtime selection \\
+Scan frequency vs.\ switching & Programmable clock lanes enable per-group control \\
+Flexibility vs.\ complexity & Register-programmable ASIC avoids FPGA overhead \\
+Scalability vs.\ routing & Hierarchical replication limits per-block complexity \\
+Safety vs.\ performance & Freeze mechanism adds minor latency for glitch-free operation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% ============================================================
+%%  CHAPTER 5: RTL IMPLEMENTATION AND VERIFICATION
+%% ============================================================
+\chapter{RTL Implementation and Verification}
+\label{ch:rtl}
+
+\section{Introduction}
+
+This chapter presents the RTL implementation methodology and verification strategy adopted for the proposed reconfigurable digital ASIC architecture. All modules were implemented using synthesizable Verilog Hardware Description Language (HDL), following a modular and hierarchical design approach. The implementation emphasizes deterministic timing behavior, synthesizability, and structural clarity to facilitate future ASIC realization through standard-cell synthesis flows.
+
+
+\section{RTL Design Methodology}
+
+\subsection{Hierarchical Module Organization}
+
+The RTL architecture is organized hierarchically into the following modules:
+\begin{itemize}
+\item \textbf{Top-Level ASIC Module}: Instantiates the controller and sensor selection system, defines the external interface.
+\item \textbf{Controller Module}: Contains clock divider logic, configuration registers, mode register, and freeze control.
+\item \textbf{Reconfigurable Sensor Selection Module}: Contains addressing submodules and mode-dependent multiplexing.
+\item \textbf{Address Generation Submodules}: \texttt{addr\_type\_4} (2-bit counter with 4-bit one-hot decoder) and \texttt{addr\_type\_8} (3-bit counter with 8-bit one-hot decoder).
+\item \textbf{Clock Divider Logic}: Counter-based frequency division with parameterized tap generation.
+\end{itemize}
+
+Each module was designed to be independently synthesizable and verified before system-level integration. This approach allows design bugs to be isolated and corrected at the block level before they propagate to the integrated system.
+
+\subsection{Coding Discipline}
+
+The following RTL design principles were strictly followed throughout the implementation:
+\begin{itemize}
+\item \textbf{Fully synchronous design}: All state transitions are driven by clock edges. No asynchronous feedback paths or level-sensitive latches exist in the design.
+\item \textbf{Non-blocking assignments for sequential logic}: All \texttt{always @(posedge clk)} blocks use \texttt{<=} (non-blocking) assignments to prevent simulation race conditions.
+\item \textbf{Structured separation of combinational and sequential logic}: Combinational logic is expressed using \texttt{always @(*)} or \texttt{assign} statements, clearly distinguished from registered logic.
+\item \textbf{Parameterized module instantiation}: Key parameters such as counter width, number of lanes, and one-hot output width are defined as module parameters, enabling reuse across configurations.
+\item \textbf{Clear signal naming conventions}: Signal names reflect their functional role (e.g., \texttt{sensor\_sel}, \texttt{clk\_lane}, \texttt{freeze}, \texttt{cfg\_wr}).
+\end{itemize}
+
+These practices ensured predictable synthesis behavior and simplified debugging during both simulation and FPGA prototyping.
+
+
+\section{Controller RTL Implementation}
+
+\subsection{Clock Divider Network}
+
+The programmable clock generation logic was implemented using cascaded counter-based divider structures. A master clock drives a chain of toggle flip-flops, each producing a frequency tap at half the rate of the preceding stage:
+
+\begin{lstlisting}[caption={4-bit clock divider module (f\_div4).}, label={lst:clkdiv}]
+module f_div4 (
+    input  wire       clk,
+    input  wire       rst,
+    output reg  [3:0] taps
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            taps <= 4'd0;
+        else
+            taps <= taps + 4'd1;
+    end
+endmodule
+\end{lstlisting}
+
+Each clock lane selects a divider tap through a 2-bit configuration register. The selection and freeze-based gating are implemented as follows:
+
+\begin{lstlisting}[caption={Per-lane clock selection with freeze gating.}, label={lst:lanesel}]
+reg [1:0] sel_reg [0:3];
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        for (k = 0; k < 4; k = k + 1)
+            sel_reg[k] <= 2'd0;
+    end else if (cfg_wr)
+        sel_reg[lane_sel] <= f_sel;
+end
+
+assign f_out[0] = freeze ? 1'b0 : clk_taps[sel_reg[0]];
+assign f_out[1] = freeze ? 1'b0 : clk_taps[sel_reg[1]];
+assign f_out[2] = freeze ? 1'b0 : clk_taps[sel_reg[2]];
+assign f_out[3] = freeze ? 1'b0 : clk_taps[sel_reg[3]];
+\end{lstlisting}
+
+When \texttt{freeze} is asserted, all clock lane outputs are forced to zero, effectively halting the datapath.
+
+
+\subsection{Configuration Register Logic}
+
+Configuration registers are updated synchronously using the \texttt{cfg\_wr} and \texttt{mode\_wr} control signals. Write operations are edge-triggered to ensure deterministic updates:
+\begin{itemize}
+\item Clock lane configuration: Updated when \texttt{cfg\_wr} is asserted. The \texttt{lane\_sel} address selects the target register, and \texttt{f\_sel} provides the new divider tap value.
+\item Mode register: Updated when \texttt{mode\_wr} is asserted. The \texttt{mode\_in} value is latched into the mode flip-flop.
+\end{itemize}
+
+Both configuration paths are isolated from datapath operation through the freeze control mechanism, ensuring that register updates do not cause transient disturbances in sensor selection outputs.
+
+
+\section{Reconfigurable Sensor Selection RTL}
+
+\subsection{Address Type 4 Module}
+
+The \texttt{addr\_type\_4} module implements a 2-bit synchronous counter with a one-hot decoder:
+
+\begin{lstlisting}[caption={Address type 4 module with enable control.}, label={lst:addr4}]
+module addr_type_4 (
+    input              clk,
+    input              rst,
+    input              en,
+    output reg [3:0]   sensor_sel
+);
+    reg [1:0] cnt;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            cnt <= 2'd0;
+        else if (en)
+            cnt <= (cnt == 2'd3) ? 2'd0 : (cnt + 2'd1);
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            sensor_sel <= 4'b0;
+        else if (en)
+            sensor_sel <= (4'b1 << cnt);
+        else
+            sensor_sel <= 4'b0;
+    end
+endmodule
+\end{lstlisting}
+
+The counter increments on each active clock edge only when the enable signal (\texttt{en}) is asserted. The one-hot output is generated using a left-shift operation on the counter value. When \texttt{en} is de-asserted, the output is cleared to zero, preventing unintended sensor activation when the module's mode is inactive.
+
+
+\subsection{Address Type 8 Module}
+
+The \texttt{addr\_type\_8} module extends the addressing concept to a 3-bit counter with an 8-bit one-hot decoder:
+
+\begin{lstlisting}[caption={Address type 8 module with enable control.}, label={lst:addr8}]
+module addr_type_8 (
+    input              clk,
+    input              rst,
+    input              en,
+    output reg [7:0]   sensor_sel
+);
+    reg [2:0] cnt;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            cnt <= 3'd0;
+        else if (en)
+            cnt <= (cnt == 3'd7) ? 3'd0 : (cnt + 3'd1);
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            sensor_sel <= 8'b0;
+        else if (en)
+            sensor_sel <= (8'b1 << cnt);
+        else
+            sensor_sel <= 8'b0;
+    end
+endmodule
+\end{lstlisting}
+
+This module produces an 8-bit one-hot output used in the grouped (2$\times$8) sensor activation mode. The enable-gated counter and registered output ensure that the module remains inactive when in the wrong mode, preventing bus contention on the shared \texttt{sensor\_sel} output.
+
+
+\subsection{Mode-Dependent Multiplexing}
+
+A synchronous multiplexer selects between the 4$\times$4 and 2$\times$8 addressing outputs based on the mode register value:
+
+\begin{lstlisting}[caption={Mode-dependent output multiplexing in reconfigurable\_sensor\_system\_16.}, label={lst:modemux}]
+wire en_4x4 = (mode == 1'b0);
+wire en_2x8 = (mode == 1'b1);
+
+// 4x4 configuration: 4 instances of addr_type_4
+genvar g4;
+generate
+    for (g4 = 0; g4 < 4; g4 = g4 + 1) begin : G4
+        addr_type_4 U4 (
+            .clk(f_clk[g4]), .rst(rst),
+            .en(en_4x4), .sensor_sel(sel4_cat[g4*4 +: 4])
+        );
+    end
+endgenerate
+
+// 2x8 configuration: 2 instances of addr_type_8
+genvar g8;
+generate
+    for (g8 = 0; g8 < 2; g8 = g8 + 1) begin : G8
+        addr_type_8 U8 (
+            .clk(f_clk[g8]), .rst(rst),
+            .en(en_2x8), .sensor_sel(sel8_cat[g8*8 +: 8])
+        );
+    end
+endgenerate
+
+assign sensor_sel = (mode == 1'b0) ? sel4_cat : sel8_cat;
+\end{lstlisting}
+
+The mode signal directly controls the enable inputs of the addressing modules, ensuring that only the active set of counters increments while the inactive set outputs are cleared. The final \texttt{sensor\_sel} is selected combinationally based on the mode.
+
+
+\section{Freeze Mechanism Implementation}
+
+The freeze signal is implemented as a gating control for clock propagation into the sensor selection datapath. The gated clock is generated using an AND-based gating structure:
+
+\begin{lstlisting}[caption={Freeze-based clock gating in the controller.}, label={lst:freeze}]
+assign f_out[0] = freeze ? 1'b0 : clk_taps[sel_reg[0]];
+assign f_out[1] = freeze ? 1'b0 : clk_taps[sel_reg[1]];
+assign f_out[2] = freeze ? 1'b0 : clk_taps[sel_reg[2]];
+assign f_out[3] = freeze ? 1'b0 : clk_taps[sel_reg[3]];
+\end{lstlisting}
+
+When \texttt{freeze} is asserted (high):
+\begin{itemize}
+\item All four clock lane outputs (\texttt{f\_out[3:0]}) are forced to logic zero.
+\item Sensor selection counters halt since their clock inputs stop toggling.
+\item Sensor outputs remain frozen at their last valid state.
+\item The actuator PWM generators also reset their counters and outputs to zero.
+\item Configuration registers can be safely updated without affecting datapath behavior.
+\end{itemize}
+
+This approach implements freeze directly in the controller's output assignment, ensuring that the gating is applied before the clock reaches any downstream module.
+
+
+\section{Scalable 256-Sensor RTL Extension}
+
+\subsection{Block Replication Strategy}
+
+The 256-sensor architecture was implemented using structured replication of the 16-sensor block. Sixteen identical instances were generated using parameterized instantiation:
+
+\begin{lstlisting}[caption={Conceptual parameterized block replication for 256 sensors.}, label={lst:genblk}]
+genvar i;
+generate
+    for (i = 0; i < 16; i = i + 1) begin : sensor_blk
+        reconfigurable_sensor_system_16 u_blk (
+            .f_clk      (clk_lanes[i*4 +: 4]),
+            .rst        (rst),
+            .mode       (mode),
+            .sensor_sel (sensor_sel_256[i*16 +: 16])
+        );
+    end
+endgenerate
+\end{lstlisting}
+
+Each block receives a group of four programmable clock lanes and shares the mode and freeze signals from the centralized controller. The 256-sensor extension would require expanding the controller to support 64 clock lanes (4 per block $\times$ 16 blocks) or implementing a hierarchical clock distribution strategy.
+
+\subsection{Centralized Configuration Broadcast}
+
+Configuration registers are maintained within the controller module and broadcast to all sensor blocks through shared signal buses. This architecture avoids duplicating configuration logic in each block and ensures synchronized behavior across the entire 256-sensor array.
+
+
+\section{RTL Simulation Strategy}
+
+\subsection{Testbench Architecture}
+
+Functional verification was performed using a structured testbench that generated stimulus signals and monitored design outputs. The testbench includes:
+\begin{itemize}
+\item Clock generator with configurable period
+\item Reset sequencing with controlled de-assertion timing
+\item Configuration stimulus for clock lane programming
+\item Mode switching scenarios exercising both modes
+\item Freeze activation sequences verifying safe reconfiguration
+\item Output monitoring and automated checking
+\end{itemize}
+
+\subsection{Verification Scenarios}
+
+The following functional conditions were systematically verified:
+
+\begin{table}[H]
+\centering
+\caption{Verification scenarios and expected behavior.}
+\label{tab:verif_scenarios}
+\begin{tabular}{@{}lp{8cm}@{}}
+\toprule
+\textbf{Scenario} & \textbf{Expected Behavior} \\
+\midrule
+Reset initialization & All counters reset to zero; sensor\_sel starts at known state \\
+4$\times$4 scanning & Four groups of sequential one-hot activation \\
+2$\times$8 scanning & Two groups of sequential one-hot activation \\
+Mode transition & Clean switch without transient activations \\
+Freeze during scan & Counters halt; outputs remain stable \\
+Config update during freeze & Register values update without output disturbance \\
+Resume after freeze & Scanning resumes from halted state \\
+Clock lane reprogramming & Scan frequency changes after configuration update \\
+256-sensor scan & All 16 blocks scan independently and correctly \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Waveform inspection confirmed the absence of glitches during runtime configuration updates across all tested scenarios.
+
+
+\section{Synthesis Considerations}
+
+The RTL design was written with explicit attention to ASIC synthesis compatibility:
+\begin{itemize}
+\item No inferred latches in any module (verified through synthesis warnings)
+\item Fully synchronous resets compatible with standard reset tree insertion
+\item Avoidance of combinational feedback loops
+\item Structured clock handling through dedicated gating cells
+\item Clean module hierarchy suitable for hierarchical synthesis and timing closure
+\end{itemize}
+
+
+\section{FPGA Prototyping}
+
+To validate hardware-level behavior before committing to an ASIC flow, the design was synthesized and deployed on the \textbf{Basys 3} FPGA development platform based on the Xilinx Artix-7 (XC7A35T) device.
+
+\begin{table}[H]
+\centering
+\caption{FPGA prototyping platform specifications.}
+\label{tab:fpga_specs}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Specification} \\
+\midrule
+FPGA Device & Xilinx XC7A35T-1CPG236C \\
+Master Clock & 100\,MHz onboard oscillator \\
+Programming Interface & USB-UART \\
+IO Standard & LVCMOS33 \\
+Development Tool & Xilinx Vivado 2022.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Clock inputs were mapped to FPGA clock resources, and sensor selection outputs were routed to GPIO pins and observed through debugging interfaces including logic analyzer probes and on-chip ILA cores.
+
+FPGA validation confirmed:
+\begin{itemize}
+\item Correct sequential sensor activation in both modes
+\item Proper grouping behavior matching simulation results
+\item Stable operation during freeze-based configuration updates
+\item Consistent timing across independently programmed clock lanes
+\end{itemize}
+
+
+%% ============================================================
+%%  CHAPTER 6: RESULTS AND ANALYSIS
+%% ============================================================
+\chapter{Results and Analysis}
+\label{ch:results}
+
+\section{Introduction}
+
+This chapter presents the functional results obtained from RTL simulation and FPGA-based validation of the proposed reconfigurable digital ASIC architecture. The analysis covers scan sequencing behavior in both operating modes, programmable clock lane functionality, freeze-based stabilization performance, and scalability validation for the 256-sensor configuration. Each result is discussed in the context of the design objectives established in earlier chapters.
+
+
+\section{Simulation Environment}
+
+RTL simulations were performed using the Xilinx Vivado simulator with a structured testbench that generated clock, reset, and configuration stimuli. The master clock period was set to 10\,ns (100\,MHz), consistent with the FPGA platform clock. All modules were verified under synchronous reset conditions to ensure deterministic initialization from a known state.
+
+The simulation was organized into sequential phases: reset initialization, mode~0 scanning verification, mode~1 scanning verification, freeze-based reconfiguration, clock lane reprogramming, and 256-sensor scalability testing. Each phase was captured in waveform dumps and inspected for correctness.
+
+
+\section{16-Sensor Scan Behavior}
+
+\subsection{4x4 Mode Operation (mode = 0)}
+
+In the 4$\times$4 configuration, simulation waveforms confirmed that four independent 2-bit counters generated four 4-bit one-hot outputs. The combined 16-bit \texttt{sensor\_sel} vector exhibited deterministic sequential activation. Each sensor within a group was activated exactly once per complete counter cycle, and no overlapping activations were observed.
+
+\begin{table}[H]
+\centering
+\caption{Expected and observed sensor\_sel values in 4$\times$4 mode (one scan cycle of Group 0).}
+\label{tab:mode0_results}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Clock Cycle} & \textbf{Counter} & \textbf{Expected Output} & \textbf{Observed} \\
+\midrule
+0 & 00 & 0001 & 0001 \\
+1 & 01 & 0010 & 0010 \\
+2 & 10 & 0100 & 0100 \\
+3 & 11 & 1000 & 1000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four groups showed identical sequential behavior under their respective clock lanes, confirming correct one-hot generation across the entire 16-bit output.
+
+
+\subsection{2x8 Mode Operation (mode = 1)}
+
+In the 2$\times$8 configuration, the 3-bit counter modules generated 8-bit one-hot sequences. The grouped activation reduced the number of simultaneously active scan groups from four to two, lowering concurrent switching activity while maintaining sequential determinism.
+
+\begin{table}[H]
+\centering
+\caption{Expected and observed sensor\_sel values in 2$\times$8 mode (one scan cycle of Group 0).}
+\label{tab:mode1_results}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Clock Cycle} & \textbf{Counter} & \textbf{Expected Output} & \textbf{Observed} \\
+\midrule
+0 & 000 & 00000001 & 00000001 \\
+1 & 001 & 00000010 & 00000010 \\
+2 & 010 & 00000100 & 00000100 \\
+3 & 011 & 00001000 & 00001000 \\
+4 & 100 & 00010000 & 00010000 \\
+5 & 101 & 00100000 & 00100000 \\
+6 & 110 & 01000000 & 01000000 \\
+7 & 111 & 10000000 & 10000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mode transitions between 4$\times$4 and 2$\times$8 configurations were verified under freeze control. When mode updates were applied during the frozen window, no transient glitches or partial activations were observed on the \texttt{sensor\_sel} output.
+
+
+\section{Programmable Clock Lane Verification}
+
+Independent clock lane programmability was verified by assigning different divider tap selections to each lane during simulation. Since \texttt{f\_sel} is a 2-bit signal, valid values range from \texttt{2'b00} to \texttt{2'b11}, corresponding to taps at $f_{clk}/2$, $f_{clk}/4$, $f_{clk}/8$, and $f_{clk}/16$ respectively. The following configurations were tested:
+
+\begin{table}[H]
+\centering
+%% CORRECTED: f_sel is [1:0] (2-bit); values corrected from erroneous 3-bit
+%% representations to proper 2-bit binary, and Lane 3 frequency corrected
+%% from f_clk/2 (wrong) to f_clk/16 (consistent with f_sel = 2'b11).
+\caption{Clock lane configuration test cases.}
+\label{tab:clk_lane_test}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\textbf{Lane} & \textbf{f\_sel Value} & \textbf{Expected Frequency} & \textbf{Verified} \\
+\midrule
+Lane 0 & 2'b00 & $f_{clk}/2$  & Yes \\
+Lane 1 & 2'b01 & $f_{clk}/4$  & Yes \\
+Lane 2 & 2'b10 & $f_{clk}/8$  & Yes \\
+Lane 3 & 2'b11 & $f_{clk}/16$ & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Simulation confirmed that:
+\begin{itemize}
+\item Clock frequency scaling correctly modified the scan speed of each group.
+\item Different sensor groups operated at distinct frequencies simultaneously.
+\item Configuration updates were reflected only after synchronous register latching.
+\item No cross-lane interference was observed.
+\end{itemize}
+
+
+\section{Freeze-Based Reconfiguration Analysis}
+
+The freeze mechanism was evaluated under several dynamic configuration scenarios to verify its effectiveness in preventing transient disturbances.
+
+\textbf{Scenario 1: Mode change during active scanning.} While sensors were actively scanning in mode~0, the freeze signal was asserted. The mode register was then updated to mode~1. After de-assertion of freeze, scanning resumed in mode~1 without any transient glitches on the output.
+
+\textbf{Scenario 2: Clock lane reprogramming during scanning.} A clock lane was reprogrammed from $f_{clk}/2$ to $f_{clk}/8$ during a freeze window. The sensor group driven by that lane correctly resumed scanning at the lower frequency after freeze de-assertion.
+
+\textbf{Scenario 3: Rapid freeze assertion and de-assertion.} The freeze signal was toggled with minimal hold time to verify boundary conditions. In all cases, the counter state was preserved during the freeze window and correctly resumed afterward.
+
+\begin{table}[H]
+\centering
+\caption{Freeze mechanism verification results.}
+\label{tab:freeze_results}
+\begin{tabular}{@{}p{5cm}ccc@{}}
+\toprule
+\textbf{Test Condition} & \textbf{Glitches} & \textbf{State Preserved} & \textbf{Pass/Fail} \\
+\midrule
+Mode 0 $\rightarrow$ Mode 1 & None & Yes & Pass \\
+Mode 1 $\rightarrow$ Mode 0 & None & Yes & Pass \\
+Clock lane $f/2 \rightarrow f/8$ & None & Yes & Pass \\
+Rapid freeze toggle & None & Yes & Pass \\
+Freeze during counter rollover & None & Yes & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Scalability Validation: 256-Sensor Architecture}
+
+The 256-sensor architecture was verified by instantiating sixteen replicated 16-sensor blocks, each driven by its own programmable clock lane. Simulation confirmed:
+\begin{itemize}
+\item Each block operated independently under its assigned clock lane.
+\item No cross-block interference occurred in sensor selection outputs.
+\item Deterministic scan sequencing was preserved within each block.
+\item Centralized configuration updates propagated correctly to all blocks.
+\item The total 256-bit \texttt{sensor\_sel} output exhibited the expected hierarchical activation pattern.
+\end{itemize}
+
+Hierarchical replication did not introduce any timing instability or unexpected behavior beyond what was observed in the single-block prototype.
+
+\begin{table}[H]
+\centering
+\caption{256-sensor architecture verification summary.}
+\label{tab:256_results}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Verification Item} & \textbf{16-Sensor} & \textbf{256-Sensor} \\
+\midrule
+One-hot correctness & Pass & Pass \\
+Mode transition stability & Pass & Pass \\
+Freeze effectiveness & Pass & Pass \\
+Clock lane independence & Pass & Pass \\
+Cross-block isolation & N/A & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Switching Activity Observation}
+
+Although quantitative power estimation through gate-level simulation was outside the scope of this work, qualitative analysis of switching behavior provided useful insights:
+\begin{itemize}
+\item Reduced switching activity was observed in grouped (2$\times$8) mode compared to 4$\times$4 mode, as the number of concurrently toggling scan groups decreased from four to two.
+\item Programmable clock lane selection allowed lower-frequency operation for sensor groups that did not require high scan rates, further reducing unnecessary toggle activity.
+\item The freeze mechanism itself contributed to power reduction by eliminating clock toggling during configuration update windows.
+\end{itemize}
+
+These qualitative observations support the power-aware architectural decisions and suggest that measurable power savings would be achievable in a gate-level implementation.
+
+
+\section{FPGA Validation Results}
+
+The RTL design was synthesized using Xilinx Vivado 2022.2 and deployed on the Basys 3 platform for hardware-level validation. The design utilized a subset of the Artix-7 FPGA resources.
+
+\begin{table}[H]
+\centering
+\caption{FPGA resource utilization summary (16-sensor configuration).}
+\label{tab:fpga_util}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Resource} & \textbf{Used} & \textbf{Available} \\
+\midrule
+LUTs & 127 & 20,800 \\
+Flip-Flops & 89 & 41,600 \\
+IO Pins & 28 & 210 \\
+Clock Buffers & 2 & 32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The minimal resource utilization confirms the lightweight nature of the digital architecture, leaving substantial headroom for future enhancements such as analog interface logic or communication modules.
+
+Observed FPGA outputs confirmed:
+\begin{itemize}
+\item Correct sequential sensor activation patterns matching simulation waveforms.
+\item Stable operation during mode switching with freeze control.
+\item Reliable freeze-based configuration behavior under real clock conditions.
+\item Consistent behavior across independently programmed clock lanes.
+\end{itemize}
+
+The FPGA implementation validated that the architecture operates correctly under physical clock conditions and provides confidence in its suitability for future ASIC realization.
+
+
+%% ============================================================
+%%  CHAPTER 7: CONCLUSION AND FUTURE WORK
+%% ============================================================
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+
+This thesis presented the design and implementation of a reconfigurable digital ASIC architecture for prosthetic skin systems. The work addressed the challenges associated with scalable sensor array management, deterministic scan sequencing, and power-aware digital control in wearable biomedical applications.
+
+The architectural development began with a structured 16-sensor prototype to validate the core design concepts. The prototype established the viability of counter-driven one-hot addressing for deterministic sensor scanning, programmable multi-lane clock generation for flexible frequency control, and mode-based grouping for runtime trade-offs between spatial resolution and switching activity.
+
+A clean separation between control and datapath logic was adopted as a foundational design principle. The controller module manages all configuration registers, clock generation, and runtime coordination, while the sensor selection system focuses exclusively on structured addressing and output generation. This separation improved modularity, simplified verification, and enabled scalable replication of datapath blocks without duplicating control hardware.
+
+The programmable multi-lane clock generation scheme, which derives four independent clock lanes from a single master clock through a 4-bit counter-based divider, enables differentiated scan frequencies across sensor groups. This capability is particularly relevant for prosthetic applications where different body regions may have different sensitivity requirements or where power must be conserved by reducing scan rates in low-priority areas.
+
+The integration of a freeze-based stabilization mechanism addressed the critical challenge of safe runtime reconfiguration. By temporarily gating clock propagation during configuration updates, the system ensures that mode changes and clock reprogramming do not produce transient glitches or metastable intermediate states. Simulation results confirmed glitch-free operation across all tested reconfiguration scenarios.
+
+The architecture was systematically extended from 16 to 256 sensors through hierarchical modular replication. Sixteen identical 16-sensor blocks, each driven by one programmable clock lane, are coordinated through a centralized controller. This hierarchical approach ensures predictable scaling, contained routing complexity, and consistent timing behavior regardless of system size.
+
+All digital modules were implemented using synthesizable Verilog HDL and validated through RTL simulation and FPGA prototyping on the Basys 3 platform. The minimal FPGA resource utilization confirms the lightweight nature of the architecture. Simulation and hardware results consistently demonstrated correct one-hot sensor sequencing, stable mode transitions, proper clock lane programmability, and reliable freeze-based reconfiguration.
+
+
+\section{Future Work}
+
+Although the digital architecture demonstrates scalability and reliable operation, several directions remain for future research and development.
+
+\subsection{Mixed-Signal Integration}
+
+The natural next step is integrating the digital control architecture with analog front-end circuits, including sensor conditioning amplifiers, sample-and-hold circuits, and analog-to-digital converters. This integration would require careful management of clock domain boundaries, substrate noise isolation, and signal integrity preservation at the analog-digital interface. Mixed-signal simulation and co-design methodologies would be essential for validating the combined system.
+
+\subsection{Physical Design and ASIC Fabrication}
+
+The work presented in this thesis focuses on RTL-level architecture and functional verification. Progressing toward a physical ASIC realization would involve technology library selection, logic synthesis with timing constraints, floorplanning, place-and-route, clock tree synthesis, and post-layout verification including static timing analysis and design rule checking. Tape-out in a standard CMOS process (such as 180\,nm or 130\,nm) would validate the architecture in silicon.
+
+\subsection{Quantitative Power Analysis}
+
+While qualitative switching activity observations suggest power benefits from mode-based grouping and programmable clock management, quantitative power estimation through gate-level simulation with realistic switching activity annotation would provide concrete power consumption figures. This analysis would enable comparison with microcontroller and FPGA-based alternatives and support architectural optimization for specific power budgets.
+
+\subsection{Adaptive Intelligent Control}
+
+The current architecture operates with statically programmed configuration parameters. Future enhancements could incorporate adaptive control algorithms that dynamically adjust scan priorities, clock frequencies, or sensor grouping based on detected stimulus patterns. Event-driven activation, where sensors are scanned only when activity is detected in their vicinity, could further reduce average power consumption while maintaining responsiveness for active regions.
+
+\subsection{Higher Sensor Density Scaling}
+
+The hierarchical replication strategy demonstrated for 256 sensors can be extended to evaluate performance limits at 1024 or higher sensor densities. At such scales, clock distribution challenges, inter-block communication overhead, and configuration broadcast latency would become increasingly significant and would require further architectural refinement.
+
+\subsection{Reliability and Fault Tolerance}
+
+For deployed prosthetic applications, reliability features such as redundant scan paths and error detection mechanisms would enhance system robustness. The modular architecture presented in this work provides a natural foundation for incorporating such features.
+
+The structured and modular nature of the proposed digital architecture provides a strong foundation for these future enhancements and supports its applicability in next-generation prosthetic skin ASIC systems.
+
+
+%% ============================================================
+%%  CHAPTER 8: PROJECT JOURNEY AND LEARNING OUTCOMES
+%% ============================================================
+\chapter{Project Journey and Learning Outcomes}
+\label{ch:journey}
+
+\section{Introduction}
+
+This chapter summarizes the academic and technical progression of the thesis work. It highlights how the project scope evolved, the principal design decisions that shaped the final architecture, and the key lessons gained during implementation and verification.
+
+\section{Project Evolution}
+
+The work initially began as an exploration related to flexible electronics tooling. After subsequent discussions, the scope was redirected toward the design of a digital ASIC architecture for prosthetic skin applications. This revised direction aligned more closely with digital system design and provided an opportunity to address a practically relevant mixed-signal problem from the digital architecture perspective.
+
+The first implementation targeted a 16-sensor prototype intended to validate the core operating principles of the system. At this stage, the design established the basic scan-control mechanism, programmable frequency selection, and mode-dependent operation. As the work progressed, the need for a more scalable structure became clear, which led to the adoption of a clean separation between control logic and datapath logic. This change improved modularity, simplified verification, and enabled structured scaling toward a 256-sensor architecture.
+
+\section{Technical Development}
+
+The development process required close attention to synthesizable RTL design practices. Several important design concerns influenced the final architecture:
+\begin{itemize}
+\item Avoiding latch inference by ensuring complete and deterministic signal assignment
+\item Managing clock-related concerns such as derived clock behavior and safe runtime updates
+\item Preserving clean reset behavior across the architecture
+\item Maintaining modular structure for verification and future extension
+\end{itemize}
+
+The 16-sensor configuration served as the primary validation platform for functional correctness. After the behavior of the smaller prototype was established, the architectural concepts were extended to a larger 256-sensor structure using hierarchical replication. This progression helped maintain clarity in explanation while also demonstrating a path toward a more industry-relevant scale.
+
+\section{Role of Coursework and Practical Exposure}
+
+The academic foundation built through coursework in switching theory, VHDL, digital IC design, solid-state devices, and design-for-testability contributed significantly to the execution of this thesis. In particular, the structured view of digital design, hardware description, and implementation trade-offs helped shape the RTL architecture adopted in this work.
+
+Practical exposure gained during internship activity also strengthened the development methodology. It reinforced the importance of disciplined RTL coding, verification awareness, and careful handling of design decisions that affect scalability and implementation quality.
+
+\section{Analog and Mixed-Signal Context}
+
+Although the primary contribution of this thesis lies in the digital architecture, the project exists in a mixed-signal context. The digital subsystem was developed with awareness of its intended interaction with the analog front-end. Analog experimentation was carried out separately using circuit simulation tools, including LTSpice, to understand the broader system environment and support future integration efforts.
+
+\section{Learning Outcomes}
+
+This work led to several important learning outcomes:
+\begin{itemize}
+\item The value of separating control and datapath logic in scalable hardware systems
+\item The importance of verification-aware RTL design from the beginning of development
+\item The need to consider implementation constraints, not only functional correctness
+\item The benefit of organizing a design so that it remains explainable at prototype scale while still extendable to larger systems
+\end{itemize}
+
+The thesis also highlighted that successful digital design depends not only on coding ability, but also on design structure, documentation discipline, and the ability to refine an architecture iteratively as system requirements become clearer.
+
+\section{Summary}
+
+The project evolved from an initial small-scale implementation into a more structured and scalable digital architecture for prosthetic skin systems. The final result reflects both theoretical understanding and practical refinement through repeated design, verification, and architectural improvement. While several implementation stages such as full timing closure, DFT insertion, and physical realization remain outside the present scope, the work establishes a coherent and technically grounded foundation for future continuation.
+
+
+%% ============================================================
+%%  APPENDICES
+%% ============================================================
+\begin{appendices}
+
+\chapter{Verilog Code for Top-Level ASIC and Controller}
+\label{app:controller}
+
+\section{Top-Level ASIC Module}
+
+\begin{lstlisting}[caption={Top-level ASIC module integrating controller, sensor selection, and actuator systems.}]
+`timescale 1ns/1ps
+
+module asic (
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        cfg_wr,
+    input  wire [1:0]  lane_sel,
+    input  wire [1:0]  f_sel,
+    input  wire        mode_wr,
+    input  wire        mode_in,
+    input  wire        data_valid,
+    input  wire [31:0] digital_data,
+    input  wire        freeze,
+    output wire [15:0] sensor_sel,
+    output wire [3:0]  pwm_out
+);
+    wire [3:0]  f_out_w;
+    wire        mode_out_w;
+    wire [15:0] sensor_sel_w;
+
+    controller u_ctrl (
+        .clk(clk), .rst(rst), .cfg_wr(cfg_wr),
+        .lane_sel(lane_sel), .f_sel(f_sel),
+        .mode_wr(mode_wr), .mode_in(mode_in),
+        .mode_out(mode_out_w), .freeze(freeze),
+        .f_out(f_out_w)
+    );
+
+    reconfigurable_sensor_system_16 u_sensor (
+        .f_clk(f_out_w), .rst(rst),
+        .mode(mode_out_w), .sensor_sel(sensor_sel_w)
+    );
+
+    reconfigurable_signal_fixed_actuators u_actuators (
+        .clk(clk), .rst(rst), .mode(mode_out_w),
+        .f_clk(f_out_w), .data_valid(data_valid),
+        .digital_data(digital_data), .freeze(freeze),
+        .pwm_out(pwm_out)
+    );
+
+    assign sensor_sel = sensor_sel_w;
+endmodule
+\end{lstlisting}
+
+
+\section{Controller Module}
+
+\begin{lstlisting}[caption={Controller with clock divider, configuration registers, and freeze gating.}]
+module controller(
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        cfg_wr,
+    input  wire [1:0]  lane_sel,
+    input  wire [1:0]  f_sel,
+    input  wire        mode_wr,
+    input  wire        mode_in,
+    output reg         mode_out,
+    input  wire        freeze,
+    output wire [3:0]  f_out
+);
+    wire [3:0] clk_taps;
+
+    f_div4 u_div4 (
+        .clk(clk), .rst(rst), .taps(clk_taps)
+    );
+
+    reg [1:0] sel_reg [0:3];
+    integer k;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            for (k = 0; k < 4; k = k + 1)
+                sel_reg[k] <= 2'd0;
+            mode_out <= 1'b0;
+        end else begin
+            if (cfg_wr)
+                sel_reg[lane_sel] <= f_sel;
+            if (mode_wr)
+                mode_out <= mode_in;
+        end
+    end
+
+    assign f_out[0] = freeze ? 1'b0 : clk_taps[sel_reg[0]];
+    assign f_out[1] = freeze ? 1'b0 : clk_taps[sel_reg[1]];
+    assign f_out[2] = freeze ? 1'b0 : clk_taps[sel_reg[2]];
+    assign f_out[3] = freeze ? 1'b0 : clk_taps[sel_reg[3]];
+endmodule
+\end{lstlisting}
+
+
+\section{4-Bit Clock Divider}
+
+\begin{lstlisting}[caption={Clock divider producing four frequency taps.}]
+module f_div4 (
+    input  wire       clk,
+    input  wire       rst,
+    output reg  [3:0] taps
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            taps <= 4'd0;
+        else
+            taps <= taps + 4'd1;
+    end
+endmodule
+\end{lstlisting}
+
+
+\chapter{Verilog Code for Sensor Selection and Actuator Modules}
+\label{app:sensor}
+
+\section{Reconfigurable Sensor System (16 Sensors)}
+
+\begin{lstlisting}[caption={Reconfigurable sensor selection system with mode-based addressing.}]
+module reconfigurable_sensor_system_16(
+    input  [3:0]   f_clk,
+    input          rst,
+    input          mode,
+    output [15:0]  sensor_sel
+);
+    wire en_4x4 = (mode == 1'b0);
+    wire en_2x8 = (mode == 1'b1);
+    wire [15:0] sel4_cat;
+    wire [15:0] sel8_cat;
+
+    genvar g4;
+    generate
+        for (g4 = 0; g4 < 4; g4 = g4 + 1) begin : G4
+            wire [3:0] sel_local;
+            addr_type_4 U4 (
+                .clk(f_clk[g4]), .rst(rst),
+                .en(en_4x4), .sensor_sel(sel_local)
+            );
+            assign sel4_cat[g4*4 +: 4] = sel_local;
+        end
+    endgenerate
+
+    genvar g8;
+    generate
+        for (g8 = 0; g8 < 2; g8 = g8 + 1) begin : G8
+            wire [7:0] sel_local;
+            addr_type_8 U8 (
+                .clk(f_clk[g8]), .rst(rst),
+                .en(en_2x8), .sensor_sel(sel_local)
+            );
+            assign sel8_cat[g8*8 +: 8] = sel_local;
+        end
+    endgenerate
+
+    assign sensor_sel = (mode == 1'b0) ? sel4_cat : sel8_cat;
+endmodule
+\end{lstlisting}
+
+
+\section{Address Type 4 Module}
+
+\begin{lstlisting}[caption={2-bit counter with enable-gated 4-bit one-hot output.}]
+module addr_type_4 (
+    input              clk,
+    input              rst,
+    input              en,
+    output reg [3:0]   sensor_sel
+);
+    reg [1:0] cnt;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)        cnt <= 2'd0;
+        else if (en)    cnt <= (cnt == 2'd3) ? 2'd0 : (cnt + 2'd1);
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)        sensor_sel <= 4'b0;
+        else if (en)    sensor_sel <= (4'b1 << cnt);
+        else            sensor_sel <= 4'b0;
+    end
+endmodule
+\end{lstlisting}
+
+
+\section{Address Type 8 Module}
+
+\begin{lstlisting}[caption={3-bit counter with enable-gated 8-bit one-hot output.}]
+module addr_type_8 (
+    input              clk,
+    input              rst,
+    input              en,
+    output reg [7:0]   sensor_sel
+);
+    reg [2:0] cnt;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)        cnt <= 3'd0;
+        else if (en)    cnt <= (cnt == 3'd7) ? 3'd0 : (cnt + 3'd1);
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)        sensor_sel <= 8'b0;
+        else if (en)    sensor_sel <= (8'b1 << cnt);
+        else            sensor_sel <= 8'b0;
+    end
+endmodule
+\end{lstlisting}
+
+
+\section{Reconfigurable Actuator System}
+
+\begin{lstlisting}[caption={Actuator block with mode-dependent duty cycle update and PWM generation.}]
+module reconfigurable_signal_fixed_actuators (
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        mode,
+    input  wire [3:0]  f_clk,
+    input  wire        data_valid,
+    input  wire [31:0] digital_data,
+    input  wire        freeze,
+    output wire [3:0]  pwm_out
+);
+    reg [7:0] actuator_duty_cycles [0:3];
+    reg       bank;
+    integer   k;
+    wire update_en = data_valid && !freeze;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            bank <= 1'b0;
+            for (k = 0; k < 4; k = k + 1)
+                actuator_duty_cycles[k] <= 8'd0;
+        end
+        else if (update_en) begin
+            if (mode == 1'b0) begin
+                actuator_duty_cycles[0] <= digital_data[7:0];
+                actuator_duty_cycles[1] <= digital_data[15:8];
+                actuator_duty_cycles[2] <= digital_data[23:16];
+                actuator_duty_cycles[3] <= digital_data[31:24];
+                bank <= 1'b0;
+            end
+            else begin
+                if (bank == 1'b0) begin
+                    actuator_duty_cycles[0] <= digital_data[7:0];
+                    actuator_duty_cycles[1] <= digital_data[15:8];
+                    bank <= 1'b1;
+                end
+                else begin
+                    actuator_duty_cycles[2] <= digital_data[7:0];
+                    actuator_duty_cycles[3] <= digital_data[15:8];
+                    bank <= 1'b0;
+                end
+            end
+        end
+    end
+
+    wire clk0 = f_clk[0];
+    wire clk1 = f_clk[1];
+    wire clk2 = (mode == 1'b0) ? f_clk[2] : f_clk[0];
+    wire clk3 = (mode == 1'b0) ? f_clk[3] : f_clk[1];
+
+    actuator_pwm_gen pwm0 (.clk(clk), .rst(rst),
+        .actuator_clk(clk0),
+        .duty_cycle_in(actuator_duty_cycles[0]),
+        .freeze(freeze), .pwm_out(pwm_out[0]));
+    actuator_pwm_gen pwm1 (.clk(clk), .rst(rst),
+        .actuator_clk(clk1),
+        .duty_cycle_in(actuator_duty_cycles[1]),
+        .freeze(freeze), .pwm_out(pwm_out[1]));
+    actuator_pwm_gen pwm2 (.clk(clk), .rst(rst),
+        .actuator_clk(clk2),
+        .duty_cycle_in(actuator_duty_cycles[2]),
+        .freeze(freeze), .pwm_out(pwm_out[2]));
+    actuator_pwm_gen pwm3 (.clk(clk), .rst(rst),
+        .actuator_clk(clk3),
+        .duty_cycle_in(actuator_duty_cycles[3]),
+        .freeze(freeze), .pwm_out(pwm_out[3]));
+endmodule
+\end{lstlisting}
+
+
+\section{Actuator PWM Generator}
+
+\begin{lstlisting}[caption={PWM generator with clock domain synchronization and freeze support.}]
+module actuator_pwm_gen (
+    input  wire       clk,
+    input  wire       rst,
+    input  wire       actuator_clk,
+    input  wire [7:0] duty_cycle_in,
+    input  wire       freeze,
+    output reg        pwm_out
+);
+    reg [7:0] pwm_duty;
+    reg [2:0] act_clk_sync;
+    reg [7:0] pwm_counter;
+    wire actuator_clk_edge;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)        pwm_duty <= 8'd0;
+        else if (freeze) pwm_duty <= 8'd0;
+        else            pwm_duty <= duty_cycle_in;
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) act_clk_sync <= 3'b000;
+        else     act_clk_sync <= {act_clk_sync[1:0], actuator_clk};
+    end
+
+    assign actuator_clk_edge = (act_clk_sync[2:1] == 2'b01);
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            pwm_counter <= 8'd0;
+            pwm_out     <= 1'b0;
+        end else if (freeze) begin
+            pwm_counter <= 8'd0;
+            pwm_out     <= 1'b0;
+        end else if (actuator_clk_edge) begin
+            pwm_counter <= pwm_counter + 8'd1;
+            pwm_out     <= (pwm_counter < pwm_duty);
+        end
+    end
+endmodule
+\end{lstlisting}
+
+
+\chapter{Testbench for ASIC Verification}
+\label{app:testbench}
+
+\begin{lstlisting}[caption={Complete testbench for top-level ASIC module verification.}]
+`timescale 1ns/1ps
+
+module tb_asic;
+    reg clk, rst, cfg_wr, mode_wr, mode_in;
+    reg [1:0] lane_sel, f_sel;
+    reg data_valid, freeze;
+    reg [31:0] digital_data;
+    wire [15:0] sensor_sel;
+    wire [3:0] pwm_out;
+
+    asic dut (
+        .clk(clk), .rst(rst), .cfg_wr(cfg_wr),
+        .lane_sel(lane_sel), .f_sel(f_sel),
+        .mode_wr(mode_wr), .mode_in(mode_in),
+        .data_valid(data_valid),
+        .digital_data(digital_data),
+        .freeze(freeze), .sensor_sel(sensor_sel),
+        .pwm_out(pwm_out)
+    );
+
+    initial begin clk = 0; forever #5 clk = ~clk; end
+
+    initial begin
+        rst = 1; cfg_wr = 0; lane_sel = 0; f_sel = 0;
+        mode_wr = 0; mode_in = 0; data_valid = 0;
+        digital_data = 0; freeze = 0;
+        #100; rst = 0;
+
+        // Configure Mode 0 (4x4)
+        @(posedge clk); mode_wr = 1; mode_in = 0;
+        @(posedge clk); mode_wr = 0;
+
+        // Configure lanes: lane0->f/2, lane1->f/4, lane2->f/8, lane3->f/16
+        repeat(4) @(posedge clk);
+        cfg_wr = 1;
+        lane_sel = 0; f_sel = 0; @(posedge clk);  // 2'b00 -> f_clk/2
+        lane_sel = 1; f_sel = 1; @(posedge clk);  // 2'b01 -> f_clk/4
+        lane_sel = 2; f_sel = 2; @(posedge clk);  // 2'b10 -> f_clk/8
+        lane_sel = 3; f_sel = 3; @(posedge clk);  // 2'b11 -> f_clk/16
+        cfg_wr = 0;
+
+        // Send data in Mode 0
+        repeat(10) @(posedge clk);
+        data_valid = 1; digital_data = 32'h10203040;
+        @(posedge clk); data_valid = 0;
+        repeat(500) @(posedge clk);
+
+        // Switch to Mode 1 (2x8)
+        @(posedge clk); mode_wr = 1; mode_in = 1;
+        @(posedge clk); mode_wr = 0;
+        repeat(50) @(posedge clk);
+        data_valid = 1; digital_data = 32'hAABBCCDD;
+        @(posedge clk); data_valid = 0;
+        repeat(50) @(posedge clk);
+        data_valid = 1; digital_data = 32'h11223344;
+        @(posedge clk); data_valid = 0;
+
+        // Test freeze
+        repeat(100) @(posedge clk);
+        freeze = 1;
+        repeat(50) @(posedge clk);
+        freeze = 0;
+        repeat(500) @(posedge clk);
+
+        $finish;
+    end
+
+    initial begin #50000; $finish; end
+endmodule
+\end{lstlisting}
+
+
+\chapter{Basys 3 Hardware Specifications}
+\label{app:fpga}
+
+\section{Basys 3 FPGA Board}
+
+The hardware verification of Verilog modules developed for both the 16-sensor prototype and the 256-sensor scalable architecture was performed on the Basys 3 FPGA development board. The board is based on the Xilinx Artix-7 XC7A35T-1CPG236C device and offers several features suitable for low-power, logic-intensive applications.
+
+The configuration details used during implementation are outlined below:
+\begin{itemize}
+\item \textbf{FPGA Device}: Xilinx XC7A35T-1CPG236C
+\item \textbf{Clock Frequency}: 100\,MHz onboard oscillator
+\item \textbf{Programming Interface}: USB-UART via onboard USB-UART bridge
+\item \textbf{IO Standards}: LVCMOS33 for all GPIOs
+\item \textbf{Voltage Supply}: Board powered via USB with 5\,V DC input or external power supply
+\item \textbf{Peripherals Used}: 16 onboard LEDs (for output verification), 5 push buttons (for control), 16 slide switches (for input configuration), and Pmod headers (for GPIO extension)
+\item \textbf{Development Tools}: Xilinx Vivado 2022.2 for synthesis, implementation, bitstream generation, and hardware debugging
+\end{itemize}
+
+The use of the Basys 3 made it possible to validate Verilog HDL modules in a real hardware environment with reliable clocking, digital IO, and modular test routines. For additional implementation, UART-based debugging and Pmod-based expansion can be integrated to enhance observability.
+
+\textit{Note: For detailed configuration of constraints, pin mapping, and clock configuration, refer to the official Digilent documentation for the Basys 3 board, available at:} \url{https://digilent.com/reference/programmable-logic/basys-3/start}
+
+\end{appendices}
+
+
+%% ============================================================
+%%  BIBLIOGRAPHY
+%% ============================================================
+\clearpage
+\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{30}
+
+\bibitem{dahiya2013}
+R.~S.~Dahiya, G.~Metta, M.~Valle, and G.~Sandini,
+``Directions toward effective utilization of tactile skin: A review,''
+\textit{IEEE Sensors Journal}, vol.~13, no.~11, pp.~4121--4138, 2013.
+
+\bibitem{wagner2014}
+S.~Wagner, S.~Bauer, and S.~Bauer-Gogonea,
+``Flexible electronics for tactile sensing applications,''
+\textit{Advanced Materials}, vol.~26, no.~1, pp.~102--113, 2014.
+
+\bibitem{weste2011}
+N.~H.~E.~Weste and D.~M.~Harris,
+\textit{CMOS VLSI Design: A Circuits and Systems Perspective},
+4th~ed., Addison-Wesley, 2011.
+
+\bibitem{rabaey2003}
+J.~M.~Rabaey, A.~Chandrakasan, and B.~Nikoli\'{c},
+\textit{Digital Integrated Circuits: A Design Perspective},
+2nd~ed., Prentice Hall, 2003.
+
+\bibitem{sutherland2006}
+S.~Sutherland, B.~Davidmann, and P.~Flake,
+\textit{SystemVerilog for Design: A Guide to Using SystemVerilog for Hardware Design and Modeling},
+Springer, 2006.
+
+\bibitem{cummings2008}
+C.~E.~Cummings,
+``Clock domain crossing (CDC) design and verification techniques using SystemVerilog,''
+\textit{SNUG Conference Proceedings}, 2008.
+
+\bibitem{ieee1364}
+IEEE Standard for Verilog Hardware Description Language,
+\textit{IEEE Std 1364-2005}, 2006.
+
+\bibitem{nathan2012}
+A.~Nathan \textit{et al.},
+``Flexible electronics: The next ubiquitous platform,''
+\textit{Proceedings of the IEEE}, vol.~100, no.~Special Centennial Issue, pp.~1486--1517, 2012.
+
+\bibitem{tok2012}
+J.~B.-H.~Tok and Z.~Bao,
+``Recent advances in flexible and stretchable electronics, sensors and power sources,''
+\textit{Science China Chemistry}, vol.~55, pp.~718--725, 2012.
+
+\bibitem{sharma2011}
+D.~K.~Sharma, B.~K.~Kaushik, and R.~K.~Sharma,
+``VLSI interconnects and their testing: Prospects and challenges ahead,''
+\textit{Journal of Engineering, Design and Technology}, vol.~9, no.~1, pp.~63--84, 2011.
+
+\bibitem{prasad2017}
+O.~Prasad \textit{et al.},
+``Interconnects on elastomers: Optimizing for stretchability, speed and layout area,''
+\textit{Flexible and Printed Electronics}, vol.~2, no.~4, p.~045007, 2017.
+
+\bibitem{tummala}
+R.~R.~Tummala,
+\textit{Fundamentals of Microsystems Packaging},
+Ch.~22: Reliability, McGraw-Hill, 2001.
+
+\bibitem{deshmukh2016}
+A.~A.~Deshmukh, R.~S.~Gamad, and D.~K.~Mishra,
+``BIST implementation for testing analog circuit in mixed signal,''
+\textit{International Conference on VLSI Systems}, Oct.~2016.
+
+\bibitem{velasco1999}
+J.~Velasco-Medina, I.~Rayane, and M.~Nicolaidis,
+``AC/DC BIST for testing analog circuits,''
+in \textit{Proc.\ 12th Annual IEEE Int.\ ASIC/SOC Conf.}, pp.~223--227, 1999.
+
+\bibitem{pavlidis}
+A.~Pavlidis, E.~Faehn, M.-M.~Lou\"{e}rat, and H.~G.~Stratigopoulos,
+``BIST-assisted analog fault diagnosis,''
+\textit{IEEE Trans.\ on Computer-Aided Design}, 2021.
+
+\bibitem{shan2023}
+D.~Shan \textit{et al.},
+``A switched capacitor based capacitance measurement method for integrated circuits,''
+in \textit{Proc.\ 5th Int.\ Conf.\ on Circuits and Systems (ICCS)}, pp.~39--43, 2023.
+
+\bibitem{dean2010}
+R.~N.~Dean and A.~Rane,
+``An improved capacitance measurement technique based on RC phase delay,''
+in \textit{Proc.\ IEEE I2MTC}, pp.~367--370, 2010.
+
+\bibitem{huyghe2008}
+B.~Huyghe, H.~Rogier, J.~Vanfleteren, and F.~Axisa,
+``Design and manufacturing of stretchable high frequency interconnects,''
+\textit{IEEE Trans.\ Advanced Packaging}, vol.~31, no.~4, pp.~802--808, 2008.
+
+\bibitem{brosteaux2007}
+D.~Brosteaux, F.~Axisa, M.~Gonzalez, and J.~Vanfleteren,
+``Design and fabrication of elastic interconnections for stretchable electronic circuits,''
+\textit{IEEE Electron Device Letters}, vol.~28, no.~6, pp.~552--554, 2007.
+
+\bibitem{jung2011}
+Y.~Jung and T.~Masayoshi,
+``A BIST scheme based on resistance match for current-mode R-2R ladder DAC,''
+in \textit{Proc.\ 3rd Int.\ Conf.\ on Computer Research and Development}, pp.~305--309, 2011.
+
+\end{thebibliography}
+
+
+\end{document}

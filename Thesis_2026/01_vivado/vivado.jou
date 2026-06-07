@@ -1,0 +1,15 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat May 23 11:23:27 2026
+# Process ID: 28624
+# Current directory: C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent34728 C:\Users\palla\OneDrive\Desktop\Thesis_2026\01_vivado\tb_asic_archive_sim.wdb
+# Log file: C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado/vivado.log
+# Journal file: C:/Users/palla/OneDrive/Desktop/Thesis_2026/01_vivado\vivado.jou
+# Running On: pallab, OS: Windows, CPU Frequency: 2304 MHz, CPU Physical cores: 16, Host memory: 16886 MB
+#-----------------------------------------------------------
+start_gui
+open_wave_database {C:\Users\palla\OneDrive\Desktop\Thesis_2026\01_vivado\tb_asic_archive_sim.wdb}
+close_sim

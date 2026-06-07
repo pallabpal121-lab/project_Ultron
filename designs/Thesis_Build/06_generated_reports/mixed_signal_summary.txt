@@ -1,0 +1,15 @@
+Mixed-Signal File-Based Automation Summary
+=========================================
+
+Control trace: C:\Users\palla\OneDrive\Desktop\Thesis_2026\04_mixed_signal_flow\generated\control\control_trace.csv
+ADC samples:   C:\Users\palla\OneDrive\Desktop\Thesis_2026\04_mixed_signal_flow\generated\adc\adc_samples.csv
+ADC memory:    C:\Users\palla\OneDrive\Desktop\Thesis_2026\04_mixed_signal_flow\generated\adc\adc_samples.mem
+PWM output:    C:\Users\palla\OneDrive\Desktop\Thesis_2026\04_mixed_signal_flow\generated\reports\pwm_output.csv
+
+ADC sample count: 200
+PWM row count:    200
+
+pressure_u2_code: 15 to 3343
+pressure_u1_code: 0 to 2363
+temperature_u2_code: 43 to 2193
+temperature_u1_code: 0 to 2439

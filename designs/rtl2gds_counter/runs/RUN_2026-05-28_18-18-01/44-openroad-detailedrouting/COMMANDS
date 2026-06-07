@@ -1,0 +1,1 @@
+openroad -exit -no_splash -metrics /foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_18-18-01/44-openroad-detailedrouting/or_metrics_out.json /usr/local/lib/python3.12/dist-packages/librelane/scripts/openroad/drt.tcl

@@ -1,0 +1,129 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= nom_fast_1p32V_m40C Corner ===================================
+
+Startpoint: i_reset (input port clocked by i_clk)
+Endpoint: _217_ (recovery check against rising-edge clock i_clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock i_clk (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                  4.000000    4.000000 v input external delay
+     1    0.003395    0.011305    0.001696    4.001696 v i_reset (in)
+                                                         i_reset (net)
+                      0.011305    0.000000    4.001696 v input1/A (sg13g2_buf_1)
+     1    0.002924    0.012953    0.038031    4.039727 v input1/X (sg13g2_buf_1)
+                                                         net1 (net)
+                      0.012953    0.000115    4.039843 v fanout38/A (sg13g2_buf_1)
+     4    0.020322    0.048368    0.066567    4.106410 v fanout38/X (sg13g2_buf_1)
+                                                         net38 (net)
+                      0.048390    0.000491    4.106901 v fanout37/A (sg13g2_buf_1)
+     8    0.037247    0.082390    0.103484    4.210385 v fanout37/X (sg13g2_buf_1)
+                                                         net37 (net)
+                      0.082462    0.002025    4.212410 v fanout36/A (sg13g2_buf_1)
+     8    0.050033    0.109597    0.132481    4.344891 v fanout36/X (sg13g2_buf_1)
+                                                         net36 (net)
+                      0.109853    0.004366    4.349257 v _197_/A (sg13g2_inv_1)
+     1    0.019510    0.077923    0.084335    4.433592 ^ _197_/Y (sg13g2_inv_1)
+                                                         _045_ (net)
+                      0.077975    0.001791    4.435382 ^ _217_/RESET_B (sg13g2_dfrbpq_1)
+                                              4.435382   data arrival time
+
+                                 20.000000   20.000000   clock i_clk (rise edge)
+                                  0.000000   20.000000   clock source latency
+     1    0.024506    0.026122    0.015076   20.015076 ^ i_clk (in)
+                                                         i_clk (net)
+                      0.026806    0.000000   20.015076 ^ clkbuf_0_i_clk/A (sg13g2_buf_16)
+     8    0.155834    0.034910    0.058730   20.073807 ^ clkbuf_0_i_clk/X (sg13g2_buf_16)
+                                                         clknet_0_i_clk (net)
+                      0.040617    0.010697   20.084503 ^ clkbuf_3_6__f_i_clk/A (sg13g2_buf_16)
+     4    0.015291    0.013674    0.051031   20.135534 ^ clkbuf_3_6__f_i_clk/X (sg13g2_buf_16)
+                                                         clknet_3_6__leaf_i_clk (net)
+                      0.013688    0.000917   20.136452 ^ _217_/CLK (sg13g2_dfrbpq_1)
+                                 -0.250000   19.886452   clock uncertainty
+                                  0.000000   19.886452   clock reconvergence pessimism
+                                 -0.095114   19.791338   library recovery time
+                                             19.791338   data required time
+---------------------------------------------------------------------------------------------
+                                             19.791338   data required time
+                                             -4.435382   data arrival time
+---------------------------------------------------------------------------------------------
+                                             15.355955   slack (MET)
+
+
+Startpoint: _239_ (rising edge-triggered flip-flop clocked by i_clk)
+Endpoint: o_out[8] (output port clocked by i_clk)
+Path Group: i_clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock i_clk (rise edge)
+                                  0.000000    0.000000   clock source latency
+     1    0.027762    0.028212    0.016981    0.016981 ^ i_clk (in)
+                                                         i_clk (net)
+                      0.029040    0.000000    0.016981 ^ clkbuf_0_i_clk/A (sg13g2_buf_16)
+     8    0.181882    0.039408    0.061500    0.078481 ^ clkbuf_0_i_clk/X (sg13g2_buf_16)
+                                                         clknet_0_i_clk (net)
+                      0.046424    0.012584    0.091065 ^ clkbuf_3_2__f_i_clk/A (sg13g2_buf_16)
+     4    0.016034    0.014072    0.053328    0.144393 ^ clkbuf_3_2__f_i_clk/X (sg13g2_buf_16)
+                                                         clknet_3_2__leaf_i_clk (net)
+                      0.014073    0.000431    0.144824 ^ _239_/CLK (sg13g2_dfrbpq_1)
+     3    0.021947    0.061952    0.142596    0.287419 ^ _239_/Q (sg13g2_dfrbpq_1)
+                                                         net32 (net)
+                      0.062049    0.002153    0.289572 ^ output32/A (sg13g2_buf_1)
+     1    0.024378    0.068331    0.092116    0.381689 ^ output32/X (sg13g2_buf_1)
+                                                         o_out[8] (net)
+                      0.068549    0.003125    0.384813 ^ o_out[8] (out)
+                                              0.384813   data arrival time
+
+                                 20.000000   20.000000   clock i_clk (rise edge)
+                                  0.000000   20.000000   clock network delay (propagated)
+                                 -0.250000   19.750002   clock uncertainty
+                                  0.000000   19.750002   clock reconvergence pessimism
+                                 -4.000000   15.750001   output external delay
+                                             15.750001   data required time
+---------------------------------------------------------------------------------------------
+                                             15.750001   data required time
+                                             -0.384813   data arrival time
+---------------------------------------------------------------------------------------------
+                                             15.365189   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= nom_fast_1p32V_m40C Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= nom_fast_1p32V_m40C Corner ===================================
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 0
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================

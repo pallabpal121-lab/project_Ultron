@@ -1,0 +1,9 @@
+0.7
+2020.2
+Oct 14 2022
+05:20:55
+C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/asic_16_sensor_dut.sv,1779342537,systemVerilog,,C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/asic_analog_behavioral_v2.sv,,actuator_pwm_gen;addr_type_4;addr_type_8;asic;controller;f_div4;reconfigurable_sensor_system_16;reconfigurable_signal_fixed_actuators,,,,,,,,
+C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/asic_analog_behavioral_v2.sv,1779373635,systemVerilog,,C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/flash_adc_behavioral.sv,,asic_analog_behavioral_v2,,,,,,,,
+C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/asic_mixed_signal_top.sv,1779438150,systemVerilog,,C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/tb_asic_mixed_signal_top.sv,,asic_mixed_signal_top,,,,,,,,
+C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/flash_adc_behavioral.sv,1779372116,systemVerilog,,C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/asic_mixed_signal_top.sv,,flash_adc_behavioral,,,,,,,,
+C:/Users/palla/Documents/Codex/2026-05-09/files-mentioned-by-the-user-p1/tb_asic_mixed_signal_top.sv,1779438345,systemVerilog,,,,tb_asic_mixed_signal_top,,,,,,,,
