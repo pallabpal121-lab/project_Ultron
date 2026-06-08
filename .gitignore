@@ -1,37 +1,105 @@
-# Ignore simulation waveforms and raw outputs
-*.raw
-*.op.raw
-*.vcd
-*.log
-*.net
-*.wdb
-*.pb
-*.jou
+########################################
+# EDA Project .gitignore
+# For ASIC/Mixed-Signal Design Flows
+########################################
+
+# === SIMULATION & WAVEFORM FILES ===
+*.raw                    # SPICE raw output
+*.op.raw                 # SPICE operating point
+*.vcd                    # Value Change Dump (Verilator, digital sim)
+*.lxt                    # Verilator waveform format
+*.lxt2                   # Verilator waveform format
+*.ghw                    # GtkWave waveform
+*.log                    # Simulation logs
+*.net                    # Netlist
+*.wdb                    # ModelSim waveform
+*.pb                     # Protocol buffer
+*.jou                    # Cadence journal
+*.fsdb                   # VCS fsdb format
+*.vpd                    # VCS vpd format
 simulation_outputs_local/
+simulation_archive/
+simulations/
 
-# Ignore Verilator / C++ compilation directories and precompiled headers
-obj_dir/
-*_obj_dir/
-*.gch
-*.a
-*.so
-*.o
+# === BUILD ARTIFACTS & COMPILATION ===
+obj_dir/                 # Verilator build dir
+*_obj_dir/               # Any tool-specific build dirs
+*.gch                    # GCC precompiled header
+*.a                      # Static library
+*.so                     # Shared object/library
+*.so.*                   # Versioned shared libraries
+*.o                      # Object file
+*.elf                    # ELF executable
+*.bin                    # Binary executable
+*.out                    # Executable output
+*.exe                    # Windows executable
+*.x                      # Executable
 
-# Ignore generated Vivado/XSim build directories
+# === VIVADO/XILINX ===
 xsim.dir/
+.Xil/
+webtalk.jou
+webtalk.log
+*.pb
+*.wdb
+vivado*.log
+vivado_pid*.str
+.cache/
+.Xil/
+hs_err_pid*.log
 
-# Ignore temporary TeX/Tectonic build outputs
+# === LTSPICE ===
+*.asc.bak               # LTSpice backup
+*.cir.bak
+*.raw.bak
+ltspice_output/
+
+# === CADENCE TOOLS ===
+dfII.log
+cdslck
+*/ncvlog.log
+*/ncelab.log
+*/ncsim.log
+xcelium.d/
+
+# === GENERA/OPENLANE ===
+runs/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# === TEMPORARY BUILD FILES ===
 tectonic_temp/
+tectonic/
+work/                    # ModelSim work directory
+*.tmp
+*.bak
+*.backup
+*~
+.DS_Store
 
-# Keep local Desktop cleanup material out of the thesis repository
+# === IDE & EDITOR ===
+.vscode/settings.json    # VSCode user settings (keep .vscode/ for extensions)
+.idea/
+*.swp
+*.swo
+*~
+.vim/
+
+# === LOCAL EXCLUSIONS ===
 /01_Resumes/
 /02_Job_Trackers/
 /99_Archive_Intermediate/
-/PC_Cleanup_Report_2026-06-04.md
-/designs/
+/PC_Cleanup_Report_*.md
+/design_old/
 
-# Python cache output
-__pycache__/
-
-# Generated LibreLane/OpenLane run outputs
-tools/eda_references/librelane_counter_reference/runs/
+# === KEEP /designs/ BUT IGNORE THESE WITHIN IT ===
+designs/**/runs/
+designs/**/obj_dir/
+designs/**/*.vcd
+designs/**/*.raw
+designs/**/*.so
+designs/**/*.o
+designs/**/xsim.dir/

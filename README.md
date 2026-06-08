@@ -1,52 +1,240 @@
-# Project Ultron Thesis Repository
+# Project Ultron - EDA & ASIC Design Repository
 
-This repository is organized around three top-level areas:
+**Author:** Pallab Pal  
+**Repository:** [GitHub - project_Ultron](https://github.com/pallabpal121-lab/project_Ultron)  
+**Focus:** Analog/Mixed-Signal ASIC Design for 256-Sensor Ultra-Low-Power System
 
-| Folder | Purpose |
-| --- | --- |
-| `design/` | Actual engineering design files, separated by thesis project and then by digital, analog, and mixed-signal work. |
-| `documents/` | Thesis, IEEE paper, PPT, PDF, images, submission files, and other project deliverables. |
-| `tools/` | EDA references, helper scripts, behavioral-model guides, and old build indexes that should stay outside the main design tree. |
+---
 
-## Design Map
+## 📋 Project Overview
 
-```text
-design/
-  thesis_16/
-    digital/
-    analog/
-    mixed_signal/
-  thesis_256/
-    digital/
-    analog/
-    mixed_signal/
+This repository contains the complete design flow and implementation of **Thesis_256**: an ultra-low-power analog-to-digital converter (ADC) and mixed-signal circuit for a 256-sensor pressure measurement system. 
+
+**Key Components:**
+- **Analog Design:** Low-noise, low-power ADC circuits (LTSpice schematics & simulations)
+- **Digital Design:** Verilog RTL, testbenches, and UVM verification
+- **Mixed-Signal Integration:** Co-simulation of analog + digital blocks using ngspice + Verilator
+- **Physical Design:** Layout, place & route (LVS, DRC, STA, power analysis)
+
+---
+
+## 🗂️ Repository Structure
+
+```
+project_Ultron/
+│
+├── README.md                          # This file
+├── .gitignore                         # Git exclusions (build artifacts, simulations)
+├── .github/
+│   └── workflows/                     # GitHub Actions CI/CD (future)
+│
+├── thesis_256/                        ⭐ PRIMARY ACTIVE PROJECT
+│   ├── README.md                      # Thesis_256 project guide
+│   ├── analog/                        # Analog circuit design
+│   │   ├── README.md
+│   │   ├── ltspice_256_concept/       # ADC circuit concepts
+│   │   ├── ltspice_128_half_circuits/ # Half-circuit variants
+│   │   └── simulation_outputs/        # Raw simulation results (Git-ignored)
+│   │
+│   ├── digital/                       # Digital logic & verification
+│   │   ├── README.md
+│   │   ├── rtl_uvm_archive/           # Verilog RTL + UVM testbenches
+│   │   ├── sim/                       # Simulation scripts & waveforms
+│   │   └── tb/                        # Digital testbenches
+│   │
+│   ├── mixed_signal/                  # Analog + Digital Co-simulation
+│   │   ├── README.md
+│   │   ├── simulation_archive/        # ngspice + Verilator co-sim
+│   │   └── generated_reports/         # Simulation reports
+│   │
+│   └── docs/                          # Design documentation
+│       ├── specifications.md
+│       ├── implementation_notes.md
+│       └── simulation_guide.md
+│
+├── thesis_16/                         📚 REFERENCE/ARCHIVE
+│   ├── README.md
+│   ├── analog/
+│   ├── digital/
+│   └── mixed_signal/
+│
+├── tools/                             🔧 SHARED UTILITIES
+│   ├── README.md
+│   ├── helper_scripts/                # Build, compile, simulation scripts
+│   │   ├── compile_pdfs.sh
+│   │   ├── init_project.sh
+│   │   └── mixed_signal_build.py
+│   │
+│   ├── eda_references/                # Reference materials & tools
+│   │   ├── schematics_link
+│   │   ├── reference_asic_pressure.asc
+│   │   └── xschem_verilog_cosim/      # Reference co-sim examples
+│   │
+│   ├── editor_settings/               # IDE configurations
+│   │   └── vscode_settings/
+│   │
+│   └── project_index/
+│       └── thesis_16/
+│
+├── design/ & documents/               📦 LEGACY (For Reference)
+│   └── See archive/ for historical work
+│
+└── archive/                           📦 OLD VERSIONS/EXPERIMENTS
+    ├── design/                        # Old design iterations
+    ├── Thesis_2026/                   # Previous year's work
+    └── README.md
 ```
 
-Use `design/thesis_16` for the original 16-sensor thesis design.
+---
 
-Use `design/thesis_256` for the 256-sensor scale-up and the current 128-sensor half-circuit analog work.
+## 🚀 Quick Start
 
-## Current LTspice Files
+### Prerequisites
+- **Docker:** `iic-osic-tools` container with ngspice-46 & Verilator-5.048
+- **Git:** Version control for this repository
+- **Make:** Build automation (optional but recommended)
 
-Open these for the validated 128-sensor base circuit:
-
-```text
-design/thesis_256/analog/ltspice_128_half_circuits/asic_128_pressure_half.asc
-design/thesis_256/analog/ltspice_128_half_circuits/asic_128_temperature_half.asc
+### Clone Repository
+```bash
+git clone https://github.com/pallabpal121-lab/project_Ultron.git
+cd project_Ultron
 ```
 
-Open this for the standalone 256-sensor concept:
+### Key LTspice Files
 
-```text
-design/thesis_256/analog/ltspice_256_concept/schematics/asic_256_analog_circuit.asc
+**128-Sensor Half-Circuit (Validated Base):**
+```bash
+thesis_256/analog/ltspice_128_half_circuits/asic_128_pressure_half.asc
+thesis_256/analog/ltspice_128_half_circuits/asic_128_temperature_half.asc
 ```
 
-## Document Map
-
-```text
-documents/thesis_16/
-documents/thesis_256/
+**256-Sensor Concept:**
+```bash
+thesis_256/analog/ltspice_256_concept/schematics/asic_256_analog_circuit.asc
 ```
+
+### Run Analog Simulation (LTSpice)
+```bash
+cd thesis_256/analog/ltspice_256_concept
+# Open in LTSpice GUI or run ngspice directly
+ngspice circuit.cir
+```
+
+### Run Digital Simulation (Verilator/UVM)
+```bash
+cd thesis_256/digital/rtl_uvm_archive
+make sim  # Requires Verilator + Verilog simulator
+```
+
+### Run Mixed-Signal Co-Simulation
+```bash
+cd thesis_256/mixed_signal/simulation_archive
+make compile  # Compile Verilog → C++ → shared object
+make run      # Run ngspice + Verilator co-sim
+```
+
+See [Mixed-Signal Guide](thesis_256/mixed_signal/README.md) for detailed instructions.
+
+---
+
+## 📊 Design Flow
+
+```
+Analog Design          Digital Design
+   (LTSpice)     →       (Verilog)
+      ↓                      ↓
+   Schematics           RTL & Testbenches
+      ↓                      ↓
+   Simulations          UVM Verification
+      ↓                      ↓
+      └──→ Co-Simulation ←──┘
+            (ngspice + Verilator)
+                ↓
+         Mixed-Signal Validation
+                ↓
+          Physical Design
+          (Synthesis, PnR, STA)
+```
+
+---
+
+## 📚 Documentation
+
+- **[Thesis_256 Guide](thesis_256/README.md)** - Main project documentation
+- **[Analog Design Guide](thesis_256/analog/README.md)** - Circuits, simulations, results
+- **[Digital Design Guide](thesis_256/digital/README.md)** - RTL, verification flow
+- **[Mixed-Signal Integration](thesis_256/mixed_signal/README.md)** - Co-simulation setup
+- **[Tools & Scripts](tools/README.md)** - Build automation, utilities
+
+---
+
+## 🔗 Key Technologies
+
+| Component | Tool | Version |
+|-----------|------|---------|
+| Analog Simulation | ngspice | 46+ |
+| Digital Simulation | Verilator | 5.048+ |
+| RTL Verification | UVM | 1.2+ |
+| Layout/PnR | OpenLane | Latest |
+| Container | Docker | iic-osic-tools |
+
+---
+
+## 📝 Git Workflow
+
+**Branch Convention:**
+- `main` - Stable, tested version
+- `develop` - Active development
+- `feature/feature-name` - Feature branches
+- `archive/*` - Old or experimental versions
+
+**Commit Message Format:**
+```
+[SCOPE] Brief description
+
+More detailed explanation if needed.
+- Bullet points for changes
+- Reference issues: #123
+
+Scope examples: [analog], [digital], [mixed-signal], [docs], [ci]
+```
+
+---
+
+## ⚙️ CI/CD & Automation
+
+*Note: GitHub Actions workflows currently disabled.*
+
+Future workflows planned:
+- Verilog linting & simulation
+- LTSpice batch simulation
+- Mixed-signal co-sim automated tests
+- Report generation & archival
+
+---
+
+## 🤝 Contributing
+
+For local changes:
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Make changes and test locally
+3. Commit with meaningful messages
+4. Push and create a Pull Request
+
+---
+
+## 📞 Contact & Resources
+
+- **Author:** Pallab Pal
+- **Repository:** https://github.com/pallabpal121-lab/project_Ultron
+- **EDA Tools:** [IIC-OSIC-TOOLS](https://github.com/iic-jku/iic-osic-tools)
+- **ngspice:** https://ngspice.sourceforge.io/
+- **Verilator:** https://verilator.org/
+
+---
+
+**Last Updated:** 2026-06-08  
+**Status:** 🟢 Active Development
 
 The document tree is kept for required project deliverables only: final PDFs, paper/PPT material, thesis source, reference PDFs, images, and submission files.
 
