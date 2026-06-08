@@ -17,7 +17,7 @@
 *.jou                    # Cadence journal
 *.fsdb                   # VCS fsdb format
 *.vpd                    # VCS vpd format
-simulation_outputs_local/
+simulation_outputs/
 simulation_archive/
 simulations/
 
@@ -95,11 +95,17 @@ work/                    # ModelSim work directory
 /PC_Cleanup_Report_*.md
 /design_old/
 
-# === KEEP /designs/ BUT IGNORE THESE WITHIN IT ===
-designs/**/runs/
-designs/**/obj_dir/
-designs/**/*.vcd
-designs/**/*.raw
-designs/**/*.so
-designs/**/*.o
-designs/**/xsim.dir/
+# === ARCHIVE FOLDERS (Keep clean) ===
+# These should not be tracked when used as temporary storage
+Thesis_2026/
+designs/
+thesis_256/ (root level - in design/ instead)
+
+# === Keep design/ but ignore generated files within ===
+design/**/runs/
+design/**/obj_dir/
+design/**/*.vcd
+design/**/*.raw
+design/**/*.so
+design/**/*.o
+design/**/xsim.dir/

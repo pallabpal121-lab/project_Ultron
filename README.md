@@ -18,71 +18,63 @@ This repository contains the complete design flow and implementation of **Thesis
 
 ---
 
-## 🗂️ Repository Structure
+## 🗂️ Repository Structure - CLEAN & PROFESSIONAL
 
 ```
 project_Ultron/
 │
 ├── README.md                          # This file
 ├── .gitignore                         # Git exclusions (build artifacts, simulations)
-├── .github/
-│   └── workflows/                     # GitHub Actions CI/CD (future)
 │
-├── thesis_256/                        ⭐ PRIMARY ACTIVE PROJECT
-│   ├── README.md                      # Thesis_256 project guide
-│   ├── analog/                        # Analog circuit design
-│   │   ├── README.md
-│   │   ├── ltspice_256_concept/       # ADC circuit concepts
-│   │   ├── ltspice_128_half_circuits/ # Half-circuit variants
-│   │   └── simulation_outputs/        # Raw simulation results (Git-ignored)
-│   │
-│   ├── digital/                       # Digital logic & verification
-│   │   ├── README.md
-│   │   ├── rtl_uvm_archive/           # Verilog RTL + UVM testbenches
-│   │   ├── sim/                       # Simulation scripts & waveforms
-│   │   └── tb/                        # Digital testbenches
-│   │
-│   ├── mixed_signal/                  # Analog + Digital Co-simulation
-│   │   ├── README.md
-│   │   ├── simulation_archive/        # ngspice + Verilator co-sim
-│   │   └── generated_reports/         # Simulation reports
-│   │
-│   └── docs/                          # Design documentation
-│       ├── specifications.md
-│       ├── implementation_notes.md
-│       └── simulation_guide.md
-│
-├── thesis_16/                         📚 REFERENCE/ARCHIVE
+├── design/                            🎯 ALL DESIGN FILES (CLEAN)
 │   ├── README.md
-│   ├── analog/
-│   ├── digital/
-│   └── mixed_signal/
+│   │
+│   ├── thesis_16/                     📚 REFERENCE PROJECT
+│   │   ├── analog/                    # LTSpice circuits & sims
+│   │   ├── digital/                   # Complete digital flow
+│   │   │   ├── rtl/                   # Verilog RTL + UVM tests
+│   │   │   ├── dv/                    # Design verification
+│   │   │   ├── lint/                  # Static analysis
+│   │   │   ├── cdc/                   # Clock domain crossing
+│   │   │   ├── sta/                   # Static timing analysis
+│   │   │   ├── synthesis/             # Logic synthesis
+│   │   │   └── pdflow/                # Physical design flow
+│   │   └── mixed_signal/              # Analog + digital co-sim
+│   │
+│   └── thesis_256/                    ⭐ PRIMARY ACTIVE PROJECT
+│       ├── analog/                    # LTSpice circuits & sims
+│       ├── digital/                   # Complete digital flow
+│       │   ├── rtl/                   # Verilog RTL + UVM tests
+│       │   ├── dv/                    # Design verification
+│       │   ├── lint/                  # Static analysis
+│       │   ├── cdc/                   # Clock domain crossing
+│       │   ├── sta/                   # Static timing analysis
+│       │   ├── synthesis/             # Logic synthesis
+│       │   └── pdflow/                # Physical design flow
+│       └── mixed_signal/              # Analog + digital co-sim
 │
-├── tools/                             🔧 SHARED UTILITIES
+├── documents/                         📄 ALL THESIS & PAPERS (FLAT)
 │   ├── README.md
-│   ├── helper_scripts/                # Build, compile, simulation scripts
-│   │   ├── compile_pdfs.sh
-│   │   ├── init_project.sh
-│   │   └── mixed_signal_build.py
-│   │
-│   ├── eda_references/                # Reference materials & tools
-│   │   ├── schematics_link
-│   │   ├── reference_asic_pressure.asc
-│   │   └── xschem_verilog_cosim/      # Reference co-sim examples
-│   │
-│   ├── editor_settings/               # IDE configurations
-│   │   └── vscode_settings/
-│   │
-│   └── project_index/
-│       └── thesis_16/
+│   ├── final_documents/               # ✅ ALL PDFs HERE
+│   │   ├── IEEE_Research_Paper.pdf
+│   │   ├── my_thesis.pdf
+│   │   ├── thesis_ppt.pdf
+│   │   └── thesis_ppt.pptx
+│   ├── latex_source_and_build/        # LaTeX source files
+│   ├── reference_documents/           # References & backgrounds
+│   ├── images/                        # Diagrams & figures
+│   ├── new_images/                    # Updated graphics
+│   ├── presentation/                  # Presentation files
+│   ├── submission_materials/          # Thesis submission docs
+│   ├── corrections_to_review/         # Feedback from professors
+│   └── assets/                        # Logos & resources
 │
-├── design/ & documents/               📦 LEGACY (For Reference)
-│   └── See archive/ for historical work
-│
-└── archive/                           📦 OLD VERSIONS/EXPERIMENTS
-    ├── design/                        # Old design iterations
-    ├── Thesis_2026/                   # Previous year's work
-    └── README.md
+└── tools/                             🔧 SHARED UTILITIES
+    ├── README.md
+    ├── helper_scripts/                # Build automation scripts
+    ├── eda_references/                # Reference designs & materials
+    ├── editor_settings/               # IDE configurations
+    └── behavioral_model_guides/       # LTSpice behavioral models
 ```
 
 ---
