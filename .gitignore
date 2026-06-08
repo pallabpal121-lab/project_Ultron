@@ -1,7 +1,10 @@
 # Ignore simulation waveforms and raw outputs
 *.raw
+*.op.raw
 *.vcd
 *.log
+*.net
+simulation_outputs_local/
 
 # Ignore Verilator / C++ compilation directories and precompiled headers
 obj_dir/
@@ -12,3 +15,12 @@ obj_dir/
 
 # Ignore temporary TeX/Tectonic build outputs
 tectonic_temp/
+
+# Keep local Desktop cleanup material out of the thesis repository
+/01_Resumes/
+/02_Job_Trackers/
+/99_Archive_Intermediate/
+/PC_Cleanup_Report_2026-06-04.md
+
+# Python cache output
+__pycache__/

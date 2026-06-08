@@ -6,13 +6,13 @@ import re
 
 HERE = Path(__file__).resolve().parent
 CONTROL_DIR = HERE / "04_mixed_signal_flow" / "generated" / "control_128_mode"
-REPORT = HERE / "select_control_128_verification_report.txt"
+REPORT = HERE / "select_control_128_report.txt"
 CSV_REPORT = HERE / "select_control_128_verification.csv"
 MODE_CSV_REPORT = HERE / "mode_control_128_verification.csv"
 NETLIST_CANDIDATES = [
-    HERE / "Draft1_128_completed.net",
-    HERE / "Draft1_128_pressure.net",
-    HERE / "Draft1_128_temperature.net",
+    HERE / "asic_128_generated_base.net",
+    HERE / "asic_128_pressure_half.net",
+    HERE / "asic_128_temperature_half.net",
 ]
 
 SENSOR_COUNT = 128

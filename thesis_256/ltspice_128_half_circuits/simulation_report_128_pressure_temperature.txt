@@ -1,7 +1,7 @@
 128-sensor pressure/temperature LTspice verification
 
-Pressure schematic:    C:\Users\palla\OneDrive\Desktop\lets search jobs\designs\thesis_analog_sim\Draft1_128_pressure.asc
-Temperature schematic: C:\Users\palla\OneDrive\Desktop\lets search jobs\designs\thesis_analog_sim\Draft1_128_temperature.asc
+Pressure schematic:    C:\Users\palla\OneDrive\Desktop\lets search jobs\thesis_256\ltspice_128_half_circuits\asic_128_pressure_half.asc
+Temperature schematic: C:\Users\palla\OneDrive\Desktop\lets search jobs\thesis_256\ltspice_128_half_circuits\asic_128_temperature_half.asc
 Pressure feedback resistors: 8.2k
 Temperature feedback resistors: 43k
 
@@ -33,4 +33,4 @@ TEMPERATURE
   overall AFE max: 4.48461 V
   overall ADC max: 3673
 
-Select/mode verifier: PASS, see select_control_128_verification_report.txt
+Select/mode verifier: PASS, see select_control_128_report.txt

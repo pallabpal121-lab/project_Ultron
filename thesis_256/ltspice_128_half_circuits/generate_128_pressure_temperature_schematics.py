@@ -2,14 +2,14 @@ from pathlib import Path
 import csv
 import re
 
-import complete_draft1_128 as base
+import build_128_base_schematic as base
 
 
 HERE = Path(__file__).resolve().parent
 DATA_ROOT = Path(r"C:\Users\palla\Downloads\Pallab_Data\Pallab_Data")
 
-PRESSURE_ASC = HERE / "Draft1_128_pressure.asc"
-TEMPERATURE_ASC = HERE / "Draft1_128_temperature.asc"
+PRESSURE_ASC = HERE / "asic_128_pressure_half.asc"
+TEMPERATURE_ASC = HERE / "asic_128_temperature_half.asc"
 
 PRESSURE_PWL_DIR = HERE / "03_sensor_data" / "pressure_128"
 TEMPERATURE_PWL_DIR = HERE / "03_sensor_data" / "temperature_128"

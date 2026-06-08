@@ -4,9 +4,16 @@ import shutil
 
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / "Draft1.asc"
-OUT = HERE / "Draft1_128_completed.asc"
-ADC_ASY_SRC = HERE.parent.parent / "Thesis_2026" / "02_ltspice" / "symbols_and_models" / "flash_adc_12bit.asy"
+SRC = HERE / "reference_original_128_half_draft.asc"
+OUT = HERE / "asic_128_generated_base.asc"
+ADC_ASY_SRC = (
+    HERE.parent.parent
+    / "thesis_16"
+    / "project_archive_2026"
+    / "02_ltspice"
+    / "symbols_and_models"
+    / "flash_adc_12bit.asy"
+)
 ADC_ASY_DST = HERE / "flash_adc_12bit.asy"
 SELECT_CONTROL_DIR = HERE / "04_mixed_signal_flow" / "generated" / "control_128_mode"
 
