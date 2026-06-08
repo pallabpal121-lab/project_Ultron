@@ -1,7 +1,0 @@
-`verilator_config
-lint_off -rule DECLFILENAME
-lint_off -rule EOFNEWLINE
-lint_off -rule UNDRIVEN -file "/foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/tmp/08dfc5056e3143d787c40e9012d3c86c.bb.v"
-lint_off -rule UNUSEDSIGNAL -file "/foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/tmp/08dfc5056e3143d787c40e9012d3c86c.bb.v"
-lint_off -rule UNDRIVEN -file "/foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/tmp/18fb46884ec64cfc89be0a7bd25d4955.bb.v"
-lint_off -rule UNUSEDSIGNAL -file "/foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/tmp/18fb46884ec64cfc89be0a7bd25d4955.bb.v"

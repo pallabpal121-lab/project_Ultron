@@ -1,1 +1,0 @@
-"tb_asic" -debug "typical" -s "tb_asic_original_sim" 

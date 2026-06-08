@@ -1,1 +1,0 @@
-"tb_pwm_from_adc" -debug "typical" -s "pwm_from_adc_sim" 

@@ -1,37 +1,55 @@
-# Project Ultron Thesis Design Repository
+# Project Ultron Thesis Repository
 
-This repository is organized into two thesis groups so the GitHub view is easy to understand.
-
-## Top-Level Groups
+This repository is organized around three top-level areas:
 
 | Folder | Purpose |
 | --- | --- |
-| `thesis_16/` | Original 16-sensor thesis archive: Vivado/RTL, LTspice pressure and temperature circuits, mixed-signal flow, final documents, and supporting references. |
-| `thesis_256/` | Scaled 256-sensor work: 128-sensor LTspice half circuits, standalone 256-sensor LTspice concept, 256 RTL/UVM archive, and 256 mixed-signal simulation files. |
+| `design/` | Actual engineering design files, separated by thesis project and then by digital, analog, and mixed-signal work. |
+| `documents/` | Thesis, IEEE paper, PPT, PDF, images, submission files, and other project deliverables. |
+| `tools/` | EDA references, helper scripts, behavioral-model guides, and old build indexes that should stay outside the main design tree. |
 
-## Start Here
-
-For the original 16-sensor work, open:
-
-```text
-thesis_16/README.md
-```
-
-For the 256-sensor work, open:
+## Design Map
 
 ```text
-thesis_256/README.md
+design/
+  thesis_16/
+    digital/
+    analog/
+    mixed_signal/
+  thesis_256/
+    digital/
+    analog/
+    mixed_signal/
 ```
 
-The two current LTspice half-circuit schematics are:
+Use `design/thesis_16` for the original 16-sensor thesis design.
+
+Use `design/thesis_256` for the 256-sensor scale-up and the current 128-sensor half-circuit analog work.
+
+## Current LTspice Files
+
+Open these for the validated 128-sensor base circuit:
 
 ```text
-thesis_256/ltspice_128_half_circuits/asic_128_pressure_half.asc
-thesis_256/ltspice_128_half_circuits/asic_128_temperature_half.asc
+design/thesis_256/analog/ltspice_128_half_circuits/asic_128_pressure_half.asc
+design/thesis_256/analog/ltspice_128_half_circuits/asic_128_temperature_half.asc
 ```
 
-These are separate pressure-only and temperature-only analog files. They are the 128-sensor base circuits intended to be duplicated later for the full 256-sensor system.
+Open this for the standalone 256-sensor concept:
+
+```text
+design/thesis_256/analog/ltspice_256_concept/schematics/asic_256_analog_circuit.asc
+```
+
+## Document Map
+
+```text
+documents/thesis_16/
+documents/thesis_256/
+```
+
+The document tree is kept for required project deliverables only: final PDFs, paper/PPT material, thesis source, reference PDFs, images, and submission files.
 
 ## Generated Output Policy
 
-LTspice and simulation outputs such as `.raw`, `.log`, `.net`, and local `simulation_outputs_local/` folders are ignored by Git. Keep source schematics, scripts, PWL input data, reports, and documentation in Git; regenerate waveform outputs locally when needed.
+LTspice and simulator outputs such as `.raw`, `.log`, `.net`, `.wdb`, `.pb`, `.jou`, `xsim.dir/`, `*_obj_dir/`, and `simulation_outputs_local/` are ignored by Git. Regenerate those locally when needed.

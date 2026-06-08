@@ -1,0 +1,60 @@
+128-sensor select-control verification
+
+Expected concept:
+Mode 0: t1=s0,s16,s32,s48,s64,s80,s96,s112; repeats after 16 slots
+Mode 1: t1=s0,s32,s64,s96; repeats after 32 slots
+Mode 2: t1=s0,s64; repeats after 64 slots
+Mode 3: t1=s0; repeats after 128 slots
+
+Mode windows with base slot t=1us:
+Mode 0: 0us to 16us
+Mode 1: 16us to 48us
+Mode 2: 48us to 112us
+Mode 3: 112us to 240us
+
+Checked slots: 240
+Failures: 0
+Checked mode-control samples: 52
+Mode-control failures: 0
+
+PASS: every sampled select slot and mode-control signal matches the expected values.
+
+Detailed CSV:
+C:\Users\palla\OneDrive\Desktop\lets search jobs\design\thesis_256\analog\ltspice_128_half_circuits\select_control_128_verification.csv
+C:\Users\palla\OneDrive\Desktop\lets search jobs\design\thesis_256\analog\ltspice_128_half_circuits\mode_control_128_verification.csv
+
+First slots:
+mode 0 slot 0 @ 0.500us: s0 s16 s32 s48 s64 s80 s96 s112
+mode 0 slot 1 @ 1.500us: s1 s17 s33 s49 s65 s81 s97 s113
+mode 0 slot 2 @ 2.500us: s2 s18 s34 s50 s66 s82 s98 s114
+mode 0 slot 3 @ 3.500us: s3 s19 s35 s51 s67 s83 s99 s115
+mode 0 slot 4 @ 4.500us: s4 s20 s36 s52 s68 s84 s100 s116
+mode 0 slot 5 @ 5.500us: s5 s21 s37 s53 s69 s85 s101 s117
+mode 0 slot 6 @ 6.500us: s6 s22 s38 s54 s70 s86 s102 s118
+mode 0 slot 7 @ 7.500us: s7 s23 s39 s55 s71 s87 s103 s119
+
+Mode-control samples:
+VM0 M0 mode 0 @ 8.000us: 0.000 V PASS
+VM0 M0 mode 1 @ 32.000us: 5.000 V PASS
+VM0 M0 mode 2 @ 80.000us: 0.000 V PASS
+VM0 M0 mode 3 @ 176.000us: 5.000 V PASS
+VM1 M1 mode 0 @ 8.000us: 0.000 V PASS
+VM1 M1 mode 1 @ 32.000us: 0.000 V PASS
+VM1 M1 mode 2 @ 80.000us: 5.000 V PASS
+VM1 M1 mode 3 @ 176.000us: 5.000 V PASS
+VMODE MODE mode 0 @ 8.000us: 0.000 V PASS
+VMODE MODE mode 1 @ 32.000us: 1.000 V PASS
+VMODE MODE mode 2 @ 80.000us: 2.000 V PASS
+VMODE MODE mode 3 @ 176.000us: 3.000 V PASS
+VCTRL0 NOR_M1_M0 mode 0 @ 8.000us: 5.000 V PASS
+VCTRL0 NOR_M1_M0 mode 1 @ 32.000us: 0.000 V PASS
+VCTRL0 NOR_M1_M0 mode 2 @ 80.000us: 0.000 V PASS
+VCTRL0 NOR_M1_M0 mode 3 @ 176.000us: 0.000 V PASS
+VCTRL1 NOT_M1 mode 0 @ 8.000us: 5.000 V PASS
+VCTRL1 NOT_M1 mode 1 @ 32.000us: 5.000 V PASS
+VCTRL1 NOT_M1 mode 2 @ 80.000us: 0.000 V PASS
+VCTRL1 NOT_M1 mode 3 @ 176.000us: 0.000 V PASS
+VCTRL2 NAND_M1_M0 mode 0 @ 8.000us: 5.000 V PASS
+VCTRL2 NAND_M1_M0 mode 1 @ 32.000us: 5.000 V PASS
+VCTRL2 NAND_M1_M0 mode 2 @ 80.000us: 5.000 V PASS
+VCTRL2 NAND_M1_M0 mode 3 @ 176.000us: 0.000 V PASS

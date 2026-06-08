@@ -1,9 +1,0 @@
-{
-    "json_h": "/foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/05-yosys-jsonheader/counter.h.json",
-    "metrics": {
-        "design__lint_error__count": 0,
-        "design__lint_timing_construct__count": 0,
-        "design__lint_warning__count": 0,
-        "design__inferred_latch__count": 0
-    }
-}

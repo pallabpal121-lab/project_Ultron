@@ -4,14 +4,21 @@
 *.vcd
 *.log
 *.net
+*.wdb
+*.pb
+*.jou
 simulation_outputs_local/
 
 # Ignore Verilator / C++ compilation directories and precompiled headers
 obj_dir/
+*_obj_dir/
 *.gch
 *.a
 *.so
 *.o
+
+# Ignore generated Vivado/XSim build directories
+xsim.dir/
 
 # Ignore temporary TeX/Tectonic build outputs
 tectonic_temp/
@@ -21,6 +28,10 @@ tectonic_temp/
 /02_Job_Trackers/
 /99_Archive_Intermediate/
 /PC_Cleanup_Report_2026-06-04.md
+/designs/
 
 # Python cache output
 __pycache__/
+
+# Generated LibreLane/OpenLane run outputs
+tools/eda_references/librelane_counter_reference/runs/

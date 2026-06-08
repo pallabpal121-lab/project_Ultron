@@ -1,9 +1,0 @@
-set circuit1 [readnet spice /foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/68-magic-spiceextraction/counter.spice]
-set circuit2 [readnet verilog /dev/null]
-puts "Reading SPICE netlist file '/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice'..."
-readnet spice /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice $circuit2
-puts "Reading SPICE netlist file '/foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spi'..."
-readnet spice /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_io/spice/sg13g2_io.spi $circuit2
-puts "Reading Verilog netlist file '/foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/52-openroad-fillinsertion/counter.pnl.v'..."
-readnet verilog /foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/52-openroad-fillinsertion/counter.pnl.v $circuit2
-lvs "$circuit1 counter" "$circuit2 counter" /usr/local/lib/python3.12/dist-packages/librelane/scripts/netgen/setup.tcl /foss/designs/rtl2gds_counter/runs/RUN_2026-05-28_10-03-48/70-netgen-lvs/reports/lvs.netgen.rpt -blackbox -json
