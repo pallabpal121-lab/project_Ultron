@@ -4,7 +4,7 @@
 * B11..B0 are 0 V / VOH digital-style bit outputs.
 
 .SUBCKT flash_adc_12bit IN GND CODE B11 B10 B9 B8 B7 B6 B5 B4 B3 B2 B1 B0
-.param VREF=5 LEVELS=4096 VOH=5
+.param VREF=1.8 LEVELS=4096 VOH=1.8
 B_CODE CODE GND V=limit(floor(V(IN,GND)/VREF*LEVELS),0,LEVELS-1)
 B_B11 B11 GND V=VOH*(floor(limit(floor(V(IN,GND)/VREF*LEVELS),0,LEVELS-1)/2048)-2*floor(limit(floor(V(IN,GND)/VREF*LEVELS),0,LEVELS-1)/4096))
 B_B10 B10 GND V=VOH*(floor(limit(floor(V(IN,GND)/VREF*LEVELS),0,LEVELS-1)/1024)-2*floor(limit(floor(V(IN,GND)/VREF*LEVELS),0,LEVELS-1)/2048))

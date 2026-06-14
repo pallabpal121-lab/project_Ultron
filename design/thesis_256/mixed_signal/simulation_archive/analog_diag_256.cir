@@ -6,521 +6,521 @@
 * =======================================================
 * 1. PRESSURE SENSOR INPUTS (SW-based mux, 128 sensors)
 * =======================================================
-V_P0_raw p_sens0_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P0_raw p_sens0_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p000.txt")
 E_P0 p_sens0 0 p_sens0_raw 0 0.333333
-V_P1_raw p_sens1_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P1_raw p_sens1_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p001.txt")
 E_P1 p_sens1 0 p_sens1_raw 0 0.333333
-V_P2_raw p_sens2_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P2_raw p_sens2_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p002.txt")
 E_P2 p_sens2 0 p_sens2_raw 0 0.333333
-V_P3_raw p_sens3_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P3_raw p_sens3_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p003.txt")
 E_P3 p_sens3 0 p_sens3_raw 0 0.333333
-V_P4_raw p_sens4_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P4_raw p_sens4_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p004.txt")
 E_P4 p_sens4 0 p_sens4_raw 0 0.333333
-V_P5_raw p_sens5_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P5_raw p_sens5_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p005.txt")
 E_P5 p_sens5 0 p_sens5_raw 0 0.333333
-V_P6_raw p_sens6_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P6_raw p_sens6_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p006.txt")
 E_P6 p_sens6 0 p_sens6_raw 0 0.333333
-V_P7_raw p_sens7_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P7_raw p_sens7_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p007.txt")
 E_P7 p_sens7 0 p_sens7_raw 0 0.333333
-V_P8_raw p_sens8_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P8_raw p_sens8_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p008.txt")
 E_P8 p_sens8 0 p_sens8_raw 0 0.333333
-V_P9_raw p_sens9_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P9_raw p_sens9_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p009.txt")
 E_P9 p_sens9 0 p_sens9_raw 0 0.333333
-V_P10_raw p_sens10_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P10_raw p_sens10_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p010.txt")
 E_P10 p_sens10 0 p_sens10_raw 0 0.333333
-V_P11_raw p_sens11_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P11_raw p_sens11_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p011.txt")
 E_P11 p_sens11 0 p_sens11_raw 0 0.333333
-V_P12_raw p_sens12_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P12_raw p_sens12_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p012.txt")
 E_P12 p_sens12 0 p_sens12_raw 0 0.333333
-V_P13_raw p_sens13_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P13_raw p_sens13_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p013.txt")
 E_P13 p_sens13 0 p_sens13_raw 0 0.333333
-V_P14_raw p_sens14_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P14_raw p_sens14_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p014.txt")
 E_P14 p_sens14 0 p_sens14_raw 0 0.333333
-V_P15_raw p_sens15_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P15_raw p_sens15_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p015.txt")
 E_P15 p_sens15 0 p_sens15_raw 0 0.333333
-V_P16_raw p_sens16_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P16_raw p_sens16_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p016.txt")
 E_P16 p_sens16 0 p_sens16_raw 0 0.333333
-V_P17_raw p_sens17_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P17_raw p_sens17_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p017.txt")
 E_P17 p_sens17 0 p_sens17_raw 0 0.333333
-V_P18_raw p_sens18_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P18_raw p_sens18_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p018.txt")
 E_P18 p_sens18 0 p_sens18_raw 0 0.333333
-V_P19_raw p_sens19_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P19_raw p_sens19_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p019.txt")
 E_P19 p_sens19 0 p_sens19_raw 0 0.333333
-V_P20_raw p_sens20_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P20_raw p_sens20_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p020.txt")
 E_P20 p_sens20 0 p_sens20_raw 0 0.333333
-V_P21_raw p_sens21_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P21_raw p_sens21_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p021.txt")
 E_P21 p_sens21 0 p_sens21_raw 0 0.333333
-V_P22_raw p_sens22_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P22_raw p_sens22_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p022.txt")
 E_P22 p_sens22 0 p_sens22_raw 0 0.333333
-V_P23_raw p_sens23_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P23_raw p_sens23_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p023.txt")
 E_P23 p_sens23 0 p_sens23_raw 0 0.333333
-V_P24_raw p_sens24_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P24_raw p_sens24_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p024.txt")
 E_P24 p_sens24 0 p_sens24_raw 0 0.333333
-V_P25_raw p_sens25_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P25_raw p_sens25_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p025.txt")
 E_P25 p_sens25 0 p_sens25_raw 0 0.333333
-V_P26_raw p_sens26_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P26_raw p_sens26_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p026.txt")
 E_P26 p_sens26 0 p_sens26_raw 0 0.333333
-V_P27_raw p_sens27_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P27_raw p_sens27_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p027.txt")
 E_P27 p_sens27 0 p_sens27_raw 0 0.333333
-V_P28_raw p_sens28_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P28_raw p_sens28_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p028.txt")
 E_P28 p_sens28 0 p_sens28_raw 0 0.333333
-V_P29_raw p_sens29_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P29_raw p_sens29_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p029.txt")
 E_P29 p_sens29 0 p_sens29_raw 0 0.333333
-V_P30_raw p_sens30_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P30_raw p_sens30_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p030.txt")
 E_P30 p_sens30 0 p_sens30_raw 0 0.333333
-V_P31_raw p_sens31_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P31_raw p_sens31_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p031.txt")
 E_P31 p_sens31 0 p_sens31_raw 0 0.333333
-V_P32_raw p_sens32_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P32_raw p_sens32_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p032.txt")
 E_P32 p_sens32 0 p_sens32_raw 0 0.333333
-V_P33_raw p_sens33_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P33_raw p_sens33_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p033.txt")
 E_P33 p_sens33 0 p_sens33_raw 0 0.333333
-V_P34_raw p_sens34_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P34_raw p_sens34_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p034.txt")
 E_P34 p_sens34 0 p_sens34_raw 0 0.333333
-V_P35_raw p_sens35_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P35_raw p_sens35_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p035.txt")
 E_P35 p_sens35 0 p_sens35_raw 0 0.333333
-V_P36_raw p_sens36_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P36_raw p_sens36_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p036.txt")
 E_P36 p_sens36 0 p_sens36_raw 0 0.333333
-V_P37_raw p_sens37_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P37_raw p_sens37_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p037.txt")
 E_P37 p_sens37 0 p_sens37_raw 0 0.333333
-V_P38_raw p_sens38_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P38_raw p_sens38_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p038.txt")
 E_P38 p_sens38 0 p_sens38_raw 0 0.333333
-V_P39_raw p_sens39_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P39_raw p_sens39_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p039.txt")
 E_P39 p_sens39 0 p_sens39_raw 0 0.333333
-V_P40_raw p_sens40_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P40_raw p_sens40_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p040.txt")
 E_P40 p_sens40 0 p_sens40_raw 0 0.333333
-V_P41_raw p_sens41_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P41_raw p_sens41_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p041.txt")
 E_P41 p_sens41 0 p_sens41_raw 0 0.333333
-V_P42_raw p_sens42_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P42_raw p_sens42_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p042.txt")
 E_P42 p_sens42 0 p_sens42_raw 0 0.333333
-V_P43_raw p_sens43_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P43_raw p_sens43_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p043.txt")
 E_P43 p_sens43 0 p_sens43_raw 0 0.333333
-V_P44_raw p_sens44_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P44_raw p_sens44_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p044.txt")
 E_P44 p_sens44 0 p_sens44_raw 0 0.333333
-V_P45_raw p_sens45_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P45_raw p_sens45_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p045.txt")
 E_P45 p_sens45 0 p_sens45_raw 0 0.333333
-V_P46_raw p_sens46_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P46_raw p_sens46_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p046.txt")
 E_P46 p_sens46 0 p_sens46_raw 0 0.333333
-V_P47_raw p_sens47_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P47_raw p_sens47_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p047.txt")
 E_P47 p_sens47 0 p_sens47_raw 0 0.333333
-V_P48_raw p_sens48_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P48_raw p_sens48_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p048.txt")
 E_P48 p_sens48 0 p_sens48_raw 0 0.333333
-V_P49_raw p_sens49_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P49_raw p_sens49_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p049.txt")
 E_P49 p_sens49 0 p_sens49_raw 0 0.333333
-V_P50_raw p_sens50_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P50_raw p_sens50_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p050.txt")
 E_P50 p_sens50 0 p_sens50_raw 0 0.333333
-V_P51_raw p_sens51_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P51_raw p_sens51_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p051.txt")
 E_P51 p_sens51 0 p_sens51_raw 0 0.333333
-V_P52_raw p_sens52_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P52_raw p_sens52_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p052.txt")
 E_P52 p_sens52 0 p_sens52_raw 0 0.333333
-V_P53_raw p_sens53_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P53_raw p_sens53_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p053.txt")
 E_P53 p_sens53 0 p_sens53_raw 0 0.333333
-V_P54_raw p_sens54_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P54_raw p_sens54_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p054.txt")
 E_P54 p_sens54 0 p_sens54_raw 0 0.333333
-V_P55_raw p_sens55_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P55_raw p_sens55_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p055.txt")
 E_P55 p_sens55 0 p_sens55_raw 0 0.333333
-V_P56_raw p_sens56_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P56_raw p_sens56_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p056.txt")
 E_P56 p_sens56 0 p_sens56_raw 0 0.333333
-V_P57_raw p_sens57_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P57_raw p_sens57_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p057.txt")
 E_P57 p_sens57 0 p_sens57_raw 0 0.333333
-V_P58_raw p_sens58_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P58_raw p_sens58_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p058.txt")
 E_P58 p_sens58 0 p_sens58_raw 0 0.333333
-V_P59_raw p_sens59_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P59_raw p_sens59_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p059.txt")
 E_P59 p_sens59 0 p_sens59_raw 0 0.333333
-V_P60_raw p_sens60_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P60_raw p_sens60_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p060.txt")
 E_P60 p_sens60 0 p_sens60_raw 0 0.333333
-V_P61_raw p_sens61_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P61_raw p_sens61_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p061.txt")
 E_P61 p_sens61 0 p_sens61_raw 0 0.333333
-V_P62_raw p_sens62_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P62_raw p_sens62_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p062.txt")
 E_P62 p_sens62 0 p_sens62_raw 0 0.333333
-V_P63_raw p_sens63_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P63_raw p_sens63_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p063.txt")
 E_P63 p_sens63 0 p_sens63_raw 0 0.333333
-V_P64_raw p_sens64_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P64_raw p_sens64_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p064.txt")
 E_P64 p_sens64 0 p_sens64_raw 0 0.333333
-V_P65_raw p_sens65_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P65_raw p_sens65_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p065.txt")
 E_P65 p_sens65 0 p_sens65_raw 0 0.333333
-V_P66_raw p_sens66_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P66_raw p_sens66_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p066.txt")
 E_P66 p_sens66 0 p_sens66_raw 0 0.333333
-V_P67_raw p_sens67_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P67_raw p_sens67_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p067.txt")
 E_P67 p_sens67 0 p_sens67_raw 0 0.333333
-V_P68_raw p_sens68_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P68_raw p_sens68_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p068.txt")
 E_P68 p_sens68 0 p_sens68_raw 0 0.333333
-V_P69_raw p_sens69_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P69_raw p_sens69_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p069.txt")
 E_P69 p_sens69 0 p_sens69_raw 0 0.333333
-V_P70_raw p_sens70_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P70_raw p_sens70_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p070.txt")
 E_P70 p_sens70 0 p_sens70_raw 0 0.333333
-V_P71_raw p_sens71_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P71_raw p_sens71_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p071.txt")
 E_P71 p_sens71 0 p_sens71_raw 0 0.333333
-V_P72_raw p_sens72_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P72_raw p_sens72_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p072.txt")
 E_P72 p_sens72 0 p_sens72_raw 0 0.333333
-V_P73_raw p_sens73_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P73_raw p_sens73_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p073.txt")
 E_P73 p_sens73 0 p_sens73_raw 0 0.333333
-V_P74_raw p_sens74_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P74_raw p_sens74_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p074.txt")
 E_P74 p_sens74 0 p_sens74_raw 0 0.333333
-V_P75_raw p_sens75_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P75_raw p_sens75_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p075.txt")
 E_P75 p_sens75 0 p_sens75_raw 0 0.333333
-V_P76_raw p_sens76_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P76_raw p_sens76_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p076.txt")
 E_P76 p_sens76 0 p_sens76_raw 0 0.333333
-V_P77_raw p_sens77_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P77_raw p_sens77_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p077.txt")
 E_P77 p_sens77 0 p_sens77_raw 0 0.333333
-V_P78_raw p_sens78_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P78_raw p_sens78_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p078.txt")
 E_P78 p_sens78 0 p_sens78_raw 0 0.333333
-V_P79_raw p_sens79_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P79_raw p_sens79_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p079.txt")
 E_P79 p_sens79 0 p_sens79_raw 0 0.333333
-V_P80_raw p_sens80_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P80_raw p_sens80_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p080.txt")
 E_P80 p_sens80 0 p_sens80_raw 0 0.333333
-V_P81_raw p_sens81_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P81_raw p_sens81_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p081.txt")
 E_P81 p_sens81 0 p_sens81_raw 0 0.333333
-V_P82_raw p_sens82_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P82_raw p_sens82_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p082.txt")
 E_P82 p_sens82 0 p_sens82_raw 0 0.333333
-V_P83_raw p_sens83_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P83_raw p_sens83_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p083.txt")
 E_P83 p_sens83 0 p_sens83_raw 0 0.333333
-V_P84_raw p_sens84_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P84_raw p_sens84_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p084.txt")
 E_P84 p_sens84 0 p_sens84_raw 0 0.333333
-V_P85_raw p_sens85_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P85_raw p_sens85_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p085.txt")
 E_P85 p_sens85 0 p_sens85_raw 0 0.333333
-V_P86_raw p_sens86_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P86_raw p_sens86_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p086.txt")
 E_P86 p_sens86 0 p_sens86_raw 0 0.333333
-V_P87_raw p_sens87_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P87_raw p_sens87_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p087.txt")
 E_P87 p_sens87 0 p_sens87_raw 0 0.333333
-V_P88_raw p_sens88_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P88_raw p_sens88_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p088.txt")
 E_P88 p_sens88 0 p_sens88_raw 0 0.333333
-V_P89_raw p_sens89_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P89_raw p_sens89_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p089.txt")
 E_P89 p_sens89 0 p_sens89_raw 0 0.333333
-V_P90_raw p_sens90_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P90_raw p_sens90_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p090.txt")
 E_P90 p_sens90 0 p_sens90_raw 0 0.333333
-V_P91_raw p_sens91_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P91_raw p_sens91_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p091.txt")
 E_P91 p_sens91 0 p_sens91_raw 0 0.333333
-V_P92_raw p_sens92_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P92_raw p_sens92_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p092.txt")
 E_P92 p_sens92 0 p_sens92_raw 0 0.333333
-V_P93_raw p_sens93_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P93_raw p_sens93_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p093.txt")
 E_P93 p_sens93 0 p_sens93_raw 0 0.333333
-V_P94_raw p_sens94_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P94_raw p_sens94_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p094.txt")
 E_P94 p_sens94 0 p_sens94_raw 0 0.333333
-V_P95_raw p_sens95_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P95_raw p_sens95_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p095.txt")
 E_P95 p_sens95 0 p_sens95_raw 0 0.333333
-V_P96_raw p_sens96_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P96_raw p_sens96_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p096.txt")
 E_P96 p_sens96 0 p_sens96_raw 0 0.333333
-V_P97_raw p_sens97_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P97_raw p_sens97_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p097.txt")
 E_P97 p_sens97 0 p_sens97_raw 0 0.333333
-V_P98_raw p_sens98_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P98_raw p_sens98_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p098.txt")
 E_P98 p_sens98 0 p_sens98_raw 0 0.333333
-V_P99_raw p_sens99_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P99_raw p_sens99_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p099.txt")
 E_P99 p_sens99 0 p_sens99_raw 0 0.333333
-V_P100_raw p_sens100_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P100_raw p_sens100_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p100.txt")
 E_P100 p_sens100 0 p_sens100_raw 0 0.333333
-V_P101_raw p_sens101_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P101_raw p_sens101_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p101.txt")
 E_P101 p_sens101 0 p_sens101_raw 0 0.333333
-V_P102_raw p_sens102_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P102_raw p_sens102_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p102.txt")
 E_P102 p_sens102 0 p_sens102_raw 0 0.333333
-V_P103_raw p_sens103_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P103_raw p_sens103_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p103.txt")
 E_P103 p_sens103 0 p_sens103_raw 0 0.333333
-V_P104_raw p_sens104_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P104_raw p_sens104_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p104.txt")
 E_P104 p_sens104 0 p_sens104_raw 0 0.333333
-V_P105_raw p_sens105_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P105_raw p_sens105_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p105.txt")
 E_P105 p_sens105 0 p_sens105_raw 0 0.333333
-V_P106_raw p_sens106_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P106_raw p_sens106_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p106.txt")
 E_P106 p_sens106 0 p_sens106_raw 0 0.333333
-V_P107_raw p_sens107_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P107_raw p_sens107_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p107.txt")
 E_P107 p_sens107 0 p_sens107_raw 0 0.333333
-V_P108_raw p_sens108_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P108_raw p_sens108_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p108.txt")
 E_P108 p_sens108 0 p_sens108_raw 0 0.333333
-V_P109_raw p_sens109_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P109_raw p_sens109_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p109.txt")
 E_P109 p_sens109 0 p_sens109_raw 0 0.333333
-V_P110_raw p_sens110_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P110_raw p_sens110_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p110.txt")
 E_P110 p_sens110 0 p_sens110_raw 0 0.333333
-V_P111_raw p_sens111_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P111_raw p_sens111_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p111.txt")
 E_P111 p_sens111 0 p_sens111_raw 0 0.333333
-V_P112_raw p_sens112_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P112_raw p_sens112_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p112.txt")
 E_P112 p_sens112 0 p_sens112_raw 0 0.333333
-V_P113_raw p_sens113_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P113_raw p_sens113_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p113.txt")
 E_P113 p_sens113 0 p_sens113_raw 0 0.333333
-V_P114_raw p_sens114_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P114_raw p_sens114_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p114.txt")
 E_P114 p_sens114 0 p_sens114_raw 0 0.333333
-V_P115_raw p_sens115_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P115_raw p_sens115_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p115.txt")
 E_P115 p_sens115 0 p_sens115_raw 0 0.333333
-V_P116_raw p_sens116_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P116_raw p_sens116_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p116.txt")
 E_P116 p_sens116 0 p_sens116_raw 0 0.333333
-V_P117_raw p_sens117_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P117_raw p_sens117_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p117.txt")
 E_P117 p_sens117 0 p_sens117_raw 0 0.333333
-V_P118_raw p_sens118_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P118_raw p_sens118_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p118.txt")
 E_P118 p_sens118 0 p_sens118_raw 0 0.333333
-V_P119_raw p_sens119_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P119_raw p_sens119_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p119.txt")
 E_P119 p_sens119 0 p_sens119_raw 0 0.333333
-V_P120_raw p_sens120_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p1.txt")
+V_P120_raw p_sens120_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p120.txt")
 E_P120 p_sens120 0 p_sens120_raw 0 0.333333
-V_P121_raw p_sens121_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p2.txt")
+V_P121_raw p_sens121_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p121.txt")
 E_P121 p_sens121 0 p_sens121_raw 0 0.333333
-V_P122_raw p_sens122_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p3.txt")
+V_P122_raw p_sens122_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p122.txt")
 E_P122 p_sens122 0 p_sens122_raw 0 0.333333
-V_P123_raw p_sens123_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p4.txt")
+V_P123_raw p_sens123_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p123.txt")
 E_P123 p_sens123 0 p_sens123_raw 0 0.333333
-V_P124_raw p_sens124_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p5.txt")
+V_P124_raw p_sens124_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p124.txt")
 E_P124 p_sens124 0 p_sens124_raw 0 0.333333
-V_P125_raw p_sens125_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p6.txt")
+V_P125_raw p_sens125_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p125.txt")
 E_P125 p_sens125 0 p_sens125_raw 0 0.333333
-V_P126_raw p_sens126_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p7.txt")
+V_P126_raw p_sens126_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p126.txt")
 E_P126 p_sens126 0 p_sens126_raw 0 0.333333
-V_P127_raw p_sens127_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p8.txt")
+V_P127_raw p_sens127_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/pressure_128/p127.txt")
 E_P127 p_sens127 0 p_sens127_raw 0 0.333333
 
 * =======================================================
 * 2. TEMPERATURE SENSOR INPUTS (128 sensors)
 * =======================================================
-V_T0_raw t_sens0_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T0_raw t_sens0_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t000.txt")
 E_T0 t_sens0 0 t_sens0_raw 0 1.0
-V_T1_raw t_sens1_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T1_raw t_sens1_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t001.txt")
 E_T1 t_sens1 0 t_sens1_raw 0 1.0
-V_T2_raw t_sens2_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T2_raw t_sens2_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t002.txt")
 E_T2 t_sens2 0 t_sens2_raw 0 1.0
-V_T3_raw t_sens3_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T3_raw t_sens3_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t003.txt")
 E_T3 t_sens3 0 t_sens3_raw 0 1.0
-V_T4_raw t_sens4_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T4_raw t_sens4_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t004.txt")
 E_T4 t_sens4 0 t_sens4_raw 0 1.0
-V_T5_raw t_sens5_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T5_raw t_sens5_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t005.txt")
 E_T5 t_sens5 0 t_sens5_raw 0 1.0
-V_T6_raw t_sens6_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T6_raw t_sens6_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t006.txt")
 E_T6 t_sens6 0 t_sens6_raw 0 1.0
-V_T7_raw t_sens7_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T7_raw t_sens7_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t007.txt")
 E_T7 t_sens7 0 t_sens7_raw 0 1.0
-V_T8_raw t_sens8_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T8_raw t_sens8_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t008.txt")
 E_T8 t_sens8 0 t_sens8_raw 0 1.0
-V_T9_raw t_sens9_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T9_raw t_sens9_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t009.txt")
 E_T9 t_sens9 0 t_sens9_raw 0 1.0
-V_T10_raw t_sens10_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T10_raw t_sens10_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t010.txt")
 E_T10 t_sens10 0 t_sens10_raw 0 1.0
-V_T11_raw t_sens11_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T11_raw t_sens11_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t011.txt")
 E_T11 t_sens11 0 t_sens11_raw 0 1.0
-V_T12_raw t_sens12_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T12_raw t_sens12_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t012.txt")
 E_T12 t_sens12 0 t_sens12_raw 0 1.0
-V_T13_raw t_sens13_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T13_raw t_sens13_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t013.txt")
 E_T13 t_sens13 0 t_sens13_raw 0 1.0
-V_T14_raw t_sens14_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T14_raw t_sens14_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t014.txt")
 E_T14 t_sens14 0 t_sens14_raw 0 1.0
-V_T15_raw t_sens15_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T15_raw t_sens15_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t015.txt")
 E_T15 t_sens15 0 t_sens15_raw 0 1.0
-V_T16_raw t_sens16_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T16_raw t_sens16_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t016.txt")
 E_T16 t_sens16 0 t_sens16_raw 0 1.0
-V_T17_raw t_sens17_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T17_raw t_sens17_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t017.txt")
 E_T17 t_sens17 0 t_sens17_raw 0 1.0
-V_T18_raw t_sens18_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T18_raw t_sens18_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t018.txt")
 E_T18 t_sens18 0 t_sens18_raw 0 1.0
-V_T19_raw t_sens19_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T19_raw t_sens19_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t019.txt")
 E_T19 t_sens19 0 t_sens19_raw 0 1.0
-V_T20_raw t_sens20_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T20_raw t_sens20_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t020.txt")
 E_T20 t_sens20 0 t_sens20_raw 0 1.0
-V_T21_raw t_sens21_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T21_raw t_sens21_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t021.txt")
 E_T21 t_sens21 0 t_sens21_raw 0 1.0
-V_T22_raw t_sens22_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T22_raw t_sens22_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t022.txt")
 E_T22 t_sens22 0 t_sens22_raw 0 1.0
-V_T23_raw t_sens23_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T23_raw t_sens23_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t023.txt")
 E_T23 t_sens23 0 t_sens23_raw 0 1.0
-V_T24_raw t_sens24_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T24_raw t_sens24_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t024.txt")
 E_T24 t_sens24 0 t_sens24_raw 0 1.0
-V_T25_raw t_sens25_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T25_raw t_sens25_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t025.txt")
 E_T25 t_sens25 0 t_sens25_raw 0 1.0
-V_T26_raw t_sens26_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T26_raw t_sens26_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t026.txt")
 E_T26 t_sens26 0 t_sens26_raw 0 1.0
-V_T27_raw t_sens27_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T27_raw t_sens27_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t027.txt")
 E_T27 t_sens27 0 t_sens27_raw 0 1.0
-V_T28_raw t_sens28_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T28_raw t_sens28_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t028.txt")
 E_T28 t_sens28 0 t_sens28_raw 0 1.0
-V_T29_raw t_sens29_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T29_raw t_sens29_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t029.txt")
 E_T29 t_sens29 0 t_sens29_raw 0 1.0
-V_T30_raw t_sens30_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T30_raw t_sens30_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t030.txt")
 E_T30 t_sens30 0 t_sens30_raw 0 1.0
-V_T31_raw t_sens31_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T31_raw t_sens31_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t031.txt")
 E_T31 t_sens31 0 t_sens31_raw 0 1.0
-V_T32_raw t_sens32_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T32_raw t_sens32_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t032.txt")
 E_T32 t_sens32 0 t_sens32_raw 0 1.0
-V_T33_raw t_sens33_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T33_raw t_sens33_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t033.txt")
 E_T33 t_sens33 0 t_sens33_raw 0 1.0
-V_T34_raw t_sens34_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T34_raw t_sens34_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t034.txt")
 E_T34 t_sens34 0 t_sens34_raw 0 1.0
-V_T35_raw t_sens35_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T35_raw t_sens35_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t035.txt")
 E_T35 t_sens35 0 t_sens35_raw 0 1.0
-V_T36_raw t_sens36_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T36_raw t_sens36_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t036.txt")
 E_T36 t_sens36 0 t_sens36_raw 0 1.0
-V_T37_raw t_sens37_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T37_raw t_sens37_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t037.txt")
 E_T37 t_sens37 0 t_sens37_raw 0 1.0
-V_T38_raw t_sens38_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T38_raw t_sens38_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t038.txt")
 E_T38 t_sens38 0 t_sens38_raw 0 1.0
-V_T39_raw t_sens39_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T39_raw t_sens39_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t039.txt")
 E_T39 t_sens39 0 t_sens39_raw 0 1.0
-V_T40_raw t_sens40_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T40_raw t_sens40_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t040.txt")
 E_T40 t_sens40 0 t_sens40_raw 0 1.0
-V_T41_raw t_sens41_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T41_raw t_sens41_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t041.txt")
 E_T41 t_sens41 0 t_sens41_raw 0 1.0
-V_T42_raw t_sens42_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T42_raw t_sens42_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t042.txt")
 E_T42 t_sens42 0 t_sens42_raw 0 1.0
-V_T43_raw t_sens43_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T43_raw t_sens43_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t043.txt")
 E_T43 t_sens43 0 t_sens43_raw 0 1.0
-V_T44_raw t_sens44_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T44_raw t_sens44_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t044.txt")
 E_T44 t_sens44 0 t_sens44_raw 0 1.0
-V_T45_raw t_sens45_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T45_raw t_sens45_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t045.txt")
 E_T45 t_sens45 0 t_sens45_raw 0 1.0
-V_T46_raw t_sens46_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T46_raw t_sens46_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t046.txt")
 E_T46 t_sens46 0 t_sens46_raw 0 1.0
-V_T47_raw t_sens47_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T47_raw t_sens47_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t047.txt")
 E_T47 t_sens47 0 t_sens47_raw 0 1.0
-V_T48_raw t_sens48_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T48_raw t_sens48_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t048.txt")
 E_T48 t_sens48 0 t_sens48_raw 0 1.0
-V_T49_raw t_sens49_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T49_raw t_sens49_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t049.txt")
 E_T49 t_sens49 0 t_sens49_raw 0 1.0
-V_T50_raw t_sens50_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T50_raw t_sens50_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t050.txt")
 E_T50 t_sens50 0 t_sens50_raw 0 1.0
-V_T51_raw t_sens51_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T51_raw t_sens51_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t051.txt")
 E_T51 t_sens51 0 t_sens51_raw 0 1.0
-V_T52_raw t_sens52_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T52_raw t_sens52_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t052.txt")
 E_T52 t_sens52 0 t_sens52_raw 0 1.0
-V_T53_raw t_sens53_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T53_raw t_sens53_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t053.txt")
 E_T53 t_sens53 0 t_sens53_raw 0 1.0
-V_T54_raw t_sens54_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T54_raw t_sens54_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t054.txt")
 E_T54 t_sens54 0 t_sens54_raw 0 1.0
-V_T55_raw t_sens55_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T55_raw t_sens55_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t055.txt")
 E_T55 t_sens55 0 t_sens55_raw 0 1.0
-V_T56_raw t_sens56_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T56_raw t_sens56_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t056.txt")
 E_T56 t_sens56 0 t_sens56_raw 0 1.0
-V_T57_raw t_sens57_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T57_raw t_sens57_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t057.txt")
 E_T57 t_sens57 0 t_sens57_raw 0 1.0
-V_T58_raw t_sens58_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T58_raw t_sens58_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t058.txt")
 E_T58 t_sens58 0 t_sens58_raw 0 1.0
-V_T59_raw t_sens59_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T59_raw t_sens59_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t059.txt")
 E_T59 t_sens59 0 t_sens59_raw 0 1.0
-V_T60_raw t_sens60_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T60_raw t_sens60_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t060.txt")
 E_T60 t_sens60 0 t_sens60_raw 0 1.0
-V_T61_raw t_sens61_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T61_raw t_sens61_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t061.txt")
 E_T61 t_sens61 0 t_sens61_raw 0 1.0
-V_T62_raw t_sens62_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T62_raw t_sens62_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t062.txt")
 E_T62 t_sens62 0 t_sens62_raw 0 1.0
-V_T63_raw t_sens63_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T63_raw t_sens63_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t063.txt")
 E_T63 t_sens63 0 t_sens63_raw 0 1.0
-V_T64_raw t_sens64_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T64_raw t_sens64_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t064.txt")
 E_T64 t_sens64 0 t_sens64_raw 0 1.0
-V_T65_raw t_sens65_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T65_raw t_sens65_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t065.txt")
 E_T65 t_sens65 0 t_sens65_raw 0 1.0
-V_T66_raw t_sens66_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T66_raw t_sens66_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t066.txt")
 E_T66 t_sens66 0 t_sens66_raw 0 1.0
-V_T67_raw t_sens67_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T67_raw t_sens67_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t067.txt")
 E_T67 t_sens67 0 t_sens67_raw 0 1.0
-V_T68_raw t_sens68_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T68_raw t_sens68_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t068.txt")
 E_T68 t_sens68 0 t_sens68_raw 0 1.0
-V_T69_raw t_sens69_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T69_raw t_sens69_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t069.txt")
 E_T69 t_sens69 0 t_sens69_raw 0 1.0
-V_T70_raw t_sens70_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T70_raw t_sens70_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t070.txt")
 E_T70 t_sens70 0 t_sens70_raw 0 1.0
-V_T71_raw t_sens71_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T71_raw t_sens71_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t071.txt")
 E_T71 t_sens71 0 t_sens71_raw 0 1.0
-V_T72_raw t_sens72_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T72_raw t_sens72_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t072.txt")
 E_T72 t_sens72 0 t_sens72_raw 0 1.0
-V_T73_raw t_sens73_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T73_raw t_sens73_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t073.txt")
 E_T73 t_sens73 0 t_sens73_raw 0 1.0
-V_T74_raw t_sens74_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T74_raw t_sens74_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t074.txt")
 E_T74 t_sens74 0 t_sens74_raw 0 1.0
-V_T75_raw t_sens75_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T75_raw t_sens75_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t075.txt")
 E_T75 t_sens75 0 t_sens75_raw 0 1.0
-V_T76_raw t_sens76_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T76_raw t_sens76_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t076.txt")
 E_T76 t_sens76 0 t_sens76_raw 0 1.0
-V_T77_raw t_sens77_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T77_raw t_sens77_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t077.txt")
 E_T77 t_sens77 0 t_sens77_raw 0 1.0
-V_T78_raw t_sens78_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T78_raw t_sens78_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t078.txt")
 E_T78 t_sens78 0 t_sens78_raw 0 1.0
-V_T79_raw t_sens79_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T79_raw t_sens79_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t079.txt")
 E_T79 t_sens79 0 t_sens79_raw 0 1.0
-V_T80_raw t_sens80_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T80_raw t_sens80_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t080.txt")
 E_T80 t_sens80 0 t_sens80_raw 0 1.0
-V_T81_raw t_sens81_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T81_raw t_sens81_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t081.txt")
 E_T81 t_sens81 0 t_sens81_raw 0 1.0
-V_T82_raw t_sens82_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T82_raw t_sens82_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t082.txt")
 E_T82 t_sens82 0 t_sens82_raw 0 1.0
-V_T83_raw t_sens83_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T83_raw t_sens83_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t083.txt")
 E_T83 t_sens83 0 t_sens83_raw 0 1.0
-V_T84_raw t_sens84_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T84_raw t_sens84_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t084.txt")
 E_T84 t_sens84 0 t_sens84_raw 0 1.0
-V_T85_raw t_sens85_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T85_raw t_sens85_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t085.txt")
 E_T85 t_sens85 0 t_sens85_raw 0 1.0
-V_T86_raw t_sens86_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T86_raw t_sens86_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t086.txt")
 E_T86 t_sens86 0 t_sens86_raw 0 1.0
-V_T87_raw t_sens87_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T87_raw t_sens87_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t087.txt")
 E_T87 t_sens87 0 t_sens87_raw 0 1.0
-V_T88_raw t_sens88_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T88_raw t_sens88_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t088.txt")
 E_T88 t_sens88 0 t_sens88_raw 0 1.0
-V_T89_raw t_sens89_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T89_raw t_sens89_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t089.txt")
 E_T89 t_sens89 0 t_sens89_raw 0 1.0
-V_T90_raw t_sens90_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T90_raw t_sens90_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t090.txt")
 E_T90 t_sens90 0 t_sens90_raw 0 1.0
-V_T91_raw t_sens91_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T91_raw t_sens91_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t091.txt")
 E_T91 t_sens91 0 t_sens91_raw 0 1.0
-V_T92_raw t_sens92_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T92_raw t_sens92_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t092.txt")
 E_T92 t_sens92 0 t_sens92_raw 0 1.0
-V_T93_raw t_sens93_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T93_raw t_sens93_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t093.txt")
 E_T93 t_sens93 0 t_sens93_raw 0 1.0
-V_T94_raw t_sens94_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T94_raw t_sens94_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t094.txt")
 E_T94 t_sens94 0 t_sens94_raw 0 1.0
-V_T95_raw t_sens95_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T95_raw t_sens95_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t095.txt")
 E_T95 t_sens95 0 t_sens95_raw 0 1.0
-V_T96_raw t_sens96_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T96_raw t_sens96_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t096.txt")
 E_T96 t_sens96 0 t_sens96_raw 0 1.0
-V_T97_raw t_sens97_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T97_raw t_sens97_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t097.txt")
 E_T97 t_sens97 0 t_sens97_raw 0 1.0
-V_T98_raw t_sens98_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T98_raw t_sens98_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t098.txt")
 E_T98 t_sens98 0 t_sens98_raw 0 1.0
-V_T99_raw t_sens99_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T99_raw t_sens99_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t099.txt")
 E_T99 t_sens99 0 t_sens99_raw 0 1.0
-V_T100_raw t_sens100_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T100_raw t_sens100_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t100.txt")
 E_T100 t_sens100 0 t_sens100_raw 0 1.0
-V_T101_raw t_sens101_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T101_raw t_sens101_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t101.txt")
 E_T101 t_sens101 0 t_sens101_raw 0 1.0
-V_T102_raw t_sens102_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T102_raw t_sens102_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t102.txt")
 E_T102 t_sens102 0 t_sens102_raw 0 1.0
-V_T103_raw t_sens103_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T103_raw t_sens103_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t103.txt")
 E_T103 t_sens103 0 t_sens103_raw 0 1.0
-V_T104_raw t_sens104_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T104_raw t_sens104_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t104.txt")
 E_T104 t_sens104 0 t_sens104_raw 0 1.0
-V_T105_raw t_sens105_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T105_raw t_sens105_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t105.txt")
 E_T105 t_sens105 0 t_sens105_raw 0 1.0
-V_T106_raw t_sens106_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T106_raw t_sens106_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t106.txt")
 E_T106 t_sens106 0 t_sens106_raw 0 1.0
-V_T107_raw t_sens107_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T107_raw t_sens107_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t107.txt")
 E_T107 t_sens107 0 t_sens107_raw 0 1.0
-V_T108_raw t_sens108_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T108_raw t_sens108_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t108.txt")
 E_T108 t_sens108 0 t_sens108_raw 0 1.0
-V_T109_raw t_sens109_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T109_raw t_sens109_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t109.txt")
 E_T109 t_sens109 0 t_sens109_raw 0 1.0
-V_T110_raw t_sens110_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T110_raw t_sens110_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t110.txt")
 E_T110 t_sens110 0 t_sens110_raw 0 1.0
-V_T111_raw t_sens111_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T111_raw t_sens111_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t111.txt")
 E_T111 t_sens111 0 t_sens111_raw 0 1.0
-V_T112_raw t_sens112_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T112_raw t_sens112_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t112.txt")
 E_T112 t_sens112 0 t_sens112_raw 0 1.0
-V_T113_raw t_sens113_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T113_raw t_sens113_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t113.txt")
 E_T113 t_sens113 0 t_sens113_raw 0 1.0
-V_T114_raw t_sens114_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T114_raw t_sens114_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t114.txt")
 E_T114 t_sens114 0 t_sens114_raw 0 1.0
-V_T115_raw t_sens115_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T115_raw t_sens115_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t115.txt")
 E_T115 t_sens115 0 t_sens115_raw 0 1.0
-V_T116_raw t_sens116_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T116_raw t_sens116_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t116.txt")
 E_T116 t_sens116 0 t_sens116_raw 0 1.0
-V_T117_raw t_sens117_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T117_raw t_sens117_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t117.txt")
 E_T117 t_sens117 0 t_sens117_raw 0 1.0
-V_T118_raw t_sens118_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T118_raw t_sens118_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t118.txt")
 E_T118 t_sens118 0 t_sens118_raw 0 1.0
-V_T119_raw t_sens119_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T119_raw t_sens119_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t119.txt")
 E_T119 t_sens119 0 t_sens119_raw 0 1.0
-V_T120_raw t_sens120_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t1.txt")
+V_T120_raw t_sens120_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t120.txt")
 E_T120 t_sens120 0 t_sens120_raw 0 1.0
-V_T121_raw t_sens121_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t2.txt")
+V_T121_raw t_sens121_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t121.txt")
 E_T121 t_sens121 0 t_sens121_raw 0 1.0
-V_T122_raw t_sens122_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t3.txt")
+V_T122_raw t_sens122_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t122.txt")
 E_T122 t_sens122 0 t_sens122_raw 0 1.0
-V_T123_raw t_sens123_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t4.txt")
+V_T123_raw t_sens123_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t123.txt")
 E_T123 t_sens123 0 t_sens123_raw 0 1.0
-V_T124_raw t_sens124_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t5.txt")
+V_T124_raw t_sens124_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t124.txt")
 E_T124 t_sens124 0 t_sens124_raw 0 1.0
-V_T125_raw t_sens125_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t6.txt")
+V_T125_raw t_sens125_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t125.txt")
 E_T125 t_sens125 0 t_sens125_raw 0 1.0
-V_T126_raw t_sens126_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t7.txt")
+V_T126_raw t_sens126_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t126.txt")
 E_T126 t_sens126 0 t_sens126_raw 0 1.0
-V_T127_raw t_sens127_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t8.txt")
+V_T127_raw t_sens127_raw 0 PWL(file="/foss/designs/thesis_256/analog/sensor_data/temperature_128/t127.txt")
 E_T127 t_sens127 0 t_sens127_raw 0 1.0
 
 * =======================================================

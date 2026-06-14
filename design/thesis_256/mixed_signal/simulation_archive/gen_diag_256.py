@@ -12,13 +12,12 @@ out.append(".include UniversalOpAmp1.lib")
 out.append(".include flash_adc_12bit.sub")
 out.append("")
 
-# Sensor sources - cycling through 8 data files
+# Sensor sources - unique data files
 out.append("* =======================================================")
 out.append("* 1. PRESSURE SENSOR INPUTS (SW-based mux, 128 sensors)")
 out.append("* =======================================================")
 for p in range(128):
-    file_idx = (p % 8) + 1
-    out.append(f"V_P{p}_raw p_sens{p}_raw 0 PWL(file=\"/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p{file_idx}.txt\")")
+    out.append(f"V_P{p}_raw p_sens{p}_raw 0 PWL(file=\"/foss/designs/thesis_256/analog/sensor_data/pressure_128/p{p:03d}.txt\")")
     out.append(f"E_P{p} p_sens{p} 0 p_sens{p}_raw 0 0.333333")
 out.append("")
 
@@ -26,8 +25,7 @@ out.append("* =======================================================")
 out.append("* 2. TEMPERATURE SENSOR INPUTS (128 sensors)")
 out.append("* =======================================================")
 for t in range(128):
-    file_idx = (t % 8) + 1
-    out.append(f"V_T{t}_raw t_sens{t}_raw 0 PWL(file=\"/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t{file_idx}.txt\")")
+    out.append(f"V_T{t}_raw t_sens{t}_raw 0 PWL(file=\"/foss/designs/thesis_256/analog/sensor_data/temperature_128/t{t:03d}.txt\")")
     out.append(f"E_T{t} t_sens{t} 0 t_sens{t}_raw 0 1.0")
 out.append("")
 
@@ -129,6 +127,15 @@ out.append(".endc")
 out.append("")
 out.append(".end")
 
-with open("/home/pallab-pal/eda/designs/thesis_256_mixed_sim/analog_diag_256.cir", "w") as f:
-    f.write("\n".join(out) + "\n")
-print("Generated analog_diag_256.cir (analog-only, no cosim)")
+import os
+script_dir = os.path.dirname(os.path.abspath(__file__))
+paths = [
+    os.path.join(script_dir, "analog_diag_256.cir"),
+    "/home/pallab-pal/eda/designs/thesis_256_mixed_sim/analog_diag_256.cir"
+]
+for path in paths:
+    dir_name = os.path.dirname(path)
+    if os.path.exists(dir_name):
+        with open(path, "w") as f:
+            f.write("\n".join(out) + "\n")
+        print(f"Generated {path} ({len(out)} lines)")

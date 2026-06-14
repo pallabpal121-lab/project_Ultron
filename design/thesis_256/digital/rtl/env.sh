@@ -50,12 +50,16 @@ fi
 # Define wrapper executor
 run_in_container() {
     local host_cwd="$PWD"
-    local container_cwd="/foss/designs"
-    local host_base="/home/pallab-pal/eda/designs"
-    
-    # Map host path to container path
-    if [[ "$host_cwd" == "$host_base"* ]]; then
-        container_cwd="/foss/designs${host_cwd#$host_base}"
+    local container_cwd=""
+    local host_eda_root="/home/pallab-pal/eda"
+    local host_design_root="$host_eda_root/design"
+    local candidates=()
+
+    if [[ "$host_cwd" == "$host_design_root"* ]]; then
+        candidates+=("/foss/designs${host_cwd#$host_design_root}")
+    fi
+    if [[ "$host_cwd" == "$host_eda_root"* ]]; then
+        candidates+=("/foss/designs${host_cwd#$host_eda_root}")
     fi
 
     # Ensure container is running
@@ -64,22 +68,36 @@ run_in_container() {
         docker start "$CONTAINER_NAME" >/dev/null
     fi
 
+    for candidate in "${candidates[@]}"; do
+        if docker exec -i "$CONTAINER_NAME" bash -lc '[ -d "$1" ] && [ -f "$1/rtl/design/asic_256.v" ]' -- "$candidate" >/dev/null 2>&1; then
+            container_cwd="$candidate"
+            break
+        fi
+    done
+
+    if [[ -z "$container_cwd" ]]; then
+        echo -e "${COLOR_WARN}[ERROR] Could not resolve container project path.${COLOR_RESET}" >&2
+        printf '%s\n' "${candidates[@]}" >&2
+        return 1
+    fi
+
     local cmd="$1"
     shift
     
-    # Translate host designs paths to container /foss/designs paths
+    # Translate absolute paths under the current project root into the
+    # resolved container project root. Most flow arguments are relative,
+    # so this is only needed for occasional absolute-path invocations.
     local translated_args=()
     for arg in "$@"; do
         if [ -e "$arg" ]; then
             local abs_path
             abs_path=$(realpath "$arg" 2>/dev/null || echo "$arg")
-            if [[ "$abs_path" == "$host_base"* ]]; then
-                translated_args+=("${abs_path//$host_base//foss\/designs}")
+            if [[ "$abs_path" == "$host_cwd"* ]]; then
+                translated_args+=("${container_cwd}${abs_path#$host_cwd}")
                 continue
             fi
-        fi
-        if [[ "$arg" == *"$host_base"* ]]; then
-            translated_args+=("${arg//$host_base//foss\/designs}")
+        elif [[ "$arg" == "$host_cwd"* ]]; then
+            translated_args+=("${container_cwd}${arg#$host_cwd}")
             continue
         fi
         translated_args+=("$arg")
@@ -154,4 +172,3 @@ _custom_make_completion() {
     fi
 }
 complete -F _custom_make_completion make
-

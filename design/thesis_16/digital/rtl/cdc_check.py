@@ -4,11 +4,12 @@ import sys
 
 def run_cdc_check():
     # Load Yosys JSON netlist
+    netlist_file = sys.argv[1] if len(sys.argv) > 1 else "cdc_netlist.json"
     try:
-        with open("cdc_netlist.json", "r") as f:
+        with open(netlist_file, "r") as f:
             design = json.load(f)
     except Exception as e:
-        print(f"[ERROR] Failed to load cdc_netlist.json: {e}")
+        print(f"[ERROR] Failed to load {netlist_file}: {e}")
         sys.exit(1)
 
     top_module_name = "asic"

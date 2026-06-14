@@ -15,7 +15,7 @@ def run_cmd(cmd):
 
 def main():
     # Step 1: Run Verilator to generate header files
-    run_cmd("verilator -Wno-WIDTHEXPAND -Mdir asic_obj_dir --prefix Vlng --CFLAGS -fpic --cc asic_256_cosim_wrapper.v /foss/designs/Thesis_256/design/asic_256.v")
+    run_cmd("verilator -Wno-WIDTHEXPAND -Mdir asic_obj_dir --prefix Vlng --CFLAGS -fpic --cc asic_256_cosim_wrapper.v /foss/designs/thesis_256/digital/rtl/design/asic_256.v")
 
     # Step 2: Parse Vlng.h and generate inputs.h, outputs.h, inouts.h
     h_file = "asic_obj_dir/Vlng.h"
@@ -75,7 +75,7 @@ def main():
     verilator_cmd = (
         f"verilator -Wno-WIDTHEXPAND -Mdir asic_obj_dir --prefix Vlng --CFLAGS \"-fpic\" "
         f"--CFLAGS \"-I{script_src}\" --cc --build --exe "
-        f"{script_src}/verilator_main.cpp {script_src}/verilator_shim.cpp asic_256_cosim_wrapper.v /foss/designs/Thesis_256/design/asic_256.v"
+        f"{script_src}/verilator_main.cpp {script_src}/verilator_shim.cpp asic_256_cosim_wrapper.v /foss/designs/thesis_256/digital/rtl/design/asic_256.v"
     )
     run_cmd(verilator_cmd)
 

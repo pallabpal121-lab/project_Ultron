@@ -98,7 +98,7 @@ fi
 run_in_container() {
     local host_cwd="$PWD"
     local container_cwd="/foss/designs"
-    local host_base="/home/pallab-pal/eda/designs"
+    local host_base="/home/pallab-pal/eda/design"
     
     # Map host path to container path
     if [[ "$host_cwd" == "$host_base"* ]]; then
@@ -204,7 +204,7 @@ ifeq ($(INSIDE_CONTAINER),1)
     VVP = vvp
 else
     HOST_CWD := $(shell pwd)
-    CONTAINER_CWD := $(subst /home/pallab-pal/eda/designs,/foss/designs,$(HOST_CWD))
+    CONTAINER_CWD := $(subst /home/pallab-pal/eda/design,/foss/designs,$(HOST_CWD))
     VLINT = docker exec -i -w $(CONTAINER_CWD) $(CONTAINER_NAME) bash -lc 'sak-vlint.sh "$$@"' --
     YOSYS = docker exec -i -w $(CONTAINER_CWD) $(CONTAINER_NAME) bash -lc 'yosys "$$@"' --
     STA = docker exec -i -w $(CONTAINER_CWD) $(CONTAINER_NAME) bash -lc 'sta "$$@"' --

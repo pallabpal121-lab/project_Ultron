@@ -4,36 +4,37 @@
 ########################################
 
 # === SIMULATION & WAVEFORM FILES ===
-*.raw                    # SPICE raw output
-*.op.raw                 # SPICE operating point
-*.vcd                    # Value Change Dump (Verilator, digital sim)
-*.lxt                    # Verilator waveform format
-*.lxt2                   # Verilator waveform format
-*.ghw                    # GtkWave waveform
-*.log                    # Simulation logs
-*.net                    # Netlist
-*.wdb                    # ModelSim waveform
-*.pb                     # Protocol buffer
-*.jou                    # Cadence journal
-*.fsdb                   # VCS fsdb format
-*.vpd                    # VCS vpd format
+*.raw
+*.op.raw
+*.vcd
+*.lxt
+*.lxt2
+*.ghw
+*.log
+*.net
+*.wdb
+*.pb
+*.jou
+*.fsdb
+*.vpd
+*.vvp
 simulation_outputs/
 simulation_archive/
 simulations/
 
 # === BUILD ARTIFACTS & COMPILATION ===
-obj_dir/                 # Verilator build dir
-*_obj_dir/               # Any tool-specific build dirs
-*.gch                    # GCC precompiled header
-*.a                      # Static library
-*.so                     # Shared object/library
-*.so.*                   # Versioned shared libraries
-*.o                      # Object file
-*.elf                    # ELF executable
-*.bin                    # Binary executable
-*.out                    # Executable output
-*.exe                    # Windows executable
-*.x                      # Executable
+obj_dir/
+*_obj_dir/
+*.gch
+*.a
+*.so
+*.so.*
+*.o
+*.elf
+*.bin
+*.out
+*.exe
+*.x
 
 # === VIVADO/XILINX ===
 xsim.dir/
@@ -49,7 +50,7 @@ vivado_pid*.str
 hs_err_pid*.log
 
 # === LTSPICE ===
-*.asc.bak               # LTSpice backup
+*.asc.bak
 *.cir.bak
 *.raw.bak
 ltspice_output/
@@ -73,7 +74,7 @@ __pycache__/
 # === TEMPORARY BUILD FILES ===
 tectonic_temp/
 tectonic/
-work/                    # ModelSim work directory
+work/
 *.tmp
 *.bak
 *.backup
@@ -81,7 +82,7 @@ work/                    # ModelSim work directory
 .DS_Store
 
 # === IDE & EDITOR ===
-.vscode/settings.json    # VSCode user settings (keep .vscode/ for extensions)
+.vscode/settings.json
 .idea/
 *.swp
 *.swo
@@ -96,10 +97,9 @@ work/                    # ModelSim work directory
 /design_old/
 
 # === ARCHIVE FOLDERS (Keep clean) ===
-# These should not be tracked when used as temporary storage
 Thesis_2026/
 designs/
-thesis_256/ (root level - in design/ instead)
+thesis_256/
 
 # === Keep design/ but ignore generated files within ===
 design/**/runs/
@@ -109,3 +109,10 @@ design/**/*.raw
 design/**/*.so
 design/**/*.o
 design/**/xsim.dir/
+design/thesis_256_mixed_sim/
+design/Thesis_Build/
+design/**/work/
+design/**/logs/
+design/**/reports/
+design/**/results/
+design/**/slpp_all/

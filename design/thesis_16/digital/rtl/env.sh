@@ -51,7 +51,7 @@ fi
 run_in_container() {
     local host_cwd="$PWD"
     local container_cwd="/foss/designs"
-    local host_base="/home/pallab-pal/eda/designs"
+    local host_base="/home/pallab-pal/eda/design"
     
     # Map host path to container path
     if [[ "$host_cwd" == "$host_base"* ]]; then

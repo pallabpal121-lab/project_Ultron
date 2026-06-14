@@ -40,13 +40,23 @@ def preprocess_netlist(input_file, output_file):
             print(f"Line {line_idx}: Found PWL file reference to: {file_path}")
             
             if not os.path.exists(resolved_path):
-                # Try replacing /foss/designs/ with the host's actual workspace path if run outside container
-                host_path = resolved_path.replace('/foss/designs/', '/home/pallab-pal/eda/designs/')
+                # Try replacing /foss/designs/thesis_mixed_sim/ with local analog folder path
+                host_path = resolved_path.replace('/foss/designs/thesis_mixed_sim/', os.path.abspath(os.path.join(base_dir, '../../analog/')) + '/')
+                # Try replacing /foss/designs/thesis_256/analog/ with local analog folder path
+                host_path_256 = resolved_path.replace('/foss/designs/thesis_256/analog/', os.path.abspath(os.path.join(base_dir, '../../analog/')) + '/')
+                
                 if os.path.exists(host_path):
                     resolved_path = host_path
+                elif os.path.exists(host_path_256):
+                    resolved_path = host_path_256
                 else:
-                    print(f"Error: PWL file not found at {resolved_path} or {host_path}")
-                    sys.exit(1)
+                    # Fallback to standard designs folder
+                    host_path_designs = resolved_path.replace('/foss/designs/', '/home/pallab-pal/eda/designs/')
+                    if os.path.exists(host_path_designs):
+                        resolved_path = host_path_designs
+                    else:
+                        print(f"Error: PWL file not found at {resolved_path} or {host_path} or {host_path_256} or {host_path_designs}")
+                        sys.exit(1)
             
             # Read PWL points
             with open(resolved_path, 'r') as pwl_f:

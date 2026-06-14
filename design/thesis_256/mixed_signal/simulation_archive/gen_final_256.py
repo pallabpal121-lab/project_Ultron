@@ -27,14 +27,14 @@ def generate_final_cir():
     out.append("")
 
     # ---------------------------------------------------------------
-    # 1. Sensor sources - 128P + 128T cycling through 8 data files
+    # ---------------------------------------------------------------
+    # 1. Sensor sources - 128P + 128T unique data files
     # ---------------------------------------------------------------
     out.append("* =======================================================")
-    out.append("* 1. PRESSURE SENSOR INPUTS (128 sensors, 8-file cycled)")
+    out.append("* 1. PRESSURE SENSOR INPUTS (128 sensors)")
     out.append("* =======================================================")
     for p in range(128):
-        fi = (p % 8) + 1
-        out.append(f'V_P{p}_raw p_sens{p}_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/pressure/p{fi}.txt")')
+        out.append(f'V_P{p}_raw p_sens{p}_raw 0 PWL(file="/foss/designs/thesis_256/analog/stimulus/sensor_data/pressure_128/p{p:03d}.txt")')
         out.append(f"E_P{p} p_sens{p} 0 p_sens{p}_raw 0 0.333333")
     out.append("")
 
@@ -42,8 +42,7 @@ def generate_final_cir():
     out.append("* 2. TEMPERATURE SENSOR INPUTS (128 sensors)")
     out.append("* =======================================================")
     for t in range(128):
-        fi = (t % 8) + 1
-        out.append(f'V_T{t}_raw t_sens{t}_raw 0 PWL(file="/foss/designs/thesis_mixed_sim/03_sensor_data/temperature/t{fi}.txt")')
+        out.append(f'V_T{t}_raw t_sens{t}_raw 0 PWL(file="/foss/designs/thesis_256/analog/stimulus/sensor_data/temperature_128/t{t:03d}.txt")')
         out.append(f"E_T{t} t_sens{t} 0 t_sens{t}_raw 0 1.0")
     out.append("")
 
@@ -58,34 +57,52 @@ def generate_final_cir():
     # ---------------------------------------------------------------
     out.append("* =======================================================")
     out.append("* 3. BEHAVIORAL SCAN CONTROLLER")
-    out.append("*    Generates sensor_sel signals for the SW mux")
-    out.append("*    Period = 20.48us per channel-bank (16 sensors)")
+    out.append("*    Generates one-hot sensor_sel signals for the SW mux")
+    out.append("*    gated by the active mode (0, 1, 2, or 3) and time")
     out.append("* =======================================================")
-
-    # Generate gate control signals for each group of 16 sensors per channel
-    # For pressure: 8 channels x 16 sensors = 128 individual sensors
-    # For a behavioral model we create one "channel enable" per channel (0-7)
-    # that pulses for 20.48us in a round-robin 163.84us cycle
-    cycle_us = 20.48  # one sensor bank per channel per cycle
-    period_us = 8 * cycle_us  # full round-robin period
-
-    # Create channel gate pulses (p_ch_gate_c and t_ch_gate_c)
-    for c in range(8):
-        delay_us = c * cycle_us
-        pulse_width_us = cycle_us - 0.01  # nearly the full slot
-        out.append(f"V_pch_gate_{c} p_ch_gate_{c} 0 pulse(0 1.8 {delay_us}u 0.01u 0.01u {pulse_width_us}u {period_us}u)")
-        out.append(f"V_tch_gate_{c} t_ch_gate_{c} 0 pulse(0 1.8 {delay_us}u 0.01u 0.01u {pulse_width_us}u {period_us}u)")
+    out.append("")
+    out.append("* Behavioral counter index helpers for each mode")
+    out.append("E_idx_m0 idx_m0 0 value = {time < 10.24u ? 0 : floor((time - 10.24u)/20.48u)}")
+    out.append("E_idx_m1 idx_m1 0 value = {time < 133.12u ? 0 : floor((time - 133.12u)/20.48u)}")
+    out.append("E_idx_m2 idx_m2 0 value = {time < 235.52u ? 0 : floor((time - 235.52u)/20.48u)}")
+    out.append("E_idx_m3 idx_m3 0 value = {time < 337.92u ? 0 : floor((time - 337.92u)/20.48u)}")
+    out.append("")
+    out.append("E_cnt_m0 cnt_m0 0 value = {v(idx_m0) - 16 * floor(v(idx_m0)/16)}")
+    out.append("E_cnt_m1 cnt_m1 0 value = {v(idx_m1) - 32 * floor(v(idx_m1)/32)}")
+    out.append("E_cnt_m2 cnt_m2 0 value = {v(idx_m2) - 64 * floor(v(idx_m2)/64)}")
+    out.append("E_cnt_m3 cnt_m3 0 value = {v(idx_m3) - 128 * floor(v(idx_m3)/128)}")
     out.append("")
 
     # Individual sensor select signals for SW switches
-    # Within each channel, 16 sensors are enabled sequentially
-    # We use a coarser model: within each channel enable window,
-    # all 16 sensors of that channel share the channel gate
-    out.append("* Individual sensor select: channel gate distributes to all 16 sensors in the channel")
+    # Generated programmatically based on the active mode (0->1->2->3)
+    out.append("* Mode-gated one-hot select signals")
     for c in range(8):
         for s in range(16):
-            out.append(f"E_psel_{c}_{s} sensor_p_sel_{c}_{s} 0 p_ch_gate_{c} 0 1.0")
-            out.append(f"E_tsel_{c}_{s} sensor_t_sel_{c}_{s} 0 t_ch_gate_{c} 0 1.0")
+            # Pressure select expression
+            offset_m2_p = 1 if c >= 4 else 0
+            offset_m3_p = c // 2
+            expr_p = (
+                f"1.8 * ( "
+                f"(v(mode_0) < 0.9 && v(mode_1) < 0.9) * (abs(v(cnt_m0) - {s}) < 0.1) + "
+                f"(v(mode_0) > 0.9 && v(mode_1) < 0.9) * (abs(v(cnt_m1) - {2*s}) < 0.1) + "
+                f"(v(mode_0) < 0.9 && v(mode_1) > 0.9) * (abs(v(cnt_m2) - {4*s + offset_m2_p}) < 0.1) + "
+                f"(v(mode_0) > 0.9 && v(mode_1) > 0.9) * (abs(v(cnt_m3) - {8*s + offset_m3_p}) < 0.1) "
+                f")"
+            )
+            out.append(f"E_psel_{c}_{s} sensor_p_sel_{c}_{s} 0 value = {{{expr_p}}}")
+
+            # Temperature select expression
+            offset_m2_t = 3 if c >= 4 else 2
+            offset_m3_t = c // 2 + 4
+            expr_t = (
+                f"1.8 * ( "
+                f"(v(mode_0) < 0.9 && v(mode_1) < 0.9) * (abs(v(cnt_m0) - {s}) < 0.1) + "
+                f"(v(mode_0) > 0.9 && v(mode_1) < 0.9) * (abs(v(cnt_m1) - {2*s + 1}) < 0.1) + "
+                f"(v(mode_0) < 0.9 && v(mode_1) > 0.9) * (abs(v(cnt_m2) - {4*s + offset_m2_t}) < 0.1) + "
+                f"(v(mode_0) > 0.9 && v(mode_1) > 0.9) * (abs(v(cnt_m3) - {8*s + offset_m3_t}) < 0.1) "
+                f")"
+            )
+            out.append(f"E_tsel_{c}_{s} sensor_t_sel_{c}_{s} 0 value = {{{expr_t}}}")
     out.append("")
 
     # ---------------------------------------------------------------
@@ -289,10 +306,18 @@ def generate_final_cir():
     out.append("")
     out.append(".end")
 
-    path = "/home/pallab-pal/eda/designs/thesis_256_mixed_sim/asic_combined_mixed_256.cir"
-    with open(path, "w") as f:
-        f.write("\n".join(out) + "\n")
-    print(f"Generated {path} ({len(out)} lines)")
+    import os
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    paths = [
+        os.path.join(script_dir, "asic_combined_mixed_256.cir"),
+        "/home/pallab-pal/eda/designs/thesis_256_mixed_sim/asic_combined_mixed_256.cir"
+    ]
+    for path in paths:
+        dir_name = os.path.dirname(path)
+        if os.path.exists(dir_name):
+            with open(path, "w") as f:
+                f.write("\n".join(out) + "\n")
+            print(f"Generated {path} ({len(out)} lines)")
 
 if __name__ == "__main__":
     generate_final_cir()

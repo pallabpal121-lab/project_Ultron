@@ -6,10 +6,10 @@
  1. ANALOG POWER CONSUMPTION (1.8V UNIFIED SUPPLY)
 ---------------------------------------------------------------------------
   Corner/Supply:           V(Analog) = 1.80 V
-  Average Analog Power:    4.5687 mW
-  Peak Analog Power:       4.6654 mW
+  Average Analog Power:    4.5378 mW
+  Peak Analog Power:       5.0236 mW
   Active Op-Amps:          16 level1 macromodels (8 pressure, 8 temperature)
-  Op-Amp static current:   I(bias) ~ 158.6 uA per active Op-Amp
+  Op-Amp static current:   I(bias) ~ 157.6 uA per active Op-Amp
 
 ---------------------------------------------------------------------------
  2. MIXED-SIGNAL TIMING & SETTLING PARAMETERS
