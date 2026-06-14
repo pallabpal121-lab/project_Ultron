@@ -97,9 +97,9 @@ work/
 /design_old/
 
 # === ARCHIVE FOLDERS (Keep clean) ===
-Thesis_2026/
-designs/
-thesis_256/
+/Thesis_2026/
+/designs/
+/thesis_256/
 
 # === Keep design/ but ignore generated files within ===
 design/**/runs/
