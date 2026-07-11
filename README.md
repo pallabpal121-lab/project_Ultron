@@ -28,11 +28,8 @@ project_Ultron/
 │
 ├── Playstation/                       🎯 ALL DESIGN FILES (CLEAN)
 │   ├── DRAM_proj/                     # Cache/DRAM experiments & scripts
-│   ├── slpp_all/                      # Surelog parser cache
 │   ├── thesis_16/                     # 16-sensor digital/analog ASIC flow
-│   ├── thesis_256/                    # 256-sensor digital/analog ASIC flow
-│   ├── thesis_256_mixed_sim/          # 256-sensor co-simulation environment
-│   └── Thesis_Build/                  # Design files & LaTeX compilation folder
+│   └── thesis_256/                    # 256-sensor digital/analog ASIC flow
 │
 ├── documents/                         📄 ALL THESIS & PAPERS
 │   ├── common/                        # Shared documents across projects
