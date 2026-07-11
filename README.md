@@ -26,48 +26,24 @@ project_Ultron/
 ├── README.md                          # This file
 ├── .gitignore                         # Git exclusions (build artifacts, simulations)
 │
-├── design/                            🎯 ALL DESIGN FILES (CLEAN)
-│   ├── README.md
-│   │
-│   ├── thesis_16/                     📚 REFERENCE PROJECT
-│   │   ├── analog/                    # LTSpice circuits & sims
-│   │   ├── digital/                   # Complete digital flow
-│   │   │   ├── rtl/                   # Verilog RTL + UVM tests
-│   │   │   ├── dv/                    # Design verification
-│   │   │   ├── lint/                  # Static analysis
-│   │   │   ├── cdc/                   # Clock domain crossing
-│   │   │   ├── sta/                   # Static timing analysis
-│   │   │   ├── synthesis/             # Logic synthesis
-│   │   │   └── pdflow/                # Physical design flow
-│   │   └── mixed_signal/              # Analog + digital co-sim
-│   │
-│   └── thesis_256/                    ⭐ PRIMARY ACTIVE PROJECT
-│       ├── analog/                    # LTSpice circuits & sims
-│       ├── digital/                   # Complete digital flow
-│       │   ├── rtl/                   # Verilog RTL + UVM tests
-│       │   ├── dv/                    # Design verification
-│       │   ├── lint/                  # Static analysis
-│       │   ├── cdc/                   # Clock domain crossing
-│       │   ├── sta/                   # Static timing analysis
-│       │   ├── synthesis/             # Logic synthesis
-│       │   └── pdflow/                # Physical design flow
-│       └── mixed_signal/              # Analog + digital co-sim
+├── Playstation/                       🎯 ALL DESIGN FILES (CLEAN)
+│   ├── DRAM_proj/                     # Cache/DRAM experiments & scripts
+│   ├── slpp_all/                      # Surelog parser cache
+│   ├── thesis_16/                     # 16-sensor digital/analog ASIC flow
+│   ├── thesis_256_mixed_sim/          # 256-sensor co-simulation environment
+│   └── Thesis_Build/                  # Design files & LaTeX compilation folder
 │
-├── documents/                         📄 ALL THESIS & PAPERS (FLAT)
-│   ├── README.md
-│   ├── final_documents/               # ✅ ALL PDFs HERE
-│   │   ├── IEEE_Research_Paper.pdf
-│   │   ├── my_thesis.pdf
-│   │   ├── thesis_ppt.pdf
-│   │   └── thesis_ppt.pptx
-│   ├── latex_source_and_build/        # LaTeX source files
-│   ├── reference_documents/           # References & backgrounds
-│   ├── images/                        # Diagrams & figures
-│   ├── new_images/                    # Updated graphics
-│   ├── presentation/                  # Presentation files
-│   ├── submission_materials/          # Thesis submission docs
-│   ├── corrections_to_review/         # Feedback from professors
-│   └── assets/                        # Logos & resources
+├── documents/                         📄 ALL THESIS & PAPERS
+│   ├── common/                        # Shared documents across projects
+│   └── project_Ultron/                # Thesis & Paper assets
+│       ├── README.md                  # Project README
+│       ├── final_documents/           # ✅ Compiled PDFs (thesis & research paper)
+│       │   ├── IEEE_Research_Paper.pdf
+│       │   ├── my_thesis.pdf
+│       │   ├── thesis_ppt_updated.pdf
+│       │   └── thesis_ppt_updated.pptx
+│       ├── latex_source_and_build/    # LaTeX source files & scripts
+│       └── images/                    # Consolidated diagrams & figures
 │
 └── tools/                             🔧 SHARED UTILITIES
     ├── README.md
