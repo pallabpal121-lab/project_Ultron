@@ -1,0 +1,25 @@
+========================================
+SELF-CHECKING TEST SUMMARY
+Clock checks:             PASS
+Reset checks:             PASS
+Config protocol checks:   PASS
+f_sel timing checks:      PASS
+Data stability checks:    PASS
+Mode checks:              PASS
+Freeze checks:            PASS
+PWM duty checks:          PASS
+Sensor scan checks:       PASS
+Mode coverage:            1111
+f_sel coverage:           1111
+Freeze coverage:          11
+PWM activity seen:        YES
+Sensor activity seen:     YES
+Total errors:             0
+RESULT: PASS
+TOTAL_CHECKS: 1767
+FAILED_CHECKS: 0
+M0_COVERAGE: 256/256
+M1_COVERAGE: 256/256
+M2_COVERAGE: 256/256
+M3_COVERAGE: 256/256
+========================================

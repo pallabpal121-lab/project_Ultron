@@ -1,0 +1,31 @@
+===========================================================================
+                   VERIFICATION REPORT: MODE CONTROL CHECK
+===========================================================================
+
+Analyzed raw file: /home/pallab-pal/eda/design/thesis_256/analog/simulations/asic_128_temperature_half.raw
+Overall Status: PASS
+
+Mode 0: Status = PASS
+  Expected Active Lanes: 8
+  Measured Active Lanes: 8
+    Active Pressure Lanes: []
+    Active Temperature Lanes: [0, 1, 2, 3, 4, 5, 6, 7]
+
+Mode 1: Status = PASS
+  Expected Active Lanes: 4
+  Measured Active Lanes: 4
+    Active Pressure Lanes: []
+    Active Temperature Lanes: [0, 2, 4, 6]
+
+Mode 2: Status = PASS
+  Expected Active Lanes: 2
+  Measured Active Lanes: 2
+    Active Pressure Lanes: []
+    Active Temperature Lanes: [0, 4]
+
+Mode 3: Status = PASS
+  Expected Active Lanes: 1
+  Measured Active Lanes: 1
+    Active Pressure Lanes: []
+    Active Temperature Lanes: [0]
+

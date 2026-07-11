@@ -1,0 +1,11 @@
+===========================================================================
+                   VERIFICATION REPORT: ADC CODES CHECK
+===========================================================================
+
+Analyzed raw file: /home/pallab-pal/eda/design/thesis_256/analog/simulations/asic_128_temperature_half.raw
+Allowed LSB error: 4.0 LSB
+Total active time steps checked: 4826
+
+STATUS: PASS
+All active ADC codes match the expected behavioral quantization values
+within the allowed LSB error margin.

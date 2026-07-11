@@ -1,0 +1,41 @@
+===========================================================================
+                 ANALOG FRONT-END REGRESSION TEST SUMMARY
+===========================================================================
+
+Run Timestamp:        2026-06-15 16:42:12
+Verification Status:  FAIL
+Total Checks Run:     18
+Passed Checks:        15
+Failed Checks:        3
+Warning / Skipped:    0
+
+Detailed Test Suite Log:
+--------------------------------------------------------------------------------
+ One-Hot Mux Select Check on COMBINED: PASS (PASS)
+ One-Hot Mux Select Check on PRESSURE: PASS (PASS)
+ One-Hot Mux Select Check on TEMPERATURE: PASS (PASS)
+ Mode-Based Lane Count Check on COMBINED: PASS (PASS)
+ Mode-Based Lane Count Check on PRESSURE: PASS (PASS)
+ Mode-Based Lane Count Check on TEMPERATURE: PASS (PASS)
+ Mux Output Signal Tracking on COMBINED: PASS (PASS)
+ Mux Output Signal Tracking on PRESSURE: PASS (PASS)
+ Mux Output Signal Tracking on TEMPERATURE: PASS (PASS)
+ AFE Stage Gain & Settling Check on COMBINED: FAIL (FAIL: 120 AFE violations)
+ AFE Stage Gain & Settling Check on PRESSURE: FAIL (FAIL: 17 AFE violations)
+ AFE Stage Gain & Settling Check on TEMPERATURE: FAIL (FAIL: 14 AFE violations)
+ ADC Resolution Quantization Check on COMBINED: PASS (PASS)
+ ADC Resolution Quantization Check on PRESSURE: PASS (PASS)
+ ADC Resolution Quantization Check on TEMPERATURE: PASS (PASS)
+ Total Power Mode-Wise Check on COMBINED: PASS (PASS)
+ SPICE Log Error/Warning Check on PRESSURE: PASS (Log is completely clean.)
+ SPICE Log Error/Warning Check on TEMPERATURE: PASS (Log is completely clean.)
+--------------------------------------------------------------------------------
+
+Individual Reports Location:
+  - One-hot check:       /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_onehot_select.rpt
+  - Mode-lane check:     /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_mode_control.rpt
+  - Mux output check:    /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_mux_output.rpt
+  - AFE gain check:      /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_afe_gain_settling.rpt
+  - ADC code check:      /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_adc_codes.rpt
+  - Power budget check:  /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_power_modes.rpt
+  - SPICE log check:     /home/pallab-pal/eda/design/thesis_256/analog/verification/reports/verify_log_*.rpt

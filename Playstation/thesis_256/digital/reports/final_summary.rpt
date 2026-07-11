@@ -1,0 +1,54 @@
+========================================================================
+                      ASIC-256 FLOW SUMMARY
+========================================================================
+Project path: /home/pallab-pal/eda/design/thesis_256/digital
+Date/time:    2026-06-19 16:39:09
+Git commit:   e934707
+
+Early RTL quality:
+  Lint:           MISSING
+  RTL Simulation: MISSING
+  CDC:            MISSING
+
+Implementation:
+  Synthesis:      MISSING
+  STA setup:      MISSING
+  STA hold:       MISSING
+  Power:          MISSING
+
+Physical/signoff:
+  Layout:         MISSING
+  DRC:            MISSING
+  Antenna:        MISSING
+  GLS:            MISSING
+
+------------------------------------------------------------------------
+Key Metrics:
+------------------------------------------------------------------------
+WNS (Setup):                  MISSING ns
+TNS (Setup):                  MISSING ns
+WNS (Hold):                   MISSING ns
+TNS (Hold):                   MISSING ns
+Setup violations count:       Yes
+Hold violations count:        Yes
+Area estimate:                MISSING
+Cell count:                   MISSING
+Power estimation:             MISSING
+CDC unsafe crossings:         MISSING
+Lint violations:              0 errors/warnings
+DRC status:                   MISSING
+LVS status:                   MISSING
+Antenna status:               MISSING
+
+------------------------------------------------------------------------
+Important Generated Outputs:
+------------------------------------------------------------------------
+Synth netlist:  MISSING
+CDC JSON:       MISSING
+VCD Waveform:   MISSING
+GDS Layout:     MISSING
+DEF Floorplan:  MISSING
+SPEF Parasitic: MISSING
+========================================================================
+Final result:     FAIL
+========================================================================

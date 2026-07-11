@@ -1,0 +1,26 @@
+%Warning-WIDTHEXPAND: rtl/asic_256.v:413:38: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's CONST '4'hf' generates 4 bits.
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.048
+%Warning-WIDTHEXPAND: rtl/asic_256.v:415:58: Operator COND expects 16 bits on the Conditional True, but Conditional True's CONST '4'h3' generates 4 bits.
+%Warning-WIDTHEXPAND: rtl/asic_256.v:415:58: Operator COND expects 16 bits on the Conditional False, but Conditional False's CONST '4'hc' generates 4 bits.
+%Warning-UNUSEDPARAM: rtl/asic_256.v:366:16: Parameter is not used: 'MODE1_LANES'
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.048
+%Warning-UNUSEDPARAM: rtl/asic_256.v:367:16: Parameter is not used: 'MODE2_LANES'
+%Warning-UNUSEDPARAM: rtl/asic_256.v:368:16: Parameter is not used: 'MODE3_LANES'
+%Warning-SYNCASYNCNET: rtl/asic_256.v:98:26: Signal flopped as both synchronous and async: 'asic_256.u_ctrl.clk_taps'
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.048
+%Error: Exiting due to 7 warning(s)
+Build succeeded: 0 errors, 0 warnings
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:144: Syntax error: extraneous input '`' expecting {';', 'default', 'extern', 'interface', 'virtual', 'class', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'rand', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', 'modport', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'begin', 'end', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, SURELOG_MACRO_NOT_DEFINED},
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:145:52: Syntax error: no viable alternative at input 'sky130_fd_sc_hd__dlclkp_1 clk_gate_inst (',
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:146:40: Syntax error: no viable alternative at input 'sel_reg[g]]',
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:146:41: Syntax error: mismatched input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:147:16: Syntax error: extraneous input '.' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:147:21: Syntax error: mismatched input '(' expecting ';',
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:150:1: Syntax error: mismatched input 'else' expecting Simple_identifier,
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:152:52: Syntax error: no viable alternative at input 'sky130_fd_sc_hd__dlclkp_1 clk_gate_inst (',
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:153:40: Syntax error: no viable alternative at input 'sel_reg[g]]',
+[SNT:PA0207] /foss/designs/thesis_256/digital/rtl/asic_256.v:153:41: Syntax error: mismatched input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[  ERROR] : 0
+[WARNING] : 0
+Warning: Replacing memory \sel_reg with list of registers. See rtl/asic_256.v:114
+Warning: Replacing memory \actuator_duty_cycles with list of registers. See rtl/asic_256.v:431

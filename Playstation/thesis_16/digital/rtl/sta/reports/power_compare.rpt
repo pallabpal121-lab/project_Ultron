@@ -1,0 +1,50 @@
+====================================================
+ CONFIGURATION: Mode 0: 4x4 sensor scan, full updates
+   Inputs: mode_in=0, freeze=0
+====================================================
+Warning 310: power_compare.tcl line 1, activity cannot be set on clock ports.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.63e-05   1.55e-07   2.77e-09   3.65e-05  84.8%
+Combinational          1.63e-06   1.82e-06   1.50e-09   3.45e-06   8.0%
+Clock                  1.44e-06   1.65e-06   4.03e-11   3.09e-06   7.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.94e-05   3.63e-06   4.31e-09   4.30e-05 100.0%
+                          91.6%       8.4%       0.0%
+
+====================================================
+ CONFIGURATION: Mode 1: 2x8 sensor scan, bank-switching updates
+   Inputs: mode_in=1, freeze=0
+====================================================
+Warning 310: power_compare.tcl line 1, activity cannot be set on clock ports.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.63e-05   1.55e-07   2.77e-09   3.65e-05  84.8%
+Combinational          1.63e-06   1.82e-06   1.50e-09   3.45e-06   8.0%
+Clock                  1.44e-06   1.65e-06   4.03e-11   3.09e-06   7.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.94e-05   3.63e-06   4.31e-09   4.30e-05 100.0%
+                          91.6%       8.4%       0.0%
+
+====================================================
+ CONFIGURATION: Freeze Mode: Clock gated, PWM outputs disabled
+   Inputs: mode_in=0, freeze=1
+====================================================
+Warning 310: power_compare.tcl line 1, activity cannot be set on clock ports.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.63e-05   1.55e-07   2.77e-09   3.65e-05  84.8%
+Combinational          1.63e-06   1.82e-06   1.50e-09   3.45e-06   8.0%
+Clock                  1.44e-06   1.65e-06   4.03e-11   3.09e-06   7.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.94e-05   3.63e-06   4.32e-09   4.30e-05 100.0%
+                          91.6%       8.4%       0.0%

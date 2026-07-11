@@ -1,0 +1,16 @@
+===========================================================================
+                   VERIFICATION REPORT: POWER MODES CHECK
+===========================================================================
+
+Analyzed raw file: /home/pallab-pal/eda/design/thesis_256/../thesis_256_mixed_sim/asic_combined_mixed_256.raw
+Overall Status: PASS
+
+Mode 0 (avg: 4.5448 mW, peak: 4.6732 mW) against Limit: 6.00 mW -> PASS
+Mode 1 (avg: 2.2864 mW, peak: 2.4042 mW) against Limit: 4.00 mW -> PASS
+Mode 2 (avg: 1.1884 mW, peak: 1.1981 mW) against Limit: 2.50 mW -> PASS
+Mode 3 (avg: 0.6480 mW, peak: 0.6489 mW) against Limit: 1.50 mW -> PASS
+
+Power scaling trend (Mode 0 > Mode 1 > Mode 2 > Mode 3): PASS
+  Mode 0 (4.54 mW) > Mode 1 (2.29 mW): TRUE
+  Mode 1 (2.29 mW) > Mode 2 (1.19 mW): TRUE
+  Mode 2 (1.19 mW) > Mode 3 (0.65 mW): TRUE

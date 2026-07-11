@@ -1,0 +1,32 @@
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Representative sensing and feedback functions reported for artificial-skin systems.}}{3}{table.caption.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces List of representative artificial-skin and wearable systems relevant to the proposed architecture.}}{8}{table.caption.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Comparison of operating modes in the 16-sensor prototype.}}{16}{table.caption.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces One-hot output sequence for the 2-bit counter (addr\_type\_4).}}{22}{table.caption.11}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces One-hot output sequence for the 3-bit counter (addr\_type\_8).}}{22}{table.caption.12}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Actuator duty cycle mapping by operating mode.}}{24}{table.caption.15}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Key design trade-offs in the proposed architecture.}}{27}{table.caption.17}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Verification scenarios and intended behavior. Automated status is reported in the results section.}}{32}{table.caption.18}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces FPGA prototyping platform specifications.}}{35}{table.caption.20}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Defined one-hot sequence in 4$\times $4 mode (one scan cycle of Group 0).}}{37}{table.caption.22}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Defined one-hot sequence in 2$\times $8 mode (one scan cycle of Group 0).}}{37}{table.caption.23}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces 16-sensor clock lane configuration and verification evidence.}}{38}{table.caption.24}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Freeze-related automated evidence (updated testbench).}}{39}{table.caption.25}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Representative decoded samples from the 256-sensor XSim VCD under two frequency configurations. Sensor numbers are zero-based RTL bus indices.}}{40}{table.caption.26}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Retained 16-sensor and updated 256-sensor RTL verification evidence.}}{41}{table.caption.27}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces FPGA resource utilization summary (16-sensor configuration).}}{43}{table.caption.28}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Vivado post-route vector-less power estimate for the 16-sensor FPGA target.}}{43}{table.caption.29}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Mean 12-bit ADC output codes obtained from the archived mixed-signal analysis report.}}{47}{table.caption.32}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {E.1}{\ignorespaces Key events identified in the archived 16-sensor VCD trace.}}{70}{table.caption.37}%
+\addvspace {10\p@ }

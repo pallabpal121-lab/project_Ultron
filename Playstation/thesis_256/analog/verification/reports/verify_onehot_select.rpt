@@ -1,0 +1,11 @@
+===========================================================================
+                   VERIFICATION REPORT: ONE-HOT SELECT CHECK
+===========================================================================
+
+Analyzed raw file: /home/pallab-pal/eda/design/thesis_256/analog/simulations/asic_128_temperature_half.raw
+Logic high threshold: 1.2 V
+Total time steps analyzed: 5293
+
+STATUS: PASS
+No one-hot selection violations detected. At all time steps, at most one
+switch was active (closed) per multiplexer channel.

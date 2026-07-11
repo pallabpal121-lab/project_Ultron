@@ -1,0 +1,85 @@
+Startpoint: rst (input port clocked by clk)
+Endpoint: u_actuators/_372_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   2.00    2.00 v input external delay
+   0.00    2.00 v rst (in)
+   0.03    2.03 ^ u_actuators/_355_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.00    2.03 ^ u_actuators/_372_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+           2.03   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00   clock reconvergence pessimism
+           0.00 ^ u_actuators/_372_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.30    0.30   library removal time
+           0.30   data required time
+---------------------------------------------------------
+           0.30   data required time
+          -2.03   data arrival time
+---------------------------------------------------------
+           1.72   slack (MET)
+
+
+Startpoint: u_actuators/_381_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_actuators/_381_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ u_actuators/_381_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.30    0.30 ^ u_actuators/_381_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.11    0.41 ^ u_actuators/_331_/X (sky130_fd_sc_hd__mux2_1)
+   0.00    0.41 ^ u_actuators/_381_/D (sky130_fd_sc_hd__dfrtp_1)
+           0.41   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00   clock reconvergence pessimism
+           0.00 ^ u_actuators/_381_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.04   -0.04   library hold time
+          -0.04   data required time
+---------------------------------------------------------
+          -0.04   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           0.45   slack (MET)
+
+
+Startpoint: u_actuators/PWM_GEN[0].pwm_inst/_329_
+            (rising edge-triggered flip-flop clocked by clk_pwm)
+Endpoint: u_actuators/PWM_GEN[0].pwm_inst/_330_
+          (rising edge-triggered flip-flop clocked by clk_pwm)
+Path Group: clk_pwm
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk_pwm (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ u_actuators/PWM_GEN[0].pwm_inst/_329_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.29    0.29 ^ u_actuators/PWM_GEN[0].pwm_inst/_329_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.00    0.29 ^ u_actuators/PWM_GEN[0].pwm_inst/_330_/D (sky130_fd_sc_hd__dfrtp_1)
+           0.29   data arrival time
+
+   0.00    0.00   clock clk_pwm (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00   clock reconvergence pessimism
+           0.00 ^ u_actuators/PWM_GEN[0].pwm_inst/_330_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.04   -0.04   library hold time
+          -0.04   data required time
+---------------------------------------------------------
+          -0.04   data required time
+          -0.29   data arrival time
+---------------------------------------------------------
+           0.33   slack (MET)
+
+

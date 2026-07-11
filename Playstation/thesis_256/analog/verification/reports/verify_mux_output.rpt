@@ -1,0 +1,11 @@
+===========================================================================
+                   VERIFICATION REPORT: MUX OUTPUT CHECK
+===========================================================================
+
+Analyzed raw file: /home/pallab-pal/eda/design/thesis_256/analog/simulations/asic_128_temperature_half.raw
+Mux output tolerance: 0.08 V
+Total active time steps checked: 3089
+
+STATUS: PASS
+All active mux outputs successfully track their corresponding selected sensor
+voltages within tolerance limits.

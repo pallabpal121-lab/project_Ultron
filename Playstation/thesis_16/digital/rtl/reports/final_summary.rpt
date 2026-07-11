@@ -1,0 +1,54 @@
+========================================================================
+                      ASIC FLOW SUMMARY
+========================================================================
+Project path: /home/pallab-pal/eda/design/thesis_16/digital/rtl
+Date/time:    2026-06-11 18:32:39
+Git commit:   40182d5
+
+Early RTL quality:
+  Lint:           FAIL
+  RTL Simulation: PASS
+  CDC:            PASS
+
+Implementation:
+  Synthesis:      PASS
+  STA setup:      PASS
+  STA hold:       PASS
+  Power:          AVAILABLE
+
+Physical/signoff:
+  Layout:         FAIL
+  DRC:            PASS
+  Antenna:        PASS
+  GLS:            PASS
+
+------------------------------------------------------------------------
+Key Metrics:
+------------------------------------------------------------------------
+WNS (Setup):                  0.00 ns
+TNS (Setup):                  0.00 ns
+WNS (Hold):                   0.00 ns
+TNS (Hold):                   0.00 ns
+Setup violations count:       0
+Hold violations count:        0
+Area estimate:                452 wires
+Cell count:                   582
+Power estimation:             VCD Dynamic Power: 7.67e-05 W (Worst Mode)
+CDC unsafe crossings:         0
+Lint violations:              8 errors, 2 warnings
+DRC status:                   PASS
+LVS status:                   PASS
+Antenna status:               PASS
+
+------------------------------------------------------------------------
+Important Generated Outputs:
+------------------------------------------------------------------------
+Synth netlist:  synth/results/asic_synth.v
+CDC JSON:       cdc/results/cdc_netlist.json
+VCD Waveform:   dv/results/waveform.vcd
+GDS Layout:     pd/results/final.gds
+DEF Floorplan:  pd/results/final.def
+SPEF Parasitic: pd/results/final.spef
+========================================================================
+Final result:     FAIL
+========================================================================

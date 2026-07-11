@@ -1,0 +1,22 @@
+===========================================================================
+             VERIFICATION REPORT: AFE GAIN & SETTLING CHECK
+===========================================================================
+
+Analyzed raw file: /home/pallab-pal/eda/design/thesis_256/mixed_signal/simulation_archive/asic_combined_mixed_256.raw
+Settling time target: 2.00 us
+Settling band tolerance: 1.0 %
+Gain tolerance budget: 5.0 %
+Total checked transitions: 73
+
+STATUS: FAIL
+Detected 6 AFE spec violations out of 73 checks.
+
+Detail of Violations (First 50):
+Time (us)    | Kind   | Ch   | Exp Gain | Meas Gain  | Settle (us)  | Clip   | Oscillate
+-------------------------------------------------------------------------------------
+128.015      | t      | 1    | 5.00     | -0.96      | 0.000        | True   | False
+153.600      | t      | 1    | 5.00     | 0.00       | 0.000        | True   | False
+194.560      | t      | 1    | 5.00     | 0.00       | 0.000        | True   | False
+174.080      | p      | 3    | 2.00     | -0.88      | 0.000        | True   | False
+153.600      | t      | 3    | 5.00     | 0.00       | 0.000        | True   | False
+194.560      | t      | 3    | 5.00     | 0.00       | 0.000        | True   | False
