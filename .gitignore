@@ -1,118 +1,81 @@
 ########################################
-# EDA Project .gitignore
-# For ASIC/Mixed-Signal Design Flows
+# Project Ultron .gitignore
+# Mixed-Signal & Digital ASIC Design Flow
 ########################################
 
-# === SIMULATION & WAVEFORM FILES ===
+# === SIMULATION & WAVEFORM ARTIFACTS ===
 *.raw
 *.op.raw
 *.vcd
+*.fsdb
+*.vpd
+*.wdb
+*.jou
 *.lxt
 *.lxt2
 *.ghw
-*.log
-*.net
-*.wdb
-*.pb
-*.jou
-*.fsdb
-*.vpd
 *.vvp
-simulation_outputs/
-simulation_archive/
-simulations/
+simv
+simv.*
+simv_*
+csrc/
+*.daidir/
+novas.conf
+novas.rc
+verdiLog/
 
-# === BUILD ARTIFACTS & COMPILATION ===
+# === COMPILER & BUILD DIRECTORIES ===
+work/
 obj_dir/
 *_obj_dir/
-*.gch
-*.a
+*.o
 *.so
 *.so.*
-*.o
+*.a
 *.elf
 *.bin
 *.out
 *.exe
-*.x
-
-# === VIVADO/XILINX ===
-xsim.dir/
-.Xil/
-webtalk.jou
-webtalk.log
-*.pb
-*.wdb
-vivado*.log
-vivado_pid*.str
-.cache/
-.Xil/
-hs_err_pid*.log
-
-# === LTSPICE ===
-*.asc.bak
-*.cir.bak
-*.raw.bak
-ltspice_output/
-
-# === CADENCE TOOLS ===
-dfII.log
-cdslck
-*/ncvlog.log
-*/ncelab.log
-*/ncsim.log
-xcelium.d/
-
-# === GENERA/OPENLANE ===
-runs/
-__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-.eggs/
-
-# === TEMPORARY BUILD FILES ===
-tectonic_temp/
-tectonic/
-work/
 *.tmp
 *.bak
 *.backup
 *~
 .DS_Store
 
+# === SYNOPSYS TEMPORARY RUN FILES ===
+*.svf
+*.nlib/
+*.ddc
+command.log
+filenames*.log
+*.pvl
+*.syn
+*.mr
+*.pvk
+
+# === CADENCE ARTIFACTS ===
+dfII.log
+cdslck
+*.cdslck*
+*/ncvlog.log
+*/ncelab.log
+*/ncsim.log
+xcelium.d/
+
+# === PYTHON ARTIFACTS ===
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
 # === IDE & EDITOR ===
-.vscode/settings.json
+.vscode/
 .idea/
 *.swp
 *.swo
-*~
 .vim/
 
-# === LOCAL EXCLUSIONS ===
-/01_Resumes/
-/02_Job_Trackers/
-/99_Archive_Intermediate/
-/PC_Cleanup_Report_*.md
-/design_old/
-
-# === ARCHIVE FOLDERS (Keep clean) ===
-/Thesis_2026/
-/designs/
-/thesis_256/
-
-# === Keep design/ but ignore generated files within ===
-design/**/runs/
-design/**/obj_dir/
-design/**/*.vcd
-design/**/*.raw
-design/**/*.so
-design/**/*.o
-design/**/xsim.dir/
-design/thesis_256_mixed_sim/
-design/Thesis_Build/
-design/**/work/
-design/**/logs/
-design/**/reports/
-design/**/results/
-design/**/slpp_all/
+# === LOCAL LOGS (Keep reports and outputs, ignore transient run logs) ===
+logs/
+run.log

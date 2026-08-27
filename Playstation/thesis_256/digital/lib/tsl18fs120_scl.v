@@ -1,0 +1,1 @@
+/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/verilog/vcs_sim_model/tsl18fs120_scl.v

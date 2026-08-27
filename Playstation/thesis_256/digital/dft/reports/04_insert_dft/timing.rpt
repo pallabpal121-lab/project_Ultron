@@ -1,0 +1,945 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 16:50:13 2026
+****************************************
+
+Operating Conditions: tsl18fs120_scl_ss   Library: tsl18fs120_scl_ss
+Wire Load Model Mode: top
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[11][1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U144/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U143/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[11][1]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[11][1]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U165/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U164/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][0]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][0]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U168/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U167/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][1]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][1]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U171/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U170/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][2]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][2]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U174/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U173/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][3]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][3]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U177/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U176/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][4]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][4]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U180/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U179/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][5]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][5]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U183/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U182/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][6]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][6]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[10][7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U186/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U185/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[10][7]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[10][7]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_ctrl/mode_out_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg[11][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/mode_out_reg[0]/CP (sdcrq1)                      0.00       0.00 r
+  u_ctrl/mode_out_reg[0]/Q (sdcrq1)                       1.38       1.38 r
+  u_ctrl/mode_out[0] (controller_NUM_LANES16_test_1)      0.00       1.38 r
+  u_actuators/mode[0] (reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1)
+                                                          0.00       1.38 r
+  u_actuators/U353/ZN (nr02d1)                            0.66       2.04 f
+  u_actuators/U224/ZN (inv0d1)                            0.71       2.75 r
+  u_actuators/U221/ZN (nd02d1)                            0.55       3.30 f
+  u_actuators/U338/ZN (oai21d1)                           0.33       3.63 r
+  u_actuators/U197/ZN (oai31d1)                           0.29       3.92 f
+  u_actuators/U213/ZN (oai21d2)                           1.25       5.17 r
+  u_actuators/U102/ZN (inv0d0)                            0.40       5.57 f
+  u_actuators/U96/Z (an02d2)                              0.74       6.31 f
+  u_actuators/U189/ZN (aoi22d1)                           0.28       6.60 r
+  u_actuators/U188/ZN (oai211d1)                          0.20       6.79 f
+  u_actuators/actuator_duty_cycles_reg[11][0]/D (sdcrq1)
+                                                          0.00       6.79 f
+  data arrival time                                                  6.79
+
+  clock clk (rise edge)                               50000.00   50000.00
+  clock network delay (ideal)                             0.00   50000.00
+  u_actuators/actuator_duty_cycles_reg[11][0]/CP (sdcrq1)
+                                                          0.00   50000.00 r
+  library setup time                                     -0.53   49999.47
+  data required time                                             49999.47
+  --------------------------------------------------------------------------
+  data required time                                             49999.47
+  data arrival time                                                 -6.79
+  --------------------------------------------------------------------------
+  slack (MET)                                                    49992.68
+
+
+  Startpoint: u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[0].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[0].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[0].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[1].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[1].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[1].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[1].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[1].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[1].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[2].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[2].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[2].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[2].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[2].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[2].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[3].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[3].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[3].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[3].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[3].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[3].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[4].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[4].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[4].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[4].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[4].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[4].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[4].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[5].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[5].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[5].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[5].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[5].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[5].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[5].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[6].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[6].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[6].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[6].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[6].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[6].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[6].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[7].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[7].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[7].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[7].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[7].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[7].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[7].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[8].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[8].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[8].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[8].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[8].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[8].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[8].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+  Startpoint: u_actuators/PWM_GEN[9].pwm_inst/active_sync_reg[1]
+              (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[9].pwm_inst/latch_en_reg
+            (negative level-sensitive latch clocked by clk_pwm)
+  Path Group: clk_pwm
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic_256           540000                tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                               0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_actuators/PWM_GEN[9].pwm_inst/active_sync_reg[1]/CP (sdcrn4)
+                                                          0.00       0.00 r
+  u_actuators/PWM_GEN[9].pwm_inst/active_sync_reg[1]/QN (sdcrn4)
+                                                          0.58       0.58 f
+  u_actuators/PWM_GEN[9].pwm_inst/U28/ZN (nr02d1)         0.29       0.87 r
+  u_actuators/PWM_GEN[9].pwm_inst/latch_en_reg/D (lanlq1)
+                                                          0.00       0.87 r
+  data arrival time                                                  0.87
+
+  clock clk_pwm (fall edge)                              50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  u_actuators/PWM_GEN[9].pwm_inst/latch_en_reg/EN (lanlq1)
+                                                          0.00      50.00 f
+  time borrowed from endpoint                             0.00      50.00
+  data required time                                                50.00
+  --------------------------------------------------------------------------
+  data required time                                                50.00
+  data arrival time                                                 -0.87
+  --------------------------------------------------------------------------
+  slack (MET)                                                       49.13
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  clk_pwm nominal pulse width                            50.00   
+  library setup time                                     -0.21   
+  --------------------------------------------------------------
+  max time borrow                                        49.79   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+1

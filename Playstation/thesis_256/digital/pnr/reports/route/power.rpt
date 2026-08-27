@@ -1,0 +1,58 @@
+****************************************
+Report : power
+        -significant_digits 2
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 16:48:24 2026
+****************************************
+Information: Activity propagation will be performed for scenario default.
+Note - message 'POW-024' limit (10) exceeded. Remainder will be suppressed.
+Note - message 'POW-052' limit (10) exceeded. Remainder will be suppressed.
+Infomation: Fast mode activity propagation power.rtl_activity_annotation setup is ignored. Always use accurate mode.
+Information: Running switching activity propagation in scalar mode!
+
+ **** Information : No. of simulation cycles = 7 ****
+Mode: default
+Corner: default
+Scenario: default
+Voltage: 1.80
+Temperature: 25.00
+
+Voltage Unit         : 1V
+Capacitance Unit     : 1pF
+Time Unit            : 1ns
+Temperature Unit     : 1C
+Dynamic Power Unit   : 1pW
+Leakage Power Unit   : 1pW
+
+Switched supply net power scaling:
+scaling for leakage power
+
+Supply nets:
+VDD (power) probability 1.00 (default)
+VSS (ground) probability 1.00 (default)
+
+  Cell Internal Power    = 2.66e+08 pW ( 84.8%)
+  Net Switching Power    = 4.78e+07 pW ( 15.2%)
+Total Dynamic Power      = 3.14e+08 pW (100.0%)
+
+Cell Leakage Power       = 3.75e+05 pW
+
+
+  Attributes
+  ----------
+      u  -  User defined power group
+      i  -  Includes clock pin internal power
+
+Power Group         Internal Power        Switching Power          Leakage Power            Total Power    (   %  )    Attrs
+-----------------------------------------------------------------------------------------------------------------------------
+io_pad                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+memory                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+black_box                 0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+clock_network             2.59e+08               4.42e+07               2.03e+03               3.03e+08    ( 96.4%)        i
+register                  4.73e+06               2.04e+06               9.22e+04               6.86e+06    (  2.2%)         
+sequential                3.50e+05               3.11e+03               1.48e+05               5.01e+05    (  0.2%)         
+combinational             2.25e+06               1.54e+06               1.32e+05               3.92e+06    (  1.2%)         
+-----------------------------------------------------------------------------------------------------------------------------
+Total                     2.66e+08 pW            4.78e+07 pW            3.75e+05 pW            3.14e+08 pW
+1

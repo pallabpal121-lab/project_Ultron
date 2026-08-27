@@ -1,0 +1,506 @@
+ rule  severity  #fails  description
+ ----  --------  ------  ---------------------------------
+ N1    fatal          0  parsing error
+ N2    warning      419  unsupported construct
+ N3    fatal          0  maximum string size exceeded
+ N4    warning        0  redefined cell
+ N5    warning        0  redefined module
+ N6    fatal          0  duplicate definition
+ N7    fatal          0  missing definition
+ N8    fatal          0  invalid construct
+ N9    ignore         0  nameless instance
+ N10   error          0  ambiguous vector net direction
+ N11   ignore         0  redefined UDP entry
+ N12   warning        0  invalid UDP entry
+ N13   warning        0  X_DETECTOR found
+ N14   error          0  illegal UDP
+ N15   ignore         0  incomplete UDP
+ N16   warning        0  overspecified UDP
+ N17   error          0  UDP failed validation
+ N18   ignore         0  net has name of port
+ N19   ignore         0  unused construct
+ N20   warning        0  underspecified UDP
+ N21   warning        3  unsupported UDP entry
+ N22   warning        0  duplicate pin
+ N23   warning        0  inconsistent UDP
+ N24   warning        0  UDP cannot hold state
+ N25   error          0  redefined instantiated module
+ N26   warning        0  empty model
+ N27   warning        0  incomplete memory definition
+ N28   warning        0  unsupported priority
+ N29   error          0  tied inout net
+ N30   warning        0  inconsistent memory definition
+ N31   warning        0  name too long
+ N32   warning        0  behavioral syntax in netlist
+ N33   warning        0  Undefined port in netlist
+ B1    fatal          0  invalid top module
+ B2    warning        0  multiple choices for top module
+ B3    fatal          0  invalid number of pins for module instance
+ B4    warning        0  inout used unidirectionally
+ B5    error          0  undefined module referenced
+ B6    warning        0  undriven module inout pin
+ B7    warning        0  undriven module output pin
+ B8    warning     1068  unconnected module input pin
+ B9    warning        8  undriven module internal net
+ B10   warning       14  unconnected module internal net
+ B11   warning        0  unsupported library primitive
+ B12   error          0  undriven instance input pin
+ B13   warning        0  undriven instance inout pin
+ B14   ignore         0  unconnected instance output pin
+ B15   fatal          0  invalid instance pin connection
+ B16   fatal          0  invalid name
+ B17   error          0  driven tied signal net
+ B18   warning        0  tristate and non-tristate drivers combined
+ B19   warning        0  tristate driver on wired gate
+ B20   warning        0  non-tristate driver on buskeeper
+ B21   ignore         0  PI drives tristate and non-tristate gates
+ B22   warning        0  dropped design view
+ B23   warning        0  feedback path
+ B24   error          0  memory never written
+ B25   error          0  no memory init file
+ B26   error          0  invalid memory init file
+ B27   ignore         0  incorrect memory init file size
+ B28   fatal          0  invalid memory
+ B29   error          0  invalid net connection
+ B30   warning        0  lost connection strength
+ B31   fatal          0  module references itself
+ B32   fatal          0  illegal buskeeper net
+ B33   warning        0  cascaded BUSes
+ B34   error          0  illegal wired net
+ B35   warning        0  UPF signal doesn't exist
+ S1    fatal          0  scan chain blockage
+ S2    fatal          0  no scan cells in scan chain
+ S3    fatal          0  invalid scan chain input
+ S4    warning        0  adjacent latches active at same time
+ S5    fatal          0  gate traced twice during chain trace
+ S6    error          0  invalid force scan input time
+ S7    error          0  invalid chain input propagation
+ S8    error          0  invalid measure scan output time
+ S9    error          0  missing master_observe procedure
+ S10   warning        0  unused master_observe procedure
+ S11   error          0  unobservable master
+ S12   warning        0  unused shadow_observe procedure
+ S13   ignore         0  mismatch of entered and actual #shifts
+ S14   fatal          0  excessive state elements in scan cell
+ S15   fatal          0  invalid scan cell constraint
+ S16   fatal          0  multiple constraints on a scan cell
+ S17   fatal          0  invalid single shift chain length
+ S18   error          0  scan cell disturb  (nomask)
+ S19   warning        0  nonscan cell disturb
+ S20   error          0  invalid user #shifts
+ S21   fatal          0  too many apply single shifts
+ S22   warning        0  multiply clocked scan chain
+ S23   warning        0  unobservable potential TLA
+ S24   ignore         0  clock connected to data input of potential TLA
+ S25   warning        0  hot set/reset line on potential TLA
+ S26   warning        0  no usable clock port for potential TLA
+ S27   ignore         0  clock_po connection for potential TLA
+ S28   ignore         0  fail TE port connection for potential TLA
+ S29   warning        0  invalid dependent slave operation  (mask)
+ S30   warning        0  unstable RAM during test procedure operation
+ S31   error          0  blocked wrapper chain in capture mode
+ S32   error          0  scancell set to fixed binary value after load
+ S33   warning        0  scanchain length set from extraction
+ S34   fatal          0  specified spc chain is invalid
+ S35   error          0  specified chain contains non-hold pipeline cells in possition
+ S36   error          0  scancell shifts data on trailing edge
+ S37   warning        0  scancell captures data from shift path
+ S38   warning        0  non state holding pipeline cell disturb  (nomask)
+ C1    error          0  unstable scan cells when clocks off  (nomask)
+ C2    warning        0  unstable nonscan DFF when clocks off  (nomask)
+ C3    warning        0  no latch transparency when clocks off
+ C4    error          0  clock unable to capture
+ C5    warning        0  LS port captured data affected by new capture  (nomask)
+ C6    warning        0  TE port captured data affected by new capture  (nomask)
+ C7    ignore         0  LE port captured data affected by new capture  (nomask)
+ C8    warning        0  LS port clock path affected by new capture  (nomask)
+ C9    warning        0  TE port clock path affected by new capture  (nomask)
+ C10   ignore         0  LE port clock path affected by new capture  (nomask)
+ C11   warning        0  LS port captured data affected by clock  (nomask)
+ C12   warning        0  LE port captured data affected by clock  (mask)
+ C13   warning        0  TE port captured data affected by clock  (nomask)
+ C14   warning        0  clock connected to multiple ports of same cell  (nomask)
+ C15   warning        0  scan cell port unable to capture
+ C16   warning        0  nonscan cell port unable to capture
+ C17   warning        0  clock connected to PO
+ C18   ignore         0  clock connected to PO affected by new capture
+ C19   warning        0  clock connected to non-contention-free BUS
+ C20   warning        0  unstable RAM when clocks off
+ C21   warning        0  RAM port unable to capture
+ C22   warning        0  clock as data for unstable cells  (nomask)
+ C23   ignore         0  state element connected to unstable cell clock input
+ C24   ignore         0  nonclock PI connected to unstable cell clock input
+ C25   warning        0  unstable cell clock input connected from multiple sources  (nomask)
+ C26   warning        0  clock as data different from capture clock for stable cell
+ C27   error          0  missing PLL conditioning data
+ C28   fatal          0  invalid PLL source for internal clock
+ C29   warning        0  undefined PLL source for internal clock
+ C30   error          0  scan PLL conditioning affected by nonscancells
+ C31   error          0  scan PLL conditioning not stable during capture
+ C32   error          0  invalid BIST PLL conditioning
+ C33   error          0  BIST PLL conditioning not stable during interval
+ C34   warning        0  unsensitized path between PLL source and internal clock
+ C35   error          0  multiple sensitizations between PLL source and internal clock
+ C36   error          0  mistimed sensitizations between PLL source and internal clock
+ C37   error          0  cannot satisfy all internal clocks off for all cycles
+ C38   error          0  bad off conditioning between PLL source and internal clock
+ C39   error          0  nonlogical clock connects to scancell
+ C40   warning        0  constrained internal clock source
+ C41   warning        0  equivalent internal clocks
+ C43   error          0  scan enable state does not facilitate capture after delay cycles
+ C44   error          0  scan enable state facilitate capture before expected delay cycles
+ V1    fatal          0  parsing error
+ V2    error          0  redefined item
+ V3    error          0  superfluous block
+ V4    fatal          0  missing definition
+ V5    fatal          0  unresolved reference
+ V6    warning        0  unused item
+ V7    warning        0  unsupported construct
+ V8    fatal          0  illegal context
+ V9    fatal          0  invalid time
+ V10   fatal          0  miscounted items
+ V11   warning        0  repeated entry
+ V12   warning        0  unexpected item
+ V13   fatal          0  invalid state
+ V14   warning        0  missing state
+ V15   fatal          0  illegal write patterns
+ V16   warning        0  miscounted arguments
+ V17   error          0  clock forced on
+ V18   warning        0  mixed timing aggregate
+ V19   warning        0  missing clock definition
+ V20   error          0  unsupported event
+ V21   error          0  unsupported old syntax
+ V22   error          0  invalid waveform
+ V23   warning        0  strobe conflict
+ V24   error          0  unsupported pattern event
+ V25   error          0  unload mode enable not defined
+ V26   error          0  unload mode enable incorrectly set
+ V27   error          0  unload mode control incorrectly set
+ V28   fatal          0  unsupported pipeline depths
+ V29   warning        0  resolution loss
+ V30   error          0  PI constrain violation
+ V31   warning        0  simulation waveform
+ V32   warning        0  incorect event sequence
+ V33   warning        0  missing constrained signal
+ V34   warning        0  invalid internal clock timing
+ V35   warning        0  invalid clock constraint
+ V36   fatal          0  invalid external chain constraints
+ V37   warning        0  mixed external chain constraints
+ V39   warning        0  missing state in load_unload
+ V40   warning        0  missing Waveform defintion
+ X1    warning        0  sensitizable feedback path
+ X2    ignore         0  X source propagatable to scancells
+ Z1    warning        0  bus capable of contention
+ Z2    warning        0  bus capable of holding Z state
+ Z3    error          0  wire capable of contention
+ Z4    warning        0  bus contention in test procedure
+ Z5    ignore         0  bidi pin not at input mode
+ Z6    warning        0  ATPG constraint violation in test procedure
+ Z7    error          0  unable to prevent contention for circuit
+ Z8    warning        0  unable to prevent contention for bus
+ Z9    warning        0  bidi bus driver enable affected by scan cell
+ Z10   warning        0  internal bus driver enable affected by scan cell
+ Z11   error          0  uncontrolled BIDI driver using BIDI control pin
+ Z12   error          0  BIDI control pin effects capture operation
+ P1    fatal          0  parsing error
+ P2    warning        0  missing delay path name
+ P3    error          0  duplicate delay path name
+ P4    warning        0  invalid pin pathname
+ P5    error          0  path contains unconnected combinational node
+ P6    error          0  path traverses a sequential cell
+ P7    error          0  capture earlier than path cycle time
+ P8    warning        0  capture later than path cycle time
+ P9    error          0  invalid transition indicator
+ P10   error          0  path contains less than 2 nodes
+ P11   warning        0  duplicate delay path
+ P12   warning        0  multiple source delay path
+ P13   warning        0  multiple destination delay path
+ P14   warning        0  ambiguous path segment
+ P15   warning        0  ambiguous launch clock
+ P16   warning        0  ambiguous capture clock
+ P17   error          0  path not connected to valid capture node
+ P18   error          0  path contains duplicate node
+ P19   warning        0  tied value blocks path propagation
+ P20   warning        0  constrained value blocks path propagation
+ P21   warning        0  path node values not satisfiable
+ P22   warning        0  off-path node values not satisfiable
+ P23   warning        0  path conditions not satisfiable with path values
+ P24   warning        0  path traverses tri-state enable with unresolved Z
+ P25   error          0  path contains sensitizable feedback loop
+ P26   error          0  signal missing pulsed waveform in waveformtable
+ L1    fatal          0  missing LFSR definition
+ L2    fatal          0  invalid LFSR tap position
+ L3    fatal          0  invalid chain name for LFSR connection
+ L4    fatal          0  invalid tap position for LFSR connection
+ L5    fatal          0  chain has no PRPG connection
+ L6    fatal          0  chain has no MISR connection
+ L7    fatal          0  number shifts too small
+ L8    error          0  LFSR length is too small
+ L9    fatal          0  too many scan chains for PRPG and MISR
+ L10   fatal          0  LBIST attempted with multiple scan groups
+ L11   error          0  contendable BUS
+ L12   error          0  floatable BUS propagatable to MISR
+ L13   error          0  weak contention propagatable to MISR
+ L14   error          0  TIE-X gate propagatable to MISR
+ L15   error          0  conditional transparent latch propagatable to MISR
+ L16   error          0  nonscan cell propagatable to MISR
+ L17   error          0  bus constrained off propagatable to MISR
+ L18   error          0  RAM output propagatable to MISR
+ L19   error          0  indeterminate ROM output propagatable to MISR
+ L20   error          0  floatable unbused tristate circuit propagatable to MISR
+ L21   error          0  contendable WIRE gate propagatable to MISR
+ L22   error          0  combinational loop propagatable to MISR
+ L23   error          0  loop through nonscan cells propagatable to MISR
+ L24   error          0  uncontrolled PI propagatable to MISR
+ L25   error          0  uncontrolled bidirectional pin
+ L26   warning        0  LE->TE effect propagatable to MISR
+ L27   error          0  invalid LFSR chain length
+ L28   error          0  invalid PRPG shadow chain lengths
+ L29   error          0  invalid PRPG connection to shadow
+ L30   error          0  invalid number of shadow shifts
+ L31   error          0  invalid selector chain path
+ L32   error          0  selector chain cell disturb
+ L33   warning        0  MISR not reset in bist_setup
+ L34   error          0  constrained PRPG shadow input not reset
+ L35   error          0  clock as data for scan cells
+ L36   error          0  unblocked X-source gate
+ L37   error          0  test mode pin not defined
+ L38   error          0  scan enable pin not defined
+ L39   error          0  unsupported driver
+ L40   error          0  don't touch driver
+ L41   error          0  clock driver
+ L42   error          0  inversion in BIST chain
+ L43   error          0  chain has no SBIST output connection
+ L44   error          0  invalid SBIST output connections
+ L45   warning        0  non-X tolerant SBIST chains
+ L46   warning        0  non-unique failures for SBIST chains
+ L47   warning        0  unconnected SBIST output
+ R1    fatal          0  compressor references an undefined chain
+ R2    fatal          0  chain input not connected to a load compressor
+ R3    fatal          0  chain output not connected to an unload compressor
+ R4    fatal          0  missing compressor internal connection
+ R5    fatal          0  missing load compressor input connection to a port
+ R6    fatal          0  missing unload compressor output connection to a port
+ R7    error          0  incorrect load compressor operation
+ R8    error          0  incorrect unload compressor operation
+ R9    warning        0  two chains always have the same load value
+ R10   warning        0  two chains always have the same unload signature
+ R11   warning        0  X on chain affects observability of other chains
+ R12   fatal          0  simultaneously satisfiable modes for a compressor
+ R13   warning        0  X sensitive single observe mode
+ R14   warning        0  X source propagatable to scancells
+ R15   warning        0  unblockable X source connected to scancells
+ R16   fatal          0  unidentified unload compressor pipeline input
+ R17   fatal          0  unidentified load compressor pipeline output
+ R18   warning        0  load compressor pipeline cell not holding state
+ R19   error          0  missing unload compressor pipeline lockup latch
+ R20   error          0  missing load compressor pipeline lockup latch
+ R21   warning        0  no x-tolerant chain to port connection for unload mode
+ R22   error          0  no x-tolerant observation for chain
+ R23   error          0  unload mode enable at off_state doesn't condition full compression
+ R24   fatal          0  unable to infer scan chain output for unload compressor
+ R25   warning        0  no x-tolerant observation for chain during a load mode
+ R26   ignore         0  invalid PLL clock chain connections for load compressor
+ R27   error          0  load compressor pipeline cell not holding or shifting
+ R28   error          0  clock chain connected to multiple ports
+ R29   error          0  clock chain port used for x-tolerance control
+ R30   warning        0  two nonclock chains not independent when clock chain inputs are ignored
+ R31   error          0  incorrect defined X-tolerant connection
+ R32   error          0  invalid pipeline capture edge
+ R33   fatal          0  unable to find serializer unload compressor output
+ R34   error          0  multiple candidates for serializer unload compressor output
+ R35   fatal          0  unable to find serializer load compressor input
+ R36   error          0  multiple candidates for serializer load compressor input
+ R37   error          0  scancell clocked during serializer nonshifting cycle
+ R38   error          0  scancell not clocked during serializer shifting cycle
+ R39   error          0  incorrect unload compressor operation
+ R40   error          0  zscan chain tracing error
+ R41   error          0  incorrect single fanout chain connection
+ R42   error          0  load compressor pipeline cell disturb
+ R43   error          0  load compressor pipeline cell disturb during serializer initial shift cycles
+ R44   error          0  pipeline cell between load serializer and load compressor not holding state
+ R45   error          0  pipeline cell has PI constraint
+ R46   warning        0  incorrect serializer output pipeline depth
+ R47   error          0  nonscancells controlling PLL clocking
+ R48   error          0  load pipeline paths with inconsistent inversions
+ R49   error          0  zscan FIDO codec error
+ R50   ignore         0  Incorrect SPC chain structure
+ R51   error          0  Incorrect SPC update latch asynchronous control
+ R52   ignore         0  Incorrect SPC load compressor propagation
+ R53   error          0  SPC control register not holding state
+ R54   error          0  SPC control register is not capturing a constant value
+ R55   error          0  SPC chain is not in one to one mode
+ R56   error          0  Head/Tail pipeline stages are not same within a Decompressor/Compressor
+ R57   error          0  Compressor scan input/output signals are missing in the load_unload Shift
+ R58   warning        0  ScanEnable is not constrained to LOGICAL LOW
+ R59   error          0  Failed to extract SPC register due to incorrect number of pipeline stages
+ R60   error          0  output pipeline cell does not hold during capture
+ R61   error          0  Invalid SPC connection
+ R62   error          0  Ultra registers disturbed during load/unload
+ R63   warning        0  two chains always have the same unload signature.
+ R64   error          0  LE to TE transition  between serial flop and scan flop.
+ R65   error          0  Inversion in between two serial reg can caused simulation fail
+ H1    error          0  Multiple split shift clocks propagate to same flop
+ H2    error          0  No split shift clock assigned for flop
+ H3    error          0  Mixing of split clocks in same chain
+ H4    error          0  Wrong split shift clock for load serializer
+ H5    error          0  Wrong split shift clock for unload serializer
+ H6    error          0  Wrong split shift clock for load pipeline
+ H7    error          0  Wrong split shift clock for unload pipeline
+ K1    fatal          0  invalid length of seq compressor chain
+ K2    error          0  invalid clock capture edge for seq compressor cell
+ K3    error          0  prpg output could not be identified
+ K4    error          0  chain output could not be identified
+ K5    error          0  invalid misr capture value for no_observe mode
+ K6    error          0  invalid misr capture value for single_observe mode unblocked cell
+ K7    error          0  invalid misr capture value for single_observe mode blocked cell
+ K8    error          0  different chain output to misr inversion parity
+ K9    error          0  invalid misr capture value for full_observe mode
+ K10   error          0  invalid misr capture value for multiple_observe mode
+ K11   error          0  invalid misr capture value for complement multiple_observe mode
+ K12   error          0  invalid misr capture shift operation
+ K13   error          0  invalid misr unload operation
+ K14   error          0  invalid misr load input
+ K15   error          0  invalid misr unload output
+ K16   error          0  misr cell disturb
+ K17   error          0  invalid prpg_shadow load operation
+ K18   error          0  prpg_shadow cell disturb
+ K19   error          0  invalid careprpg shift operation
+ K20   error          0  invalid careprpg reload operation
+ K21   error          0  careprpg cell disturb
+ K22   error          0  invalid xtolprpg shift operation
+ K23   error          0  invalid xtolprpg reload operation
+ K24   error          0  xtolprpg cell disturb
+ K25   error          0  invalid care_shadow shift operation
+ K26   error          0  invalid care_shadow hold operation
+ K27   error          0  invalid care_shadow reload operation
+ K28   error          0  care_shadow cell disturb
+ K29   error          0  invalid xtol_shadow shift operation
+ K30   error          0  invalid xtol_shadow hold operation
+ K31   error          0  invalid xtol_shadow reload operation
+ K32   error          0  xtol_shadow cell disturb
+ K33   error          0  invalid xtol_enable reload operation
+ K34   error          0  xtol_enable cell disturb
+ K35   error          0  invalid internal chain input value
+ K36   error          0  invalid internal chain shift operation
+ K37   error          0  internal chain cell disturb
+ K38   error          0  invalid pwr_enable value from test_setup
+ K39   error          0  invalid pwr_enable value from low_power_setup
+ K40   error          0  pwr_enable cell disturb
+ K41   error          0  invalid OCC_chain load operation
+ K42   error          0  OCC_chain cell disturb
+ K43   error          0  misr_mode cell disturb
+ K44   error          0  invalid misr_mode value from test_setup
+ K45   error          0  invalid seed_type shift operation
+ K46   error          0  seed_type cell disturb
+ K47   error          0  invalid capture_enable_shadow shift operation
+ K48   error          0  capture_enable_shadow cell disturb
+ K49   error          0  invalid capture_enable reload operation
+ K50   error          0  capture_enable cell disturb
+ K51   error          0  invalid shift_counter_shadow shift operation
+ K52   error          0  shift_counter_shadow cell disturb
+ K53   error          0  invalid shift_counter reload operation
+ K54   error          0  invalid shift_counter count operation
+ K55   error          0  shift_counter cell disturb
+ K56   error          0  invalid pattern_counter shift operation
+ K57   error          0  invalid pattern_counter count operation
+ K58   error          0  pattern_counter cell disturb
+ K59   warning        0  scan cells having same erroneous signatures
+ K60   error          0  chain_mask cell disturb
+ K61   error          0  invalid xchains_register reload operation
+ K62   error          0  xchains_register cell disturb
+ K63   error          0  invalid value from jtag_reseed_setup
+ K64   error          0  invalid instruction_register reload operation
+ K65   error          0  address cell disturb
+ K66   error          0  broadcast cell disturb
+ K67   error          0  invalid increment_address set operation
+ K68   error          0  increment_address cell disturb
+ K69   error          0  invalid codec_enable set decode value operation
+ K70   error          0  codec_enable cell disturb
+ K71   error          0  invalid cumulative_codec_enable set decode value operation
+ K72   error          0  invalid cumulative_codec_enable set accumulate value operation
+ K73   error          0  cumulative_codec_enable cell disturb
+ K74   error          0  xtol_enable inversion difference
+ K75   error          0  invalid pattern_start set operation
+ K76   error          0  pattern_start cell disturb
+ K77   error          0  TE last cell of chain connected to TE MISR
+ K78   error          0  invalid SERDES reg cell load operation
+ K79   error          0  invalid SERDES MISR cell unload operation
+ K80   error          0  extended test_setup simulation mismatch
+ K81   error          0  invalid misr_shadow update operation
+ K82   error          0  misr_shadow cell disturb
+ K83   error          0  invalid misr_shadow_status update operation
+ K84   error          0  misr_shadow_status cell disturb
+ K85   error          0  invalid idu_enable value during reseed_load preamble
+ K86   warning        0  CODEC DRC chain cell disturb
+ K87   error          0  invalid fast shifting
+ K88   warning        0  MISR_SHADOW_STATUS cell disturb
+ K89   error          0  invalid shadowmisr shift operation
+ K90   error          0  invalid MasterCODECAddress reference
+ K91   error          0  invalid initialization of MISRs
+ K92   error          0  invalid initialization of MASK_ALL_CHAINS cell
+ K93   error          0  invalid setting of MASK_ALL_CHAINS cell
+ K94   error          0  invalid MISR hold for first unload
+ K95   error          0  invalid setting of FIRST_SHIFT cell
+ K96   error          0  invalid capture of xtol_enable cell for mask_enable full_observe-on/off mode
+ K97   error          0  invalid misr capture value for mask_enable full_observe-on/off mode
+ K98   error          0  invalid mask_enable cell reload operation
+ K99   error          0  mask_enable cell disturb
+ K100  error          0  invalid number of random bit flops
+ K101  error          0  random bits cell disturb
+ K102  warning        0  Clock control cell invalid capture
+ K103  error          0  Forbidden clocks grouped together
+ K104  warning        0  Disturbed clocks grouped together
+ K105  warning        0  Clock never applied during weight enable mode
+ K106  warning        0  Groupable clocks never applied
+ K107  warning        0  Lower number of random bit flops
+ K108  error          0  New_address_shadow cell disturb
+ K109  error          0  Final_segment cell disturb
+ K110  error          0  IDU cell disturb during RESEED_LOAD
+ K111  error          0  IDU cell disturb during MISR_UNLOAD
+ K112  error          0  Incorrect value of payload_cycles_counter reg or local_cycles_counter reg
+ K113  error          0  Incorrect New(or Increment)_address_cycles_reg value
+ K114  error          0  Incorrect loading of new_address reg
+ K115  error          0  Invalid misr_status update operation
+ K116  error          0  misr_status cell disturb
+ K117  warning        0  Invalid misr_status_unload operation
+ K118  error          0  invalid shift_counter_length
+ K119  error          0  invalid silencer_DLAT hold operation
+ K120  error          0  invalid silencer_DLAT reload operation
+ W1    error          0  UPF power signal has incorrect test_setup value
+ W2    warning        0  UPF invalid power state
+ W3    warning        0  UPF power state does not match SPF
+ W4    error          0  UPF isolation signal does not protect off domain
+ W5    error          0  unstable UPF power signal
+ W6    error          0  UPF signal doesn't exist
+ A1    error          0  Shift Assertion Failed
+ A2    error          0  Capture Assertion Failed  (mask)
+ A3    error          0  Stable Assertion Failed  (mask)
+ Y1    warning        0  Undefined Cell
+ Y2    warning        0  Cell Size Mismatch
+ Y3    warning        0  Cell Offset Mismatch
+ Y4    warning        0  Redefined Cell
+ Y5    warning        0  Unknown Cell
+ Y6    warning        0  Bad Cell Dimensions
+ Y7    warning        0  Multiple Cell Definitions
+ Y8    warning        0  Unplaced Instance
+ Y9    warning        0  Long Net
+ Y10   warning        0  Long Net Name
+ Y11   warning        0  Long Instance Name
+ Y12   warning        0  Undefined Rule
+ Y13   warning        0  Undefined VIA
+ Y14   warning        0  Empty LEF
+ Y15   warning        0  Empty DEF
+ Y16   warning        0  Unused DEF
+ Y17   warning        0  DEF Missing "DESIGN" Keyword
+ Y18   ignore         0  DEF Without Corresponding LEF
+ Y19   warning        0  Cell Missing LEF and DEF
+ Y20   warning        0  Cell Has LEF, but Missing DEF
+ Y21   error          0  Fewer technology LEF files used than specified
+ Y22   error          0  No layer data found in PHDS
+ Y23   error          0  Missing required data in PHDS
+ Y24   error          0  More nets than net segments found in PHDS
+ Y25   ignore         0  Fewer nets than instances found in PHDS
+ Y26   warning        0  No technology lef file found/defined
+ Y27   error          0  Instance has multiple definitions
+ Y28   warning        0  Subdevice generated fail

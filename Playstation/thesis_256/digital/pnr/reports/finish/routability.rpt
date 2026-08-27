@@ -1,0 +1,925 @@
+
+=========================================================
+==     Check for PG Net Open  ==
+=========================================================
+
+
+>>>>>> No PG net open
+
+=========================================================
+==     Check for global route app-option  ==
+=========================================================
+
+>>> The option values are suggested.
+
+Cell Min-Routing-Layer = M1
+Cell Max-Routing-Layer = TOP_M
+Turn off antenna since no rule is specified
+Information: Option route.detail.force_end_on_preferred_grid will be ignored since none of the layers have preferred grid. (ZRT-703)
+Info: number of net_type_blockage: 0 
+Information: Via ladder engine would be activated for pattern must join connection in certain commands. Please refer to man-page for the command list. (ZRT-619)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 7.15 outside the layer range. (ZRT-707)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 7.15 outside the layer range on clock nets. (ZRT-718)
+Information: When applicable layer based tapering will taper up to 0.00 in distance from the pin. (ZRT-706)
+Printing options for 'route.common.*'
+common.eco_route_fix_existing_drc                       :	 true                
+common.verbose_level                                    :	 0                   
+
+Printing options for 'route.detail.*'
+detail.antenna                                          :	 true                
+detail.eco_route_use_soft_spacing_for_timing_optimization:	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+============================================
+==  Check for design                      ==
+============================================
+
+>>> No net contains a large number of ports 
+
+>>> No port contains a large number of pins 
+
+
+================================
+==  Check for PG DPT on Track ==
+================================
+>>>>>> Number of PG rails cross even number of track: 0
+
+============================================
+==  Check for PG PreRoute setting         ==
+============================================
+ No number_of_secondary_pg_pin_connections setting and skip checking 
+ 
+============================================
+==             Check for pins             ==
+============================================
+
+>>>>>> No pin violations found
+
+
+====================================================
+== Check for the Cut Metal not on Preferred Grid ==
+====================================================
+
+============================================
+==  Check for overlap of standard cells   ==
+============================================
+
+>>>>>> No overlap of standard cells found
+
+============================================
+==     Check for min-grid violations      ==
+============================================
+
+  >>>> No Library min-grid violations found
+
+  >>>> No Design min-grid violations found
+
+>>>>>> No min-grid violations found
+
+
+============================================
+==    Check for out-of-boundary ports     ==
+============================================
+
+>>>>>> No out-of-boundary error found
+
+============================================
+==        Check for blocked ports         ==
+============================================
+
+>>>>>> Port might be blocked by layer constraints - min/max and freeze layer settings
+
+>>>>>> Port might be blocked by check port access
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/U12 A2 at (78.8200 29.3300)_(79.3400 29.7800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg[0]).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/U19 A2 at (78.8200 33.8200)_(79.3400 34.2700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[8].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/pwm_duty_reg[1] CDN at (68.1600 22.6200)_(68.6200 23.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_0).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/U35 A1 at (46.4200 34.1200)_(46.8600 34.8200) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/PWM_GEN[8].pwm_inst/n66_CDR1).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/U5 A2 at (111.8600 18.1300)_(112.3800 18.5800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[8].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/U13 A2 at (90.0200 22.6200)_(90.5400 23.0700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[8].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[3] D at (112.5000 28.7100)_(113.0400 29.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[8].pwm_inst/n54).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[2] CDN at (101.7600 22.6200)_(102.2200 23.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_0).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[0] CDN at (101.7600 28.6400)_(102.2200 29.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_0).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/add_676/U1_1_2 S at (123.0500 33.5500)_(123.5800 35.5100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[9].pwm_inst/N5).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U36 A1 at (134.3400 34.4900)_(134.8000 35.3800) on layer M1 might be blocked (reference=nr04d0, net=u_actuators/PWM_GEN[9].pwm_inst/pwm_counter[1]).
+>>> Port u_actuators/actuator_duty_cycles_reg[9][2] CDN at (210.9600 17.4400)_(211.4200 18.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_5).
+>>> Port u_actuators/ctmTdsLR_2_220 A at (233.4700 34.0500)_(233.9100 34.8200) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/tmp_net4).
+>>> Port u_actuators/actuator_duty_cycles_reg[9][4] D at (222.2600 23.1800)_(222.8000 23.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n345).
+>>> Port u_actuators/actuator_duty_cycles_reg[9][3] D at (222.2600 17.5100)_(222.8000 18.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n344).
+>>> Port u_actuators/actuator_duty_cycles_reg[13][4] CDN at (255.2000 17.4400)_(255.6600 18.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_9).
+>>> Port u_actuators/duty_update_toggle_reg D at (265.9400 17.5100)_(266.4800 18.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n277).
+>>> Port u_actuators/ctmTdsLR_2_238 A at (332.5700 28.7800)_(333.0100 29.5500) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/tmp_net13).
+>>> Port u_actuators/U209 A at (310.1700 28.7800)_(310.6100 29.5500) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/n429).
+>>> Port u_actuators/U173 B at (365.1000 17.5800)_(365.5000 18.3700) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n140).
+>>> Port u_actuators/actuator_duty_cycles_reg[10][1] D at (376.2600 28.7100)_(376.8000 29.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n366).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/U44 A2 at (431.1200 33.9300)_(431.5800 34.8200) on layer M1 might be blocked (reference=nd12d0, net=u_actuators/PWM_GEN[11].pwm_inst/pwm_duty[0]).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/pwm_counter_reg[5] D at (24.0200 51.1100)_(24.5600 51.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[8].pwm_inst/N8).
+>>> Port u_actuators/PWM_GEN[8].pwm_inst/add_676/ctmTdsLR_3_271 B2 at (45.8600 62.3800)_(46.3200 63.2000) on layer M1 might be blocked (reference=oaim22d1, net=u_actuators/PWM_GEN[8].pwm_inst/add_676/tmp_net24).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/freeze_sync_reg[0] CDN at (123.6000 67.4200)_(124.0600 68.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_4).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/add_676/ctmTdsLR_3_274 B2 at (166.8200 39.9800)_(167.2800 40.8000) on layer M1 might be blocked (reference=oaim22d1, net=u_actuators/PWM_GEN[9].pwm_inst/add_676/tmp_net25).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U12 A2 at (156.7400 56.2200)_(157.2600 56.6700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg[0]).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U15 A2 at (156.1000 74.1300)_(156.6200 74.5800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[9].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U19 A2 at (167.3800 56.2200)_(167.9000 56.6700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[9].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/pwm_duty_reg[4] D at (144.9800 45.5800)_(145.5200 46.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[9].pwm_inst/n61).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U44 A2 at (134.3400 39.9800)_(134.8000 40.8700) on layer M1 might be blocked (reference=nd12d0, net=u_actuators/PWM_GEN[9].pwm_inst/pwm_duty[0]).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U5 A2 at (178.5800 62.9300)_(179.1000 63.3800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[9].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/U7 A2 at (178.5800 56.2200)_(179.1000 56.6700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[9].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[6] D at (189.2200 67.9800)_(189.7600 68.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[9].pwm_inst/n51).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[5] CDN at (177.9200 67.4200)_(178.3800 68.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_5).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[3] D at (189.2200 73.5100)_(189.7600 74.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[9].pwm_inst/n54).
+>>> Port u_actuators/ctmTdsLR_2_222 A at (244.1100 51.1800)_(244.5500 51.9500) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/tmp_net5).
+>>> Port u_actuators/U51 A2 at (222.1900 62.3200)_(222.6600 62.8200) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n61).
+>>> Port u_actuators/U128 B2 at (233.4100 45.0200)_(233.8400 46.0200) on layer M1 might be blocked (reference=aor222d1, net=digital_data[13]).
+>>> Port u_actuators/actuator_duty_cycles_reg[5][2] CDN at (232.8000 51.0400)_(233.2600 52.1800) on layer M1 might be blocked (reference=dfcrn1, net=u_actuators/HFSNET_9).
+>>> Port u_actuators/U115 B2 at (277.2200 79.1800)_(277.7000 79.8000) on layer M1 might be blocked (reference=oai221d1, net=u_actuators/n453).
+>>> Port u_actuators/U218 A at (299.0600 62.3700)_(299.4400 63.3800) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n170).
+>>> Port u_actuators/U402 A at (298.9900 51.1800)_(299.4300 51.9500) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/n80).
+>>> Port u_actuators/U121 A at (277.1500 67.6500)_(277.5900 68.4200) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/n429).
+>>> Port u_actuators/U184 A1 at (298.9800 78.9200)_(299.4200 79.6200) on layer M1 might be blocked (reference=nd02d1, net=u_actuators/n64).
+>>> Port u_actuators/U182 B at (320.8600 45.2300)_(321.2600 46.0200) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n146).
+>>> Port u_actuators/U179 A at (353.8400 51.1700)_(354.2200 52.1800) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n143).
+>>> Port u_actuators/U179 B at (354.4600 51.1800)_(354.8600 51.9700) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n144).
+>>> Port u_actuators/U267 A at (375.7800 51.1700)_(376.1600 52.1800) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n195).
+>>> Port u_actuators/actuator_duty_cycles_reg[11][3] CDN at (354.3200 67.4200)_(354.7800 68.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_11).
+>>> Port u_actuators/actuator_duty_cycles_reg[10][5] D at (354.4200 45.5800)_(354.9600 46.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n370).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/U4 A2 at (420.5000 67.4200)_(421.0200 67.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[11].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/U13 A2 at (431.1400 62.9300)_(431.6600 63.3800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[11].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/U14 A2 at (431.0600 67.4200)_(431.5800 67.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[11].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/U19 A2 at (442.3400 67.4200)_(442.8600 67.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[11].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/pwm_duty_reg[7] CDN at (442.2400 62.2400)_(442.7000 63.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_23).
+>>> Port u_actuators/PWM_GEN[5].pwm_inst/add_676/U1_1_3 S at (35.1300 89.5500)_(35.6600 91.5100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[5].pwm_inst/N6).
+>>> Port u_actuators/PWM_GEN[5].pwm_inst/U18 A2 at (68.2600 107.7300)_(68.7800 108.1800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[5].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[5].pwm_inst/U43 I at (57.6600 90.3100)_(57.9900 91.0000) on layer M1 might be blocked (reference=inv0d0, net=u_actuators/PWM_GEN[5].pwm_inst/pwm_duty[7]).
+>>> Port u_actuators/PWM_GEN[7].pwm_inst/pwm_duty_reg[6] CDN at (68.7200 123.4200)_(69.1800 124.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_1).
+>>> Port u_actuators/PWM_GEN[5].pwm_inst/U8 A2 at (90.0200 107.7300)_(90.5400 108.1800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[5].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[4] CDN at (90.5600 123.4200)_(91.0200 124.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_1).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/toggle_sync_reg[2] CDN at (145.4400 123.4200)_(145.9000 124.5600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_4).
+>>> Port u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[6] D at (145.5400 90.3800)_(146.0800 90.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[7].pwm_inst/n51).
+>>> Port u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[3] D at (144.9800 112.7800)_(145.5200 113.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[7].pwm_inst/n54).
+>>> Port u_actuators/PWM_GEN[9].pwm_inst/toggle_sync_reg[0] CDN at (134.8000 89.8200)_(135.2600 90.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_4).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/toggle_sync_reg[1] D at (156.1800 95.9100)_(156.7200 96.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[13].pwm_inst/toggle_sync[0]).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/U28 A2 at (167.3800 112.2200)_(167.8200 113.2200) on layer M1 might be blocked (reference=nr02d0, net=u_actuators/PWM_GEN[13].pwm_inst/freeze_sync[1]).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/U18 A2 at (200.3400 123.4200)_(200.8600 123.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[13].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/U19 A2 at (189.2200 118.9300)_(189.7400 119.3800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[13].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/active_sync_reg[0] CDN at (178.4800 107.0400)_(178.9400 108.1800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_4).
+>>> Port u_actuators/U53 A2 at (232.9400 101.5800)_(233.4100 102.0800) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n61).
+>>> Port u_actuators/actuator_duty_cycles_reg[5][3] D at (222.2600 101.5800)_(222.8000 102.0900) on layer M1 might be blocked (reference=dfcrn1, net=u_actuators/n312).
+>>> Port u_actuators/actuator_duty_cycles_reg[7][5] CDN at (255.2000 89.8200)_(255.6600 90.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_9).
+>>> Port u_actuators/actuator_duty_cycles_reg[6][2] CDN at (298.8800 123.4200)_(299.3400 124.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_8).
+>>> Port u_actuators/U188 A at (343.7600 84.7700)_(344.1400 85.7800) on layer M1 might be blocked (reference=oai211d1, net=u_actuators/n149).
+>>> Port u_actuators/actuator_duty_cycles_reg[1][6] CDN at (332.4800 95.8400)_(332.9400 96.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_11).
+>>> Port u_actuators/U393 I at (343.2600 107.0000)_(343.5900 107.6900) on layer M1 might be blocked (reference=inv0d0, net=digital_data[8]).
+>>> Port u_actuators/U417 A1 at (310.7400 107.1800)_(311.1800 107.8800) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/n64).
+>>> Port u_actuators/actuator_duty_cycles_reg[4][6] D at (354.4200 101.5800)_(354.9600 102.0900) on layer M1 might be blocked (reference=dfcrn1, net=u_actuators/n323).
+>>> Port u_actuators/actuator_duty_cycles_reg[11][0] D at (354.4200 84.7100)_(354.9600 85.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n373).
+>>> Port u_actuators/actuator_duty_cycles_reg[12][4] CDN at (387.3600 123.4200)_(387.8200 124.5600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_10).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U4 A2 at (398.0200 107.7300)_(398.5400 108.1800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[12].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U6 A2 at (398.0200 123.4200)_(398.5400 123.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[12].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U10 A2 at (419.8600 96.5300)_(420.3800 96.9800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[12].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U12 A2 at (431.7000 118.9300)_(432.2200 119.3800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg[0]).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[2] D at (420.5000 112.7800)_(421.0400 113.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[12].pwm_inst/n55).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/pwm_duty_reg[7] CDN at (431.6000 123.4200)_(432.0600 124.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/toggle_sync_reg[2] CDN at (442.2400 112.2200)_(442.7000 113.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_18).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/toggle_sync_reg[1] D at (442.3400 107.1100)_(442.8800 107.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[11].pwm_inst/toggle_sync[0]).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U13 A2 at (442.2600 123.4200)_(442.7800 123.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[12].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/pwm_duty_reg[0] D at (442.3400 118.3100)_(442.8800 118.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[12].pwm_inst/n65).
+>>> Port u_actuators/PWM_GEN[7].pwm_inst/pwm_duty_reg[3] CDN at (78.8000 157.0200)_(79.2600 158.1600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_3).
+>>> Port u_sensor/G0[12].U0/U5 A2 at (90.6600 168.2200)_(91.1000 169.1200) on layer M1 might be blocked (reference=xr02d1, net=u_sensor/G0[12].U0/n41).
+>>> Port u_sensor/G0[12].U0/cnt_reg[1] CDN at (101.7600 168.2200)_(102.2200 169.3600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_2).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/freeze_sync_reg[1] D at (101.3000 146.3800)_(101.8400 146.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[6].pwm_inst/freeze_sync[0]).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/U8 A2 at (156.1800 130.1300)_(156.7000 130.5800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[6].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[6] D at (144.9800 135.1800)_(145.5200 135.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[6].pwm_inst/n51).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/pwm_counter_reg[7] D at (156.1800 168.7800)_(156.7200 169.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[6].pwm_inst/N10).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/U53 A at (167.3700 168.4500)_(167.8100 169.2200) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/PWM_GEN[6].pwm_inst/n35).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/add_676/U1_1_5 S at (167.3800 156.7500)_(167.9100 158.7100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[13].pwm_inst/N8).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/U14 A2 at (199.7800 134.6200)_(200.3000 135.0700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[13].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/pwm_counter_reg[0] D at (189.2200 146.3800)_(189.7600 146.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[13].pwm_inst/N3).
+>>> Port u_actuators/PWM_GEN[13].pwm_inst/U52 A at (211.1400 134.9500)_(211.5100 135.6200) on layer M1 might be blocked (reference=aon211d1, net=u_actuators/PWM_GEN[13].pwm_inst/n33).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[2] D at (255.3000 168.7800)_(255.8400 169.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/n55).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/toggle_sync_reg[2] D at (244.1000 151.9100)_(244.6400 152.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/toggle_sync[1]).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/toggle_sync_reg[1] D at (244.1000 157.5800)_(244.6400 158.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/toggle_sync[0]).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/toggle_sync_reg[0] CDN at (244.0000 168.2200)_(244.4600 169.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_15).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/U9 A2 at (244.1000 145.8200)_(244.6200 146.2700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[3].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/U10 A2 at (232.8200 130.1300)_(233.3400 130.5800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[3].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[6] D at (233.4600 140.7100)_(234.0000 141.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[3].pwm_inst/n51).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[2] CDN at (233.3600 163.0400)_(233.8200 164.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_15).
+>>> Port u_actuators/actuator_duty_cycles_reg[6][4] CDN at (244.5600 129.4400)_(245.0200 130.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_15).
+>>> Port u_actuators/U39 A2 at (288.2700 135.1800)_(288.7400 135.6800) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n36).
+>>> Port u_actuators/U41 B2 at (265.9400 140.4400)_(266.3800 141.2200) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n457).
+>>> Port u_actuators/U42 A2 at (266.4300 135.1800)_(266.9000 135.6800) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n36).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/U24 A2 at (277.1400 168.2200)_(277.6600 168.6700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[2].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/U5 A2 at (343.1400 152.5300)_(343.6600 152.9800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[1].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[4] D at (332.0200 168.7800)_(332.5600 169.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[1].pwm_inst/n53).
+>>> Port u_actuators/actuator_duty_cycles_reg[1][2] CDN at (343.1200 129.4400)_(343.5800 130.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_8).
+>>> Port u_actuators/U61 A2 at (376.1900 140.7200)_(376.6600 141.2200) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n61).
+>>> Port u_actuators/U62 B2 at (387.4600 135.1800)_(387.9000 135.9600) on layer M1 might be blocked (reference=oai222d1, net=u_actuators/n441).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/U4 A2 at (354.4200 152.5300)_(354.9400 152.9800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[1].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/toggle_sync_reg[2] CDN at (387.3600 168.2200)_(387.8200 169.3600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_7).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/toggle_sync_reg[1] CDN at (387.3600 163.0400)_(387.8200 164.1800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_7).
+>>> Port u_actuators/actuator_duty_cycles_reg[4][0] D at (376.2600 146.3800)_(376.8000 146.8900) on layer M1 might be blocked (reference=dfcrn1, net=u_actuators/n317).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U19 A2 at (431.7000 168.2200)_(432.2200 168.6700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[4].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/active_sync_reg[1] CDN at (420.4000 168.2200)_(420.8600 169.3600) on layer M1 might be blocked (reference=dfcrn2, net=u_actuators/HFSNET_20).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/freeze_sync_reg[1] D at (420.5000 163.1100)_(421.0400 163.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[4].pwm_inst/freeze_sync[0]).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/freeze_sync_reg[0] D at (431.1400 151.9100)_(431.6800 152.4200) on layer M1 might be blocked (reference=dfcrq1, net=freeze).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U28 A2 at (431.7000 163.1800)_(432.1400 164.1800) on layer M1 might be blocked (reference=nr02d0, net=u_actuators/PWM_GEN[4].pwm_inst/freeze_sync[1]).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U15 A2 at (420.5000 134.6200)_(421.0200 135.0700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[12].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/freeze_sync_reg[0] CDN at (409.7600 163.0400)_(410.2200 164.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/pwm_duty_reg[7] CDN at (442.8000 168.2200)_(443.2600 169.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/pwm_duty_reg[5] CDN at (442.8000 145.8200)_(443.2600 146.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_sensor/G1[4].U1/cnt_reg[2] CDN at (35.6800 190.6200)_(36.1400 191.7600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_3).
+>>> Port u_sensor/G1[4].U1/sll_320/U37 A2 at (56.9600 213.0200)_(57.5000 213.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[4].U1/sll_320/n30).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[25] CDN at (78.8000 207.8400)_(79.2600 208.9800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_3).
+>>> Port u_sensor/G1[4].U1/cnt_reg[4] D at (46.4200 191.1800)_(46.9600 191.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[4].U1/n40).
+>>> Port u_sensor/G0[12].U0/sensor_sel_reg[15] CDN at (90.7400 185.4400)_(91.2000 186.5800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_3).
+>>> Port u_sensor/G0[12].U0/sensor_sel_reg[14] CDN at (90.1800 190.6200)_(90.6400 191.7600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_3).
+>>> Port u_sensor/G0[12].U0/U42 A2 at (123.1400 207.9800)_(123.5800 208.9800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G0[12].U0/n34).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/add_676/U1_1_4 S at (156.1800 212.7500)_(156.7100 214.7100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[3].pwm_inst/N7).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[4] D at (167.3800 213.5800)_(167.9200 214.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[3].pwm_inst/N7).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/pwm_duty_reg[5] CDN at (144.8800 174.2400)_(145.3400 175.3800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_2).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/pwm_counter_reg[5] CDN at (156.6400 174.2400)_(157.1000 175.3800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_2).
+>>> Port u_actuators/PWM_GEN[6].pwm_inst/U52 A at (167.3700 174.3800)_(167.7400 175.0500) on layer M1 might be blocked (reference=aon211d1, net=u_actuators/PWM_GEN[6].pwm_inst/n33).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/U3 A2 at (189.2200 174.8800)_(189.7600 175.3800) on layer M1 might be blocked (reference=an02d0, net=u_actuators/PWM_GEN[3].pwm_inst/clk_en).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/toggle_sync_reg[0] CDN at (200.3200 174.2400)_(200.7800 175.3800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_5).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/U3 A2 at (277.7000 186.0800)_(278.2400 186.5800) on layer M1 might be blocked (reference=an02d0, net=u_actuators/PWM_GEN[0].pwm_inst/clk_en).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[4] D at (298.9800 202.3800)_(299.5200 202.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[0].pwm_inst/n11).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[1] CDN at (288.2400 185.4400)_(288.7000 186.5800) on layer M1 might be blocked (reference=dfcrn2, net=HFSNET_9).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[5] D at (265.9400 174.3100)_(266.4800 174.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/n52).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[7] CDN at (266.4000 196.6400)_(266.8600 197.7800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_9).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5] D at (265.9400 202.3800)_(266.4800 202.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/n60).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[7] D at (265.9400 207.9100)_(266.4800 208.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/N10).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[6] D at (266.5000 213.5800)_(267.0400 214.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[2].pwm_inst/N9).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/U51 A1 at (277.7000 213.3200)_(278.1400 214.0200) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/PWM_GEN[2].pwm_inst/pwm_counter[7]).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/U53 A at (277.1300 207.9800)_(277.5700 208.7500) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/PWM_GEN[2].pwm_inst/n35).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/U14 A2 at (310.1800 208.5300)_(310.7000 208.9800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[0].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/U15 A2 at (321.3800 186.1300)_(321.9000 186.5800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[0].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/U49 B1 at (321.4300 207.9800)_(322.0000 208.8700) on layer M1 might be blocked (reference=aoi221d1, net=u_actuators/PWM_GEN[0].pwm_inst/pwm_duty[5]).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/U51 A1 at (332.0200 207.9800)_(332.4600 208.6800) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/PWM_GEN[1].pwm_inst/pwm_counter[7]).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/U52 A at (332.0100 213.3500)_(332.3800 214.0200) on layer M1 might be blocked (reference=aon211d1, net=u_actuators/PWM_GEN[1].pwm_inst/n33).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[7] CDN at (354.3200 196.6400)_(354.7800 197.7800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_7).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[4] CDN at (353.7600 201.8200)_(354.2200 202.9600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_7).
+>>> Port u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[0] D at (365.0600 196.7100)_(365.6000 197.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[1].pwm_inst/n65).
+>>> Port u_sensor/G1[5].U1/sensor_sel_reg[25] D at (431.1400 213.5800)_(431.6800 214.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[5].U1/N75).
+>>> Port u_sensor/G1[5].U1/cnt_reg[3] CDN at (420.4000 213.0200)_(420.8600 214.1600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_13).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U14 A2 at (431.0600 186.1300)_(431.5800 186.5800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[4].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U15 A2 at (431.7000 179.4200)_(432.2200 179.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[4].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U17 A2 at (431.1400 174.9300)_(431.6600 175.3800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[4].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[0] CDN at (419.8400 190.6200)_(420.3000 191.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_sensor/U877 A1 at (442.3400 207.9800)_(442.7800 208.6800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n244).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/pwm_duty_reg[5] CDN at (442.8000 174.2400)_(443.2600 175.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[28] CDN at (24.4800 235.4200)_(24.9400 236.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_128).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[24] CDN at (24.4800 246.6200)_(24.9400 247.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_128).
+>>> Port u_sensor/G1[4].U1/sll_320/ctmTdsLR_1_1263 A2 at (68.2600 241.5800)_(68.7000 242.5800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[4].U1/sll_320/n42).
+>>> Port u_sensor/G1[4].U1/U53 A2 at (79.4600 257.8200)_(80.0000 258.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[4].U1/HFSNET_1).
+>>> Port u_sensor/G1[4].U1/sll_320/U17 A2 at (45.7600 242.0800)_(46.3000 242.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[4].U1/sll_320/n19).
+>>> Port u_sensor/G1[4].U1/sll_320/U49 A2 at (68.2600 257.8200)_(68.7000 258.8200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[4].U1/sll_320/n45).
+>>> Port u_sensor/G1[4].U1/sll_320/U71 A2 at (35.7800 230.3800)_(36.2200 231.3800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[4].U1/cnt[1]).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[11] CDN at (90.0000 252.6400)_(90.4600 253.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_129).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[3] D at (101.3000 258.3800)_(101.8400 258.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[4].U1/N53).
+>>> Port u_sensor/G0[6].U0/sensor_sel_reg[0] CDN at (156.0800 246.6200)_(156.5400 247.7600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_6).
+>>> Port u_sensor/G0[6].U0/sensor_sel_reg[3] CDN at (167.2800 257.8200)_(167.7400 258.9600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_6).
+>>> Port u_sensor/G0[12].U0/sensor_sel_reg[8] CDN at (133.8600 219.0400)_(134.3200 220.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_129).
+>>> Port u_sensor/G1[6].U1/U68 I at (200.4600 258.3100)_(200.7900 259.0000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[6].U1/cnt[0]).
+>>> Port u_actuators/PWM_GEN[3].pwm_inst/U53 A at (189.2300 230.3800)_(189.6700 231.1500) on layer M1 might be blocked (reference=oai21d1, net=u_actuators/PWM_GEN[3].pwm_inst/n35).
+>>> Port u_sensor/G1[6].U1/U7 C2 at (221.7400 246.7500)_(222.1400 248.1800) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[6].U1/n35).
+>>> Port u_sensor/G0[14].U0/sensor_sel_reg[4] CDN at (277.6000 257.8200)_(278.0600 258.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_130).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/add_676/ctmTdsLR_3_253 B2 at (277.1400 224.4000)_(277.6000 225.2200) on layer M1 might be blocked (reference=oaim22d1, net=u_actuators/PWM_GEN[2].pwm_inst/add_676/tmp_net18).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[7] D at (298.9800 219.1100)_(299.5200 219.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[0].pwm_inst/N10).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[2] D at (298.9800 230.3100)_(299.5200 230.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[0].pwm_inst/N5).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/U41 I at (265.9800 230.2000)_(266.3100 230.8900) on layer M1 might be blocked (reference=inv0d0, net=u_actuators/PWM_GEN[2].pwm_inst/pwm_counter[4]).
+>>> Port u_actuators/PWM_GEN[2].pwm_inst/U42 I at (266.5700 230.2000)_(266.9000 230.8900) on layer M1 might be blocked (reference=inv0d0, net=u_actuators/PWM_GEN[2].pwm_inst/pwm_counter[5]).
+>>> Port u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[4] D at (310.1800 224.7800)_(310.7200 225.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[0].pwm_inst/N7).
+>>> Port u_sensor/G1[5].U1/sll_320/U30 A2 at (386.8000 246.6200)_(387.3400 247.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[5].U1/sll_320/ML_int[3][0]).
+>>> Port u_sensor/G1[5].U1/U66 A2 at (387.4400 224.3300)_(387.9000 225.2200) on layer M1 might be blocked (reference=nd12d0, net=u_sensor/HFSNET_77).
+>>> Port u_sensor/G1[5].U1/U24 A2 at (420.5000 224.2200)_(421.0400 224.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_77).
+>>> Port u_sensor/G1[5].U1/sll_320/U18 A2 at (419.8400 235.4200)_(420.3800 235.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[5].U1/sll_320/n20).
+>>> Port u_sensor/G1[5].U1/sll_320/U26 I at (398.7300 235.9100)_(399.0600 236.6000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[5].U1/cnt[2]).
+>>> Port u_sensor/G1[5].U1/sll_320/U32 A2 at (398.0000 246.6200)_(398.5400 247.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[5].U1/sll_320/ML_int[3][2]).
+>>> Port u_sensor/G1[5].U1/sll_320/U41 A2 at (409.2000 235.4200)_(409.7400 235.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[5].U1/sll_320/n27).
+>>> Port u_sensor/G1[5].U1/sll_320/U55 A2 at (419.8400 253.2800)_(420.3800 253.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[5].U1/sll_320/gre_a_INV_430_0).
+>>> Port u_sensor/G1[5].U1/sll_320/U66 A2 at (409.2000 242.0800)_(409.7400 242.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[5].U1/sll_320/n38).
+>>> Port u_sensor/G0[4].U0/U27 A2 at (57.6200 291.4200)_(58.1600 291.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_41).
+>>> Port u_sensor/G0[4].U0/sensor_sel_reg[1] CDN at (78.8000 286.2400)_(79.2600 287.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_128).
+>>> Port u_sensor/G0[4].U0/sensor_sel_reg[2] CDN at (78.8000 297.4400)_(79.2600 298.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_128).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[18] CDN at (68.1600 269.0200)_(68.6200 270.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_128).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[6] CDN at (68.1600 275.0400)_(68.6200 276.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_128).
+>>> Port u_sensor/G1[4].U1/sensor_sel_reg[4] D at (79.4600 275.1100)_(80.0000 275.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[4].U1/N54).
+>>> Port u_sensor/G0[4].U0/ctmTdsLR_2_944 I at (35.2600 291.9100)_(35.5900 292.6000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[4].U0/n40).
+>>> Port u_sensor/G0[6].U0/U5 A2 at (123.1400 280.2200)_(123.5800 281.1200) on layer M1 might be blocked (reference=xr02d1, net=u_sensor/G0[6].U0/n46).
+>>> Port u_sensor/G0[6].U0/cnt_reg[1] D at (112.5000 269.5800)_(113.0400 270.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[6].U0/n42).
+>>> Port u_sensor/G0[6].U0/U62 A2 at (134.2400 280.2200)_(134.7800 280.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G0[6].U0/sll_320/ML_int[2][1]).
+>>> Port u_sensor/G1[6].U1/U25 A2 at (210.9600 298.0800)_(211.5000 298.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_75).
+>>> Port u_sensor/G1[6].U1/U29 A2 at (199.7600 298.0800)_(200.3000 298.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_75).
+>>> Port u_sensor/G1[6].U1/sll_320/U17 A2 at (199.7600 291.4200)_(200.3000 291.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[6].U1/sll_320/n19).
+>>> Port u_sensor/G1[6].U1/sll_320/U67 A2 at (210.9600 275.6800)_(211.5000 276.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[6].U1/sll_320/n38).
+>>> Port u_sensor/G1[6].U1/sensor_sel_reg[12] CDN at (178.1000 286.2400)_(178.5600 287.3800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_6).
+>>> Port u_sensor/G1[6].U1/sll_320/gre_a_INV_956_inst_1647 I at (189.2900 269.5100)_(189.6200 270.2000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[6].U1/sll_320/gre_a_INV_1684_0).
+>>> Port u_sensor/G1[6].U1/sll_320/ctmTdsLR_1_1299 A2 at (222.2600 291.4200)_(222.7000 292.4200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[6].U1/sll_320/n40).
+>>> Port u_sensor/G0[14].U0/cnt_reg[0] D at (255.2000 297.5100)_(255.7400 298.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[14].U0/n36).
+>>> Port u_sensor/G1[6].U1/U24 A2 at (222.1600 298.0800)_(222.7000 298.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[6].U1/HFSNET_3).
+>>> Port u_sensor/G1[6].U1/sensor_sel_reg[31] D at (222.2600 303.1800)_(222.8000 303.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[6].U1/N81).
+>>> Port u_sensor/G1[6].U1/sensor_sel_reg[13] CDN at (255.2000 280.2200)_(255.6600 281.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_130).
+>>> Port u_sensor/G0[5].U0/cnt_reg[0] D at (298.9800 269.5800)_(299.5200 270.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[5].U0/n41).
+>>> Port u_sensor/G0[14].U0/sensor_sel_reg[15] CDN at (288.8000 302.6200)_(289.2600 303.7600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_16).
+>>> Port u_sensor/G0[14].U0/sensor_sel_reg[9] CDN at (277.6000 286.2400)_(278.0600 287.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_130).
+>>> Port u_sensor/G0[14].U0/sensor_sel_reg[8] CDN at (277.0400 275.0400)_(277.5000 276.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_130).
+>>> Port u_sensor/G0[14].U0/sensor_sel_reg[6] D at (288.3400 286.3100)_(288.8800 286.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[14].U0/N38).
+>>> Port u_sensor/G0[14].U0/sensor_sel_reg[5] CDN at (277.6000 263.8400)_(278.0600 264.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_130).
+>>> Port u_sensor/G0[14].U0/U32 A1 at (266.5000 297.5800)_(266.9400 298.2800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G0[14].U0/sll_320/ML_int[2][0]).
+>>> Port u_sensor/G0[5].U0/sensor_sel_reg[1] CDN at (332.4800 297.4400)_(332.9400 298.5800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_16).
+>>> Port u_sensor/G0[5].U0/sensor_sel_reg[10] CDN at (343.1200 263.8400)_(343.5800 264.9800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_8).
+>>> Port u_sensor/G0[5].U0/sensor_sel_reg[3] CDN at (331.9200 291.4200)_(332.3800 292.5600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_16).
+>>> Port u_sensor/G0[5].U0/U42 A1 at (321.3800 263.9800)_(321.8200 264.6800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G0[5].U0/sll_320/ML_int[2][1]).
+>>> Port u_sensor/G0[5].U0/ctmTdsLR_1_1095 Z at (332.0800 268.4000)_(332.4400 271.6200) on layer M1 might be blocked (reference=an03d0, net=u_sensor/G0[5].U0/N38).
+>>> Port u_sensor/G0[5].U0/ctmTdsLR_2_948 I at (320.8900 269.5100)_(321.2200 270.2000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[5].U0/n37).
+>>> Port u_sensor/G0[5].U0/sensor_sel_reg[7] CDN at (353.7600 280.2200)_(354.2200 281.3600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_8).
+>>> Port u_sensor/U241 A1 at (354.4200 302.9200)_(354.8600 303.6200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n34).
+>>> Port u_sensor/G1[5].U1/sensor_sel_reg[9] CDN at (420.4000 275.0400)_(420.8600 276.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_107).
+>>> Port u_sensor/G1[5].U1/sensor_sel_reg[7] D at (431.1400 275.1100)_(431.6800 275.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[5].U1/N57).
+>>> Port u_sensor/G1[5].U1/sensor_sel_reg[1] D at (409.3000 280.7800)_(409.8400 281.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[5].U1/N51).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[38] D at (431.1400 303.1800)_(431.6800 303.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[1].U3/N188).
+>>> Port u_sensor/G0[4].U0/sensor_sel_reg[14] D at (24.4800 319.9100)_(25.0200 320.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[4].U0/N46).
+>>> Port u_sensor/G0[4].U0/sensor_sel_reg[11] D at (24.4800 314.3800)_(25.0200 314.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[4].U0/N43).
+>>> Port u_sensor/G3[0].U3/U11 A2 at (24.5800 336.2200)_(25.1000 336.6700) on layer M1 might be blocked (reference=aor22d1, net=u_sensor/G3[0].U3/cnt[0]).
+>>> Port u_sensor/G3[0].U3/cnt_reg[0] D at (24.5800 331.1100)_(25.1200 331.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/n14).
+>>> Port u_sensor/G3[0].U3/U77 A2 at (78.8000 320.4800)_(79.3400 320.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_24).
+>>> Port u_sensor/G3[0].U3/sll_320/U140 A2 at (57.6200 342.8800)_(58.1600 343.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/ML_int[2][1]).
+>>> Port u_sensor/G3[0].U3/sll_320/U275 A2 at (56.9600 347.4200)_(57.5000 347.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/n150).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[74] D at (79.3600 336.7800)_(79.9000 337.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N224).
+>>> Port u_sensor/G3[0].U3/sll_320/ctmTdsLR_1_1497 A2 at (90.1000 331.1800)_(90.5400 332.1800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[0].U3/sll_320/n154).
+>>> Port u_sensor/G3[0].U3/sll_320/U213 A2 at (101.3000 342.3800)_(101.7400 343.3800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[0].U3/sll_320/n179).
+>>> Port u_sensor/G3[0].U3/sll_320/U217 A1 at (112.0000 342.3800)_(112.7000 343.3000) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[0].U3/cnt[6]).
+>>> Port u_sensor/G3[0].U3/sll_320/U244 A1 at (112.5000 347.7200)_(112.9400 348.4200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G3[0].U3/sll_320/ML_int[5][15]).
+>>> Port u_sensor/G3[0].U3/sll_320/U246 A1 at (123.1400 347.7200)_(123.5800 348.4200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G3[0].U3/sll_320/ML_int[5][13]).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[78] D at (112.5000 336.7800)_(113.0400 337.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N228).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[71] CDN at (123.0400 308.6400)_(123.5000 309.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_126).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[4] CDN at (123.0400 319.8400)_(123.5000 320.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_126).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[75] CDN at (166.7200 331.0400)_(167.1800 332.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_126).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[8] D at (134.3400 325.5800)_(134.8800 326.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N158).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[25] D at (178.5800 347.9800)_(179.1200 348.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N175).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[9] D at (178.5800 331.1100)_(179.1200 331.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N159).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[7] D at (178.0200 319.9100)_(178.5600 320.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N157).
+>>> Port u_sensor/G0[14].U0/cnt_reg[2] CDN at (255.2000 325.0200)_(255.6600 326.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_120).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[36] CDN at (233.5400 331.0400)_(234.0000 332.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_119).
+>>> Port u_sensor/G0[14].U0/cnt_reg[3] D at (266.5000 325.5800)_(267.0400 326.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[14].U0/n39).
+>>> Port u_sensor/G2[1].U2/cnt_reg[2] D at (298.9800 347.9800)_(299.5200 348.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[1].U2/n57).
+>>> Port u_sensor/G2[1].U2/cnt_reg[3] D at (298.9800 342.3100)_(299.5200 342.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[1].U2/n58).
+>>> Port u_sensor/G2[1].U2/U3 C2 at (321.4200 330.6200)_(321.8200 332.0500) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[1].U2/gre_a_INV_3039_0).
+>>> Port u_sensor/G2[1].U2/U3 B at (320.8200 331.1800)_(321.2000 331.7200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[1].U2/n68).
+>>> Port u_sensor/G2[1].U2/U7 C2 at (310.7400 330.6200)_(311.1400 332.0500) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[1].U2/n54).
+>>> Port u_sensor/G2[1].U2/U10 C2 at (310.7400 341.8200)_(311.1400 343.2500) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[1].U2/n53).
+>>> Port u_sensor/G2[1].U2/U42 A2 at (331.9200 342.8800)_(332.4600 343.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_62).
+>>> Port u_sensor/G2[1].U2/U46 A2 at (343.1200 336.2200)_(343.6600 336.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_62).
+>>> Port u_sensor/G2[1].U2/sll_320/U60 A2 at (332.5800 347.4200)_(333.1200 347.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[1].U2/sll_320/n59).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[63] CDN at (332.4800 308.6400)_(332.9400 309.7800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_16).
+>>> Port u_sensor/G2[1].U2/cnt_reg[5] CDN at (321.2800 325.0200)_(321.7400 326.1600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_16).
+>>> Port u_sensor/G2[1].U2/U115 A1 at (310.1800 336.5200)_(310.6200 337.2200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[1].U2/N9).
+>>> Port u_sensor/U187 A1 at (310.7400 308.7800)_(311.1800 309.4800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n152).
+>>> Port u_sensor/G2[1].U2/U65 A2 at (376.1600 347.4200)_(376.7000 347.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_62).
+>>> Port u_sensor/G2[1].U2/U68 A2 at (364.9600 331.6800)_(365.5000 332.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_62).
+>>> Port u_sensor/G2[1].U2/U81 A2 at (387.4600 313.8200)_(388.0000 314.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_61).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[37] CDN at (386.8000 325.0200)_(387.2600 326.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_109).
+>>> Port u_sensor/U147 A1 at (365.6200 319.9800)_(366.0600 320.6800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n26).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[35] D at (409.3000 331.1100)_(409.8400 331.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[1].U2/N119).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[30] CDN at (398.5600 331.0400)_(399.0200 332.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_109).
+>>> Port u_sensor/G3[0].U3/sll_320/U167 A2 at (23.9200 392.2200)_(24.4600 392.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/HFSNET_4).
+>>> Port u_sensor/G3[0].U3/U81 A2 at (46.4200 387.6800)_(46.9600 388.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_26).
+>>> Port u_sensor/G3[0].U3/sll_320/U159 A2 at (57.6200 376.4800)_(58.1600 376.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/HFSNET_4).
+>>> Port u_sensor/G3[0].U3/sll_320/U267 A2 at (78.8000 354.0800)_(79.3400 354.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/n151).
+>>> Port u_sensor/G3[0].U3/U40 A2 at (123.7000 392.2200)_(124.2400 392.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_25).
+>>> Port u_sensor/G3[0].U3/sll_320/U72 A2 at (111.8400 358.6200)_(112.3800 359.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/ML_int[5][1]).
+>>> Port u_sensor/G3[0].U3/sll_320/U77 A2 at (90.6600 387.6800)_(91.2000 388.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/ML_int[5][6]).
+>>> Port u_sensor/G3[0].U3/sll_320/U92 A2 at (101.3000 381.0200)_(101.8400 381.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/n103).
+>>> Port u_sensor/G3[0].U3/sll_320/U123 A2 at (101.2000 369.8200)_(101.7400 370.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/ML_int[4][3]).
+>>> Port u_sensor/G3[0].U3/sll_320/U260 A2 at (90.6600 354.0800)_(91.2000 354.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/n152).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[84] CDN at (123.6000 387.0400)_(124.0600 388.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_126).
+>>> Port u_sensor/G3[0].U3/U44 A2 at (145.5400 392.2200)_(146.0800 392.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_28).
+>>> Port u_sensor/G3[0].U3/U118 A2 at (167.2800 358.6200)_(167.8200 359.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_28).
+>>> Port u_sensor/G3[0].U3/sll_320/U201 A2 at (156.1800 358.6200)_(156.6200 359.6200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[0].U3/sll_320/n167).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[86] CDN at (134.8000 375.8400)_(135.2600 376.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_126).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[20] CDN at (134.2400 369.8200)_(134.7000 370.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_126).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[83] CDN at (177.9200 381.0200)_(178.3800 382.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_125).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[24] CDN at (177.9200 369.8200)_(178.3800 370.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_125).
+>>> Port u_sensor/U199 A1 at (200.4200 375.9800)_(200.8600 376.6800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n126).
+>>> Port u_sensor/G2[2].U2/U60 A2 at (222.2600 376.4800)_(222.8000 376.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_70).
+>>> Port u_sensor/G2[2].U2/sll_320/U56 A2 at (255.2000 392.2200)_(255.7400 392.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[2].U2/sll_320/n55).
+>>> Port u_sensor/G2[2].U2/sll_320/U79 A2 at (222.2600 364.7800)_(222.7000 365.7800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[2].U2/sll_320/n77).
+>>> Port u_sensor/G2[2].U2/sll_320/U122 A1 at (233.4600 392.5200)_(233.9000 393.2200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[2].U2/sll_320/n56).
+>>> Port u_sensor/G2[2].U2/U45 A2 at (265.8400 387.6800)_(266.3800 388.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_63).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[51] CDN at (288.2400 392.2200)_(288.7000 393.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_124).
+>>> Port u_sensor/G2[1].U2/sll_320/ctmTdsLR_1_1441 A2 at (343.7800 387.1800)_(344.2200 388.1800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[1].U2/sll_320/n84).
+>>> Port u_sensor/G2[1].U2/U14 B at (310.1800 359.0800)_(310.5600 359.6200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[1].U2/n63).
+>>> Port u_sensor/G2[1].U2/U17 B at (310.1800 353.5800)_(310.5600 354.1200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[1].U2/n62).
+>>> Port u_sensor/G2[1].U2/U36 A2 at (343.2200 392.2200)_(343.7600 392.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_64).
+>>> Port u_sensor/G2[1].U2/sll_320/U87 A1 at (332.0800 392.3000)_(332.7800 393.2200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[1].U2/sll_320/gre_a_BUF_1951_0).
+>>> Port u_sensor/G2[1].U2/sll_320/U131 A2 at (332.5800 381.0200)_(333.1200 381.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[1].U2/sll_320/n74).
+>>> Port u_sensor/G2[1].U2/sll_320/U139 A2 at (321.3800 364.7800)_(321.8200 365.7800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[1].U2/cnt[1]).
+>>> Port u_sensor/G2[1].U2/U109 A1 at (310.1800 370.1200)_(310.6200 370.8200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[1].U2/N6).
+>>> Port u_sensor/G2[1].U2/U116 A2 at (310.1800 364.7800)_(310.6400 365.6700) on layer M1 might be blocked (reference=nd12d0, net=u_sensor/HFSNET_64).
+>>> Port u_sensor/U150 A1 at (320.8200 381.3200)_(321.2600 382.0200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n18).
+>>> Port u_sensor/G2[1].U2/sll_320/U31 A2 at (365.6200 369.8200)_(366.1600 370.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[1].U2/sll_320/n37).
+>>> Port u_sensor/G2[1].U2/sll_320/U34 A2 at (365.6200 358.6200)_(366.1600 359.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[1].U2/sll_320/n40).
+>>> Port u_sensor/G2[1].U2/sll_320/U97 A2 at (364.9600 354.0800)_(365.5000 354.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[1].U2/gre_a_INV_3039_0).
+>>> Port u_sensor/G2[1].U2/sll_320/U111 A1 at (354.4200 364.7800)_(354.8600 365.4800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[1].U2/sll_320/n52).
+>>> Port u_sensor/G2[1].U2/sll_320/U113 A1 at (354.4200 381.3200)_(354.8600 382.0200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[1].U2/sll_320/ML_int[4][6]).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[22] CDN at (387.3600 358.6200)_(387.8200 359.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_109).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[108] CDN at (420.5800 369.8200)_(421.0400 370.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_108).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[36] D at (431.0400 359.1800)_(431.5800 359.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[1].U3/N186).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[14] CDN at (441.8600 392.2200)_(442.3200 393.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_108).
+>>> Port u_sensor/G3[0].U3/U21 A2 at (23.9200 403.4200)_(24.4600 403.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_26).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[122] D at (24.4800 437.5800)_(25.0200 438.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N272).
+>>> Port u_sensor/G3[0].U3/U82 A2 at (45.7600 398.8800)_(46.3000 399.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_26).
+>>> Port u_sensor/G3[0].U3/U95 A2 at (78.8000 432.4800)_(79.3400 432.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_27).
+>>> Port u_sensor/G3[0].U3/U109 A2 at (111.8400 425.8200)_(112.3800 426.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_25).
+>>> Port u_sensor/G3[0].U3/sll_320/U54 A2 at (123.7000 403.4200)_(124.2400 403.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/n81).
+>>> Port u_sensor/G3[0].U3/sll_320/U55 A2 at (90.6600 425.8200)_(91.2000 426.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/n82).
+>>> Port u_sensor/G3[0].U3/sll_320/U170 A2 at (101.2000 410.0800)_(101.7400 410.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/HFSNET_4).
+>>> Port u_sensor/G3[0].U3/sll_320/U181 A2 at (123.7000 437.0200)_(124.2400 437.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[0].U3/sll_320/HFSNET_4).
+>>> Port u_sensor/G3[0].U3/U110 A2 at (144.8800 414.6200)_(145.4200 415.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_25).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[107] D at (156.1800 415.1800)_(156.7200 415.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N257).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[105] D at (156.1800 409.5100)_(156.7200 410.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N255).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[32] CDN at (145.4400 420.6400)_(145.9000 421.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_118).
+>>> Port u_sensor/U251 A1 at (167.3800 398.3800)_(167.8200 399.0800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n494).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[57] CDN at (178.6600 431.8400)_(179.1200 432.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_118).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[56] D at (200.3200 409.5100)_(200.8600 410.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[2].U2/N140).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[49] D at (200.3200 403.9800)_(200.8600 404.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[2].U2/N133).
+>>> Port u_sensor/U202 A1 at (189.7800 403.7200)_(190.2200 404.4200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n120).
+>>> Port u_sensor/G2[2].U2/U43 A2 at (233.4600 432.4800)_(234.0000 432.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/n514).
+>>> Port u_sensor/G2[2].U2/sll_320/U49 A2 at (222.2600 414.6200)_(222.8000 415.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[2].U2/sll_320/ML_int[4][5]).
+>>> Port u_sensor/G2[2].U2/sll_320/U66 A2 at (232.8000 403.4200)_(233.3400 403.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[2].U2/sll_320/ML_int[3][0]).
+>>> Port u_sensor/G2[2].U2/sll_320/U69 A2 at (244.0000 398.8800)_(244.5400 399.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[2].U2/sll_320/ML_int[3][3]).
+>>> Port u_sensor/G2[2].U2/sll_320/U118 A1 at (222.2600 398.3800)_(222.7000 399.0800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[2].U2/sll_320/ML_int[4][1]).
+>>> Port u_sensor/G2[2].U2/sll_320/U126 A2 at (244.6600 403.4200)_(245.2000 403.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[2].U2/sll_320/n74).
+>>> Port u_sensor/G2[2].U2/sll_320/U31 A2 at (265.8400 403.4200)_(266.3800 403.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[2].U2/sll_320/n37).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[50] CDN at (277.6000 409.4400)_(278.0600 410.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_124).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[46] CDN at (288.8000 398.2400)_(289.2600 399.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_124).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[23] CDN at (288.8000 431.8400)_(289.2600 432.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_124).
+>>> Port u_sensor/G0[1].U0/gre_a_INV_243_inst_1588 I at (310.2500 437.5100)_(310.5800 438.2000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[1].U0/cnt[3]).
+>>> Port u_sensor/G0[1].U0/gre_a_INV_243_inst_1588 ZN at (310.5700 436.7400)_(311.1100 438.7500) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[1].U0/gre_a_INV_243_0).
+>>> Port u_sensor/G2[1].U2/sll_320/ctmTdsLR_1_1346 A2 at (376.8200 398.3800)_(377.2600 399.3800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[1].U2/sll_320/n89).
+>>> Port u_sensor/G2[1].U2/U26 A2 at (376.1600 425.8200)_(376.7000 426.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_56).
+>>> Port u_sensor/G2[1].U2/U62 A2 at (387.4600 410.0800)_(388.0000 410.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_56).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[41] CDN at (376.7200 414.6200)_(377.1800 415.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_101).
+>>> Port u_sensor/U148 A1 at (353.8600 426.1200)_(354.3000 426.8200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n22).
+>>> Port u_sensor/G2[1].U2/sensor_sel_reg[11] CDN at (398.5600 409.4400)_(399.0200 410.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_108).
+>>> Port u_sensor/U225 A1 at (45.8600 443.1800)_(46.3000 443.8800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n70).
+>>> Port u_sensor/G3[0].U3/U103 A2 at (101.2000 443.6800)_(101.7400 444.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_27).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[34] CDN at (112.5800 443.0400)_(113.0400 444.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_118).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[28] D at (123.1400 443.1100)_(123.6800 443.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N178).
+>>> Port u_sensor/U246 A1 at (156.1800 443.1800)_(156.6200 443.8800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n504).
+>>> Port u_sensor/G2[2].U2/U10 C2 at (255.3000 442.6200)_(255.7000 444.0500) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[2].U2/n53).
+>>> Port u_sensor/G2[2].U2/cnt_reg[3] CDN at (266.0200 443.0400)_(266.4800 444.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_124).
+>>> Port u_sensor/G0[1].U0/U63 A2 at (310.1800 443.6800)_(310.7200 444.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G0[1].U0/n16).
+>>> Port u_sensor/G0[3].U0/sensor_sel_reg[0] CDN at (375.7800 443.0400)_(376.2400 444.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_101).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/add_676/U1_1_4 S at (464.1800 16.8900)_(464.7100 18.8500) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[11].pwm_inst/N7).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/toggle_sync_reg[2] CDN at (530.1600 22.6200)_(530.6200 23.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U4 A2 at (486.5800 22.6200)_(487.1000 23.0700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[14].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U5 A2 at (486.5800 29.3300)_(487.1000 29.7800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[14].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/U40 A2 at (540.9000 17.6800)_(541.3400 18.5800) on layer M1 might be blocked (reference=xr02d1, net=u_actuators/PWM_GEN[10].pwm_inst/toggle_sync[1]).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/add_676/U1_1_2 S at (607.5400 33.5500)_(608.0700 35.5100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[10].pwm_inst/N5).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/pwm_out_reg_reg CDN at (474.7200 45.0200)_(475.1800 46.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/pwm_duty_reg[6] D at (464.1800 51.1100)_(464.7200 51.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[11].pwm_inst/n59).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[0] D at (464.1800 73.5100)_(464.7200 74.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[15].pwm_inst/n57).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U8 A2 at (485.9400 51.7300)_(486.4600 52.1800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[14].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U9 A2 at (485.9400 67.4200)_(486.4600 67.8700) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[14].pwm_inst/n47).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[7] CDN at (497.6800 39.8400)_(498.1400 40.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[6] CDN at (497.1200 62.2400)_(497.5800 63.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[5] CDN at (497.1200 56.2200)_(497.5800 57.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[0] CDN at (497.6800 51.0400)_(498.1400 52.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/active_sync_reg[1] D at (508.4200 62.3100)_(508.9600 62.8200) on layer M1 might be blocked (reference=dfcrn2, net=u_actuators/PWM_GEN[14].pwm_inst/active_sync[0]).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/U28 A2 at (563.3000 56.2200)_(563.7400 57.2200) on layer M1 might be blocked (reference=nr02d0, net=u_actuators/PWM_GEN[10].pwm_inst/freeze_sync[1]).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U36 A1 at (552.0800 73.0200)_(552.5400 73.9100) on layer M1 might be blocked (reference=nr04d0, net=u_actuators/PWM_GEN[14].pwm_inst/pwm_counter[2]).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U36 A2 at (552.6600 73.6300)_(553.1000 74.5800) on layer M1 might be blocked (reference=nr04d0, net=u_actuators/PWM_GEN[14].pwm_inst/pwm_counter[1]).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/pwm_duty_reg[6] D at (573.9400 56.7800)_(574.4800 57.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[10].pwm_inst/n59).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/pwm_duty_reg[4] D at (585.1400 39.9100)_(585.6800 40.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[10].pwm_inst/n61).
+>>> Port u_actuators/PWM_GEN[10].pwm_inst/U34 I at (596.3800 79.1100)_(596.7100 79.8000) on layer M1 might be blocked (reference=inv0d0, net=u_actuators/PWM_GEN[10].pwm_inst/pwm_counter[6]).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/U52 A at (585.7800 78.9500)_(586.1500 79.6200) on layer M1 might be blocked (reference=aon211d1, net=u_actuators/PWM_GEN[14].pwm_inst/n33).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/toggle_sync_reg[2] CDN at (475.2800 112.2200)_(475.7400 113.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_18).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/U16 A2 at (508.3400 96.5300)_(508.8600 96.9800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[15].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/U17 A2 at (508.4200 85.3300)_(508.9400 85.7800) on layer M1 might be blocked (reference=aor22d1, net=u_actuators/PWM_GEN[15].pwm_inst/n48).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/pwm_duty_reg[7] D at (508.4200 90.3800)_(508.9600 90.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[15].pwm_inst/n58).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/pwm_counter_reg[7] CDN at (530.1600 101.0200)_(530.6200 102.1600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_14).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/pwm_duty_reg[0] D at (486.0200 101.5800)_(486.5600 102.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[15].pwm_inst/n65).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/pwm_counter_reg[0] D at (486.5800 112.7800)_(487.1200 113.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[15].pwm_inst/N3).
+>>> Port u_ctrl/sel_reg_reg[7][3] D at (552.1000 123.9800)_(552.6400 124.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n74).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/add_676/U1_1_3 S at (563.2100 100.7500)_(563.7400 102.7100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[14].pwm_inst/N6).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/pwm_out_reg_reg CDN at (541.3600 89.8200)_(541.8200 90.9600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_14).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/pwm_counter_reg[3] D at (552.1000 95.9100)_(552.6400 96.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[14].pwm_inst/N6).
+>>> Port u_actuators/PWM_GEN[15].pwm_inst/U30 I at (541.5300 95.8000)_(541.8600 96.4900) on layer M1 might be blocked (reference=inv0d0, net=u_actuators/PWM_GEN[15].pwm_inst/pwm_duty[5]).
+>>> Port u_actuators/PWM_GEN[14].pwm_inst/add_676/ctmTdsLR_2_285 A1 at (585.7000 90.1200)_(586.1400 90.8200) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/PWM_GEN[14].pwm_inst/add_676/carry[6]).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/pwm_counter_reg[7] CDN at (464.6400 163.0400)_(465.1000 164.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/U35 A1 at (474.8200 129.5800)_(475.2600 130.2800) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/PWM_GEN[12].pwm_inst/n66_CDR1).
+>>> Port u_ctrl/U27 B2 at (508.4000 168.4000)_(508.8600 169.2200) on layer M1 might be blocked (reference=oaim22d1, net=u_ctrl/n14).
+>>> Port u_ctrl/sel_reg_reg[12][2] D at (497.2200 163.1100)_(497.7600 163.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n53).
+>>> Port u_ctrl/sel_reg_reg[12][1] D at (497.2200 168.7800)_(497.7600 169.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n52).
+>>> Port u_ctrl/U144 I at (519.6900 151.8000)_(520.0200 152.4900) on layer M1 might be blocked (reference=inv0d0, net=u_ctrl/N89).
+>>> Port u_ctrl/U443 A at (519.7000 163.1800)_(520.0700 163.8500) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n389).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/add_676/U1_1_5 S at (486.5800 156.7500)_(487.1100 158.7100) on layer M1 might be blocked (reference=ah01d0, net=u_actuators/PWM_GEN[12].pwm_inst/N8).
+>>> Port u_ctrl/sel_reg_reg[11][3] CDN at (540.8000 129.4400)_(541.2600 130.5800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_15).
+>>> Port u_ctrl/sel_reg_reg[7][1] D at (552.1000 129.5100)_(552.6400 130.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n72).
+>>> Port u_ctrl/U299 A2 at (563.3000 140.7800)_(563.7400 141.7800) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/n251).
+>>> Port u_ctrl/U370 A2 at (552.6600 145.8200)_(553.1000 146.8200) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/N74).
+>>> Port u_ctrl/sel_reg_reg[9][1] D at (607.5400 140.7100)_(608.0800 141.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n64).
+>>> Port u_ctrl/sel_reg_reg[9][0] D at (607.5400 135.1800)_(608.0800 135.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n63).
+>>> Port u_ctrl/sel_reg_reg[8][2] D at (606.9800 129.5100)_(607.5200 130.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n69).
+>>> Port u_ctrl/sel_reg_reg[8][1] D at (607.5400 146.3800)_(608.0800 146.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n68).
+>>> Port u_ctrl/sel_reg_reg[8][0] D at (607.5400 151.9100)_(608.0800 152.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n67).
+>>> Port u_ctrl/U110 A2 at (585.1400 129.5800)_(585.5800 130.5800) on layer M1 might be blocked (reference=nr02d0, net=lane_sel[1]).
+>>> Port u_ctrl/U123 I at (573.9800 140.6000)_(574.3100 141.2900) on layer M1 might be blocked (reference=inv0d0, net=u_ctrl/N72).
+>>> Port u_ctrl/U341 A at (607.6200 168.5500)_(607.9900 169.2200) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n275).
+>>> Port u_ctrl/U350 A2 at (585.7000 145.8200)_(586.1400 146.8200) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/n308).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/pwm_counter_reg[3] D at (464.1800 191.1800)_(464.7200 191.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[4].pwm_inst/N6).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U35 A1 at (464.1800 174.3800)_(464.6200 175.0800) on layer M1 might be blocked (reference=nd02d0, net=u_actuators/PWM_GEN[4].pwm_inst/n67_CDR1).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U37 A1 at (474.8000 173.8200)_(475.2600 174.7100) on layer M1 might be blocked (reference=nr04d0, net=u_actuators/PWM_GEN[4].pwm_inst/pwm_counter[5]).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/U37 A2 at (475.3800 174.4300)_(475.8200 175.3800) on layer M1 might be blocked (reference=nr04d0, net=u_actuators/PWM_GEN[4].pwm_inst/pwm_counter[7]).
+>>> Port u_ctrl/U26 B2 at (508.4000 174.3800)_(508.8600 175.2000) on layer M1 might be blocked (reference=oaim22d1, net=u_ctrl/n14).
+>>> Port u_ctrl/sel_reg_reg[12][0] D at (497.2200 174.3100)_(497.7600 174.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n51).
+>>> Port u_ctrl/U449 A at (519.0500 174.3800)_(519.4200 175.0500) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n398).
+>>> Port u_ctrl/U61 B2 at (540.9000 190.8000)_(541.3600 191.6200) on layer M1 might be blocked (reference=oaim22d1, net=u_ctrl/n25).
+>>> Port u_ctrl/U398 A at (530.3400 179.7500)_(530.7100 180.4200) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n341).
+>>> Port u_ctrl/U409 A at (530.9000 213.3500)_(531.2700 214.0200) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n351).
+>>> Port u_ctrl/u_div/taps_reg[5] D at (573.9400 213.5800)_(574.4800 214.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N6).
+>>> Port u_ctrl/u_div/taps_reg[12] D at (607.5400 207.9100)_(608.0800 208.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N13).
+>>> Port u_ctrl/u_div/taps_reg[14] D at (607.5400 196.7100)_(608.0800 197.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N15).
+>>> Port u_ctrl/U347 A at (606.9700 179.7500)_(607.3400 180.4200) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n284).
+>>> Port u_ctrl/U68 B2 at (519.0600 258.0000)_(519.5200 258.8200) on layer M1 might be blocked (reference=oaim22d1, net=u_ctrl/n29).
+>>> Port u_ctrl/sel_reg_reg[5][3] CDN at (508.3200 257.8200)_(508.7800 258.9600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_1).
+>>> Port u_ctrl/sel_reg_reg[5][2] CDN at (508.3200 252.6400)_(508.7800 253.7800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_1).
+>>> Port u_ctrl/U103 I at (508.4900 224.7100)_(508.8200 225.4000) on layer M1 might be blocked (reference=inv0d0, net=u_ctrl/n106).
+>>> Port u_ctrl/U280 A2 at (518.9800 246.6200)_(519.5000 247.0700) on layer M1 might be blocked (reference=aor22d1, net=u_ctrl/n215).
+>>> Port u_ctrl/sel_reg_reg[14][0] CDN at (563.2000 235.4200)_(563.6600 236.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/HFSNET_2).
+>>> Port u_ctrl/U86 A1 at (552.1000 246.9200)_(552.5400 247.6200) on layer M1 might be blocked (reference=nd02d1, net=u_ctrl/n24).
+>>> Port u_ctrl/U250 A2 at (530.2600 257.8200)_(530.7000 258.8200) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/N46).
+>>> Port u_ctrl/u_div/taps_reg[6] D at (573.9400 230.3100)_(574.4800 230.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N7).
+>>> Port u_ctrl/u_div/taps_reg[9] D at (607.5400 235.9800)_(608.0800 236.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N10).
+>>> Port u_ctrl/u_div/taps_reg[10] D at (607.5400 224.7800)_(608.0800 225.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N11).
+>>> Port u_ctrl/u_div/taps_reg[11] D at (607.5400 219.1100)_(608.0800 219.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/u_div/N12).
+>>> Port u_ctrl/sel_reg_reg[1][2] D at (607.5400 241.5100)_(608.0800 242.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n97).
+>>> Port u_ctrl/sel_reg_reg[1][1] D at (607.5400 258.3800)_(608.0800 258.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n96).
+>>> Port u_ctrl/sel_reg_reg[0][2] D at (607.5400 252.7100)_(608.0800 253.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n101).
+>>> Port u_ctrl/U197 A2 at (596.3400 246.6200)_(596.7800 247.6200) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/n137).
+>>> Port u_ctrl/U205 A at (596.4200 241.5800)_(596.7900 242.2500) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n123).
+>>> Port u_ctrl/U211 A at (596.3300 230.3800)_(596.7000 231.0500) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n132).
+>>> Port u_ctrl/U222 A at (574.4900 252.7800)_(574.8600 253.4500) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n142).
+>>> Port u_ctrl/sel_reg_reg[4][1] D at (519.0600 263.9100)_(519.6000 264.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n84).
+>>> Port u_ctrl/sel_reg_reg[4][0] CDN at (519.5200 269.0200)_(519.9800 270.1600) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_1).
+>>> Port u_ctrl/CLK_GATE[3].latch_en_reg D at (530.7400 285.9400)_(531.2600 287.4600) on layer M1 might be blocked (reference=lanlq1, net=u_ctrl/n107).
+>>> Port u_ctrl/U70 B2 at (530.2600 269.2000)_(530.7200 270.0200) on layer M1 might be blocked (reference=oaim22d1, net=u_ctrl/n30).
+>>> Port u_ctrl/U230 A1 at (563.3600 275.1800)_(564.0600 276.1000) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/n176).
+>>> Port u_ctrl/U245 A at (563.2900 269.3500)_(563.6600 270.0200) on layer M1 might be blocked (reference=aon211d1, net=u_ctrl/n170).
+>>> Port u_ctrl/sel_reg_reg[1][3] CDN at (607.4400 286.2400)_(607.9000 287.3800) on layer M1 might be blocked (reference=dfcrq1, net=HFSNET_0).
+>>> Port u_ctrl/sel_reg_reg[1][0] D at (607.5400 269.5800)_(608.0800 270.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n95).
+>>> Port u_ctrl/sel_reg_reg[0][1] D at (607.5400 275.1100)_(608.0800 275.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_ctrl/n100).
+>>> Port u_ctrl/U195 A2 at (596.3400 298.1300)_(596.8600 298.5800) on layer M1 might be blocked (reference=aor22d1, net=u_ctrl/n120).
+>>> Port u_ctrl/U216 A2 at (573.9400 280.2200)_(574.3800 281.2200) on layer M1 might be blocked (reference=nr02d0, net=u_ctrl/N38).
+>>> Port u_sensor/G3[1].U3/U37 A2 at (464.0800 320.4800)_(464.6200 320.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_36).
+>>> Port u_sensor/G3[1].U3/sll_320/U266 A2 at (475.3800 347.4200)_(475.9200 347.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n152).
+>>> Port u_sensor/G3[1].U3/sll_320/U165 A2 at (507.7600 320.4800)_(508.3000 320.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/HFSNET_5).
+>>> Port u_sensor/G3[1].U3/sll_320/U167 A2 at (518.9600 320.4800)_(519.5000 320.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/HFSNET_5).
+>>> Port u_sensor/G3[1].U3/sll_320/U171 A2 at (485.9200 331.6800)_(486.4600 332.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/HFSNET_5).
+>>> Port u_sensor/G3[1].U3/sll_320/U173 A2 at (486.5800 347.4200)_(487.1200 347.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/HFSNET_5).
+>>> Port u_sensor/G3[1].U3/sll_320/U276 A2 at (497.2200 336.2200)_(497.7600 336.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n150).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[118] D at (519.5200 308.7100)_(520.0600 309.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[1].U3/N268).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[127] CDN at (574.4000 342.2400)_(574.8600 343.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_106).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[119] CDN at (563.2000 347.4200)_(563.6600 348.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_106).
+>>> Port u_sensor/G3[1].U3/U130 A2 at (464.1800 369.8200)_(464.7200 370.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_35).
+>>> Port u_sensor/G3[1].U3/sll_320/ctmTdsLR_1_1545 A2 at (497.7800 392.2200)_(498.2200 393.2200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[1].U3/sll_320/n167).
+>>> Port u_sensor/G3[1].U3/U36 A2 at (485.9200 387.6800)_(486.4600 388.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_37).
+>>> Port u_sensor/G3[1].U3/sll_320/U82 A2 at (486.5800 358.6200)_(487.1200 359.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/ML_int[5][11]).
+>>> Port u_sensor/G3[1].U3/sll_320/U88 A2 at (518.9600 376.4800)_(519.5000 376.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n99).
+>>> Port u_sensor/G3[1].U3/sll_320/U92 A2 at (519.6200 365.2800)_(520.1600 365.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n103).
+>>> Port u_sensor/G3[1].U3/sll_320/U125 A2 at (508.3200 365.2800)_(508.8600 365.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/ML_int[4][5]).
+>>> Port u_sensor/G3[1].U3/sll_320/U229 A1 at (508.4200 375.9800)_(508.8600 376.6800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G3[1].U3/sll_320/n111).
+>>> Port u_sensor/G3[1].U3/sll_320/U244 A1 at (497.7800 364.7800)_(498.2200 365.4800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G3[1].U3/sll_320/ML_int[5][15]).
+>>> Port u_sensor/G3[1].U3/sll_320/U259 A2 at (507.7600 369.8200)_(508.3000 370.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n152).
+>>> Port u_sensor/G3[1].U3/sll_320/U264 A2 at (486.5800 354.0800)_(487.1200 354.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n152).
+>>> Port u_sensor/G3[1].U3/U34 A2 at (541.4600 392.2200)_(542.0000 392.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_31).
+>>> Port u_sensor/G3[1].U3/U38 A2 at (530.1600 387.6800)_(530.7000 388.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_31).
+>>> Port u_sensor/G3[1].U3/sll_320/U48 A2 at (530.1600 376.4800)_(530.7000 376.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n75).
+>>> Port u_sensor/G3[1].U3/sll_320/U54 A2 at (530.1600 354.0800)_(530.7000 354.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n81).
+>>> Port u_sensor/G3[1].U3/sll_320/U58 A2 at (530.1600 381.0200)_(530.7000 381.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G3[1].U3/sll_320/n85).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[111] CDN at (563.7600 375.8400)_(564.2200 376.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_106).
+>>> Port u_sensor/G0[15].U0/U3 A2 at (607.5400 353.6800)_(607.9800 354.5800) on layer M1 might be blocked (reference=xr02d1, net=u_sensor/G0[15].U0/n42).
+>>> Port u_sensor/G0[15].U0/sensor_sel_reg[7] D at (607.5400 387.1100)_(608.0800 387.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[15].U0/N39).
+>>> Port u_sensor/G0[15].U0/sensor_sel_reg[1] D at (573.9400 353.5100)_(574.4800 354.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[15].U0/N33).
+>>> Port u_sensor/G0[15].U0/U40 A2 at (585.1400 358.6200)_(585.5800 359.6200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G0[15].U0/n32).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[17] CDN at (464.8200 431.8400)_(465.2800 432.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_102).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[7] D at (464.1800 409.5100)_(464.7200 410.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[1].U3/N157).
+>>> Port u_sensor/G3[1].U3/sll_320/ctmTdsLR_1_1395 A2 at (508.4200 398.3800)_(508.8600 399.3800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[1].U3/sll_320/n159).
+>>> Port u_sensor/G3[1].U3/U124 A2 at (485.9200 414.6200)_(486.4600 415.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_31).
+>>> Port u_sensor/G3[1].U3/sll_320/U163 A2 at (486.0200 403.4200)_(486.4600 404.4200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G3[1].U3/sll_320/n157).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[97] CDN at (519.7000 420.6400)_(520.1600 421.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_98).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[93] CDN at (518.9600 425.8200)_(519.4200 426.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_99).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[47] CDN at (563.7600 425.8200)_(564.2200 426.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_92).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[65] CDN at (541.5400 403.4200)_(542.0000 404.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_98).
+>>> Port u_sensor/G0[15].U0/sensor_sel_reg[11] D at (596.3400 409.5100)_(596.8800 410.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[15].U0/N43).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[51] D at (573.9400 420.7100)_(574.4800 421.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N135).
+>>> Port u_sensor/U902 A1 at (607.5400 403.7200)_(607.9800 404.4200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n190).
+>>> Port u_sensor/U348 A2 at (508.4800 443.3900)_(508.8500 444.1800) on layer M1 might be blocked (reference=aoi22d1, net=u_sensor/HFSNET_31).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[27] D at (596.2400 443.1100)_(596.7800 443.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N111).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[59] CDN at (35.6800 470.6200)_(36.1400 471.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_115).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[29] CDN at (24.1000 476.6400)_(24.5600 477.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_115).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[56] D at (46.4200 482.3800)_(46.9600 482.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N140).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[53] D at (46.4200 471.1800)_(46.9600 471.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N137).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[47] CDN at (90.0000 476.6400)_(90.4600 477.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_117).
+>>> Port u_sensor/G3[0].U3/sensor_sel_reg[52] D at (112.5000 459.9800)_(113.0400 460.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[0].U3/N202).
+>>> Port u_sensor/G0[0].U0/sensor_sel_reg[5] CDN at (156.8200 481.8200)_(157.2800 482.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_116).
+>>> Port u_sensor/G0[0].U0/gre_a_INV_255_inst_1586 I at (166.8900 482.3100)_(167.2200 483.0000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[0].U0/cnt[3]).
+>>> Port u_sensor/U160 A1 at (167.3800 459.7200)_(167.8200 460.4200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n156).
+>>> Port u_sensor/G0[0].U0/sensor_sel_reg[1] D at (178.4800 459.9800)_(179.0200 460.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[0].U0/N33).
+>>> Port u_sensor/G0[2].U0/sensor_sel_reg[3] D at (233.3600 471.1800)_(233.9000 471.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[2].U0/N35).
+>>> Port u_sensor/G2[2].U2/cnt_reg[2] CDN at (244.0000 459.4200)_(244.4600 460.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_116).
+>>> Port u_sensor/G0[1].U0/sensor_sel_reg[1] CDN at (320.7200 470.6200)_(321.1800 471.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_123).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[12] CDN at (310.2600 481.8200)_(310.7200 482.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_123).
+>>> Port u_sensor/G0[3].U0/cnt_reg[2] CDN at (376.1600 481.8200)_(376.6200 482.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_100).
+>>> Port u_sensor/G0[3].U0/U57 I at (376.8900 459.9100)_(377.2200 460.6000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[3].U0/cnt[0]).
+>>> Port u_sensor/G0[3].U0/U60 A2 at (376.1600 466.0800)_(376.7000 466.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G0[3].U0/cnt[0]).
+>>> Port u_sensor/G0[3].U0/ctmTdsLR_2_1070 I at (398.1700 459.9100)_(398.5000 460.6000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[3].U0/n39).
+>>> Port u_sensor/U218 A1 at (398.6600 465.5800)_(399.1000 466.2800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n84).
+>>> Port u_sensor/G2[0].U2/U75 A2 at (23.9200 499.6800)_(24.4600 500.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_66).
+>>> Port u_sensor/G2[0].U2/U48 A2 at (46.4200 493.0200)_(46.9600 493.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_66).
+>>> Port u_sensor/G2[0].U2/U52 A2 at (56.9600 488.4800)_(57.5000 488.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_66).
+>>> Port u_sensor/G2[0].U2/U59 A2 at (68.2600 488.4800)_(68.8000 488.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_66).
+>>> Port u_sensor/G2[0].U2/U79 A2 at (35.2200 504.2200)_(35.7600 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_66).
+>>> Port u_sensor/G2[0].U2/sll_320/U30 A2 at (78.8000 515.4200)_(79.3400 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/sll_320/n36).
+>>> Port u_sensor/G2[0].U2/sll_320/U45 A2 at (57.6200 515.4200)_(58.1600 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/sll_320/ML_int[4][1]).
+>>> Port u_sensor/G2[0].U2/sll_320/U70 A2 at (46.4200 515.4200)_(46.9600 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/sll_320/n50).
+>>> Port u_sensor/G2[0].U2/sll_320/U73 A2 at (35.2200 522.0800)_(35.7600 522.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/sll_320/n62).
+>>> Port u_sensor/G2[0].U2/sll_320/U99 A2 at (78.8000 504.2200)_(79.3400 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/HFSNET_0).
+>>> Port u_sensor/G2[0].U2/sll_320/U100 A2 at (78.8000 510.8800)_(79.3400 511.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/HFSNET_0).
+>>> Port u_sensor/G2[0].U2/sll_320/U122 A1 at (68.8200 510.3800)_(69.2600 511.0800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[0].U2/sll_320/n56).
+>>> Port u_sensor/G2[0].U2/U60 A2 at (112.5000 499.6800)_(113.0400 500.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_68).
+>>> Port u_sensor/G2[0].U2/U61 A2 at (112.5000 504.2200)_(113.0400 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_68).
+>>> Port u_sensor/G2[0].U2/sll_320/U106 A2 at (101.3000 504.2200)_(101.7400 505.2200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[0].U2/sll_320/n88).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[14] CDN at (123.6000 521.4400)_(124.0600 522.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_112).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[13] CDN at (90.7400 493.0200)_(91.2000 494.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_117).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[0] D at (134.3400 515.9800)_(134.8800 516.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N84).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[7] D at (134.3400 499.1100)_(134.8800 499.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N91).
+>>> Port u_sensor/G0[0].U0/ctmTdsLR_2_1040 I at (178.0900 493.5100)_(178.4200 494.2000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[0].U0/n39).
+>>> Port u_sensor/G0[0].U0/sensor_sel_reg[15] CDN at (189.1200 526.6200)_(189.5800 527.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G0[0].U0/sensor_sel_reg[11] CDN at (177.9200 521.4400)_(178.3800 522.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G0[0].U0/cnt_reg[2] CDN at (178.6600 515.4200)_(179.1200 516.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G0[2].U0/sensor_sel_reg[9] CDN at (211.7000 499.0400)_(212.1600 500.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_116).
+>>> Port u_sensor/G0[2].U0/sensor_sel_reg[7] CDN at (211.1400 515.4200)_(211.6000 516.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G0[2].U0/U63 A2 at (244.0000 504.2200)_(244.5400 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G0[2].U0/n16).
+>>> Port u_sensor/G1[2].U1/sensor_sel_reg[24] CDN at (244.7400 526.6200)_(245.2000 527.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_122).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[28] CDN at (299.6200 493.0200)_(300.0800 494.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_123).
+>>> Port u_sensor/G1[1].U1/U15 B at (321.3800 527.0800)_(321.7600 527.6200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[1].U1/n42).
+>>> Port u_sensor/G1[1].U1/sll_320/U27 A2 at (331.9200 504.2200)_(332.4600 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[1].U1/sll_320/ML_int[2][0]).
+>>> Port u_sensor/G1[1].U1/sll_320/U35 A2 at (343.1200 526.6200)_(343.6600 527.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[1].U1/sll_320/n18).
+>>> Port u_sensor/G1[1].U1/sll_320/U57 A1 at (332.0800 499.1800)_(332.7800 500.1000) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[1].U1/sll_320/gre_a_INV_1240_0).
+>>> Port u_sensor/G1[1].U1/sll_320/U70 A2 at (332.5800 515.4200)_(333.0200 516.4200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[1].U1/cnt[1]).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[10] D at (343.1200 487.9100)_(343.6600 488.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[1].U1/N60).
+>>> Port u_sensor/G1[1].U1/sll_320/gre_a_INV_1240_inst_1607 I at (342.7300 504.7100)_(343.0600 505.4000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[1].U1/sll_320/gre_a_INV_1393_0).
+>>> Port u_sensor/G1[1].U1/U42 A2 at (364.9600 515.4200)_(365.5000 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_85).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[27] CDN at (387.3600 521.4400)_(387.8200 522.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_100).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[26] CDN at (365.7000 499.0400)_(366.1600 500.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_100).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[20] CDN at (365.1400 493.0200)_(365.6000 494.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_100).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[30] CDN at (398.1800 504.2200)_(398.6400 505.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_100).
+>>> Port u_sensor/G1[3].U1/sll_320/ctmTdsLR_1_1237 A2 at (431.1400 504.2200)_(431.5800 505.2200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[3].U1/sll_320/n47).
+>>> Port u_sensor/G1[3].U1/U7 B at (398.7200 527.0800)_(399.1000 527.6200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[3].U1/n45).
+>>> Port u_sensor/G1[3].U1/sll_320/U23 A2 at (419.8400 504.2200)_(420.3800 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[3].U1/sll_320/n25).
+>>> Port u_sensor/G1[3].U1/sll_320/U27 A2 at (431.0400 515.4200)_(431.5800 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[3].U1/sll_320/ML_int[2][0]).
+>>> Port u_sensor/G1[3].U1/sll_320/U41 A2 at (431.0400 526.6200)_(431.5800 527.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[3].U1/sll_320/n27).
+>>> Port u_sensor/G1[3].U1/sll_320/gre_a_INV_479_inst_1622 I at (431.7700 493.5100)_(432.1000 494.2000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[3].U1/sll_320/gre_a_INV_1471_0).
+>>> Port u_sensor/G1[3].U1/sll_320/U43 A2 at (442.3400 510.8800)_(442.8800 511.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[3].U1/sll_320/gre_a_INV_1471_0).
+>>> Port u_sensor/G1[3].U1/sll_320/U52 A2 at (442.2400 504.2200)_(442.7800 504.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[3].U1/sll_320/gre_a_INV_1471_0).
+>>> Port u_sensor/G2[0].U2/U43 A2 at (24.5800 533.2800)_(25.1200 533.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/HFSNET_7).
+>>> Port u_sensor/G2[0].U2/add_313/U1_1_1 S at (35.2200 554.4900)_(35.7500 556.4500) on layer M1 might be blocked (reference=ah01d0, net=u_sensor/G2[0].U2/N6).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[61] D at (24.4800 538.3800)_(25.0200 538.8900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N145).
+>>> Port u_sensor/G0[8].U0/U27 A2 at (78.8000 560.2200)_(79.3400 560.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_46).
+>>> Port u_sensor/G2[0].U2/sll_320/U131 A2 at (57.6200 533.2800)_(58.1600 533.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[0].U2/sll_320/n74).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[41] CDN at (68.7200 555.0400)_(69.1800 556.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_114).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[37] CDN at (68.1600 549.0200)_(68.6200 550.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_114).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[36] D at (79.4600 555.1100)_(80.0000 555.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N120).
+>>> Port u_sensor/G2[0].U2/U118 I at (45.9000 560.7100)_(46.2300 561.4000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G2[0].U2/cnt[0]).
+>>> Port u_sensor/G0[8].U0/sensor_sel_reg[5] CDN at (101.7600 560.2200)_(102.2200 561.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_113).
+>>> Port u_sensor/G0[8].U0/sensor_sel_reg[1] CDN at (111.8400 549.0200)_(112.3000 550.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_112).
+>>> Port u_sensor/G2[0].U2/U35 A2 at (90.6600 537.8200)_(91.2000 538.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_68).
+>>> Port u_sensor/G2[0].U2/U38 A2 at (90.0000 533.2800)_(90.5400 533.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_68).
+>>> Port u_sensor/G2[0].U2/U66 A2 at (90.6600 549.0200)_(91.2000 549.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_68).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[6] D at (123.1400 543.9100)_(123.6800 544.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[0].U2/N90).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[2] CDN at (123.0400 532.6400)_(123.5000 533.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_112).
+>>> Port u_sensor/G2[0].U2/sensor_sel_reg[38] CDN at (112.4000 543.8400)_(112.8600 544.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_112).
+>>> Port u_sensor/U793 A1 at (111.9400 571.7200)_(112.3800 572.4200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n432).
+>>> Port u_sensor/G1[0].U1/sll_320/U52 A2 at (167.3800 566.8800)_(167.9200 567.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[0].U1/sll_320/gre_a_INV_1366_0).
+>>> Port u_sensor/G1[0].U1/sensor_sel_reg[24] CDN at (167.4600 543.8400)_(167.9200 544.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G1[0].U1/sensor_sel_reg[18] CDN at (156.0800 537.8200)_(156.5400 538.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_112).
+>>> Port u_sensor/G1[0].U1/sensor_sel_reg[16] CDN at (166.9000 532.6400)_(167.3600 533.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G1[0].U1/sensor_sel_reg[2] CDN at (167.4600 549.0200)_(167.9200 550.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G1[0].U1/sll_320/gre_a_INV_358_inst_1603 I at (156.8100 571.9100)_(157.1400 572.6000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[0].U1/sll_320/gre_a_INV_1366_0).
+>>> Port u_sensor/G1[0].U1/sensor_sel_reg[30] CDN at (199.9400 560.2200)_(200.4000 561.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_121).
+>>> Port u_sensor/G1[2].U1/sll_320/ctmTdsLR_1_1231 A2 at (255.3000 566.3800)_(255.7400 567.3800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[2].U1/sll_320/n42).
+>>> Port u_sensor/G1[2].U1/U29 A2 at (244.6600 537.8200)_(245.2000 538.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_90).
+>>> Port u_sensor/G1[2].U1/sll_320/U57 A2 at (244.6600 543.9800)_(245.1000 544.9800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[2].U1/sll_320/n47).
+>>> Port u_sensor/G1[2].U1/sll_320/U58 A1 at (244.1000 571.7200)_(244.5400 572.4200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G1[2].U1/sll_320/n30).
+>>> Port u_sensor/G1[2].U1/sll_320/U60 A1 at (244.1000 566.3800)_(244.5400 567.0800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G1[2].U1/sll_320/n18).
+>>> Port u_sensor/G1[2].U1/sll_320/U61 A1 at (232.9000 549.3200)_(233.3400 550.0200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G1[2].U1/sll_320/n17).
+>>> Port u_sensor/HFSBUF_2086_141 I at (254.8200 549.0200)_(255.2200 549.5900) on layer M1 might be blocked (reference=buffd1, net=u_sensor/n515).
+>>> Port u_sensor/G1[2].U1/sll_320/gre_a_INV_457_inst_1614 I at (233.5300 538.3100)_(233.8600 539.0000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[2].U1/sll_320/gre_a_INV_1028_0).
+>>> Port u_sensor/G1[2].U1/sll_320/gre_a_INV_1028_inst_1618 I at (244.1700 560.7100)_(244.5000 561.4000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[2].U1/cnt[4]).
+>>> Port u_sensor/G1[1].U1/cnt_reg[1] CDN at (298.8800 532.6400)_(299.3400 533.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_122).
+>>> Port u_sensor/G0[9].U0/sensor_sel_reg[2] D at (354.3200 571.9800)_(354.8600 572.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[9].U0/N34).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[29] CDN at (332.4800 549.0200)_(332.9400 550.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_95).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[7] D at (343.2200 549.5800)_(343.7600 550.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[1].U1/N57).
+>>> Port u_sensor/G1[1].U1/sensor_sel_reg[1] CDN at (343.6800 560.2200)_(344.1400 561.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_95).
+>>> Port u_sensor/U801 A1 at (343.2200 566.3800)_(343.6600 567.0800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/n414).
+>>> Port u_sensor/U819 A1 at (332.0200 555.1800)_(332.4600 555.8800) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n374).
+>>> Port u_sensor/G0[9].U0/sensor_sel_reg[3] CDN at (365.1400 571.4200)_(365.6000 572.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_95).
+>>> Port u_sensor/G1[3].U1/ctmTdsLR_2_1175 I at (398.1700 532.6000)_(398.5000 533.2900) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G1[3].U1/add_313/carry[4]).
+>>> Port u_sensor/G1[3].U1/U15 C2 at (420.5000 537.9500)_(420.9000 539.3800) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[3].U1/n32).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[1] D at (419.9400 560.7800)_(420.4800 561.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[3].U1/N51).
+>>> Port u_sensor/U816 A1 at (398.6600 549.3200)_(399.1000 550.0200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n382).
+>>> Port u_sensor/G0[8].U0/U43 A2 at (79.4600 582.6200)_(79.9000 583.6200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G0[8].U0/n35).
+>>> Port u_sensor/G1[0].U1/U30 A2 at (156.1800 600.4800)_(156.7200 600.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_88).
+>>> Port u_sensor/G1[0].U1/U44 A2 at (145.5400 582.6200)_(146.0800 583.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_88).
+>>> Port u_sensor/G1[0].U1/sll_320/U20 A2 at (156.1800 593.8200)_(156.7200 594.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[0].U1/sll_320/n22).
+>>> Port u_sensor/G1[0].U1/sll_320/U58 A1 at (167.3800 594.1200)_(167.8200 594.8200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G1[0].U1/sll_320/n30).
+>>> Port u_sensor/G1[0].U1/U12 B at (178.0200 599.9800)_(178.4000 600.5200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[0].U1/n11).
+>>> Port u_sensor/G1[0].U1/U15 C2 at (189.7800 593.9500)_(190.1800 595.3800) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[0].U1/n32).
+>>> Port u_sensor/G1[0].U1/cnt_reg[2] D at (200.4200 599.9100)_(200.9600 600.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[0].U1/n17).
+>>> Port u_sensor/G1[0].U1/cnt_reg[3] D at (200.3200 577.5100)_(200.8600 578.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[0].U1/n16).
+>>> Port u_sensor/G1[2].U1/sll_320/U37 A2 at (244.6600 578.0800)_(245.2000 578.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[2].U1/sll_320/n30).
+>>> Port u_sensor/G1[2].U1/cnt_reg[3] CDN at (244.5600 605.0200)_(245.0200 606.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_122).
+>>> Port u_sensor/G0[10].U0/U25 A2 at (299.5400 582.6200)_(300.0800 583.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_53).
+>>> Port u_sensor/G0[10].U0/sensor_sel_reg[15] CDN at (287.8600 605.0200)_(288.3200 606.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_122).
+>>> Port u_sensor/G1[2].U1/sensor_sel_reg[27] CDN at (277.0400 577.4400)_(277.5000 578.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_122).
+>>> Port u_sensor/G1[2].U1/sensor_sel_reg[25] CDN at (265.8400 582.6200)_(266.3000 583.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_122).
+>>> Port u_sensor/G0[10].U0/U3 A2 at (343.7800 593.8200)_(344.2200 594.7200) on layer M1 might be blocked (reference=xr02d1, net=u_sensor/G0[10].U0/n42).
+>>> Port u_sensor/G0[10].U0/cnt_reg[1] CDN at (332.1000 599.8400)_(332.5600 600.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_95).
+>>> Port u_sensor/G0[10].U0/U32 A1 at (320.8200 588.7800)_(321.2600 589.4800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G0[10].U0/sll_320/ML_int[2][0]).
+>>> Port u_sensor/G0[10].U0/U33 A1 at (310.1800 594.1200)_(310.6200 594.8200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G0[10].U0/sll_320/ML_int[2][1]).
+>>> Port u_sensor/G0[9].U0/U5 A2 at (376.8200 605.0200)_(377.2600 605.9200) on layer M1 might be blocked (reference=xr02d1, net=u_sensor/G0[9].U0/n41).
+>>> Port u_sensor/G0[9].U0/U8 A2 at (376.8200 611.2800)_(377.2600 612.1800) on layer M1 might be blocked (reference=xr02d1, net=u_sensor/G0[9].U0/n40).
+>>> Port u_sensor/G0[9].U0/sensor_sel_reg[15] D at (365.5200 583.1800)_(366.0600 583.6900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[9].U0/N47).
+>>> Port u_sensor/G0[9].U0/cnt_reg[2] CDN at (365.5200 605.0200)_(365.9800 606.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_95).
+>>> Port u_sensor/G0[9].U0/U35 A1 at (376.2600 588.7800)_(376.7000 589.4800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G0[9].U0/n17).
+>>> Port u_sensor/G0[9].U0/U40 A2 at (376.2600 577.5800)_(376.7000 578.5800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G0[9].U0/n32).
+>>> Port u_sensor/G0[9].U0/U57 A2 at (386.8000 582.6200)_(387.3400 583.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G0[9].U0/sll_320/ML_int[2][1]).
+>>> Port u_sensor/G0[9].U0/cnt_reg[0] CDN at (398.7400 605.0200)_(399.2000 606.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_94).
+>>> Port u_sensor/G0[11].U0/sensor_sel_reg[0] D at (420.5000 577.5100)_(421.0400 578.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[11].U0/N32).
+>>> Port u_sensor/G0[11].U0/U32 A1 at (441.7800 588.7800)_(442.2200 589.4800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G0[11].U0/sll_320/ML_int[2][0]).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[40] D at (485.9200 459.9800)_(486.4600 460.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N124).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[36] CDN at (474.9000 470.6200)_(475.3600 471.7600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_102).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[49] CDN at (530.3400 459.4200)_(530.8000 460.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_99).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[46] D at (519.5200 459.9800)_(520.0600 460.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N130).
+>>> Port u_sensor/G2[3].U2/U45 A2 at (585.1400 470.6200)_(585.6800 471.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[3].U2/HFSNET_6).
+>>> Port u_sensor/G2[3].U2/U75 A2 at (596.2400 470.6200)_(596.7800 471.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[3].U2/HFSNET_6).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[30] D at (606.8800 465.5100)_(607.4200 466.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N114).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[31] D at (464.1800 510.3100)_(464.7200 510.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[3].U1/N81).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[29] CDN at (464.6400 521.4400)_(465.1000 522.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[25] D at (475.3800 515.9800)_(475.9200 516.4900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[3].U1/N75).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[23] D at (475.3800 521.5100)_(475.9200 522.0200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[3].U1/N73).
+>>> Port u_sensor/U256 A1 at (464.1800 526.9200)_(464.6200 527.6200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n482).
+>>> Port u_sensor/G2[3].U2/U26 A2 at (518.9600 515.4200)_(519.5000 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_58).
+>>> Port u_sensor/G2[3].U2/U30 A2 at (485.9200 499.6800)_(486.4600 500.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_58).
+>>> Port u_sensor/G2[3].U2/U32 A2 at (485.9200 510.8800)_(486.4600 511.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_58).
+>>> Port u_sensor/G2[3].U2/U35 A2 at (486.5800 493.0200)_(487.1200 493.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_58).
+>>> Port u_sensor/G2[3].U2/sll_320/U81 A2 at (497.2200 493.0200)_(497.6600 494.0200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[3].U2/sll_320/n79).
+>>> Port u_sensor/G2[3].U2/sll_320/U108 A2 at (507.8600 499.1800)_(508.3000 500.1800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[3].U2/sll_320/n90).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[14] CDN at (508.5000 515.4200)_(508.9600 516.5600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[13] CDN at (519.7000 510.2400)_(520.1600 511.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_97).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[12] D at (497.1200 504.7800)_(497.6600 505.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N96).
+>>> Port u_sensor/G2[3].U2/U25 A2 at (540.8000 510.8800)_(541.3400 511.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_58).
+>>> Port u_sensor/G2[3].U2/sll_320/U46 A2 at (552.6600 488.4800)_(553.2000 488.9800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[3].U2/sll_320/ML_int[4][2]).
+>>> Port u_sensor/G2[3].U2/sll_320/U67 A2 at (552.6600 510.8800)_(553.2000 511.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[3].U2/sll_320/ML_int[3][1]).
+>>> Port u_sensor/G2[3].U2/sll_320/U116 A1 at (541.4600 493.3200)_(541.9000 494.0200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[3].U2/sll_320/ML_int[4][3]).
+>>> Port u_sensor/G2[3].U2/sll_320/U137 A2 at (552.6600 515.4200)_(553.2000 515.9200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G2[3].U2/sll_320/n73).
+>>> Port u_sensor/G2[3].U2/sll_320/U138 A2 at (563.3000 515.4200)_(563.7400 516.4200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G2[3].U2/cnt[1]).
+>>> Port u_sensor/G2[3].U2/U17 B at (585.7600 510.3800)_(586.1400 510.9200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G2[3].U2/n61).
+>>> Port u_sensor/G2[3].U2/cnt_reg[1] CDN at (585.2200 521.4400)_(585.6800 522.5800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_93).
+>>> Port u_sensor/G2[3].U2/cnt_reg[0] CDN at (585.7800 504.2200)_(586.2400 505.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_93).
+>>> Port u_sensor/G0[11].U0/sensor_sel_reg[9] CDN at (486.4800 560.2200)_(486.9400 561.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/G0[11].U0/sensor_sel_reg[6] CDN at (474.7200 566.2400)_(475.1800 567.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[19] CDN at (475.2800 549.0200)_(475.7400 550.1600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/G1[3].U1/sensor_sel_reg[13] CDN at (464.0800 532.6400)_(464.5400 533.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/U835 A1 at (475.3800 560.5200)_(475.8200 561.2200) on layer M1 might be blocked (reference=nd02d1, net=u_sensor/n340).
+>>> Port u_sensor/HFSBUF_1708_96 Z at (486.0300 570.9500)_(486.4000 572.9800) on layer M1 might be blocked (reference=buffd1, net=u_sensor/HFSNET_50).
+>>> Port u_sensor/G0[7].U0/U25 A2 at (508.3200 549.0200)_(508.8600 549.5200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_51).
+>>> Port u_sensor/G0[7].U0/sensor_sel_reg[9] CDN at (508.3200 555.0400)_(508.7800 556.1800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_97).
+>>> Port u_sensor/G0[7].U0/sensor_sel_reg[2] CDN at (507.7600 543.8400)_(508.2200 544.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_96).
+>>> Port u_sensor/G0[7].U0/ctmTdsLR_2_1108 I at (497.2900 560.7100)_(497.6200 561.4000) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[7].U0/n38).
+>>> Port u_sensor/G0[11].U0/sensor_sel_reg[10] D at (486.0200 566.3100)_(486.5600 566.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G0[11].U0/N42).
+>>> Port u_sensor/G1[7].U1/sll_320/ctmTdsLR_1_1309 A2 at (562.7400 555.1800)_(563.1800 556.1800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[7].U1/sll_320/n43).
+>>> Port u_sensor/G1[7].U1/U48 A2 at (563.3000 537.8200)_(563.8400 538.3200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_82).
+>>> Port u_sensor/G1[7].U1/sensor_sel_reg[20] CDN at (552.7400 566.2400)_(553.2000 567.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_97).
+>>> Port u_sensor/G1[7].U1/sensor_sel_reg[7] D at (563.3000 532.7100)_(563.8400 533.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[7].U1/N57).
+>>> Port u_sensor/G1[7].U1/sensor_sel_reg[2] D at (552.0000 532.7100)_(552.5400 533.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[7].U1/N52).
+>>> Port u_sensor/G1[7].U1/sll_320/ctmTdsLR_1_1303 A2 at (573.9400 549.0200)_(574.3800 550.0200) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[7].U1/sll_320/n46).
+>>> Port u_sensor/G1[7].U1/U32 A2 at (585.7000 555.6800)_(586.2400 556.1800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[7].U1/HFSNET_2).
+>>> Port u_sensor/G1[7].U1/sll_320/U42 A2 at (585.0400 560.2200)_(585.5800 560.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[7].U1/sll_320/gre_a_INV_1487_0).
+>>> Port u_sensor/G1[7].U1/sll_320/U53 A2 at (596.2400 566.8800)_(596.7800 567.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[7].U1/sll_320/gre_a_INV_1487_0).
+>>> Port u_sensor/G1[7].U1/sensor_sel_reg[13] D at (606.9800 532.7100)_(607.5200 533.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G1[7].U1/N63).
+>>> Port u_sensor/G0[7].U0/ctmTdsLR_2_962 I at (507.9300 577.4000)_(508.2600 578.0900) on layer M1 might be blocked (reference=inv0d0, net=u_sensor/G0[7].U0/n40).
+>>> Port u_sensor/G1[7].U1/U7 B at (596.4000 594.2800)_(596.7800 594.8200) on layer M1 might be blocked (reference=oan211d1, net=u_sensor/G1[7].U1/n45).
+>>> Port u_sensor/G1[7].U1/sll_320/U41 A2 at (585.7000 578.0800)_(586.2400 578.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[7].U1/sll_320/n27).
+>>> Port u_sensor/G1[7].U1/sll_320/U71 A2 at (573.9400 588.7800)_(574.3800 589.7800) on layer M1 might be blocked (reference=nr02d0, net=u_sensor/G1[7].U1/cnt[1]).
+>>> Port u_sensor/G1[7].U1/cnt_reg[2] CDN at (596.4200 599.8400)_(596.8800 600.9800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_93).
+>>> Port u_sensor/G1[7].U1/cnt_reg[3] CDN at (607.0600 593.8200)_(607.5200 594.9600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_93).
+>>> Port u_sensor/G1[7].U1/U64 A1 at (596.3400 588.7800)_(596.7800 589.4800) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G1[7].U1/N8).
+>>> Port u_sensor/G2[2].U2/U83 A2 at (200.4200 454.8800)_(200.9600 455.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_65).
+>>> Port u_sensor/G2[2].U2/sensor_sel_reg[17] D at (200.3200 448.7800)_(200.8600 449.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[2].U2/N101).
+>>> Port u_sensor/G2[2].U2/U79 A2 at (222.2600 454.8800)_(222.8000 455.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_71).
+>>> Port u_sensor/G2[2].U2/U107 A1 at (255.3000 448.5200)_(255.7400 449.2200) on layer M1 might be blocked (reference=nd02d0, net=u_sensor/G2[2].U2/N8).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[50] CDN at (563.3800 448.2200)_(563.8400 449.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_92).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[57] D at (596.2400 448.7800)_(596.7800 449.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G2[3].U2/N141).
+>>> Port u_sensor/G2[3].U2/sensor_sel_reg[26] CDN at (607.0600 454.2400)_(607.5200 455.3800) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_92).
+>>> Port u_sensor/G3[1].U3/U35 A2 at (453.5400 365.2800)_(454.0800 365.7800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_37).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[94] D at (453.4400 387.1100)_(453.9800 387.6200) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[1].U3/N244).
+>>> Port u_sensor/G1[3].U1/U29 A2 at (452.8800 510.8800)_(453.4200 511.3800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_81).
+>>> Port u_sensor/G1[3].U1/sll_320/U22 A2 at (452.8800 522.0800)_(453.4200 522.5800) on layer M1 might be blocked (reference=an02d0, net=u_sensor/G1[3].U1/sll_320/n24).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[21] CDN at (474.9000 448.2200)_(475.3600 449.3600) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/HFSNET_102).
+>>> Port u_sensor/G3[1].U3/sensor_sel_reg[13] D at (464.0800 448.7800)_(464.6200 449.2900) on layer M1 might be blocked (reference=dfcrq1, net=u_sensor/G3[1].U3/N163).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/pwm_out_reg_reg D at (453.5400 140.7100)_(454.0800 141.2200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[12].pwm_inst/N2).
+>>> Port u_actuators/PWM_GEN[12].pwm_inst/pwm_counter_reg[6] D at (453.5400 151.9100)_(454.0800 152.4200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[12].pwm_inst/N9).
+>>> Port u_actuators/PWM_GEN[4].pwm_inst/pwm_duty_reg[4] CDN at (452.8800 196.6400)_(453.3400 197.7800) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/HFSNET_20).
+>>> Port u_sensor/G3[1].U3/U65 A2 at (453.5400 302.6200)_(454.0800 303.1200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_36).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/pwm_duty_reg[5] D at (452.9800 62.3100)_(453.5200 62.8200) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/PWM_GEN[11].pwm_inst/n60).
+>>> Port u_sensor/G3[0].U3/U92 A2 at (123.0400 448.2200)_(123.5800 448.7200) on layer M1 might be blocked (reference=an02d0, net=u_sensor/HFSNET_22).
+>>> Port u_actuators/PWM_GEN[11].pwm_inst/toggle_sync_reg[0] D at (452.9800 101.5800)_(453.5200 102.0900) on layer M1 might be blocked (reference=dfcrq1, net=u_actuators/n33).
+
+>>>>>> The design might not be cleanly routed because it has 745 possibly blocked ports
+
+>>>>>> Net blocked by layer constraints - min/max and freeze layer settings
+
+>>>>>> No blocked nets found
+
+============================================
+==     Check for shielding violations     ==
+============================================
+
+>>>>>> The following Non-PG net has a shape with shape_use shield_route
+
+>>> No non-PG net has a shape with shape_use shield_route.
+
+>>>>>> The following PG net has shape with shape_use detail_route and shape length is too long.
+
+>>> No PG net has shape with shape_use detail_route and shape length is too long.
+
+>>>>>> The following nets with shield non-default rule has no internal data representation in Zroute.
+
+>>> No nets with shield non-default rule has no internal data representation in Zroute.
+
+
+>>> No valid P/G net specified in route.common.shielding_nets.
+
+============================================
+==     Check for via cut blockage violation   ==
+============================================
+
+>>>>>> The following via cut blockages are wrongly treated as real vias.
+
+>>> No via cut blockage is wrongly treated as real via.
+
+============================================
+==     Check for custom via definition    ==
+============================================
+
+>>> No custom via definition has too many cuts
+
+============================================
+==          Check for via master          ==
+============================================
+
+>>> The total number of via master definition is 22
+
+===============================================
+==     Check non-default rule setting        ==
+===============================================
+
+>>> No NDR width is larger than signalRouteMaxWidth
+
+>>> No NDR shield width is larger than signalRouteMaxWidth
+
+======================================================
+==     Check redundant duplicated PG shapes         ==
+======================================================
+
+>>> No redundant duplicated PG shapes overlap with each other.
+
+=========================================================
+==     Check for shapes with no net  ==
+=========================================================
+
+>>> No shape with no net.
+
+=========================================================
+==     Check for high fanout net  ==
+=========================================================
+
+>>> No high fanout net.
+
+===========================================================
+==     Check library cell has non-routing layer pins     ==
+===========================================================
+
+>>> No cell has non-routing layer pins to be connected.
+
+============================================
+==     Check over promoted nets           ==
+============================================
+
+>>> No over promoted nets.
+
+End of check_routability
+rtapiOptAttrInterf: set attribute check_routability_called=1787829509 

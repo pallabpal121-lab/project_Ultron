@@ -141,29 +141,12 @@ module controller #(
             wire clk_en = !(freeze || !lane_active);
             wire gated_f_clk;
 
-`ifdef SYNTHESIS
-            sky130_fd_sc_hd__dlclkp_1 clk_gate_inst (
-                .CLK(clk_taps[sel_reg[g]]),
-                .GATE(clk_en),
-                .GCLK(gated_f_clk)
-            );
-`else
-    `ifdef __YOSYS__
-            sky130_fd_sc_hd__dlclkp_1 clk_gate_inst (
-                .CLK(clk_taps[sel_reg[g]]),
-                .GATE(clk_en),
-                .GCLK(gated_f_clk)
-            );
-    `else
             reg latch_en;
             always @(clk_taps[sel_reg[g]] or clk_en) begin
                 if (!clk_taps[sel_reg[g]])
                     latch_en <= clk_en;
             end
             assign gated_f_clk = clk_taps[sel_reg[g]] & latch_en;
-    `endif
-`endif
-
             assign f_out[g] = gated_f_clk;
         end
     endgenerate
@@ -669,28 +652,12 @@ module actuator_pwm_gen #(
     wire clk_en = active_pwm && !freeze_pwm;
     wire gated_clk_pwm;
 
-`ifdef SYNTHESIS
-    sky130_fd_sc_hd__dlclkp_1 clk_gate_inst (
-        .CLK(clk_pwm),
-        .GATE(clk_en),
-        .GCLK(gated_clk_pwm)
-    );
-`else
-    `ifdef __YOSYS__
-    sky130_fd_sc_hd__dlclkp_1 clk_gate_inst (
-        .CLK(clk_pwm),
-        .GATE(clk_en),
-        .GCLK(gated_clk_pwm)
-    );
-    `else
     reg latch_en;
     always @(clk_pwm or clk_en) begin
         if (!clk_pwm)
             latch_en <= clk_en;
     end
     assign gated_clk_pwm = clk_pwm & latch_en;
-    `endif
-`endif
 
     reg pwm_out_reg;
 
@@ -713,23 +680,5 @@ module actuator_pwm_gen #(
     // Combinational mask to force output to 0 immediately when active_pwm goes low or freeze_pwm is asserted
     assign pwm_out = pwm_out_reg && active_pwm && !freeze_pwm;
 endmodule
-
-
-`ifdef SYNTHESIS
-`define DEFINE_BLACKBOX_STUB
-`endif
-`ifdef __YOSYS__
-`define DEFINE_BLACKBOX_STUB
-`endif
-
-`ifdef DEFINE_BLACKBOX_STUB
-(* blackbox *)
-module sky130_fd_sc_hd__dlclkp_1 (
-    input  wire CLK,
-    input  wire GATE,
-    output wire GCLK
-);
-endmodule
-`endif
 
 

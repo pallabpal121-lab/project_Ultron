@@ -1,0 +1,62 @@
+Loading db file '/home/user17/AMS_Project/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 15:30:20 2026
+****************************************
+
+
+Library(s) Used:
+
+    tsl18fs120_scl_ss (File: /home/user17/AMS_Project/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db)
+
+
+Operating Conditions: tsl18fs120_scl_ss   Library: tsl18fs120_scl_ss
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+asic_256               540000            tsl18fs120_scl_ss
+
+
+Global Operating Voltage = 1.62 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  = 236.5961 uW   (67%)
+  Net Switching Power  = 113.9231 uW   (33%)
+                         ---------
+Total Dynamic Power    = 350.5193 uW  (100%)
+
+Cell Leakage Power     =   3.5863 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box      1.4505e-02        5.6065e-04        8.3040e+04        1.5148e-02  (   4.28%)
+clock_network      0.1568        3.2002e-02        3.6336e+03            0.1888  (  53.32%)  i
+register       4.7035e-02        1.4419e-02        8.3539e+05        6.2289e-02  (  17.59%)
+sequential     3.0103e-03        3.8104e-06        1.2056e+06        4.2197e-03  (   1.19%)
+combinational  1.5254e-02        6.6937e-02        1.4586e+06        8.3650e-02  (  23.62%)
+--------------------------------------------------------------------------------------------------
+Total              0.2366 mW         0.1139 mW     3.5863e+06 pW         0.3541 mW
+1

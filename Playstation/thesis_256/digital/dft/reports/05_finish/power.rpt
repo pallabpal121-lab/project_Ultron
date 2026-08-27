@@ -1,0 +1,58 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 16:50:15 2026
+****************************************
+
+
+Library(s) Used:
+
+    tsl18fs120_scl_ss (File: /home/user17/AMS_Project/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db)
+
+
+Operating Conditions: tsl18fs120_scl_ss   Library: tsl18fs120_scl_ss
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+asic_256               540000            tsl18fs120_scl_ss
+
+
+Global Operating Voltage = 1.62 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  = 210.5379 uW   (68%)
+  Net Switching Power  =  98.4571 uW   (32%)
+                         ---------
+Total Dynamic Power    = 308.9950 uW  (100%)
+
+Cell Leakage Power     =   3.5210 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.1449        1.7969e-02        3.6336e+03            0.1629  (  52.11%)  i
+register       4.7097e-02        1.3812e-02        8.4426e+05        6.1753e-02  (  19.76%)
+sequential     3.7301e-03        1.8165e-04        1.2145e+06        5.1262e-03  (   1.64%)
+combinational  1.4827e-02        6.6494e-02        1.4586e+06        8.2780e-02  (  26.49%)
+--------------------------------------------------------------------------------------------------
+Total              0.2105 mW     9.8457e-02 mW     3.5210e+06 pW         0.3125 mW
+1

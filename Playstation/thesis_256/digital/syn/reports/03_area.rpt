@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 16:37:02 2026
+****************************************
+
+Library(s) Used:
+
+    tsl18fs120_scl_ss (File: /home/user17/AMS_Project/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db)
+
+Number of ports:                         4462
+Number of nets:                         12154
+Number of cells:                         8955
+Number of combinational cells:           6906
+Number of sequential cells:              1924
+Number of macros/black boxes:               0
+Number of buf/inv:                       1482
+Number of references:                       3
+
+Combinational area:             110725.670603
+Buf/Inv area:                    14321.589938
+Noncombinational area:          126015.051201
+Macro/Black Box area:                0.000000
+Net Interconnect area:            7476.289597
+
+Total cell area:                236740.721804
+Total area:                     244217.011401
+1

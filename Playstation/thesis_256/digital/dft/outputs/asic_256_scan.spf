@@ -1,0 +1,1139 @@
+STIL 1.0 {
+    Design 2005;
+}
+Header {
+    Title "Minimal STIL for design `asic_256'";
+    Date "Thu Aug 27 16:49:42 2026";
+    Source "DFT Compiler W-2024.09-SP1";
+}
+Signals {
+    "cfg_wr" In;
+    "clk" In;
+    "clk_pwm" In;
+    "data_valid" In;
+    "digital_data[0]" In;
+    "digital_data[100]" In;
+    "digital_data[101]" In;
+    "digital_data[102]" In;
+    "digital_data[103]" In;
+    "digital_data[104]" In;
+    "digital_data[105]" In;
+    "digital_data[106]" In;
+    "digital_data[107]" In;
+    "digital_data[108]" In;
+    "digital_data[109]" In;
+    "digital_data[10]" In;
+    "digital_data[110]" In;
+    "digital_data[111]" In;
+    "digital_data[112]" In;
+    "digital_data[113]" In;
+    "digital_data[114]" In;
+    "digital_data[115]" In;
+    "digital_data[116]" In;
+    "digital_data[117]" In;
+    "digital_data[118]" In;
+    "digital_data[119]" In;
+    "digital_data[11]" In;
+    "digital_data[120]" In;
+    "digital_data[121]" In;
+    "digital_data[122]" In;
+    "digital_data[123]" In;
+    "digital_data[124]" In;
+    "digital_data[125]" In;
+    "digital_data[126]" In;
+    "digital_data[127]" In;
+    "digital_data[12]" In;
+    "digital_data[13]" In;
+    "digital_data[14]" In;
+    "digital_data[15]" In;
+    "digital_data[16]" In;
+    "digital_data[17]" In;
+    "digital_data[18]" In;
+    "digital_data[19]" In;
+    "digital_data[1]" In;
+    "digital_data[20]" In;
+    "digital_data[21]" In;
+    "digital_data[22]" In;
+    "digital_data[23]" In;
+    "digital_data[24]" In;
+    "digital_data[25]" In;
+    "digital_data[26]" In;
+    "digital_data[27]" In;
+    "digital_data[28]" In;
+    "digital_data[29]" In;
+    "digital_data[2]" In;
+    "digital_data[30]" In;
+    "digital_data[31]" In;
+    "digital_data[32]" In;
+    "digital_data[33]" In;
+    "digital_data[34]" In;
+    "digital_data[35]" In;
+    "digital_data[36]" In;
+    "digital_data[37]" In;
+    "digital_data[38]" In;
+    "digital_data[39]" In;
+    "digital_data[3]" In;
+    "digital_data[40]" In;
+    "digital_data[41]" In;
+    "digital_data[42]" In;
+    "digital_data[43]" In;
+    "digital_data[44]" In;
+    "digital_data[45]" In;
+    "digital_data[46]" In;
+    "digital_data[47]" In;
+    "digital_data[48]" In;
+    "digital_data[49]" In;
+    "digital_data[4]" In;
+    "digital_data[50]" In;
+    "digital_data[51]" In;
+    "digital_data[52]" In;
+    "digital_data[53]" In;
+    "digital_data[54]" In;
+    "digital_data[55]" In;
+    "digital_data[56]" In;
+    "digital_data[57]" In;
+    "digital_data[58]" In;
+    "digital_data[59]" In;
+    "digital_data[5]" In;
+    "digital_data[60]" In;
+    "digital_data[61]" In;
+    "digital_data[62]" In;
+    "digital_data[63]" In;
+    "digital_data[64]" In;
+    "digital_data[65]" In;
+    "digital_data[66]" In;
+    "digital_data[67]" In;
+    "digital_data[68]" In;
+    "digital_data[69]" In;
+    "digital_data[6]" In;
+    "digital_data[70]" In;
+    "digital_data[71]" In;
+    "digital_data[72]" In;
+    "digital_data[73]" In;
+    "digital_data[74]" In;
+    "digital_data[75]" In;
+    "digital_data[76]" In;
+    "digital_data[77]" In;
+    "digital_data[78]" In;
+    "digital_data[79]" In;
+    "digital_data[7]" In;
+    "digital_data[80]" In;
+    "digital_data[81]" In;
+    "digital_data[82]" In;
+    "digital_data[83]" In;
+    "digital_data[84]" In;
+    "digital_data[85]" In;
+    "digital_data[86]" In;
+    "digital_data[87]" In;
+    "digital_data[88]" In;
+    "digital_data[89]" In;
+    "digital_data[8]" In;
+    "digital_data[90]" In;
+    "digital_data[91]" In;
+    "digital_data[92]" In;
+    "digital_data[93]" In;
+    "digital_data[94]" In;
+    "digital_data[95]" In;
+    "digital_data[96]" In;
+    "digital_data[97]" In;
+    "digital_data[98]" In;
+    "digital_data[99]" In;
+    "digital_data[9]" In;
+    "f_sel[0]" In;
+    "f_sel[1]" In;
+    "f_sel[2]" In;
+    "f_sel[3]" In;
+    "freeze" In;
+    "lane_sel[0]" In;
+    "lane_sel[1]" In;
+    "lane_sel[2]" In;
+    "lane_sel[3]" In;
+    "mode_in[0]" In;
+    "mode_in[1]" In;
+    "mode_wr" In;
+    "rst" In;
+    "pwm_out[0]" Out;
+    "pwm_out[10]" Out;
+    "pwm_out[11]" Out;
+    "pwm_out[12]" Out;
+    "pwm_out[13]" Out;
+    "pwm_out[14]" Out;
+    "pwm_out[15]" Out;
+    "pwm_out[1]" Out;
+    "pwm_out[2]" Out;
+    "pwm_out[3]" Out;
+    "pwm_out[4]" Out;
+    "pwm_out[5]" Out;
+    "pwm_out[6]" Out;
+    "pwm_out[7]" Out;
+    "pwm_out[8]" Out;
+    "pwm_out[9]" Out;
+    "sensor_sel[0]" Out;
+    "sensor_sel[100]" Out;
+    "sensor_sel[101]" Out;
+    "sensor_sel[102]" Out;
+    "sensor_sel[103]" Out;
+    "sensor_sel[104]" Out;
+    "sensor_sel[105]" Out;
+    "sensor_sel[106]" Out;
+    "sensor_sel[107]" Out;
+    "sensor_sel[108]" Out;
+    "sensor_sel[109]" Out;
+    "sensor_sel[10]" Out;
+    "sensor_sel[110]" Out;
+    "sensor_sel[111]" Out;
+    "sensor_sel[112]" Out;
+    "sensor_sel[113]" Out;
+    "sensor_sel[114]" Out;
+    "sensor_sel[115]" Out;
+    "sensor_sel[116]" Out;
+    "sensor_sel[117]" Out;
+    "sensor_sel[118]" Out;
+    "sensor_sel[119]" Out;
+    "sensor_sel[11]" Out;
+    "sensor_sel[120]" Out;
+    "sensor_sel[121]" Out;
+    "sensor_sel[122]" Out;
+    "sensor_sel[123]" Out;
+    "sensor_sel[124]" Out;
+    "sensor_sel[125]" Out;
+    "sensor_sel[126]" Out;
+    "sensor_sel[127]" Out;
+    "sensor_sel[128]" Out;
+    "sensor_sel[129]" Out;
+    "sensor_sel[12]" Out;
+    "sensor_sel[130]" Out;
+    "sensor_sel[131]" Out;
+    "sensor_sel[132]" Out;
+    "sensor_sel[133]" Out;
+    "sensor_sel[134]" Out;
+    "sensor_sel[135]" Out;
+    "sensor_sel[136]" Out;
+    "sensor_sel[137]" Out;
+    "sensor_sel[138]" Out;
+    "sensor_sel[139]" Out;
+    "sensor_sel[13]" Out;
+    "sensor_sel[140]" Out;
+    "sensor_sel[141]" Out;
+    "sensor_sel[142]" Out;
+    "sensor_sel[143]" Out;
+    "sensor_sel[144]" Out;
+    "sensor_sel[145]" Out;
+    "sensor_sel[146]" Out;
+    "sensor_sel[147]" Out;
+    "sensor_sel[148]" Out;
+    "sensor_sel[149]" Out;
+    "sensor_sel[14]" Out;
+    "sensor_sel[150]" Out;
+    "sensor_sel[151]" Out;
+    "sensor_sel[152]" Out;
+    "sensor_sel[153]" Out;
+    "sensor_sel[154]" Out;
+    "sensor_sel[155]" Out;
+    "sensor_sel[156]" Out;
+    "sensor_sel[157]" Out;
+    "sensor_sel[158]" Out;
+    "sensor_sel[159]" Out;
+    "sensor_sel[15]" Out;
+    "sensor_sel[160]" Out;
+    "sensor_sel[161]" Out;
+    "sensor_sel[162]" Out;
+    "sensor_sel[163]" Out;
+    "sensor_sel[164]" Out;
+    "sensor_sel[165]" Out;
+    "sensor_sel[166]" Out;
+    "sensor_sel[167]" Out;
+    "sensor_sel[168]" Out;
+    "sensor_sel[169]" Out;
+    "sensor_sel[16]" Out;
+    "sensor_sel[170]" Out;
+    "sensor_sel[171]" Out;
+    "sensor_sel[172]" Out;
+    "sensor_sel[173]" Out;
+    "sensor_sel[174]" Out;
+    "sensor_sel[175]" Out;
+    "sensor_sel[176]" Out;
+    "sensor_sel[177]" Out;
+    "sensor_sel[178]" Out;
+    "sensor_sel[179]" Out;
+    "sensor_sel[17]" Out;
+    "sensor_sel[180]" Out;
+    "sensor_sel[181]" Out;
+    "sensor_sel[182]" Out;
+    "sensor_sel[183]" Out;
+    "sensor_sel[184]" Out;
+    "sensor_sel[185]" Out;
+    "sensor_sel[186]" Out;
+    "sensor_sel[187]" Out;
+    "sensor_sel[188]" Out;
+    "sensor_sel[189]" Out;
+    "sensor_sel[18]" Out;
+    "sensor_sel[190]" Out;
+    "sensor_sel[191]" Out;
+    "sensor_sel[192]" Out;
+    "sensor_sel[193]" Out;
+    "sensor_sel[194]" Out;
+    "sensor_sel[195]" Out;
+    "sensor_sel[196]" Out;
+    "sensor_sel[197]" Out;
+    "sensor_sel[198]" Out;
+    "sensor_sel[199]" Out;
+    "sensor_sel[19]" Out;
+    "sensor_sel[1]" Out;
+    "sensor_sel[200]" Out;
+    "sensor_sel[201]" Out;
+    "sensor_sel[202]" Out;
+    "sensor_sel[203]" Out;
+    "sensor_sel[204]" Out;
+    "sensor_sel[205]" Out;
+    "sensor_sel[206]" Out;
+    "sensor_sel[207]" Out;
+    "sensor_sel[208]" Out;
+    "sensor_sel[209]" Out;
+    "sensor_sel[20]" Out;
+    "sensor_sel[210]" Out;
+    "sensor_sel[211]" Out;
+    "sensor_sel[212]" Out;
+    "sensor_sel[213]" Out;
+    "sensor_sel[214]" Out;
+    "sensor_sel[215]" Out;
+    "sensor_sel[216]" Out;
+    "sensor_sel[217]" Out;
+    "sensor_sel[218]" Out;
+    "sensor_sel[219]" Out;
+    "sensor_sel[21]" Out;
+    "sensor_sel[220]" Out;
+    "sensor_sel[221]" Out;
+    "sensor_sel[222]" Out;
+    "sensor_sel[223]" Out;
+    "sensor_sel[224]" Out;
+    "sensor_sel[225]" Out;
+    "sensor_sel[226]" Out;
+    "sensor_sel[227]" Out;
+    "sensor_sel[228]" Out;
+    "sensor_sel[229]" Out;
+    "sensor_sel[22]" Out;
+    "sensor_sel[230]" Out;
+    "sensor_sel[231]" Out;
+    "sensor_sel[232]" Out;
+    "sensor_sel[233]" Out;
+    "sensor_sel[234]" Out;
+    "sensor_sel[235]" Out;
+    "sensor_sel[236]" Out;
+    "sensor_sel[237]" Out;
+    "sensor_sel[238]" Out;
+    "sensor_sel[239]" Out;
+    "sensor_sel[23]" Out;
+    "sensor_sel[240]" Out;
+    "sensor_sel[241]" Out;
+    "sensor_sel[242]" Out;
+    "sensor_sel[243]" Out;
+    "sensor_sel[244]" Out;
+    "sensor_sel[245]" Out;
+    "sensor_sel[246]" Out;
+    "sensor_sel[247]" Out;
+    "sensor_sel[248]" Out;
+    "sensor_sel[249]" Out;
+    "sensor_sel[24]" Out;
+    "sensor_sel[250]" Out;
+    "sensor_sel[251]" Out;
+    "sensor_sel[252]" Out;
+    "sensor_sel[253]" Out;
+    "sensor_sel[254]" Out;
+    "sensor_sel[255]" Out;
+    "sensor_sel[25]" Out;
+    "sensor_sel[26]" Out;
+    "sensor_sel[27]" Out;
+    "sensor_sel[28]" Out;
+    "sensor_sel[29]" Out;
+    "sensor_sel[2]" Out;
+    "sensor_sel[30]" Out;
+    "sensor_sel[31]" Out;
+    "sensor_sel[32]" Out;
+    "sensor_sel[33]" Out;
+    "sensor_sel[34]" Out;
+    "sensor_sel[35]" Out;
+    "sensor_sel[36]" Out;
+    "sensor_sel[37]" Out;
+    "sensor_sel[38]" Out;
+    "sensor_sel[39]" Out;
+    "sensor_sel[3]" Out;
+    "sensor_sel[40]" Out;
+    "sensor_sel[41]" Out;
+    "sensor_sel[42]" Out;
+    "sensor_sel[43]" Out;
+    "sensor_sel[44]" Out;
+    "sensor_sel[45]" Out;
+    "sensor_sel[46]" Out;
+    "sensor_sel[47]" Out;
+    "sensor_sel[48]" Out;
+    "sensor_sel[49]" Out;
+    "sensor_sel[4]" Out;
+    "sensor_sel[50]" Out;
+    "sensor_sel[51]" Out;
+    "sensor_sel[52]" Out;
+    "sensor_sel[53]" Out;
+    "sensor_sel[54]" Out;
+    "sensor_sel[55]" Out;
+    "sensor_sel[56]" Out;
+    "sensor_sel[57]" Out;
+    "sensor_sel[58]" Out;
+    "sensor_sel[59]" Out;
+    "sensor_sel[5]" Out;
+    "sensor_sel[60]" Out;
+    "sensor_sel[61]" Out;
+    "sensor_sel[62]" Out;
+    "sensor_sel[63]" Out;
+    "sensor_sel[64]" Out;
+    "sensor_sel[65]" Out;
+    "sensor_sel[66]" Out;
+    "sensor_sel[67]" Out;
+    "sensor_sel[68]" Out;
+    "sensor_sel[69]" Out;
+    "sensor_sel[6]" Out;
+    "sensor_sel[70]" Out;
+    "sensor_sel[71]" Out;
+    "sensor_sel[72]" Out;
+    "sensor_sel[73]" Out;
+    "sensor_sel[74]" Out;
+    "sensor_sel[75]" Out;
+    "sensor_sel[76]" Out;
+    "sensor_sel[77]" Out;
+    "sensor_sel[78]" Out;
+    "sensor_sel[79]" Out;
+    "sensor_sel[7]" Out;
+    "sensor_sel[80]" Out;
+    "sensor_sel[81]" Out;
+    "sensor_sel[82]" Out;
+    "sensor_sel[83]" Out;
+    "sensor_sel[84]" Out;
+    "sensor_sel[85]" Out;
+    "sensor_sel[86]" Out;
+    "sensor_sel[87]" Out;
+    "sensor_sel[88]" Out;
+    "sensor_sel[89]" Out;
+    "sensor_sel[8]" Out;
+    "sensor_sel[90]" Out;
+    "sensor_sel[91]" Out;
+    "sensor_sel[92]" Out;
+    "sensor_sel[93]" Out;
+    "sensor_sel[94]" Out;
+    "sensor_sel[95]" Out;
+    "sensor_sel[96]" Out;
+    "sensor_sel[97]" Out;
+    "sensor_sel[98]" Out;
+    "sensor_sel[99]" Out;
+    "sensor_sel[9]" Out;
+    "test_se" In;
+    "test_si" In;
+    "test_so" Out;
+    "test_si2" In;
+    "test_so2" Out;
+}
+SignalGroups {
+    "_si" = '"test_si" + "test_si2"' {
+        ScanIn;
+    }
+    "_so" = '"test_so" + "test_so2"' {
+        ScanOut;
+    }
+    "_clk" = '"clk" + "clk_pwm" + "rst"';
+    "all_inputs" = '"cfg_wr" + "clk" + "clk_pwm" + "data_valid" + 
+    "digital_data[0]" + "digital_data[100]" + "digital_data[101]" + 
+    "digital_data[102]" + "digital_data[103]" + "digital_data[104]" + 
+    "digital_data[105]" + "digital_data[106]" + "digital_data[107]" + 
+    "digital_data[108]" + "digital_data[109]" + "digital_data[10]" + 
+    "digital_data[110]" + "digital_data[111]" + "digital_data[112]" + 
+    "digital_data[113]" + "digital_data[114]" + "digital_data[115]" + 
+    "digital_data[116]" + "digital_data[117]" + "digital_data[118]" + 
+    "digital_data[119]" + "digital_data[11]" + "digital_data[120]" + 
+    "digital_data[121]" + "digital_data[122]" + "digital_data[123]" + 
+    "digital_data[124]" + "digital_data[125]" + "digital_data[126]" + 
+    "digital_data[127]" + "digital_data[12]" + "digital_data[13]" + 
+    "digital_data[14]" + "digital_data[15]" + "digital_data[16]" + 
+    "digital_data[17]" + "digital_data[18]" + "digital_data[19]" + 
+    "digital_data[1]" + "digital_data[20]" + "digital_data[21]" + 
+    "digital_data[22]" + "digital_data[23]" + "digital_data[24]" + 
+    "digital_data[25]" + "digital_data[26]" + "digital_data[27]" + 
+    "digital_data[28]" + "digital_data[29]" + "digital_data[2]" + 
+    "digital_data[30]" + "digital_data[31]" + "digital_data[32]" + 
+    "digital_data[33]" + "digital_data[34]" + "digital_data[35]" + 
+    "digital_data[36]" + "digital_data[37]" + "digital_data[38]" + 
+    "digital_data[39]" + "digital_data[3]" + "digital_data[40]" + 
+    "digital_data[41]" + "digital_data[42]" + "digital_data[43]" + 
+    "digital_data[44]" + "digital_data[45]" + "digital_data[46]" + 
+    "digital_data[47]" + "digital_data[48]" + "digital_data[49]" + 
+    "digital_data[4]" + "digital_data[50]" + "digital_data[51]" + 
+    "digital_data[52]" + "digital_data[53]" + "digital_data[54]" + 
+    "digital_data[55]" + "digital_data[56]" + "digital_data[57]" + 
+    "digital_data[58]" + "digital_data[59]" + "digital_data[5]" + 
+    "digital_data[60]" + "digital_data[61]" + "digital_data[62]" + 
+    "digital_data[63]" + "digital_data[64]" + "digital_data[65]" + 
+    "digital_data[66]" + "digital_data[67]" + "digital_data[68]" + 
+    "digital_data[69]" + "digital_data[6]" + "digital_data[70]" + 
+    "digital_data[71]" + "digital_data[72]" + "digital_data[73]" + 
+    "digital_data[74]" + "digital_data[75]" + "digital_data[76]" + 
+    "digital_data[77]" + "digital_data[78]" + "digital_data[79]" + 
+    "digital_data[7]" + "digital_data[80]" + "digital_data[81]" + 
+    "digital_data[82]" + "digital_data[83]" + "digital_data[84]" + 
+    "digital_data[85]" + "digital_data[86]" + "digital_data[87]" + 
+    "digital_data[88]" + "digital_data[89]" + "digital_data[8]" + 
+    "digital_data[90]" + "digital_data[91]" + "digital_data[92]" + 
+    "digital_data[93]" + "digital_data[94]" + "digital_data[95]" + 
+    "digital_data[96]" + "digital_data[97]" + "digital_data[98]" + 
+    "digital_data[99]" + "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + 
+    "f_sel[2]" + "f_sel[3]" + "freeze" + "lane_sel[0]" + "lane_sel[1]" + 
+    "lane_sel[2]" + "lane_sel[3]" + "mode_in[0]" + "mode_in[1]" + "mode_wr" + 
+    "rst" + "test_se" + "test_si" + "test_si2"';
+    "all_outputs" = '"pwm_out[0]" + "pwm_out[10]" + "pwm_out[11]" + 
+    "pwm_out[12]" + "pwm_out[13]" + "pwm_out[14]" + "pwm_out[15]" + "pwm_out[1]" 
+    + "pwm_out[2]" + "pwm_out[3]" + "pwm_out[4]" + "pwm_out[5]" + "pwm_out[6]" + 
+    "pwm_out[7]" + "pwm_out[8]" + "pwm_out[9]" + "sensor_sel[0]" + 
+    "sensor_sel[100]" + "sensor_sel[101]" + "sensor_sel[102]" + 
+    "sensor_sel[103]" + "sensor_sel[104]" + "sensor_sel[105]" + 
+    "sensor_sel[106]" + "sensor_sel[107]" + "sensor_sel[108]" + 
+    "sensor_sel[109]" + "sensor_sel[10]" + "sensor_sel[110]" + "sensor_sel[111]" 
+    + "sensor_sel[112]" + "sensor_sel[113]" + "sensor_sel[114]" + 
+    "sensor_sel[115]" + "sensor_sel[116]" + "sensor_sel[117]" + 
+    "sensor_sel[118]" + "sensor_sel[119]" + "sensor_sel[11]" + "sensor_sel[120]" 
+    + "sensor_sel[121]" + "sensor_sel[122]" + "sensor_sel[123]" + 
+    "sensor_sel[124]" + "sensor_sel[125]" + "sensor_sel[126]" + 
+    "sensor_sel[127]" + "sensor_sel[128]" + "sensor_sel[129]" + "sensor_sel[12]" 
+    + "sensor_sel[130]" + "sensor_sel[131]" + "sensor_sel[132]" + 
+    "sensor_sel[133]" + "sensor_sel[134]" + "sensor_sel[135]" + 
+    "sensor_sel[136]" + "sensor_sel[137]" + "sensor_sel[138]" + 
+    "sensor_sel[139]" + "sensor_sel[13]" + "sensor_sel[140]" + "sensor_sel[141]" 
+    + "sensor_sel[142]" + "sensor_sel[143]" + "sensor_sel[144]" + 
+    "sensor_sel[145]" + "sensor_sel[146]" + "sensor_sel[147]" + 
+    "sensor_sel[148]" + "sensor_sel[149]" + "sensor_sel[14]" + "sensor_sel[150]" 
+    + "sensor_sel[151]" + "sensor_sel[152]" + "sensor_sel[153]" + 
+    "sensor_sel[154]" + "sensor_sel[155]" + "sensor_sel[156]" + 
+    "sensor_sel[157]" + "sensor_sel[158]" + "sensor_sel[159]" + "sensor_sel[15]" 
+    + "sensor_sel[160]" + "sensor_sel[161]" + "sensor_sel[162]" + 
+    "sensor_sel[163]" + "sensor_sel[164]" + "sensor_sel[165]" + 
+    "sensor_sel[166]" + "sensor_sel[167]" + "sensor_sel[168]" + 
+    "sensor_sel[169]" + "sensor_sel[16]" + "sensor_sel[170]" + "sensor_sel[171]" 
+    + "sensor_sel[172]" + "sensor_sel[173]" + "sensor_sel[174]" + 
+    "sensor_sel[175]" + "sensor_sel[176]" + "sensor_sel[177]" + 
+    "sensor_sel[178]" + "sensor_sel[179]" + "sensor_sel[17]" + "sensor_sel[180]" 
+    + "sensor_sel[181]" + "sensor_sel[182]" + "sensor_sel[183]" + 
+    "sensor_sel[184]" + "sensor_sel[185]" + "sensor_sel[186]" + 
+    "sensor_sel[187]" + "sensor_sel[188]" + "sensor_sel[189]" + "sensor_sel[18]" 
+    + "sensor_sel[190]" + "sensor_sel[191]" + "sensor_sel[192]" + 
+    "sensor_sel[193]" + "sensor_sel[194]" + "sensor_sel[195]" + 
+    "sensor_sel[196]" + "sensor_sel[197]" + "sensor_sel[198]" + 
+    "sensor_sel[199]" + "sensor_sel[19]" + "sensor_sel[1]" + "sensor_sel[200]" + 
+    "sensor_sel[201]" + "sensor_sel[202]" + "sensor_sel[203]" + 
+    "sensor_sel[204]" + "sensor_sel[205]" + "sensor_sel[206]" + 
+    "sensor_sel[207]" + "sensor_sel[208]" + "sensor_sel[209]" + "sensor_sel[20]" 
+    + "sensor_sel[210]" + "sensor_sel[211]" + "sensor_sel[212]" + 
+    "sensor_sel[213]" + "sensor_sel[214]" + "sensor_sel[215]" + 
+    "sensor_sel[216]" + "sensor_sel[217]" + "sensor_sel[218]" + 
+    "sensor_sel[219]" + "sensor_sel[21]" + "sensor_sel[220]" + "sensor_sel[221]" 
+    + "sensor_sel[222]" + "sensor_sel[223]" + "sensor_sel[224]" + 
+    "sensor_sel[225]" + "sensor_sel[226]" + "sensor_sel[227]" + 
+    "sensor_sel[228]" + "sensor_sel[229]" + "sensor_sel[22]" + "sensor_sel[230]" 
+    + "sensor_sel[231]" + "sensor_sel[232]" + "sensor_sel[233]" + 
+    "sensor_sel[234]" + "sensor_sel[235]" + "sensor_sel[236]" + 
+    "sensor_sel[237]" + "sensor_sel[238]" + "sensor_sel[239]" + "sensor_sel[23]" 
+    + "sensor_sel[240]" + "sensor_sel[241]" + "sensor_sel[242]" + 
+    "sensor_sel[243]" + "sensor_sel[244]" + "sensor_sel[245]" + 
+    "sensor_sel[246]" + "sensor_sel[247]" + "sensor_sel[248]" + 
+    "sensor_sel[249]" + "sensor_sel[24]" + "sensor_sel[250]" + "sensor_sel[251]" 
+    + "sensor_sel[252]" + "sensor_sel[253]" + "sensor_sel[254]" + 
+    "sensor_sel[255]" + "sensor_sel[25]" + "sensor_sel[26]" + "sensor_sel[27]" + 
+    "sensor_sel[28]" + "sensor_sel[29]" + "sensor_sel[2]" + "sensor_sel[30]" + 
+    "sensor_sel[31]" + "sensor_sel[32]" + "sensor_sel[33]" + "sensor_sel[34]" + 
+    "sensor_sel[35]" + "sensor_sel[36]" + "sensor_sel[37]" + "sensor_sel[38]" + 
+    "sensor_sel[39]" + "sensor_sel[3]" + "sensor_sel[40]" + "sensor_sel[41]" + 
+    "sensor_sel[42]" + "sensor_sel[43]" + "sensor_sel[44]" + "sensor_sel[45]" + 
+    "sensor_sel[46]" + "sensor_sel[47]" + "sensor_sel[48]" + "sensor_sel[49]" + 
+    "sensor_sel[4]" + "sensor_sel[50]" + "sensor_sel[51]" + "sensor_sel[52]" + 
+    "sensor_sel[53]" + "sensor_sel[54]" + "sensor_sel[55]" + "sensor_sel[56]" + 
+    "sensor_sel[57]" + "sensor_sel[58]" + "sensor_sel[59]" + "sensor_sel[5]" + 
+    "sensor_sel[60]" + "sensor_sel[61]" + "sensor_sel[62]" + "sensor_sel[63]" + 
+    "sensor_sel[64]" + "sensor_sel[65]" + "sensor_sel[66]" + "sensor_sel[67]" + 
+    "sensor_sel[68]" + "sensor_sel[69]" + "sensor_sel[6]" + "sensor_sel[70]" + 
+    "sensor_sel[71]" + "sensor_sel[72]" + "sensor_sel[73]" + "sensor_sel[74]" + 
+    "sensor_sel[75]" + "sensor_sel[76]" + "sensor_sel[77]" + "sensor_sel[78]" + 
+    "sensor_sel[79]" + "sensor_sel[7]" + "sensor_sel[80]" + "sensor_sel[81]" + 
+    "sensor_sel[82]" + "sensor_sel[83]" + "sensor_sel[84]" + "sensor_sel[85]" + 
+    "sensor_sel[86]" + "sensor_sel[87]" + "sensor_sel[88]" + "sensor_sel[89]" + 
+    "sensor_sel[8]" + "sensor_sel[90]" + "sensor_sel[91]" + "sensor_sel[92]" + 
+    "sensor_sel[93]" + "sensor_sel[94]" + "sensor_sel[95]" + "sensor_sel[96]" + 
+    "sensor_sel[97]" + "sensor_sel[98]" + "sensor_sel[99]" + "sensor_sel[9]" + 
+    "test_so" + "test_so2"';
+    "all_ports" = '"all_inputs" + "all_outputs"';
+    "_pi" = '"cfg_wr" + "clk" + "clk_pwm" + "data_valid" + "digital_data[0]" + 
+    "digital_data[100]" + "digital_data[101]" + "digital_data[102]" + 
+    "digital_data[103]" + "digital_data[104]" + "digital_data[105]" + 
+    "digital_data[106]" + "digital_data[107]" + "digital_data[108]" + 
+    "digital_data[109]" + "digital_data[10]" + "digital_data[110]" + 
+    "digital_data[111]" + "digital_data[112]" + "digital_data[113]" + 
+    "digital_data[114]" + "digital_data[115]" + "digital_data[116]" + 
+    "digital_data[117]" + "digital_data[118]" + "digital_data[119]" + 
+    "digital_data[11]" + "digital_data[120]" + "digital_data[121]" + 
+    "digital_data[122]" + "digital_data[123]" + "digital_data[124]" + 
+    "digital_data[125]" + "digital_data[126]" + "digital_data[127]" + 
+    "digital_data[12]" + "digital_data[13]" + "digital_data[14]" + 
+    "digital_data[15]" + "digital_data[16]" + "digital_data[17]" + 
+    "digital_data[18]" + "digital_data[19]" + "digital_data[1]" + 
+    "digital_data[20]" + "digital_data[21]" + "digital_data[22]" + 
+    "digital_data[23]" + "digital_data[24]" + "digital_data[25]" + 
+    "digital_data[26]" + "digital_data[27]" + "digital_data[28]" + 
+    "digital_data[29]" + "digital_data[2]" + "digital_data[30]" + 
+    "digital_data[31]" + "digital_data[32]" + "digital_data[33]" + 
+    "digital_data[34]" + "digital_data[35]" + "digital_data[36]" + 
+    "digital_data[37]" + "digital_data[38]" + "digital_data[39]" + 
+    "digital_data[3]" + "digital_data[40]" + "digital_data[41]" + 
+    "digital_data[42]" + "digital_data[43]" + "digital_data[44]" + 
+    "digital_data[45]" + "digital_data[46]" + "digital_data[47]" + 
+    "digital_data[48]" + "digital_data[49]" + "digital_data[4]" + 
+    "digital_data[50]" + "digital_data[51]" + "digital_data[52]" + 
+    "digital_data[53]" + "digital_data[54]" + "digital_data[55]" + 
+    "digital_data[56]" + "digital_data[57]" + "digital_data[58]" + 
+    "digital_data[59]" + "digital_data[5]" + "digital_data[60]" + 
+    "digital_data[61]" + "digital_data[62]" + "digital_data[63]" + 
+    "digital_data[64]" + "digital_data[65]" + "digital_data[66]" + 
+    "digital_data[67]" + "digital_data[68]" + "digital_data[69]" + 
+    "digital_data[6]" + "digital_data[70]" + "digital_data[71]" + 
+    "digital_data[72]" + "digital_data[73]" + "digital_data[74]" + 
+    "digital_data[75]" + "digital_data[76]" + "digital_data[77]" + 
+    "digital_data[78]" + "digital_data[79]" + "digital_data[7]" + 
+    "digital_data[80]" + "digital_data[81]" + "digital_data[82]" + 
+    "digital_data[83]" + "digital_data[84]" + "digital_data[85]" + 
+    "digital_data[86]" + "digital_data[87]" + "digital_data[88]" + 
+    "digital_data[89]" + "digital_data[8]" + "digital_data[90]" + 
+    "digital_data[91]" + "digital_data[92]" + "digital_data[93]" + 
+    "digital_data[94]" + "digital_data[95]" + "digital_data[96]" + 
+    "digital_data[97]" + "digital_data[98]" + "digital_data[99]" + 
+    "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + "f_sel[2]" + "f_sel[3]" + 
+    "freeze" + "lane_sel[0]" + "lane_sel[1]" + "lane_sel[2]" + "lane_sel[3]" + 
+    "mode_in[0]" + "mode_in[1]" + "mode_wr" + "rst" + "test_se" + "test_si" + 
+    "test_si2"';
+    "_po" = '"pwm_out[0]" + "pwm_out[10]" + "pwm_out[11]" + "pwm_out[12]" + 
+    "pwm_out[13]" + "pwm_out[14]" + "pwm_out[15]" + "pwm_out[1]" + "pwm_out[2]" 
+    + "pwm_out[3]" + "pwm_out[4]" + "pwm_out[5]" + "pwm_out[6]" + "pwm_out[7]" + 
+    "pwm_out[8]" + "pwm_out[9]" + "sensor_sel[0]" + "sensor_sel[100]" + 
+    "sensor_sel[101]" + "sensor_sel[102]" + "sensor_sel[103]" + 
+    "sensor_sel[104]" + "sensor_sel[105]" + "sensor_sel[106]" + 
+    "sensor_sel[107]" + "sensor_sel[108]" + "sensor_sel[109]" + "sensor_sel[10]" 
+    + "sensor_sel[110]" + "sensor_sel[111]" + "sensor_sel[112]" + 
+    "sensor_sel[113]" + "sensor_sel[114]" + "sensor_sel[115]" + 
+    "sensor_sel[116]" + "sensor_sel[117]" + "sensor_sel[118]" + 
+    "sensor_sel[119]" + "sensor_sel[11]" + "sensor_sel[120]" + "sensor_sel[121]" 
+    + "sensor_sel[122]" + "sensor_sel[123]" + "sensor_sel[124]" + 
+    "sensor_sel[125]" + "sensor_sel[126]" + "sensor_sel[127]" + 
+    "sensor_sel[128]" + "sensor_sel[129]" + "sensor_sel[12]" + "sensor_sel[130]" 
+    + "sensor_sel[131]" + "sensor_sel[132]" + "sensor_sel[133]" + 
+    "sensor_sel[134]" + "sensor_sel[135]" + "sensor_sel[136]" + 
+    "sensor_sel[137]" + "sensor_sel[138]" + "sensor_sel[139]" + "sensor_sel[13]" 
+    + "sensor_sel[140]" + "sensor_sel[141]" + "sensor_sel[142]" + 
+    "sensor_sel[143]" + "sensor_sel[144]" + "sensor_sel[145]" + 
+    "sensor_sel[146]" + "sensor_sel[147]" + "sensor_sel[148]" + 
+    "sensor_sel[149]" + "sensor_sel[14]" + "sensor_sel[150]" + "sensor_sel[151]" 
+    + "sensor_sel[152]" + "sensor_sel[153]" + "sensor_sel[154]" + 
+    "sensor_sel[155]" + "sensor_sel[156]" + "sensor_sel[157]" + 
+    "sensor_sel[158]" + "sensor_sel[159]" + "sensor_sel[15]" + "sensor_sel[160]" 
+    + "sensor_sel[161]" + "sensor_sel[162]" + "sensor_sel[163]" + 
+    "sensor_sel[164]" + "sensor_sel[165]" + "sensor_sel[166]" + 
+    "sensor_sel[167]" + "sensor_sel[168]" + "sensor_sel[169]" + "sensor_sel[16]" 
+    + "sensor_sel[170]" + "sensor_sel[171]" + "sensor_sel[172]" + 
+    "sensor_sel[173]" + "sensor_sel[174]" + "sensor_sel[175]" + 
+    "sensor_sel[176]" + "sensor_sel[177]" + "sensor_sel[178]" + 
+    "sensor_sel[179]" + "sensor_sel[17]" + "sensor_sel[180]" + "sensor_sel[181]" 
+    + "sensor_sel[182]" + "sensor_sel[183]" + "sensor_sel[184]" + 
+    "sensor_sel[185]" + "sensor_sel[186]" + "sensor_sel[187]" + 
+    "sensor_sel[188]" + "sensor_sel[189]" + "sensor_sel[18]" + "sensor_sel[190]" 
+    + "sensor_sel[191]" + "sensor_sel[192]" + "sensor_sel[193]" + 
+    "sensor_sel[194]" + "sensor_sel[195]" + "sensor_sel[196]" + 
+    "sensor_sel[197]" + "sensor_sel[198]" + "sensor_sel[199]" + "sensor_sel[19]" 
+    + "sensor_sel[1]" + "sensor_sel[200]" + "sensor_sel[201]" + 
+    "sensor_sel[202]" + "sensor_sel[203]" + "sensor_sel[204]" + 
+    "sensor_sel[205]" + "sensor_sel[206]" + "sensor_sel[207]" + 
+    "sensor_sel[208]" + "sensor_sel[209]" + "sensor_sel[20]" + "sensor_sel[210]" 
+    + "sensor_sel[211]" + "sensor_sel[212]" + "sensor_sel[213]" + 
+    "sensor_sel[214]" + "sensor_sel[215]" + "sensor_sel[216]" + 
+    "sensor_sel[217]" + "sensor_sel[218]" + "sensor_sel[219]" + "sensor_sel[21]" 
+    + "sensor_sel[220]" + "sensor_sel[221]" + "sensor_sel[222]" + 
+    "sensor_sel[223]" + "sensor_sel[224]" + "sensor_sel[225]" + 
+    "sensor_sel[226]" + "sensor_sel[227]" + "sensor_sel[228]" + 
+    "sensor_sel[229]" + "sensor_sel[22]" + "sensor_sel[230]" + "sensor_sel[231]" 
+    + "sensor_sel[232]" + "sensor_sel[233]" + "sensor_sel[234]" + 
+    "sensor_sel[235]" + "sensor_sel[236]" + "sensor_sel[237]" + 
+    "sensor_sel[238]" + "sensor_sel[239]" + "sensor_sel[23]" + "sensor_sel[240]" 
+    + "sensor_sel[241]" + "sensor_sel[242]" + "sensor_sel[243]" + 
+    "sensor_sel[244]" + "sensor_sel[245]" + "sensor_sel[246]" + 
+    "sensor_sel[247]" + "sensor_sel[248]" + "sensor_sel[249]" + "sensor_sel[24]" 
+    + "sensor_sel[250]" + "sensor_sel[251]" + "sensor_sel[252]" + 
+    "sensor_sel[253]" + "sensor_sel[254]" + "sensor_sel[255]" + "sensor_sel[25]" 
+    + "sensor_sel[26]" + "sensor_sel[27]" + "sensor_sel[28]" + "sensor_sel[29]" 
+    + "sensor_sel[2]" + "sensor_sel[30]" + "sensor_sel[31]" + "sensor_sel[32]" + 
+    "sensor_sel[33]" + "sensor_sel[34]" + "sensor_sel[35]" + "sensor_sel[36]" + 
+    "sensor_sel[37]" + "sensor_sel[38]" + "sensor_sel[39]" + "sensor_sel[3]" + 
+    "sensor_sel[40]" + "sensor_sel[41]" + "sensor_sel[42]" + "sensor_sel[43]" + 
+    "sensor_sel[44]" + "sensor_sel[45]" + "sensor_sel[46]" + "sensor_sel[47]" + 
+    "sensor_sel[48]" + "sensor_sel[49]" + "sensor_sel[4]" + "sensor_sel[50]" + 
+    "sensor_sel[51]" + "sensor_sel[52]" + "sensor_sel[53]" + "sensor_sel[54]" + 
+    "sensor_sel[55]" + "sensor_sel[56]" + "sensor_sel[57]" + "sensor_sel[58]" + 
+    "sensor_sel[59]" + "sensor_sel[5]" + "sensor_sel[60]" + "sensor_sel[61]" + 
+    "sensor_sel[62]" + "sensor_sel[63]" + "sensor_sel[64]" + "sensor_sel[65]" + 
+    "sensor_sel[66]" + "sensor_sel[67]" + "sensor_sel[68]" + "sensor_sel[69]" + 
+    "sensor_sel[6]" + "sensor_sel[70]" + "sensor_sel[71]" + "sensor_sel[72]" + 
+    "sensor_sel[73]" + "sensor_sel[74]" + "sensor_sel[75]" + "sensor_sel[76]" + 
+    "sensor_sel[77]" + "sensor_sel[78]" + "sensor_sel[79]" + "sensor_sel[7]" + 
+    "sensor_sel[80]" + "sensor_sel[81]" + "sensor_sel[82]" + "sensor_sel[83]" + 
+    "sensor_sel[84]" + "sensor_sel[85]" + "sensor_sel[86]" + "sensor_sel[87]" + 
+    "sensor_sel[88]" + "sensor_sel[89]" + "sensor_sel[8]" + "sensor_sel[90]" + 
+    "sensor_sel[91]" + "sensor_sel[92]" + "sensor_sel[93]" + "sensor_sel[94]" + 
+    "sensor_sel[95]" + "sensor_sel[96]" + "sensor_sel[97]" + "sensor_sel[98]" + 
+    "sensor_sel[99]" + "sensor_sel[9]" + "test_so" + "test_so2"';
+}
+ScanStructures {
+    ScanChain "1" {
+        ScanLength 214;
+        ScanIn "test_si";
+        ScanOut "test_so";
+        ScanEnable "test_se";
+        ScanMasterClock "clk";
+    }
+    ScanChain "2" {
+        ScanLength 240;
+        ScanIn "test_si2";
+        ScanOut "test_so2";
+        ScanEnable "test_se";
+        ScanMasterClock "clk_pwm";
+    }
+}
+Timing {
+    WaveformTable "_default_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "clk" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "clk_pwm" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "rst" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+        }
+    }
+    WaveformTable "_multiclock_capture_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clk" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "clk_pwm" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "rst" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_allclock_capture_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clk" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "clk_pwm" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "rst" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_allclock_launch_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clk" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "clk_pwm" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "rst" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_allclock_launch_capture_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clk" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "clk_pwm" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "rst" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+}
+Procedures {
+    "multiclock_capture" {
+        W "_multiclock_capture_WFT_";
+        C {
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
+        }
+        V {
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
+        }
+    }
+    "allclock_capture" {
+        W "_allclock_capture_WFT_";
+        C {
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
+        }
+        V {
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
+        }
+    }
+    "allclock_launch" {
+        W "_allclock_launch_WFT_";
+        C {
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
+        }
+        V {
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
+        }
+    }
+    "allclock_launch_capture" {
+        W "_allclock_launch_capture_WFT_";
+        C {
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
+        }
+        V {
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
+        }
+    }
+    "load_unload" {
+        W "_default_WFT_";
+        C {
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
+        }
+        "Internal_scan_pre_shift" : V {
+            "test_se" = 1;
+        }
+        Shift {
+            V {
+                "_clk" = PP0;
+                "_si" = ##;
+                "_so" = ##;
+            }
+        }
+    }
+}
+MacroDefs {
+    "test_setup" {
+        W "_default_WFT_";
+        C {
+            "all_inputs" = \r148 N;
+            "all_outputs" = \r274 X;
+        }
+        V {
+            "clk" = 0;
+            "clk_pwm" = 0;
+            "rst" = 0;
+        }
+        V {
+        }
+    }
+}
+

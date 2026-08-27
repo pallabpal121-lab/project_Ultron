@@ -1,0 +1,40 @@
+# ==============================================================================
+# Preflight Validation Script (License-Free)
+# ==============================================================================
+
+if {$argc < 1} {
+    puts stderr "Usage: tclsh preflight.tcl <config_file>"
+    exit 1
+}
+
+set config_file [lindex $argv 0]
+if {![file exists $config_file]} {
+    puts stderr "ERROR: Configuration file not found: $config_file"
+    exit 2
+}
+
+source [file join [file dirname [info script]] common.tcl]
+source $config_file
+
+puts "PREFLIGHT: Validating design configuration..."
+puts "  DESIGN_NAME: [flow::require_value DESIGN_NAME]"
+
+set target_libs [flow::require_value TARGET_LIBRARY_FILES]
+foreach lib $target_libs {
+    flow::check_file_exists $lib "Target Library (.db)"
+    puts "  [file tail $lib]: OK"
+}
+
+set rtl_files [flow::require_value RTL_FILES]
+foreach rtl $rtl_files {
+    flow::check_file_exists $rtl "RTL Source (.v)"
+    puts "  [file tail $rtl]: OK"
+}
+
+set sdc_file [flow::require_value SDC_FILE]
+if {$sdc_file ne ""} {
+    flow::check_file_exists $sdc_file "SDC Constraints (.sdc)"
+    puts "  [file tail $sdc_file]: OK"
+}
+
+puts "PREFLIGHT: All configuration files and paths validated successfully."

@@ -1,0 +1,39 @@
+In mode: Internal_scan...
+  Design has scan chains in this mode
+  Design is scan routed
+  Post-DFT DRC enabled
+
+Information: Starting test design rule checking. (TEST-222)
+  Loading test protocol
+  ...basic checks...
+  ...basic sequential cell checks...
+  ...checking vector rules...
+  ...checking clock rules...
+  ...checking scan chain rules...
+
+-----------------------------------------------------------------
+Begin Scan chain violations...
+
+ Error: Chain 1 blocked at DLAT gate u_ctrl/CLK_GATE[15].latch_en_reg after tracing 0 cells. (S1-1)
+
+Scan chain violations completed...
+-----------------------------------------------------------------
+
+-----------------------------------------------------------------
+  DRC Report
+
+  Total violations: 1
+    1 violations will stop scan insertion
+
+-----------------------------------------------------------------
+
+1 SCAN CHAIN VIOLATION
+     1 Scan chain blockage violation (S1)
+
+
+Error: Test design rule checking reported FATAL violations. (TEST-1314)
+Information: Test design rule checking completed. (TEST-123)
+  Running test coverage estimation...
+Error: Can not get test coverage for design asic_256 due to previous dft rule violations. (TEST-2345)
+Error: Could not perform design rule checking. (TEST-1311)
+0

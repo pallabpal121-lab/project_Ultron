@@ -1,0 +1,98 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : qor
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 15:30:19 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              10.00
+  Critical Path Length:          6.79
+  Critical Path Slack:       49992.68
+  Critical Path Clk Period:  50000.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'clk_pwm'
+  -----------------------------------
+  Levels of Logic:               1.00
+  Critical Path Length:          0.88
+  Critical Path Slack:          49.12
+  Critical Path Clk Period:    100.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         83
+  Hierarchical Port Count:       4139
+  Leaf Cell Count:               8855
+  Buf/Inv Cell Count:            1507
+  Buf Cell Count:                 685
+  Inv Cell Count:                 822
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:      6931
+  Sequential Cell Count:         1924
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   111061.320609
+  Noncombinational Area:
+                        183990.322266
+  Buf/Inv Area:          14650.959944
+  Total Buffer Area:          8696.66
+  Total Inverter Area:        5954.30
+  Macro/Black Box Area:   2709.439941
+  Net Area:               9447.413599
+  -----------------------------------
+  Cell Area:            297761.082816
+  Design Area:          307208.496414
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         10677
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: ams17iccoe.jadavpuruniversity.in
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    4.05
+  Logic Optimization:                  1.64
+  Mapping Optimization:                4.18
+  -----------------------------------------
+  Overall Compile Time:               12.19
+  Overall Compile Wall Clock Time:    12.63
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

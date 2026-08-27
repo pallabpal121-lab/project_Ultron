@@ -1,0 +1,570 @@
+
+Information: Starting test design rule checking. (TEST-222)
+Warning: Violations occurred during test design rule checking. (TEST-124)
+Information: Test design rule checking completed. (TEST-123)
+  Architecting Scan Chains
+Warning: Design requires a -chain_count specification of 4 or more; cannot honor -chain_count specification of 1. (TEST-355)
+
+****************************************
+Preview_dft report
+For    : 'Insert_dft' command
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Thu Aug 27 15:30:10 2026
+****************************************
+
+Number of chains: 4
+Scan methodology: full_scan
+Scan style: multiplexed_flip_flop
+Clock domain: no_mix
+Scan enable: test_se (no hookup pin)
+
+  (l) shows cell scan-out drives a lockup latch
+  (s) shows cell is a scan segment
+  (t) shows cell has a true scan attribute
+  (w) shows cell scan-out drives a wire
+
+
+Scan chain '1' (test_si --> test_so) contains 16 cells:
+
+  u_ctrl/CLK_GATE[0].latch_en_reg (No clock)
+  u_ctrl/CLK_GATE[1].latch_en_reg
+  u_ctrl/CLK_GATE[2].latch_en_reg
+  u_ctrl/CLK_GATE[3].latch_en_reg
+  u_ctrl/CLK_GATE[4].latch_en_reg
+  u_ctrl/CLK_GATE[5].latch_en_reg
+  u_ctrl/CLK_GATE[6].latch_en_reg
+  u_ctrl/CLK_GATE[7].latch_en_reg
+  u_ctrl/CLK_GATE[8].latch_en_reg
+  u_ctrl/CLK_GATE[9].latch_en_reg
+  u_ctrl/CLK_GATE[10].latch_en_reg
+  u_ctrl/CLK_GATE[11].latch_en_reg
+  u_ctrl/CLK_GATE[12].latch_en_reg
+  u_ctrl/CLK_GATE[13].latch_en_reg
+  u_ctrl/CLK_GATE[14].latch_en_reg
+  u_ctrl/CLK_GATE[15].latch_en_reg
+
+  Scan signals:
+    test_scan_in: test_si (no hookup pin)
+    test_scan_out: test_so (no hookup pin)
+
+
+Scan chain '2' (test_si2 --> test_so2) contains 214 cells:
+
+  u_actuators/actuator_duty_cycles_reg[0][0] (clk, 45.0, rising) 
+  u_actuators/actuator_duty_cycles_reg[0][1]
+  u_actuators/actuator_duty_cycles_reg[0][2]
+  u_actuators/actuator_duty_cycles_reg[0][3]
+  u_actuators/actuator_duty_cycles_reg[0][4]
+  u_actuators/actuator_duty_cycles_reg[0][5]
+  u_actuators/actuator_duty_cycles_reg[0][6]
+  u_actuators/actuator_duty_cycles_reg[0][7]
+  u_actuators/actuator_duty_cycles_reg[1][0]
+  u_actuators/actuator_duty_cycles_reg[1][1]
+  u_actuators/actuator_duty_cycles_reg[1][2]
+  u_actuators/actuator_duty_cycles_reg[1][3]
+  u_actuators/actuator_duty_cycles_reg[1][4]
+  u_actuators/actuator_duty_cycles_reg[1][5]
+  u_actuators/actuator_duty_cycles_reg[1][6]
+  u_actuators/actuator_duty_cycles_reg[1][7]
+  u_actuators/actuator_duty_cycles_reg[2][0]
+  u_actuators/actuator_duty_cycles_reg[2][1]
+  u_actuators/actuator_duty_cycles_reg[2][2]
+  u_actuators/actuator_duty_cycles_reg[2][3]
+  u_actuators/actuator_duty_cycles_reg[2][4]
+  u_actuators/actuator_duty_cycles_reg[2][5]
+  u_actuators/actuator_duty_cycles_reg[2][6]
+  u_actuators/actuator_duty_cycles_reg[2][7]
+  u_actuators/actuator_duty_cycles_reg[3][0]
+  u_actuators/actuator_duty_cycles_reg[3][1]
+  u_actuators/actuator_duty_cycles_reg[3][2]
+  u_actuators/actuator_duty_cycles_reg[3][3]
+  u_actuators/actuator_duty_cycles_reg[3][4]
+  u_actuators/actuator_duty_cycles_reg[3][5]
+  u_actuators/actuator_duty_cycles_reg[3][6]
+  u_actuators/actuator_duty_cycles_reg[3][7]
+  u_actuators/actuator_duty_cycles_reg[4][0]
+  u_actuators/actuator_duty_cycles_reg[4][1]
+  u_actuators/actuator_duty_cycles_reg[4][2]
+  u_actuators/actuator_duty_cycles_reg[4][3]
+  u_actuators/actuator_duty_cycles_reg[4][4]
+  u_actuators/actuator_duty_cycles_reg[4][5]
+  u_actuators/actuator_duty_cycles_reg[4][6]
+  u_actuators/actuator_duty_cycles_reg[4][7]
+  u_actuators/actuator_duty_cycles_reg[5][0]
+  u_actuators/actuator_duty_cycles_reg[5][1]
+  u_actuators/actuator_duty_cycles_reg[5][2]
+  u_actuators/actuator_duty_cycles_reg[5][3]
+  u_actuators/actuator_duty_cycles_reg[5][4]
+  u_actuators/actuator_duty_cycles_reg[5][5]
+  u_actuators/actuator_duty_cycles_reg[5][6]
+  u_actuators/actuator_duty_cycles_reg[5][7]
+  u_actuators/actuator_duty_cycles_reg[6][0]
+  u_actuators/actuator_duty_cycles_reg[6][1]
+  u_actuators/actuator_duty_cycles_reg[6][2]
+  u_actuators/actuator_duty_cycles_reg[6][3]
+  u_actuators/actuator_duty_cycles_reg[6][4]
+  u_actuators/actuator_duty_cycles_reg[6][5]
+  u_actuators/actuator_duty_cycles_reg[6][6]
+  u_actuators/actuator_duty_cycles_reg[6][7]
+  u_actuators/actuator_duty_cycles_reg[7][0]
+  u_actuators/actuator_duty_cycles_reg[7][1]
+  u_actuators/actuator_duty_cycles_reg[7][2]
+  u_actuators/actuator_duty_cycles_reg[7][3]
+  u_actuators/actuator_duty_cycles_reg[7][4]
+  u_actuators/actuator_duty_cycles_reg[7][5]
+  u_actuators/actuator_duty_cycles_reg[7][6]
+  u_actuators/actuator_duty_cycles_reg[7][7]
+  u_actuators/actuator_duty_cycles_reg[8][0]
+  u_actuators/actuator_duty_cycles_reg[8][1]
+  u_actuators/actuator_duty_cycles_reg[8][2]
+  u_actuators/actuator_duty_cycles_reg[8][3]
+  u_actuators/actuator_duty_cycles_reg[8][4]
+  u_actuators/actuator_duty_cycles_reg[8][5]
+  u_actuators/actuator_duty_cycles_reg[8][6]
+  u_actuators/actuator_duty_cycles_reg[8][7]
+  u_actuators/actuator_duty_cycles_reg[9][0]
+  u_actuators/actuator_duty_cycles_reg[9][1]
+  u_actuators/actuator_duty_cycles_reg[9][2]
+  u_actuators/actuator_duty_cycles_reg[9][3]
+  u_actuators/actuator_duty_cycles_reg[9][4]
+  u_actuators/actuator_duty_cycles_reg[9][5]
+  u_actuators/actuator_duty_cycles_reg[9][6]
+  u_actuators/actuator_duty_cycles_reg[9][7]
+  u_actuators/actuator_duty_cycles_reg[10][0]
+  u_actuators/actuator_duty_cycles_reg[10][1]
+  u_actuators/actuator_duty_cycles_reg[10][2]
+  u_actuators/actuator_duty_cycles_reg[10][3]
+  u_actuators/actuator_duty_cycles_reg[10][4]
+  u_actuators/actuator_duty_cycles_reg[10][5]
+  u_actuators/actuator_duty_cycles_reg[10][6]
+  u_actuators/actuator_duty_cycles_reg[10][7]
+  u_actuators/actuator_duty_cycles_reg[11][0]
+  u_actuators/actuator_duty_cycles_reg[11][1]
+  u_actuators/actuator_duty_cycles_reg[11][2]
+  u_actuators/actuator_duty_cycles_reg[11][3]
+  u_actuators/actuator_duty_cycles_reg[11][4]
+  u_actuators/actuator_duty_cycles_reg[11][5]
+  u_actuators/actuator_duty_cycles_reg[11][6]
+  u_actuators/actuator_duty_cycles_reg[11][7]
+  u_actuators/actuator_duty_cycles_reg[12][0]
+  u_actuators/actuator_duty_cycles_reg[12][1]
+  u_actuators/actuator_duty_cycles_reg[12][2]
+  u_actuators/actuator_duty_cycles_reg[12][3]
+  u_actuators/actuator_duty_cycles_reg[12][4]
+  u_actuators/actuator_duty_cycles_reg[12][5]
+  u_actuators/actuator_duty_cycles_reg[12][6]
+  u_actuators/actuator_duty_cycles_reg[12][7]
+  u_actuators/actuator_duty_cycles_reg[13][0]
+  u_actuators/actuator_duty_cycles_reg[13][1]
+  u_actuators/actuator_duty_cycles_reg[13][2]
+  u_actuators/actuator_duty_cycles_reg[13][3]
+  u_actuators/actuator_duty_cycles_reg[13][4]
+  u_actuators/actuator_duty_cycles_reg[13][5]
+  u_actuators/actuator_duty_cycles_reg[13][6]
+  u_actuators/actuator_duty_cycles_reg[13][7]
+  u_actuators/actuator_duty_cycles_reg[14][0]
+  u_actuators/actuator_duty_cycles_reg[14][1]
+  u_actuators/actuator_duty_cycles_reg[14][2]
+  u_actuators/actuator_duty_cycles_reg[14][3]
+  u_actuators/actuator_duty_cycles_reg[14][4]
+  u_actuators/actuator_duty_cycles_reg[14][5]
+  u_actuators/actuator_duty_cycles_reg[14][6]
+  u_actuators/actuator_duty_cycles_reg[14][7]
+  u_actuators/actuator_duty_cycles_reg[15][0]
+  u_actuators/actuator_duty_cycles_reg[15][1]
+  u_actuators/actuator_duty_cycles_reg[15][2]
+  u_actuators/actuator_duty_cycles_reg[15][3]
+  u_actuators/actuator_duty_cycles_reg[15][4]
+  u_actuators/actuator_duty_cycles_reg[15][5]
+  u_actuators/actuator_duty_cycles_reg[15][6]
+  u_actuators/actuator_duty_cycles_reg[15][7]
+  u_actuators/bank_reg[0]       
+  u_actuators/bank_reg[1]       
+  u_actuators/bank_reg[2]       
+  u_actuators/duty_update_toggle_reg
+  u_ctrl/mode_out_reg[0]        
+  u_ctrl/mode_out_reg[1]        
+  u_ctrl/sel_reg_reg[0][0]      
+  u_ctrl/sel_reg_reg[0][1]      
+  u_ctrl/sel_reg_reg[0][2]      
+  u_ctrl/sel_reg_reg[0][3]      
+  u_ctrl/sel_reg_reg[1][0]      
+  u_ctrl/sel_reg_reg[1][1]      
+  u_ctrl/sel_reg_reg[1][2]      
+  u_ctrl/sel_reg_reg[1][3]      
+  u_ctrl/sel_reg_reg[2][0]      
+  u_ctrl/sel_reg_reg[2][1]      
+  u_ctrl/sel_reg_reg[2][2]      
+  u_ctrl/sel_reg_reg[2][3]      
+  u_ctrl/sel_reg_reg[3][0]      
+  u_ctrl/sel_reg_reg[3][1]      
+  u_ctrl/sel_reg_reg[3][2]      
+  u_ctrl/sel_reg_reg[3][3]      
+  u_ctrl/sel_reg_reg[4][0]      
+  u_ctrl/sel_reg_reg[4][1]      
+  u_ctrl/sel_reg_reg[4][2]      
+  u_ctrl/sel_reg_reg[4][3]      
+  u_ctrl/sel_reg_reg[5][0]      
+  u_ctrl/sel_reg_reg[5][1]      
+  u_ctrl/sel_reg_reg[5][2]      
+  u_ctrl/sel_reg_reg[5][3]      
+  u_ctrl/sel_reg_reg[6][0]      
+  u_ctrl/sel_reg_reg[6][1]      
+  u_ctrl/sel_reg_reg[6][2]      
+  u_ctrl/sel_reg_reg[6][3]      
+  u_ctrl/sel_reg_reg[7][0]      
+  u_ctrl/sel_reg_reg[7][1]      
+  u_ctrl/sel_reg_reg[7][2]      
+  u_ctrl/sel_reg_reg[7][3]      
+  u_ctrl/sel_reg_reg[8][0]      
+  u_ctrl/sel_reg_reg[8][1]      
+  u_ctrl/sel_reg_reg[8][2]      
+  u_ctrl/sel_reg_reg[8][3]      
+  u_ctrl/sel_reg_reg[9][0]      
+  u_ctrl/sel_reg_reg[9][1]      
+  u_ctrl/sel_reg_reg[9][2]      
+  u_ctrl/sel_reg_reg[9][3]      
+  u_ctrl/sel_reg_reg[10][0]     
+  u_ctrl/sel_reg_reg[10][1]     
+  u_ctrl/sel_reg_reg[10][2]     
+  u_ctrl/sel_reg_reg[10][3]     
+  u_ctrl/sel_reg_reg[11][0]     
+  u_ctrl/sel_reg_reg[11][1]     
+  u_ctrl/sel_reg_reg[11][2]     
+  u_ctrl/sel_reg_reg[11][3]     
+  u_ctrl/sel_reg_reg[12][0]     
+  u_ctrl/sel_reg_reg[12][1]     
+  u_ctrl/sel_reg_reg[12][2]     
+  u_ctrl/sel_reg_reg[12][3]     
+  u_ctrl/sel_reg_reg[13][0]     
+  u_ctrl/sel_reg_reg[13][1]     
+  u_ctrl/sel_reg_reg[13][2]     
+  u_ctrl/sel_reg_reg[13][3]     
+  u_ctrl/sel_reg_reg[14][0]     
+  u_ctrl/sel_reg_reg[14][1]     
+  u_ctrl/sel_reg_reg[14][2]     
+  u_ctrl/sel_reg_reg[14][3]     
+  u_ctrl/sel_reg_reg[15][0]     
+  u_ctrl/sel_reg_reg[15][1]     
+  u_ctrl/sel_reg_reg[15][2]     
+  u_ctrl/sel_reg_reg[15][3]     
+  u_ctrl/u_div/taps_reg[0]      
+  u_ctrl/u_div/taps_reg[1]      
+  u_ctrl/u_div/taps_reg[2]      
+  u_ctrl/u_div/taps_reg[3]      
+  u_ctrl/u_div/taps_reg[4]      
+  u_ctrl/u_div/taps_reg[5]      
+  u_ctrl/u_div/taps_reg[6]      
+  u_ctrl/u_div/taps_reg[7]      
+  u_ctrl/u_div/taps_reg[8]      
+  u_ctrl/u_div/taps_reg[9]      
+  u_ctrl/u_div/taps_reg[10]     
+  u_ctrl/u_div/taps_reg[11]     
+  u_ctrl/u_div/taps_reg[12]     
+  u_ctrl/u_div/taps_reg[13]     
+  u_ctrl/u_div/taps_reg[14]     
+  u_ctrl/u_div/taps_reg[15]     
+
+  No scan signals
+
+
+Scan chain '3' (test_si3 --> test_so3) contains 240 cells:
+
+  u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[0] (clk_pwm, 45.0, rising) 
+  u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[0].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[0].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[0].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[0].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[0].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[1].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[1].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[1].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[1].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[1].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[1].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[1].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[1].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[2].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[2].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[2].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[2].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[2].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[2].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[2].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[3].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[3].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[3].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[3].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[3].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[3].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[3].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[3].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[4].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[4].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[4].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[4].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[4].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[4].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[4].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[4].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[5].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[5].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[5].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[5].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[5].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[5].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[5].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[5].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[6].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[6].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[6].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[6].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[6].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[6].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[6].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[6].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[7].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[7].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[7].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[7].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[7].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[7].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[7].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[7].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[8].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[8].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[8].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[8].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[8].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[8].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[8].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[8].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[9].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[9].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[9].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[9].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[9].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[9].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[9].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[9].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[10].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[10].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[10].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[10].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[10].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[10].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[10].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[10].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[11].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[11].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[11].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[11].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[11].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[11].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[11].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[11].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[12].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[12].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[12].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[12].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[12].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[12].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[12].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[12].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[13].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[13].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[13].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[13].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[13].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[13].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[13].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[13].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[14].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[14].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[14].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[14].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[14].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[14].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[14].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[14].pwm_inst/toggle_sync_reg[2]
+  u_actuators/PWM_GEN[15].pwm_inst/active_sync_reg[0]
+  u_actuators/PWM_GEN[15].pwm_inst/active_sync_reg[1]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[0]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[1]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[2]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[3]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[4]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[5]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[6]
+  u_actuators/PWM_GEN[15].pwm_inst/duty_sync_reg_reg[7]
+  u_actuators/PWM_GEN[15].pwm_inst/freeze_sync_reg[0]
+  u_actuators/PWM_GEN[15].pwm_inst/freeze_sync_reg[1]
+  u_actuators/PWM_GEN[15].pwm_inst/toggle_sync_reg[0]
+  u_actuators/PWM_GEN[15].pwm_inst/toggle_sync_reg[1]
+  u_actuators/PWM_GEN[15].pwm_inst/toggle_sync_reg[2]
+
+  No scan signals
+
+
+Scan chain '4' (test_si4 --> test_so4) contains 16 cells:
+
+  u_actuators/PWM_GEN[0].pwm_inst/latch_en_reg (clk_pwm, 55.0, falling) 
+  u_actuators/PWM_GEN[1].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[2].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[3].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[4].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[5].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[6].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[7].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[8].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[9].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[10].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[11].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[12].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[13].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[14].pwm_inst/latch_en_reg
+  u_actuators/PWM_GEN[15].pwm_inst/latch_en_reg
+
+  No scan signals
+
+
+****************************************
+
+No user-defined segments
+
+
+No multibit segments
+
+
+****************************************
+
+No cells have scan true
+
+No cells have scan false
+
+
+No tristate nets.
+
+No bidirectionals.
+
+
+************ Test Point Plan Report ************
+Total number of test points  : 0
+Number of Autofix test points: 0
+Number of Wrapper test points: 0
+Number of test modes         : 0
+Number of test point enables : 0
+Number of data sources       : 0
+Number of data sinks         : 0
+**************************************************
+
+1
