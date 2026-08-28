@@ -1,0 +1,31 @@
+* ==============================================================================
+* Testbench for MEMS Piezoresistive Bridge Pressure Sensor
+* File: sensors/mems_pressure/tb_mems_pressure.cir
+* Target: SPICE / LTspice / ngspice / Cadence Spectre
+* ==============================================================================
+
+.INCLUDE "mems_piezoresistive_bridge.sub"
+
+* Power Supplies & Control Nodes
+V_VDD VDD 0 DC 1.8
+V_GND GND 0 DC 0.0
+
+* Dynamic Pressure Stimulus: Triangular Ramp 0 kPa -> 500 kPa -> 0 kPa (period 100 us)
+V_PRESS P_IN 0 PULSE(0.0 500.0 0.0 45u 45u 2u 100u)
+
+* Temperature Stimulus: 25°C baseline
+V_TEMP T_IN 0 DC 25.0
+
+* Instantiate MEMS Piezoresistive Pressure Sensor Under Test
+X_DUT VDD GND P_IN T_IN VOUT_P VOUT_N VOUT_SE mems_piezoresistive_bridge
++ R0=5000.0 S0=0.00012 TCR1=0.0018 TCS=-0.0021 SE_GAIN=12.0 SE_OFFSET=0.10
+
+* Simulation Commands
+.TRAN 0.1u 200u 0 0.1u
+.DC V_PRESS 0 500 5 TEMP -40 125 55
+
+* Control & Measure Statements
+.PRINT TRAN V(P_IN) V(VOUT_P, VOUT_N) V(VOUT_SE)
+.PRINT DC V(P_IN) V(VOUT_P, VOUT_N) V(VOUT_SE)
+
+.END

@@ -1,0 +1,31 @@
+* ==============================================================================
+* Testbench for CMOS PTAT and RTD Temperature Sensors
+* File: sensors/mems_temperature/tb_mems_temperature.cir
+* Target: SPICE / LTspice / ngspice / Cadence Spectre
+* ==============================================================================
+
+.INCLUDE "ptat_bjt_temp_sensor.sub"
+.INCLUDE "polysilicon_rtd_sensor.sub"
+
+* Power Supply
+V_VDD VDD 0 DC 1.8
+V_GND GND 0 DC 0.0
+
+* Temperature Dynamic Stimulus: Ramp from -40°C to +125°C over 100 us
+V_TEMP T_IN 0 PULSE(-40.0 125.0 0.0 90u 5u 2u 100u)
+
+* Instantiate PTAT BJT Sensor DUT 1
+X_PTAT VDD GND T_IN VOUT_PTAT VPTAT_RAW ptat_bjt_temp_sensor
+
+* Instantiate Polysilicon RTD Sensor DUT 2
+X_RTD VDD GND T_IN RTD_P RTD_N VOUT_RTD polysilicon_rtd_sensor
+
+* Simulation Commands
+.TRAN 0.1u 100u 0 0.1u
+.DC V_TEMP -40 125 1
+
+* Control & Measure Statements
+.PRINT TRAN V(T_IN) V(VOUT_PTAT) V(VPTAT_RAW) V(VOUT_RTD)
+.PRINT DC V(T_IN) V(VOUT_PTAT) V(VOUT_RTD)
+
+.END

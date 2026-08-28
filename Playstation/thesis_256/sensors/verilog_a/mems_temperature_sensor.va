@@ -1,0 +1,46 @@
+// =============================================================================
+// Verilog-A Multi-Physics Compact Model: CMOS PTAT Temperature Sensor
+// File: sensors/verilog_a/mems_temperature_sensor.va
+// Target: Cadence Spectre / AMS Designer / Synopsys HSPICE / Siemens Questa-AMS
+//
+// Description:
+//   Accurate Verilog-A model of a substrate PNP BJT Proportional-to-Absolute-
+//   Temperature (PTAT) sensor core with thermal settling and output scaling.
+// =============================================================================
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+module mems_temperature_sensor (
+    inout vdd,
+    inout gnd,
+    input t_in,       // Ambient temperature input in °C (1V = 1 °C)
+    output vout_se,   // Single-ended output for AFE lane
+    output vptat      // Raw unbuffered PTAT core output
+);
+    electrical vdd, gnd, t_in, vout_se, vptat;
+
+    // Model Parameters
+    parameter real area_ratio  = 8.0;       // Emitter area ratio (Q2:Q1)
+    parameter real gain_stage   = 3.8;       // Core gain stage
+    parameter real v_offset     = 0.035;     // Output offset calibration at -40°C (V)
+    parameter real tau_thermal  = 50.0e-6;   // Substrate thermal response time (s)
+    parameter real psrr_coeff   = 0.002;     // Power supply sensitivity (mV/V)
+
+    real t_filt, t_kelvin, v_ptat_raw;
+
+    analog begin
+        // Silicon thermal low-pass filtering
+        t_filt     = laplace_nd(V(t_in), {1.0}, {1.0, tau_thermal});
+        t_kelvin   = t_filt + 273.15;
+
+        // PTAT Delta-Vbe generation: delta_Vbe = (k/q) * ln(area_ratio) * T_K
+        v_ptat_raw = `P_K / `P_Q * ln(area_ratio) * t_kelvin;
+
+        // Raw PTAT output node
+        V(vptat, gnd)   <+ v_ptat_raw;
+
+        // Amplified single-ended output for ASIC Temp AFE lane
+        V(vout_se, gnd) <+ v_offset + gain_stage * (v_ptat_raw - 0.0418) + psrr_coeff * (V(vdd, gnd) - 1.8);
+    end
+endmodule

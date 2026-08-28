@@ -1,0 +1,87 @@
+* ==============================================================================
+* MEMS Piezoresistive Wheatstone Bridge Pressure Sensor Model
+* File: sensors/mems_pressure/mems_piezoresistive_bridge.sub
+* Target: SPICE / LTspice / ngspice / Cadence Spectre / Synopsys HSPICE
+*
+* Description:
+*   Physical compact model of a micromachined silicon diaphragm piezoresistive
+*   pressure sensor. Implements a 4-element active Wheatstone bridge with:
+*     - Pressure sensitivity (longitudinal and transverse piezoresistive coefficients)
+*     - Temperature Coefficient of Resistance (TCR: alpha1, alpha2)
+*     - Temperature Coefficient of Sensitivity (TCS: gamma)
+*     - Pressure non-linearity (beta2)
+*     - Bridge offset voltage and mechanical diaphragm resonance (f0, Q)
+*
+* Terminal Connections:
+*   Pin 1: VDD_EXC  (Bridge Positive Excitation Voltage, e.g. 1.8V)
+*   Pin 2: GND      (Bridge Ground Reference)
+*   Pin 3: P_IN     (Applied Pressure Input in kPa, where 1V = 1 kPa)
+*   Pin 4: T_IN     (Ambient Temperature Input in °C, where 1V = 1 °C)
+*   Pin 5: VOUT_P   (Positive Differential Bridge Output)
+*   Pin 6: VOUT_N   (Negative Differential Bridge Output)
+*   Pin 7: VOUT_SE  (Single-Ended Conditioned Output 0-0.9V for ASIC AFE Lane)
+* ==============================================================================
+
+.SUBCKT mems_piezoresistive_bridge VDD_EXC GND P_IN T_IN VOUT_P VOUT_N VOUT_SE
++ PARAMS:
++ R0=5000.0             ; Nominal bridge resistance at 25°C, 0 kPa (Ohms)
++ S0=0.00012            ; Sensitivity per kPa (DeltaR / R0 per kPa) -> 120 ppm/kPa
++ S2=-1.2e-7            ; 2nd-order non-linearity coefficient (1/kPa^2)
++ TCR1=0.0018           ; 1st-order Temperature Coeff of Resistance (1800 ppm/°C)
++ TCR2=2.5e-6           ; 2nd-order Temperature Coeff of Resistance (2.5 ppm/°C^2)
++ TCS=-0.0021           ; Temperature Coeff of Sensitivity (-2100 ppm/°C)
++ T0=25.0               ; Reference temperature (°C)
++ V_OS=0.0015           ; Random bridge offset voltage (V)
++ F_RES=450e3           ; Diaphragm mechanical resonance frequency (Hz)
++ Q_MECH=4.0            ; Mechanical quality factor
++ TAU_PRESS=2.0e-6      ; Acoustic cavity / diaphragm pressure response time (s)
++ SE_GAIN=12.0          ; On-chip pre-amplification gain for single-ended lane output
++ SE_OFFSET=0.10        ; Baseline single-ended voltage offset at 0 kPa (V)
+
+* ------------------------------------------------------------------------------
+* 1. Dynamic Mechanical Pressure & Thermal State Processing
+* ------------------------------------------------------------------------------
+* Acoustic / mechanical low-pass filter on applied pressure
+R_P P_IN P_FILT 1k
+C_P P_FILT GND {TAU_PRESS / 1k}
+
+* Temperature difference calculation: delta_T = T - T0
+E_DT DELTA_T GND VALUE = {V(T_IN) - T0}
+
+* Thermal resistance factor: f_TCR = 1 + TCR1*delta_T + TCR2*delta_T^2
+E_FTCR F_TCR GND VALUE = {1.0 + TCR1*V(DELTA_T) + TCR2*V(DELTA_T)*V(DELTA_T)}
+
+* Thermal sensitivity degradation factor: f_TCS = 1 + TCS*delta_T
+E_FTCS F_TCS GND VALUE = {1.0 + TCS*V(DELTA_T)}
+
+* Normalized strain/piezoresistance delta: dr_rel = (S0*P + S2*P^2) * f_TCS
+E_DR DR_REL GND VALUE = {(S0 * V(P_FILT) + S2 * V(P_FILT) * V(P_FILT)) * V(F_TCS)}
+
+* ------------------------------------------------------------------------------
+* 2. Active 4-Element Piezoresistive Wheatstone Bridge
+* ------------------------------------------------------------------------------
+* Top-Left Resistor R1 (increases with pressure): R1 = R0 * f_TCR * (1 + dr_rel)
+B_R1 VDD_EXC VOUT_P I = (V(VDD_EXC) - V(VOUT_P)) / (R0 * V(F_TCR) * (1.0 + V(DR_REL)) + 1e-3)
+
+* Bottom-Left Resistor R2 (decreases with pressure): R2 = R0 * f_TCR * (1 - dr_rel)
+B_R2 VOUT_P GND I = (V(VOUT_P) - V(GND)) / (R0 * V(F_TCR) * (1.0 - V(DR_REL)) + 1e-3)
+
+* Top-Right Resistor R3 (decreases with pressure): R3 = R0 * f_TCR * (1 - dr_rel)
+B_R3 VDD_EXC VOUT_N I = (V(VDD_EXC) - V(VOUT_N)) / (R0 * V(F_TCR) * (1.0 - V(DR_REL)) + 1e-3)
+
+* Bottom-Right Resistor R4 (increases with pressure): R4 = R0 * f_TCR * (1 + dr_rel)
+B_R4 VOUT_N GND I = (V(VOUT_N) - V(GND)) / (R0 * V(F_TCR) * (1.0 + V(DR_REL)) + 1e-3)
+
+* Bridge output parasitic capacitances (silicon-to-substrate oxide junction)
+C_P1 VOUT_P GND 1.2p
+C_P2 VOUT_N GND 1.2p
+
+* ------------------------------------------------------------------------------
+* 3. Conditioned Single-Ended Output for Direct AFE Channel Multiplexing
+*    Produces standard 0.05V - 0.85V span over 0 - 500 kPa
+* ------------------------------------------------------------------------------
+E_DIFF V_DIFF_INT GND VALUE = {V(VOUT_P) - V(VOUT_N) + V_OS}
+E_SE   VOUT_SE GND VALUE = {SE_OFFSET + SE_GAIN * V(V_DIFF_INT)}
+R_SE_LOAD VOUT_SE GND 10Meg
+
+.ENDS mems_piezoresistive_bridge

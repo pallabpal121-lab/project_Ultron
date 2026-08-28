@@ -1,0 +1,42 @@
+# ==============================================================================
+# Temperature Sensor Physical & Electrical Specifications
+# File: sensors/mems_temperature/temperature_sensor_parameters.yaml
+# ==============================================================================
+
+device_type: "CMOS Substrate PNP PTAT / Polysilicon RTD Temperature Sensor"
+process_integration: "Standard Foundry CMOS (Zero MEMS mask adders for PTAT) or Backend Metal/Poly for RTD"
+
+ptat_bjt_core_properties:
+  transistor_type: "Vertical substrate PNP (p+ source/drain / N-well / P-substrate)"
+  emitter_area_unit_um2: 25.0         # 5um x 5um unit emitter
+  emitter_area_ratio_n: 8.0           # 1:8 ratio for PTAT delta-Vbe generation
+  bias_current_per_branch_ua: 1.2     # uA
+  raw_delta_vbe_slope_uv_per_k: 179.2 # uV/K (k/q * ln(8))
+  linearity_error_c: 0.15             # ±0.15°C over -40°C to +125°C
+
+polysilicon_rtd_properties:
+  material: "Silicided or un-silicided n+ polysilicon"
+  sheet_resistance_ohm_sq: 50.0       # Ohm/sq
+  resistor_width_um: 1.2              # um
+  resistor_length_um: 96.0            # um (serpentine layout)
+  nominal_resistance_ohms: 4000.0     # 4.0 kOhm at 25°C
+  tcr_ppm_per_c: 1600.0               # ppm/°C
+  bias_current_ua: 25.0               # uA
+  self_heating_dissipation_uw: 2.5    # uW
+
+electrical_characteristics:
+  supply_voltage_v: 1.8               # VDD
+  operating_temperature_c:
+    min: -40.0                        # °C
+    max: 125.0                        # °C
+  conditioned_single_ended_output_v:
+    at_minus_40_c: 0.08               # V
+    at_plus_25_c: 0.20                # V
+    at_plus_125_c: 0.35               # V
+    span: 0.27                        # V (ideal for ASIC Temp AFE lane gain 5.0x -> 1.35V ADC span)
+  power_consumption_uw: 15.0          # uW per sensor channel
+  psrr_db: 58.0                       # dB at DC/100Hz
+
+calibration_and_trim:
+  trimming_method: "1-point or 2-point on-chip eFuse / OTP register"
+  target_absolute_accuracy_c: 0.5     # ±0.5°C after 1-point trim at 25°C

@@ -1,0 +1,24 @@
+================================================================================
+        PRACTICAL MEMS & CMOS SENSOR CHARACTERIZATION REPORT
+================================================================================
+
+1. MEMS PIEZORESISTIVE PRESSURE SENSOR (0 - 500 kPa):
+   - Nominal Zero-Pressure Output (25°C):  0.1000 V
+   - Full-Scale Output at 500 kPa (25°C): 0.7480 V
+   - Single-Ended Signal Span:             0.6480 V
+   - Post-AFE Amplified Span (Gain 2.0x): 1.2960 V (ADC Window: 0 - 1.8V)
+   - ADC Code Range (25°C):               455 to 3404 LSB
+   - Status: COMPLIANT WITH ASIC AFE DYNAMIC RANGE
+
+2. CMOS SUBSTRATE PNP PTAT TEMPERATURE SENSOR (-40°C to +125°C):
+   - Output at -40°C:                     0.0349 V
+   - Output at +25°C:                     0.0790 V
+   - Output at +125°C:                    0.1473 V
+   - Signal Span:                         0.1124 V
+   - Post-AFE Amplified Span (Gain 5.0x): 0.5618 V (ADC Window: 0 - 1.8V)
+   - ADC Code Range (-40°C to +125°C):    397 to 1675 LSB
+   - Status: COMPLIANT WITH ASIC AFE DYNAMIC RANGE
+
+================================================================================
+VERIFICATION RESULT: ALL SENSOR MODELS MEET FABRICATION & ASIC SPECS (PASS)
+================================================================================

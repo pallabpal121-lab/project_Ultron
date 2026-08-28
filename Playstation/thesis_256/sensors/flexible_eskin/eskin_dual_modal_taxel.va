@@ -1,0 +1,52 @@
+// =============================================================================
+// Verilog-A Model: Flexible Electronic Skin (E-Skin) Dual-Modal Taxel
+// File: sensors/flexible_eskin/eskin_dual_modal_taxel.va
+// Target: Cadence Spectre / AMS Designer / Synopsys HSPICE / Siemens Questa-AMS
+//
+// Description:
+//   Multi-physics Verilog-A model of a flexible e-skin tactile pixel (taxel)
+//   incorporating simultaneous pressure and thermal sensing with viscoelastic
+//   relaxation and thermal diffusion dynamics.
+// =============================================================================
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+module eskin_dual_modal_taxel (
+    inout vdd,
+    inout gnd,
+    input touch_p,    // Applied touch pressure in kPa (1V = 1 kPa)
+    input touch_t,    // Applied touch temperature in °C (1V = 1 °C)
+    output vout_p_se, // Single-ended pressure output to ASIC AFE lane
+    output vout_t_se  // Single-ended temperature output to ASIC AFE lane
+);
+    electrical vdd, gnd, touch_p, touch_t, vout_p_se, vout_t_se;
+
+    // Parameters
+    parameter real r_p0         = 10000.0;   // Nominal pressure resistance (Ohms)
+    parameter real s_press      = 0.00015;   // Sensitivity per kPa
+    parameter real tcr_press    = 0.0022;    // Thermal coefficient of pressure layer
+    parameter real alpha_rtd    = 0.00385;   // Platinum RTD linear TCR
+    parameter real tau_elastomer= 3.0e-4;    // PDMS viscoelastic relaxation time (s)
+    parameter real tau_thermal  = 5.0e-3;    // Polyimide thermal diffusion time (s)
+
+    real p_eff, t_eff, delta_t;
+    real v_p_calc, v_t_calc;
+
+    analog begin
+        // Viscoelastic mechanical and thermal diffusion low-pass dynamics
+        p_eff   = laplace_nd(V(touch_p), {1.0}, {1.0, tau_elastomer});
+        t_eff   = laplace_nd(V(touch_t), {1.0}, {1.0, tau_thermal});
+        delta_t = t_eff - 25.0;
+
+        // Pressure voltage calculation with thermal cross-coupling
+        v_p_calc = 0.10 + 0.70 * (p_eff / 300.0) + 0.05 * (delta_t / 50.0);
+
+        // Pure temperature voltage calculation from metal RTD
+        v_t_calc = 0.05 + 0.0035 * (t_eff + 10.0);
+
+        // Drive output nodes
+        V(vout_p_se, gnd) <+ v_p_calc;
+        V(vout_t_se, gnd) <+ v_t_calc;
+    end
+endmodule

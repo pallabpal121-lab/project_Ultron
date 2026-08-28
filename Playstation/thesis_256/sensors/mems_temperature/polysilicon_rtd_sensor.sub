@@ -1,0 +1,50 @@
+* ==============================================================================
+* Integrated Polysilicon / Thin-Film RTD Temperature Sensor Model
+* File: sensors/mems_temperature/polysilicon_rtd_sensor.sub
+* Target: SPICE / LTspice / ngspice / Cadence Spectre / Synopsys HSPICE
+*
+* Description:
+*   Physical model of an on-chip serpentine polysilicon / platinum RTD
+*   (Resistance Temperature Detector) sensor with integrated low-noise
+*   constant current biasing (I_bias = 25 uA).
+*   Implements:
+*     - Quadratic Callendar-Van Dusen temperature characteristic:
+*       R(T) = R0 * (1 + alpha*(T - T0) + beta*(T - T0)^2)
+*     - Electrothermal self-heating effect: Delta_T_self = P_diss * R_th_package
+*     - Output buffer scaling for the 256-sensor ASIC AFE lane.
+*
+* Terminal Connections:
+*   Pin 1: VDD     (Power Supply 1.8V)
+*   Pin 2: GND     (Ground Reference)
+*   Pin 3: T_IN    (Ambient Temperature Input in °C, where 1V = 1 °C)
+*   Pin 4: RTD_P   (RTD Element Positive Terminal)
+*   Pin 5: RTD_N   (RTD Element Negative Terminal)
+*   Pin 6: VOUT_SE (Single-Ended Conditioned Output 0.05V - 0.35V for AFE)
+* ==============================================================================
+
+.SUBCKT polysilicon_rtd_sensor VDD GND T_IN RTD_P RTD_N VOUT_SE
++ PARAMS:
++ R0=4000.0             ; Nominal resistance at 25°C (4.0 kOhms)
++ ALPHA=0.0016          ; Linear TCR (1600 ppm/°C for n+ polysilicon)
++ BETA=1.8e-6           ; Quadratic TCR (1.8 ppm/°C^2)
++ T0=25.0               ; Reference calibration temperature (°C)
++ I_BIAS=25.0e-6        ; Bias current (25 uA)
++ R_TH_SELF=150.0       ; Thermal resistance to substrate (°C/W)
++ V_OFFSET=0.040        ; Output scaling offset (V)
++ SE_GAIN=1.45          ; Output scaling gain
+
+* Temperature calculation including self-heating
+E_DT DELTA_T GND VALUE = {V(T_IN) - T0}
+
+* Dynamic resistance of RTD: R_RTD = R0 * (1 + ALPHA*delta_T + BETA*delta_T^2)
+B_RTD RTD_P RTD_N I = (V(RTD_P) - V(RTD_N)) / (R0 * (1.0 + ALPHA*V(DELTA_T) + BETA*V(DELTA_T)*V(DELTA_T)) + 1e-3)
+
+* Integrated Low-Power Bias Current Source: 25 uA from VDD into RTD_P
+I_BIAS_SRC VDD RTD_P DC {I_BIAS}
+R_GND_REF RTD_N GND 10.0 ; Kelvin ground return
+
+* Conditioned Single-Ended Output for ASIC AFE Lane
+E_AMP VOUT_SE GND VALUE = {V_OFFSET + SE_GAIN * (V(RTD_P) - 0.090)}
+R_LOAD VOUT_SE GND 10Meg
+
+.ENDS polysilicon_rtd_sensor

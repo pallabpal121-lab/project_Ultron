@@ -1,0 +1,50 @@
+# ==============================================================================
+# Sensor to ASIC Analog Front-End Interface Specifications
+# File: sensors/fabrication/sensor_interface_specs.yaml
+# ==============================================================================
+
+system_overview:
+  total_sensor_channels: 256
+  pressure_sensor_channels: 128   # SEN_P_000 to SEN_P_127
+  temperature_sensor_channels: 128 # SEN_T_000 to SEN_T_127
+  analog_supply_voltage_avdd: 1.8 # V
+  analog_ground_agnd: 0.0         # V
+
+pressure_sensor_interface:
+  transducer_type: "Piezoresistive Diaphragm Wheatstone Bridge"
+  input_impedance_ohms: 5000.0    # Ohms
+  bridge_excitation_v: 1.8        # V
+  full_scale_pressure_kpa: 500.0  # kPa
+  raw_differential_output_span_mv: 194.4 # mV
+  single_ended_output_range_v:
+    min_at_0_kpa: 0.100           # V
+    max_at_500_kpa: 0.748         # V
+    linear_span: 0.648            # V
+  target_afe_lane_gain: 2.00      # V/V
+  post_afe_adc_input_range_v:
+    min: 0.200                    # V
+    max: 1.496                    # V
+    adc_12bit_code_range: "455 to 3404 LSB"
+
+temperature_sensor_interface:
+  transducer_type: "CMOS Substrate Vertical PNP PTAT Core"
+  temperature_range_c:
+    min: -40.0                    # °C
+    max: 125.0                    # °C
+  single_ended_output_range_v:
+    min_at_minus_40_c: 0.035      # V
+    nominal_at_25_c: 0.079        # V
+    max_at_125_c: 0.147           # V
+    linear_span: 0.112            # V
+  target_afe_lane_gain: 5.00      # V/V
+  post_afe_adc_input_range_v:
+    min: 0.175                    # V
+    max: 0.735                    # V
+    adc_12bit_code_range: "397 to 1675 LSB"
+
+esd_and_pin_protection:
+  hbm_esd_rating_kv: 2.0          # kV
+  cdm_esd_rating_v: 500.0         # V
+  pad_clamp_leakage_current_na: 5.0 # nA max
+  input_series_resistance_ohms: 100.0 # On-chip protection resistor
+  pad_capacitance_pf: 1.2         # pF

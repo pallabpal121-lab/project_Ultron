@@ -1,0 +1,73 @@
+// =============================================================================
+// Verilog-A Multi-Physics Compact Model: MEMS Piezoresistive Pressure Sensor
+// File: sensors/verilog_a/mems_pressure_sensor.va
+// Target: Cadence Spectre / AMS Designer / Synopsys HSPICE / Siemens Questa-AMS
+//
+// Description:
+//   Non-linear behavioral compact model of a 4-arm piezoresistive silicon
+//   membrane pressure sensor with multi-physics electrical/mechanical/thermal
+//   coupling, temperature drift, and dynamic acoustic low-pass response.
+// =============================================================================
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+module mems_pressure_sensor (
+    inout vdd_exc,
+    inout gnd,
+    input p_in,      // Applied pressure in kPa (1V = 1 kPa)
+    input t_in,      // Ambient temperature in °C (1V = 1 °C)
+    output vout_p,   // Positive differential bridge pin
+    output vout_n,   // Negative differential bridge pin
+    output vout_se   // Single-ended conditioned output for AFE lane
+);
+    electrical vdd_exc, gnd, p_in, t_in, vout_p, vout_n, vout_se;
+
+    // Model Parameters
+    parameter real r0         = 5000.0;    // Nominal bridge resistance at 25°C, 0 kPa (Ohms)
+    parameter real s0         = 1.2e-4;    // Sensitivity per kPa (120 ppm/kPa)
+    parameter real s2         = -1.2e-7;   // 2nd order non-linearity (1/kPa^2)
+    parameter real tcr1       = 1.8e-3;    // 1st order TCR (1800 ppm/°C)
+    parameter real tcr2       = 2.5e-6;    // 2nd order TCR (2.5 ppm/°C^2)
+    parameter real tcs        = -2.1e-3;   // TCS (-2100 ppm/°C)
+    parameter real t0         = 25.0;      // Reference temperature (°C)
+    parameter real v_os       = 0.0015;    // Offset voltage (V)
+    parameter real tau_press  = 2.0e-6;    // Mechanical acoustic time constant (s)
+    parameter real se_gain    = 12.0;      // Single-ended conditioning gain
+    parameter real se_offset  = 0.10;      // Single-ended voltage offset at 0 kPa (V)
+
+    // Internal dynamic state variables
+    real delta_t, f_tcr, f_tcs, dr_rel;
+    real r1_val, r2_val, r3_val, r4_val;
+    real p_filt;
+
+    analog begin
+        // Filter dynamic pressure through mechanical diaphragm delay
+        p_filt = laplace_nd(V(p_in), {1.0}, {1.0, tau_press});
+
+        // Compute thermal and strain variables
+        delta_t = V(t_in) - t0;
+        f_tcr   = 1.0 + tcr1 * delta_t + tcr2 * delta_t * delta_t;
+        f_tcs   = 1.0 + tcs * delta_t;
+        dr_rel  = (s0 * p_filt + s2 * p_filt * p_filt) * f_tcs;
+
+        // Calculate dynamic resistance for all 4 bridge arms
+        r1_val  = r0 * f_tcr * (1.0 + dr_rel);
+        r2_val  = r0 * f_tcr * (1.0 - dr_rel);
+        r3_val  = r0 * f_tcr * (1.0 - dr_rel);
+        r4_val  = r0 * f_tcr * (1.0 + dr_rel);
+
+        // Active Wheatstone bridge branch currents
+        I(vdd_exc, vout_p) <+ (V(vdd_exc) - V(vout_p)) / r1_val;
+        I(vout_p, gnd)     <+ (V(vout_p) - V(gnd)) / r2_val;
+        I(vdd_exc, vout_n) <+ (V(vdd_exc) - V(vout_n)) / r3_val;
+        I(vout_n, gnd)     <+ (V(vout_n) - V(gnd)) / r4_val;
+
+        // Parasitic pin capacitance
+        I(vout_p, gnd)     <+ ddt(1.2e-12 * (V(vout_p) - V(gnd)));
+        I(vout_n, gnd)     <+ ddt(1.2e-12 * (V(vout_n) - V(gnd)));
+
+        // Conditioned single-ended output voltage driving the AFE lane
+        V(vout_se, gnd)    <+ se_offset + se_gain * (V(vout_p) - V(vout_n) + v_os);
+    end
+endmodule

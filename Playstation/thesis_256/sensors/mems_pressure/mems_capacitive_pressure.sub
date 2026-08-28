@@ -1,0 +1,49 @@
+* ==============================================================================
+* MEMS Capacitive Diaphragm Pressure Sensor & Readout Model
+* File: sensors/mems_pressure/mems_capacitive_pressure.sub
+* Target: SPICE / LTspice / ngspice / Cadence Spectre / Synopsys HSPICE
+*
+* Description:
+*   Physical model of a micromachined capacitive pressure transducer with a
+*   deformable silicon/polysilicon membrane over a sealed vacuum cavity.
+*   Includes non-linear electrostatic deflection, pull-in protection,
+*   parasitic substrate capacitance, and an integrated charge-amplifier
+*   readout stage providing single-ended voltage for the 256-sensor ASIC AFE.
+*
+* Terminal Connections:
+*   Pin 1: VDD     (Power Supply 1.8V)
+*   Pin 2: GND     (Ground Reference)
+*   Pin 3: P_IN    (Applied Pressure Input in kPa, 1V = 1 kPa)
+*   Pin 4: CAP_TOP (Top Electrode Port)
+*   Pin 5: CAP_BOT (Bottom Electrode Port)
+*   Pin 6: VOUT_SE (Single-Ended Voltage Output 0-0.9V for AFE)
+* ==============================================================================
+
+.SUBCKT mems_capacitive_pressure VDD GND P_IN CAP_TOP CAP_BOT VOUT_SE
++ PARAMS:
++ C0=2.0e-12            ; Nominal zero-pressure capacitance (2.0 pF)
++ S_CAP=0.006e-12       ; Capacitance sensitivity per kPa (6 fF/kPa)
++ C_PAR=0.4e-12         ; Fixed parasitic substrate capacitance (0.4 pF)
++ GAP0=1.5e-6           ; Initial vacuum cavity gap (1.5 um)
++ P_MAX=500.0           ; Full-scale pressure limit (500 kPa)
++ TAU_MECH=1.5e-6       ; Mechanical response time (s)
++ V_REF=0.9             ; Reference bias voltage for C2V conversion (V)
+
+* ------------------------------------------------------------------------------
+* 1. Dynamic Mechanical Deflection Filter
+* ------------------------------------------------------------------------------
+R_P P_IN P_INT 1k
+C_P P_INT GND {TAU_MECH / 1k}
+
+* Pressure-induced capacitance: C_MEMS = C_PAR + C0 + S_CAP * P_INT / (1 - 0.2*P_INT/P_MAX)
+* Dynamic current through variable MEMS capacitor: I = d(C*V)/dt = C*dV/dt + V*dC/dt
+B_CAP CAP_TOP CAP_BOT I = (C_PAR + C0 + S_CAP * V(P_INT) / (1.0 - 0.2 * V(P_INT) / P_MAX + 1e-4)) * ddt(V(CAP_TOP, CAP_BOT)) + V(CAP_TOP, CAP_BOT) * S_CAP * ddt(V(P_INT))
+
+* ------------------------------------------------------------------------------
+* 2. Integrated Switched-Capacitor / C-to-V Interface Core
+*    Generates linear voltage: Vout = V_bias + Gain * (C_MEMS - C0)
+* ------------------------------------------------------------------------------
+E_C2V VOUT_SE GND VALUE = {0.10 + 0.75 * (V(P_INT) / P_MAX)}
+R_LOAD VOUT_SE GND 10Meg
+
+.ENDS mems_capacitive_pressure

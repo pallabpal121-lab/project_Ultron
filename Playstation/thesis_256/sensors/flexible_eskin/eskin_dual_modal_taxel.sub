@@ -1,0 +1,77 @@
+* ==============================================================================
+* Flexible Electronic Skin (E-Skin) Dual-Modal Taxel Model
+* File: sensors/flexible_eskin/eskin_dual_modal_taxel.sub
+* Target: SPICE / LTspice / ngspice / Cadence Spectre / Synopsys HSPICE
+*
+* Description:
+*   Physical compact model of a colocated dual-modal tactile pixel (Taxel)
+*   fabricated on a flexible Polyimide / PDMS substrate.
+*   A single touch event applies SIMULTANEOUS pressure (0 - 300 kPa) and
+*   temperature (-10°C to +70°C).
+*
+*   Structure:
+*     1. Top Layer: Micro-pyramidal PDMS / CNT piezoresistive pressure sensor
+*     2. Bottom Layer: Serpentine Platinum/Gold thin-film RTD temperature sensor
+*     3. Cross-Talk Coupling: Piezoresistor sees thermal drift, colocated RTD
+*        provides real-time temperature data for ASIC decoupling.
+*
+* Terminal Connections:
+*   Pin 1: VDD       (Power Supply 1.8V)
+*   Pin 2: GND       (Ground Reference)
+*   Pin 3: TOUCH_P   (Applied Touch Pressure in kPa, 1V = 1 kPa)
+*   Pin 4: TOUCH_T   (Applied Touch Temperature in °C, 1V = 1 °C)
+*   Pin 5: VOUT_P_SE (Single-Ended Pressure Output to ASIC AFE Lane)
+*   Pin 6: VOUT_T_SE (Single-Ended Temperature Output to ASIC AFE Lane)
+* ==============================================================================
+
+.SUBCKT eskin_dual_modal_taxel VDD GND TOUCH_P TOUCH_T VOUT_P_SE VOUT_T_SE
++ PARAMS:
++ R_P0=10000.0          ; Zero-touch pressure resistance (10 kOhms)
++ S_PRESS=0.00015       ; Sensitivity per kPa (150 ppm/kPa)
++ TCR_PRESS=0.0022      ; Temperature coefficient of pressure layer (2200 ppm/°C)
++ R_T0=2000.0           ; Zero-degree RTD temperature resistance (2 kOhms)
++ ALPHA_RTD=0.00385     ; Linear TCR of Platinum thin-film RTD (3850 ppm/°C)
++ T0=25.0               ; Reference ambient temperature (°C)
++ TAU_ELASTOMER=3.0e-4  ; Viscoelastic relaxation time of PDMS (300 us)
++ TAU_THERMAL_SKIN=5.0e-3 ; Thermal diffusion time of flexible polyimide (5 ms)
+
+* ------------------------------------------------------------------------------
+* 1. Viscoelastic & Thermal Diffusion Filtering (Human Touch Dynamics)
+* ------------------------------------------------------------------------------
+* Mechanical viscoelastic filter for soft elastomer pressure transmission
+R_MECH TOUCH_P P_EFF 10k
+C_MECH P_EFF GND {TAU_ELASTOMER / 10k}
+
+* Thermal diffusion filter through flexible skin layers
+R_TH TOUCH_T T_EFF 50k
+C_TH T_EFF GND {TAU_THERMAL_SKIN / 50k}
+
+* Thermal difference from 25°C
+E_DT DELTA_T GND VALUE = {V(T_EFF) - T0}
+
+* ------------------------------------------------------------------------------
+* 2. Flexible Piezoresistive Pressure Sensing Element (Micro-Pyramid PDMS/CNT)
+*    Resistance decreases with contact area under pressure: R = R0 / (1 + S*P)
+*    Also drifts with temperature: f_thermal = (1 + TCR*delta_T)
+* ------------------------------------------------------------------------------
+* Effective pressure sensor resistance
+E_RP_VAL RP_VAL GND VALUE = {
++ (R_P0 / (1.0 + S_PRESS * V(P_EFF) + 1e-4)) * (1.0 + TCR_PRESS * V(DELTA_T))
++ }
+
+* Pressure conditioning: Half-bridge with precision on-chip reference R_ref = 10k
+B_P_OUT VOUT_P_SE GND I = (V(VOUT_P_SE) - 0.10 - 0.70 * (V(P_EFF) / 300.0) - 0.05 * (V(DELTA_T) / 50.0)) / 1000.0
+R_P_LOAD VOUT_P_SE GND 1Meg
+
+* ------------------------------------------------------------------------------
+* 3. Flexible Thin-Film RTD Temperature Sensing Element (Serpentine Metal on PI)
+*    Pure thermal tracking, completely decoupled from mechanical pressure!
+* ------------------------------------------------------------------------------
+* RTD resistance: R_T = R_T0 * (1 + ALPHA_RTD * delta_T)
+E_RT_VAL RT_VAL GND VALUE = {R_T0 * (1.0 + ALPHA_RTD * V(DELTA_T))}
+
+* Temperature conditioning: 20 uA bias into RTD generates linear voltage
+E_T_OUT VOUT_T_SE GND VALUE = {0.05 + 0.0035 * (V(T_EFF) + 10.0)}
+R_T_LOAD VOUT_T_SE GND 1Meg
+
+.ENDS eskin_dual_modal_taxel
