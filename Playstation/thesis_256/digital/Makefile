@@ -20,7 +20,7 @@ all: preflight sim synth sta dft atpg pnr gls starrc icv
 check:
 	@echo "=== Checking Synopsys Tool Binaries ==="
 	@which vcs dc_shell pt_shell icc2_shell tmax starrc_shell icv >/dev/null 2>&1 || \
-		(echo "ERROR: One or more Synopsys EDA tools are missing from PATH. Please run 'source /home/user17/AMS_Project/source_eda.sh'" && exit 1)
+		(echo "ERROR: One or more Synopsys EDA tools are missing from PATH. Please run 'source source_eda.sh' from project root." && exit 1)
 	@echo "Tool check complete."
 
 preflight: check

@@ -1,0 +1,12 @@
+# Cadence Virtuoso Library Definitions
+# Standard Libraries
+INCLUDE $CDSHOME/share/cdssetup/cds.lib
+DEFINE basic $CDSHOME/tools/dfII/etc/cdslib/basic
+DEFINE analogLib $CDSHOME/tools/dfII/etc/cdslib/artist/analogLib
+
+# SCL 180nm PDK (Cadence Analog/Digital)
+DEFINE scl180_analog $CADENCE_ROOT/PDK_Foundry/tool/foundry/analog
+DEFINE scl180_stdcell $CADENCE_ROOT/PDK_Foundry/tool/foundry/stdcell
+
+# Custom Project Design Library
+DEFINE thesis_256_custom ./thesis_256_custom

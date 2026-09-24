@@ -1,0 +1,3 @@
+# Cadence AMS Designer Library Definitions
+DEFINE worklib ./work/worklib
+INCLUDE $CDSHOME/share/cdssetup/cds.lib

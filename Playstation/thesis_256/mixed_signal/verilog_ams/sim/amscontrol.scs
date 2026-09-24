@@ -1,0 +1,3 @@
+// Cadence AMS Simulation Control File for Thesis 256
+simulator lang=spectre
+tran tran stop=10u step=10n errpreset=moderate

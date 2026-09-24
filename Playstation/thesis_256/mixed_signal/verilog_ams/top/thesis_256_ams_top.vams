@@ -1,0 +1,290 @@
+// =============================================================================
+// Top-Level Mixed-Signal Integration Model: Thesis 256 Tactile Sensor ASIC
+// File: mixed_signal/verilog_ams/top/thesis_256_ams_top.vams
+// Target: Cadence AMS Designer (irun/xrun) & Synopsys VCS-AMS / PrimeSim
+//
+// Description:
+//   Complete mixed-signal closed-loop system integrating:
+//     - 128 MEMS Piezoresistive Pressure Sensor Bridges (Lanes 0-7)
+//     - 128 Substrate PTAT Temperature Sensors (Lanes 8-15)
+//     - 16 Reconfigurable 16:1 Analog Multiplexers
+//     - 16 Analog Front-End (AFE) Conditioning Amplifiers
+//     - 16 Parallel 12-Bit SAR Analog-to-Digital Converters
+//     - Commercial Digital Core Controller & PWM Engine (asic_256)
+// =============================================================================
+
+`timescale 1ns/1ps
+`include "disciplines.vams"
+`include "constants.vams"
+
+module thesis_256_ams_top (
+    // Power Supplies
+    inout vdd,
+    inout vss,
+    inout vref,
+
+    // Environmental / Physical Multi-Physics Inputs
+    input p_env,            // Applied tactile pressure in kPa (1V = 1 kPa)
+    input t_env,            // Ambient temperature in °C (1V = 1 °C)
+
+    // Digital Control & Clock Interfaces
+    input  wire         clk,
+    input  wire         clk_pwm,
+    input  wire         rst,
+    input  wire         cfg_wr,
+    input  wire [3:0]   lane_sel,
+    input  wire [3:0]   f_sel,
+    input  wire         mode_wr,
+    input  wire [1:0]   mode_in,
+    input  wire         data_valid,
+    input  wire         freeze,
+
+    // Digital Outputs
+    output wire [255:0] sensor_sel,
+    output wire [15:0]  pwm_out,
+    output wire [11:0]  monitor_adc_p0,
+    output wire [11:0]  monitor_adc_t0
+);
+    electrical vdd, vss, vref, p_env, t_env;
+
+    // -------------------------------------------------------------------------
+    // Internal Analog Signal Buses
+    // -------------------------------------------------------------------------
+    electrical [127:0] p_sensor_out;     // 128 Pressure sensor outputs
+    electrical [127:0] t_sensor_out;     // 128 Temperature sensor outputs
+    electrical [15:0]  mux_out;          // 16 Mux output nodes
+    electrical [15:0]  afe_out;          // 16 AFE amplified analog outputs
+
+    // -------------------------------------------------------------------------
+    // Internal Digital Buses
+    // -------------------------------------------------------------------------
+    wire [11:0] adc_bus [15:0];          // 16 parallel 12-bit ADC words
+    wire [15:0] adc_eoc;                 // 16 ADC conversion complete flags
+    wire [127:0] digital_data_packed;    // 16 lanes x 8 bits = 128-bit bus into asic_256
+
+    // Map upper 8 bits of each 12-bit ADC into the digital data bus
+    genvar b;
+    generate
+        for (b = 0; b < 16; b = b + 1) begin : gen_adc_pack
+            assign digital_data_packed[b*8 +: 8] = adc_bus[b][11:4];
+        end
+    endgenerate
+
+    assign monitor_adc_p0 = adc_bus[0];
+    assign monitor_adc_t0 = adc_bus[8];
+
+    // -------------------------------------------------------------------------
+    // 1. 128 MEMS Piezoresistive Pressure Sensor Bridges (Lanes 0 to 7)
+    // -------------------------------------------------------------------------
+    genvar p;
+    generate
+        for (p = 0; p < 128; p = p + 1) begin : gen_pressure_sensors
+            electrical v_dummy_p, v_dummy_n;
+            mems_pressure_sensor #(
+                .r0(5000.0),
+                .s0(0.00012 + 0.0000005 * (p % 16)),
+                .se_gain(12.0),
+                .se_offset(0.10)
+            ) u_mems_p (
+                .vdd_exc (vdd),
+                .gnd     (vss),
+                .p_in    (p_env),
+                .t_in    (t_env),
+                .vout_p  (v_dummy_p),
+                .vout_n  (v_dummy_n),
+                .vout_se (p_sensor_out[p])
+            );
+        end
+    endgenerate
+
+    // -------------------------------------------------------------------------
+    // 2. 128 Substrate PTAT Temperature Sensors (Lanes 8 to 15)
+    // -------------------------------------------------------------------------
+    genvar t;
+    generate
+        for (t = 0; t < 128; t = t + 1) begin : gen_temp_sensors
+            electrical v_dummy_ptat;
+            mems_temperature_sensor #(
+                .area_ratio(8.0),
+                .gain_stage(3.8),
+                .v_offset(0.035 + 0.0005 * (t % 16))
+            ) u_ptat_t (
+                .vdd     (vdd),
+                .gnd     (vss),
+                .t_in    (t_env),
+                .vout_se (t_sensor_out[t]),
+                .vptat   (v_dummy_ptat)
+            );
+        end
+    endgenerate
+
+    // -------------------------------------------------------------------------
+    // 3. 16 Reconfigurable 16:1 Analog Multiplexers
+    // -------------------------------------------------------------------------
+    // Lanes 0-7: Pressure channels multiplexing 16 pressure sensors each
+    genvar mp;
+    generate
+        for (mp = 0; mp < 8; mp = mp + 1) begin : gen_mux_pressure
+            // Extract active 4-bit binary select address from 16-bit hot-bit sensor_sel
+            wire [3:0] sel_binary = (sensor_sel[mp*16 + 1])  ? 4'd1  :
+                                    (sensor_sel[mp*16 + 2])  ? 4'd2  :
+                                    (sensor_sel[mp*16 + 3])  ? 4'd3  :
+                                    (sensor_sel[mp*16 + 4])  ? 4'd4  :
+                                    (sensor_sel[mp*16 + 5])  ? 4'd5  :
+                                    (sensor_sel[mp*16 + 6])  ? 4'd6  :
+                                    (sensor_sel[mp*16 + 7])  ? 4'd7  :
+                                    (sensor_sel[mp*16 + 8])  ? 4'd8  :
+                                    (sensor_sel[mp*16 + 9])  ? 4'd9  :
+                                    (sensor_sel[mp*16 + 10]) ? 4'd10 :
+                                    (sensor_sel[mp*16 + 11]) ? 4'd11 :
+                                    (sensor_sel[mp*16 + 12]) ? 4'd12 :
+                                    (sensor_sel[mp*16 + 13]) ? 4'd13 :
+                                    (sensor_sel[mp*16 + 14]) ? 4'd14 :
+                                    (sensor_sel[mp*16 + 15]) ? 4'd15 : 4'd0;
+
+            wire mux_enable = |(sensor_sel[mp*16 +: 16]);
+
+            analog_mux_16to1 u_mux_p (
+                .vdd  (vdd),
+                .vss  (vss),
+                .sel  (sel_binary),
+                .en   (mux_enable),
+                .in0  (p_sensor_out[mp*16 + 0]),
+                .in1  (p_sensor_out[mp*16 + 1]),
+                .in2  (p_sensor_out[mp*16 + 2]),
+                .in3  (p_sensor_out[mp*16 + 3]),
+                .in4  (p_sensor_out[mp*16 + 4]),
+                .in5  (p_sensor_out[mp*16 + 5]),
+                .in6  (p_sensor_out[mp*16 + 6]),
+                .in7  (p_sensor_out[mp*16 + 7]),
+                .in8  (p_sensor_out[mp*16 + 8]),
+                .in9  (p_sensor_out[mp*16 + 9]),
+                .in10 (p_sensor_out[mp*16 + 10]),
+                .in11 (p_sensor_out[mp*16 + 11]),
+                .in12 (p_sensor_out[mp*16 + 12]),
+                .in13 (p_sensor_out[mp*16 + 13]),
+                .in14 (p_sensor_out[mp*16 + 14]),
+                .in15 (p_sensor_out[mp*16 + 15]),
+                .out  (mux_out[mp])
+            );
+        end
+    endgenerate
+
+    // Lanes 8-15: Temperature channels multiplexing 16 temperature sensors each
+    genvar mt;
+    generate
+        for (mt = 0; mt < 8; mt = mt + 1) begin : gen_mux_temp
+            wire [3:0] sel_binary_t = (sensor_sel[(mt+8)*16 + 1])  ? 4'd1  :
+                                      (sensor_sel[(mt+8)*16 + 2])  ? 4'd2  :
+                                      (sensor_sel[(mt+8)*16 + 3])  ? 4'd3  :
+                                      (sensor_sel[(mt+8)*16 + 4])  ? 4'd4  :
+                                      (sensor_sel[(mt+8)*16 + 5])  ? 4'd5  :
+                                      (sensor_sel[(mt+8)*16 + 6])  ? 4'd6  :
+                                      (sensor_sel[(mt+8)*16 + 7])  ? 4'd7  :
+                                      (sensor_sel[(mt+8)*16 + 8])  ? 4'd8  :
+                                      (sensor_sel[(mt+8)*16 + 9])  ? 4'd9  :
+                                      (sensor_sel[(mt+8)*16 + 10]) ? 4'd10 :
+                                      (sensor_sel[(mt+8)*16 + 11]) ? 4'd11 :
+                                      (sensor_sel[(mt+8)*16 + 12]) ? 4'd12 :
+                                      (sensor_sel[(mt+8)*16 + 13]) ? 4'd13 :
+                                      (sensor_sel[(mt+8)*16 + 14]) ? 4'd14 :
+                                      (sensor_sel[(mt+8)*16 + 15]) ? 4'd15 : 4'd0;
+
+            wire mux_enable_t = |(sensor_sel[(mt+8)*16 +: 16]);
+
+            analog_mux_16to1 u_mux_t (
+                .vdd  (vdd),
+                .vss  (vss),
+                .sel  (sel_binary_t),
+                .en   (mux_enable_t),
+                .in0  (t_sensor_out[mt*16 + 0]),
+                .in1  (t_sensor_out[mt*16 + 1]),
+                .in2  (t_sensor_out[mt*16 + 2]),
+                .in3  (t_sensor_out[mt*16 + 3]),
+                .in4  (t_sensor_out[mt*16 + 4]),
+                .in5  (t_sensor_out[mt*16 + 5]),
+                .in6  (t_sensor_out[mt*16 + 6]),
+                .in7  (t_sensor_out[mt*16 + 7]),
+                .in8  (t_sensor_out[mt*16 + 8]),
+                .in9  (t_sensor_out[mt*16 + 9]),
+                .in10 (t_sensor_out[mt*16 + 10]),
+                .in11 (t_sensor_out[mt*16 + 11]),
+                .in12 (t_sensor_out[mt*16 + 12]),
+                .in13 (t_sensor_out[mt*16 + 13]),
+                .in14 (t_sensor_out[mt*16 + 14]),
+                .in15 (t_sensor_out[mt*16 + 15]),
+                .out  (mux_out[mt + 8])
+            );
+        end
+    endgenerate
+
+    // -------------------------------------------------------------------------
+    // 4. 16 Analog Front-End (AFE) Conditioning Amplifiers
+    // -------------------------------------------------------------------------
+    genvar a;
+    generate
+        for (a = 0; a < 8; a = a + 1) begin : gen_afe_pressure
+            // Pressure AFE: Gain = 2.0x, Non-inverting configuration
+            afe_opamp #(.gain(2.0), .gbw(10.0e6)) u_afe_p (
+                .vdd (vdd),
+                .vss (vss),
+                .inp (mux_out[a]),
+                .inm (vss),
+                .out (afe_out[a])
+            );
+        end
+        for (a = 8; a < 16; a = a + 1) begin : gen_afe_temp
+            // Temperature AFE: Gain = 1.0x (Buffer mode)
+            afe_opamp #(.gain(1.0), .gbw(10.0e6)) u_afe_t (
+                .vdd (vdd),
+                .vss (vss),
+                .inp (mux_out[a]),
+                .inm (vss),
+                .out (afe_out[a])
+            );
+        end
+    endgenerate
+
+    // -------------------------------------------------------------------------
+    // 5. 16 Parallel 12-Bit SAR ADCs
+    // -------------------------------------------------------------------------
+    genvar k;
+    generate
+        for (k = 0; k < 16; k = k + 1) begin : gen_adcs
+            sar_adc_12bit u_adc (
+                .vref  (vref),
+                .vss   (vss),
+                .vin   (afe_out[k]),
+                .clk   (clk),
+                .rst_n (~rst),
+                .dout  (adc_bus[k]),
+                .eoc   (adc_eoc[k])
+            );
+        end
+    endgenerate
+
+    // -------------------------------------------------------------------------
+    // 6. Commercial Digital Core Controller & Actuator Engine (asic_256)
+    // -------------------------------------------------------------------------
+    asic_256 #(
+        .NUM_SENSORS   (256),
+        .NUM_ACTUATORS (16),
+        .DATA_WIDTH    (8),
+        .NUM_LANES     (16)
+    ) u_digital_core (
+        .clk          (clk),
+        .clk_pwm      (clk_pwm),
+        .rst          (rst),
+        .cfg_wr       (cfg_wr),
+        .lane_sel     (lane_sel),
+        .f_sel        (f_sel),
+        .mode_wr      (mode_wr),
+        .mode_in      (mode_in),
+        .data_valid   (data_valid),
+        .digital_data (digital_data_packed),
+        .freeze       (freeze),
+        .sensor_sel   (sensor_sel),
+        .pwm_out      (pwm_out)
+    );
+
+endmodule

@@ -31,6 +31,13 @@ else
     export LM_LICENSE_FILE="5280@14.139.1.126"
 fi
 
+# 64-bit Architecture Configuration
+export VCS_TARGET_ARCH="linux64"
+export CDS_AUTO_64BIT="ALL"
+if [ -d "$CADENCE_ROOT/Incisive_Simulation/tool/incisive152/tools.lnx86/bin/64bit" ]; then
+    export PATH="$CADENCE_ROOT/Incisive_Simulation/tool/incisive152/tools.lnx86/bin/64bit:$PATH"
+fi
+
 # IC Validator PATH
 export ICV_HOME="$HOME/Synopsys/ICValidator_Verification/tool/icv_install/icvalidator/W-2024.09-3"
 export PATH="$ICV_HOME/bin:$ICV_HOME/bin/linux64:$PATH"

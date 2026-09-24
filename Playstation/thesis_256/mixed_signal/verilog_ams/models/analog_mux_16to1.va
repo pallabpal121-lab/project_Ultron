@@ -1,0 +1,85 @@
+// =============================================================================
+// Verilog-AMS 16-to-1 Analog Multiplexer with Realistic Transmission Gate Switch
+// File: mixed_signal/verilog_ams/models/analog_mux_16to1.va
+// Target: Cadence Spectre / AMS Designer & Synopsys VCS-AMS / PrimeSim
+// =============================================================================
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+module analog_mux_16to1 (
+    vdd, vss, sel, en,
+    in0, in1, in2, in3, in4, in5, in6, in7,
+    in8, in9, in10, in11, in12, in13, in14, in15,
+    out
+);
+    inout vdd, vss;
+    input [3:0] sel;
+    input en;
+    input in0, in1, in2, in3, in4, in5, in6, in7;
+    input in8, in9, in10, in11, in12, in13, in14, in15;
+    output out;
+
+    electrical vdd, vss;
+    electrical in0, in1, in2, in3, in4, in5, in6, in7;
+    electrical in8, in9, in10, in11, in12, in13, in14, in15;
+    electrical out;
+    wire [3:0] sel;
+    wire en;
+
+    parameter real r_on   = 25.0;    // Switch ON-resistance (Ohms)
+    parameter real r_off  = 1.0e9;   // Switch OFF-resistance (Ohms)
+    parameter real c_node = 0.5e-12; // Node parasitic capacitance (0.5 pF)
+
+    integer active_ch;
+    real g0, g1, g2, g3, g4, g5, g6, g7;
+    real g8, g9, g10, g11, g12, g13, g14, g15;
+
+    analog begin
+        // Decode active channel when enabled
+        if (en) begin
+            active_ch = sel[0] + 2 * sel[1] + 4 * sel[2] + 8 * sel[3];
+        end else begin
+            active_ch = -1;
+        end
+
+        // Conductance matrix calculation
+        g0  = (active_ch == 0)  ? (1.0 / r_on) : (1.0 / r_off);
+        g1  = (active_ch == 1)  ? (1.0 / r_on) : (1.0 / r_off);
+        g2  = (active_ch == 2)  ? (1.0 / r_on) : (1.0 / r_off);
+        g3  = (active_ch == 3)  ? (1.0 / r_on) : (1.0 / r_off);
+        g4  = (active_ch == 4)  ? (1.0 / r_on) : (1.0 / r_off);
+        g5  = (active_ch == 5)  ? (1.0 / r_on) : (1.0 / r_off);
+        g6  = (active_ch == 6)  ? (1.0 / r_on) : (1.0 / r_off);
+        g7  = (active_ch == 7)  ? (1.0 / r_on) : (1.0 / r_off);
+        g8  = (active_ch == 8)  ? (1.0 / r_on) : (1.0 / r_off);
+        g9  = (active_ch == 9)  ? (1.0 / r_on) : (1.0 / r_off);
+        g10 = (active_ch == 10) ? (1.0 / r_on) : (1.0 / r_off);
+        g11 = (active_ch == 11) ? (1.0 / r_on) : (1.0 / r_off);
+        g12 = (active_ch == 12) ? (1.0 / r_on) : (1.0 / r_off);
+        g13 = (active_ch == 13) ? (1.0 / r_on) : (1.0 / r_off);
+        g14 = (active_ch == 14) ? (1.0 / r_on) : (1.0 / r_off);
+        g15 = (active_ch == 15) ? (1.0 / r_on) : (1.0 / r_off);
+
+        // Current flows through transmission switches to shared output bus
+        I(in0, out)  <+ g0  * (V(in0) - V(out));
+        I(in1, out)  <+ g1  * (V(in1) - V(out));
+        I(in2, out)  <+ g2  * (V(in2) - V(out));
+        I(in3, out)  <+ g3  * (V(in3) - V(out));
+        I(in4, out)  <+ g4  * (V(in4) - V(out));
+        I(in5, out)  <+ g5  * (V(in5) - V(out));
+        I(in6, out)  <+ g6  * (V(in6) - V(out));
+        I(in7, out)  <+ g7  * (V(in7) - V(out));
+        I(in8, out)  <+ g8  * (V(in8) - V(out));
+        I(in9, out)  <+ g9  * (V(in9) - V(out));
+        I(in10, out) <+ g10 * (V(in10) - V(out));
+        I(in11, out) <+ g11 * (V(in11) - V(out));
+        I(in12, out) <+ g12 * (V(in12) - V(out));
+        I(in13, out) <+ g13 * (V(in13) - V(out));
+        I(in14, out) <+ g14 * (V(in14) - V(out));
+        I(in15, out) <+ g15 * (V(in15) - V(out));
+
+        // Output capacitance
+        I(out, vss) <+ ddt(c_node * (V(out) - V(vss)));
+    end
+endmodule

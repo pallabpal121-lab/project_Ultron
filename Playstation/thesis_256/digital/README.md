@@ -93,7 +93,7 @@ digital/
 ### Sourcing Environment
 Always ensure the EDA environment is active:
 ```bash
-source /home/user17/AMS_Project/source_eda.sh
+source /home/user17/project_Ultron/source_eda.sh
 ```
 
 ### Option A: Running Individual Tools (Inside their Folders)
@@ -102,48 +102,48 @@ You can navigate directly to any tool folder and execute `make`:
 
 ```bash
 # 1. RTL Simulation
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/sim
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/sim
 make
 
 # 2. Design Compiler Logic Synthesis
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/syn
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/syn
 make synth
 make gui           # Open Design Vision GUI
 
 # 3. PrimeTime Static Timing Analysis
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/pt
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/pt
 make sta
 make gui           # Open PrimeTime GUI
 
 # 4. TestMAX DFT Scan Insertion
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/dft
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/dft
 make dft
 
 # 5. TestMAX ATPG Pattern Generation
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/atpg
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/atpg
 make atpg
 
 # 6. IC Compiler II Place & Route
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/pnr
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/pnr
 make pnr           # Runs init -> place -> cts -> route -> finish
 make gui           # Open ICC2 Layout GUI
 
 # 7. Post-Layout Gate-Level Simulation (GLS)
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/gls
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/gls
 make gls
 
 # 8. StarRC Parasitic Extraction
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/starrc
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/starrc
 make starrc
 
 # 9. IC Validator DRC/LVS
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital/icv
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital/icv
 make icv
 ```
 
 ### Option B: Master Top Makefile Orchestrator
 
-From `/home/user17/AMS_Project/Playstation/thesis_256/digital`:
+From `/home/user17/project_Ultron/Playstation/thesis_256/digital`:
 
 ```bash
 make preflight     # Validate libraries and paths

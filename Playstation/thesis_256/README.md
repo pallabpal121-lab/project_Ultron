@@ -23,8 +23,12 @@ thesis_256/
 │   ├── schematics/              # Transistor-level schematic netlists for 128/256 sensors
 │   ├── stimulus/                # Input pressure and temperature test waveforms
 │   └── verification/            # AC, DC, transient, and corner verification decks
-└── mixed_signal/                # Mixed-Signal Cosimulation & Analysis
-    └── mixed_signal_flow/       # Python and SPICE/Verilog cosimulation automation
+└── mixed_signal/                # Mixed-Signal Co-Simulation & Verilog-AMS
+    └── verilog_ams/             # Production Verilog-AMS, RNM, and closed-loop testbenches
+        ├── models/              # AFE opamps, analog muxes, SAR ADCs, sensor models
+        ├── top/                 # Closed-loop mixed-signal top-level integration
+        ├── testbench/           # Multi-modal stimulus and verification testbenches
+        └── sim/                 # Makefiles and runners for Cadence & Synopsys
 ```
 
 ---
@@ -34,7 +38,8 @@ thesis_256/
 - **Foundry / Process Node**: SCL 180nm CMOS (4 Metal, 1 Poly)
 - **Central EDA License Server**: `27020@14.139.1.126`, `5280@14.139.1.126`
 - **Supported Tool Suites**:
-  - **Simulation**: Synopsys VCS (`vcs`, `simv`, `dve`, `verdi`)
+  - **Cadence Tools**: Virtuoso (`virtuoso`), Spectre (`spectre`), Incisive AMS (`irun -64bit -ams`), PVS (`pvs`), Quantus QRC (`qrc`), Assura (`assura`)
+  - **Synopsys Simulation**: Synopsys VCS (`vcs`, `simv`, `verdi`) & PrimeSim / HSPICE (`primesim`, `hspice`)
   - **Logic Synthesis**: Synopsys Design Compiler (`dc_shell`, `design_vision`)
   - **Static Timing Analysis**: Synopsys PrimeTime (`pt_shell`)
   - **Design-for-Test**: Synopsys TestMAX DFT (`dft_drc`, `insert_dft`) & TestMAX ATPG (`tmax`)
@@ -45,14 +50,27 @@ thesis_256/
 
 ## 3. Quick Start
 
-To run the complete digital flow:
-
+### A. Run Mixed-Signal Closed-Loop Simulation
 ```bash
 # 1. Source workspace environment
-source /home/user17/AMS_Project/source_eda.sh
+source /home/user17/project_Ultron/source_eda.sh
+
+# 2. Enter mixed-signal simulation directory
+cd /home/user17/project_Ultron/Playstation/thesis_256/mixed_signal/verilog_ams/sim
+
+# 3. Check tools and run simulation
+make check
+make sim-mixed       # Full 256-sensor closed-loop simulation with VCS
+make cadence-ams     # Cadence Incisive AMS simulation
+```
+
+### B. Run Complete Synopsys Digital Flow
+```bash
+# 1. Source workspace environment
+source /home/user17/project_Ultron/source_eda.sh
 
 # 2. Enter digital flow directory
-cd /home/user17/AMS_Project/Playstation/thesis_256/digital
+cd /home/user17/project_Ultron/Playstation/thesis_256/digital
 
 # 3. Validate environment & run flow
 make preflight

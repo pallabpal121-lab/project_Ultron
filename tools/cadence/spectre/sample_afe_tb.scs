@@ -1,0 +1,32 @@
+// =============================================================================
+// Cadence Spectre Sample Testbench: AFE Instrumentation Amplifier
+// File: sample_afe_tb.scs
+// =============================================================================
+
+simulator lang=spectre
+global 0
+
+// Parameters
+parameters vdd_val=1.8 rload=10k cload=2p
+
+// Power Supplies
+Vvdd (vdd 0) vsource dc=vdd_val
+Vvss (vss 0) vsource dc=0.0
+
+// Differential Input Signal (100 mVpp sine @ 10 kHz with 0.9V CM)
+Vinp (inp 0) vsource dc=0.9 type=sine ampl=0.05 freq=10k
+Vinm (inm 0) vsource dc=0.9 type=dc
+
+// Behavioral Op-Amp (VCVS with gain 2.0x and output pole)
+E1 (out_int 0 inp inm) vcvs gain=2.0
+Rout (out_int out) resistor r=50
+Cload (out 0) capacitor c=cload
+Rload (out 0) resistor r=rload
+
+// Simulation Analyses
+tran_sim tran stop=500u step=10n errpreset=moderate
+dc_sim dc oppoint=rawfile
+ac_sim ac start=1 stop=100M dec=20
+
+// Save options
+save Vinp Vinm out

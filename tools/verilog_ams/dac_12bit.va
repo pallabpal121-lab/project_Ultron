@@ -1,0 +1,39 @@
+// =============================================================================
+// Verilog-AMS 12-Bit Digital-to-Analog Converter (DAC) Model
+// File: tools/verilog_ams/dac_12bit.va
+// Target: Cadence Spectre / AMS Designer & Synopsys VCS-AMS / PrimeSim
+// =============================================================================
+
+`timescale 1ns/1ps
+`include "disciplines.vams"
+`include "constants.vams"
+
+module dac_12bit (
+    vref, vss, din, clk, vout
+);
+    inout vref, vss;
+    input [11:0] din;
+    input clk;
+    output vout;
+
+    electrical vref, vss, vout;
+    wire [11:0] din;
+    wire clk;
+
+    parameter real v_full_scale = 1.8;   // Nominal reference voltage (V)
+    parameter real rout         = 50.0;  // Output resistance (Ohms)
+    parameter real t_settle     = 10e-9; // Settling time (10 ns)
+
+    real v_target, v_ref_act;
+
+    always @(posedge clk) begin
+        v_ref_act = V(vref, vss);
+        if (v_ref_act <= 0.01)
+            v_ref_act = v_full_scale;
+        v_target = v_ref_act * (din / 4096.0);
+    end
+
+    analog begin
+        V(vout, vss) <+ transition(v_target, 0.0, t_settle, t_settle) + I(vout) * rout;
+    end
+endmodule

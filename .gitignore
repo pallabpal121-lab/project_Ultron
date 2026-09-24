@@ -26,6 +26,7 @@ verdiLog/
 
 # === COMPILER & BUILD DIRECTORIES ===
 work/
+output/
 obj_dir/
 *_obj_dir/
 *.o
@@ -61,6 +62,8 @@ cdslck
 */ncelab.log
 */ncsim.log
 xcelium.d/
+INCA_libs/
+*.key
 
 # === PYTHON ARTIFACTS ===
 __pycache__/

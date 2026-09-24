@@ -1,0 +1,71 @@
+// =============================================================================
+// Verilog-AMS 12-Bit Successive Approximation Register (SAR) ADC Model
+// File: mixed_signal/verilog_ams/models/sar_adc_12bit.va
+// Target: Cadence Incisive AMS Designer & Synopsys VCS-AMS / PrimeSim
+// =============================================================================
+
+`timescale 1ns/1ps
+`include "disciplines.vams"
+`include "constants.vams"
+
+module sar_adc_12bit (
+    vref, vss, vin, clk, rst_n, dout, eoc
+);
+    inout vref, vss;
+    input vin;
+    input clk, rst_n;
+    output [11:0] dout;
+    output eoc;
+
+    electrical vref, vss, vin;
+    wire clk, rst_n;
+    reg [11:0] dout;
+    reg eoc;
+
+    parameter real v_full_scale = 1.8;   // Nominal reference voltage (V)
+    parameter real rin          = 10.0e6;// Input resistance (Ohms)
+    parameter real cin          = 2.0e-12;// Sampling capacitance (2 pF)
+
+    real v_sampled, v_ref_act, v_norm;
+    integer code_calc;
+
+    // Analog input impedance and sampling capacitor loading
+    analog begin
+        I(vin, vss) <+ V(vin, vss) / rin + ddt(cin * V(vin, vss));
+    end
+
+    // Mixed-signal synchronous conversion process
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            dout      <= 12'd0;
+            eoc       <= 1'b0;
+            v_sampled <= 0.0;
+        end else begin
+            // Sample analog input voltage
+            v_sampled = V(vin, vss);
+            v_ref_act = V(vref, vss);
+            if (v_ref_act <= 0.01)
+                v_ref_act = v_full_scale;
+
+            // Normalize and quantize to 12 bits (0 to 4095)
+            v_norm = v_sampled / v_ref_act;
+            if (v_norm <= 0.0) begin
+                code_calc = 0;
+            end else if (v_norm >= 1.0) begin
+                code_calc = 4095;
+            end else begin
+                code_calc = $rtoi(v_norm * 4096.0);
+                if (code_calc > 4095) code_calc = 4095;
+                if (code_calc < 0)    code_calc = 0;
+            end
+
+            dout <= code_calc[11:0];
+            eoc  <= 1'b1;
+        end
+    end
+
+    always @(negedge clk) begin
+        eoc <= 1'b0;
+    end
+
+endmodule

@@ -1,0 +1,77 @@
+// =============================================================================
+// Verilog-AMS Connect Rules & Modules for SCL 180nm 1.8V CMOS
+// File: mixed_signal/verilog_ams/models/connect_rules.vams
+// Target: Cadence AMS Designer (irun/xrun) & Synopsys VCS-AMS / PrimeSim
+// =============================================================================
+
+`timescale 1ns/1ps
+`include "disciplines.vams"
+
+// -----------------------------------------------------------------------------
+// Electrical to Logic (E2L) Connect Module (1.8V Domain)
+// -----------------------------------------------------------------------------
+connectmodule e2l_18v (d_out, a_in);
+    output d_out;
+    input a_in;
+    logic d_out;
+    electrical a_in;
+    reg d_out;
+
+    parameter real v_sup   = 1.8;
+    parameter real v_lo    = 0.54;   // 30% of VDD
+    parameter real v_hi    = 1.26;   // 70% of VDD
+    parameter real t_delay = 0.2e-9; // 200 ps transition delay
+
+    always @(above(V(a_in) - v_hi)) begin
+        #1 d_out = 1'b1;
+    end
+
+    always @(above(v_lo - V(a_in))) begin
+        #1 d_out = 1'b0;
+    end
+
+    initial begin
+        if (V(a_in) >= v_hi)
+            d_out = 1'b1;
+        else if (V(a_in) <= v_lo)
+            d_out = 1'b0;
+        else
+            d_out = 1'bx;
+    end
+endmodule
+
+// -----------------------------------------------------------------------------
+// Logic to Electrical (L2E) Connect Module (1.8V Domain)
+// -----------------------------------------------------------------------------
+connectmodule l2e_18v (a_out, d_in);
+    output a_out;
+    input d_in;
+    electrical a_out;
+    logic d_in;
+
+    parameter real v_high  = 1.8;
+    parameter real v_low   = 0.0;
+    parameter real t_rise  = 0.15e-9; // 150 ps rise time
+    parameter real t_fall  = 0.15e-9; // 150 ps fall time
+    parameter real r_out   = 50.0;    // Driver impedance (Ohms)
+
+    real v_target;
+
+    analog begin
+        case (d_in)
+            1'b1:    v_target = v_high;
+            1'b0:    v_target = v_low;
+            default: v_target = 0.5 * (v_high + v_low);
+        endcase
+
+        V(a_out) <+ transition(v_target, 0.0, t_rise, t_fall);
+    end
+endmodule
+
+// -----------------------------------------------------------------------------
+// Connect Rules Definition
+// -----------------------------------------------------------------------------
+connectrules cr_scl180_18v;
+    connect e2l_18v input electrical, output logic;
+    connect l2e_18v input logic, output electrical;
+endconnectrules

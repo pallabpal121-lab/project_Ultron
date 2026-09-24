@@ -1,5 +1,0 @@
-sv work asic_16_sensor_dut.sv
-sv work asic_analog_behavioral_v2.sv
-sv work flash_adc_behavioral.sv
-sv work asic_mixed_signal_top.sv
-sv work tb_asic_mixed_signal_top.sv

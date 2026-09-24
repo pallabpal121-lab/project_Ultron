@@ -1,0 +1,5 @@
+# Cadence AMS Designer Variable Definitions
+# File: hdl.var
+DEFINE WORK worklib
+DEFINE VIEW_LIST ams, verilogams, functional, behavioral, vlog
+DEFINE LIB_MAP ($WORK => worklib)
