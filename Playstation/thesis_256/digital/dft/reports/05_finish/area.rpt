@@ -3,12 +3,12 @@
 Report : area
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:50:15 2026
+Date   : Tue Sep 29 15:32:58 2026
 ****************************************
 
 Library(s) Used:
 
-    tsl18fs120_scl_ss (File: /home/user17/AMS_Project/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db)
+    tsl18fs120_scl_ss (File: /home/user17/project_Ultron/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db)
 
 Number of ports:                         4525
 Number of nets:                         13678

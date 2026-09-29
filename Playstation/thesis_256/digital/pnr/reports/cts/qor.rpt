@@ -2,7 +2,7 @@
 Report : qor
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:40:39 2026
+Date   : Tue Sep 29 15:36:35 2026
 ****************************************
 
 
@@ -10,8 +10,8 @@ Scenario           'default'
 Timing Path Group  '**in2reg_default**'
 ----------------------------------------
 Levels of Logic:                      6
-Critical Path Length:              5.63
-Critical Path Slack:           49994.25
+Critical Path Length:              5.64
+Critical Path Slack:           49994.24
 Critical Path Clk Period:      50000.00
 Total Negative Slack:              0.00
 No. of Violating Paths:               0
@@ -24,8 +24,8 @@ Scenario           'default'
 Timing Path Group  '**reg2out_default**'
 ----------------------------------------
 Levels of Logic:                      6
-Critical Path Length:              4.31
-Critical Path Slack:           99993.69
+Critical Path Length:              4.39
+Critical Path Slack:           99993.62
 Critical Path Clk Period:      50000.00
 Total Negative Slack:              0.00
 No. of Violating Paths:               0
@@ -38,8 +38,8 @@ Scenario           'default'
 Timing Path Group  'clk'
 ----------------------------------------
 Levels of Logic:                     10
-Critical Path Length:              4.47
-Critical Path Slack:           49995.40
+Critical Path Length:              4.53
+Critical Path Slack:           49995.34
 Critical Path Clk Period:      50000.00
 Total Negative Slack:              0.00
 No. of Violating Paths:               0
@@ -66,12 +66,12 @@ No. of Hold Violations:               0
 Cell Count
 ----------------------------------------
 Hierarchical Cell Count:             83
-Hierarchical Port Count:           4455
-Leaf Cell Count:                   8184
-Buf/Inv Cell Count:                1019
-Buf Cell Count:                     187
-Inv Cell Count:                     832
-Combinational Cell Count:          6260
+Hierarchical Port Count:           4454
+Leaf Cell Count:                   8186
+Buf/Inv Cell Count:                1021
+Buf Cell Count:                     186
+Inv Cell Count:                     835
+Combinational Cell Count:          6262
    Single-bit Isolation Cell Count:                        0
    Multi-bit Isolation Cell Count:                         0
    Isolation Cell Banking Ratio:                           0.00%
@@ -94,24 +94,24 @@ Macro Count:                          0
 
 Area
 ----------------------------------------
-Combinational Area:            99831.42
+Combinational Area:            99837.70
 Noncombinational Area:        126057.79
-Buf/Inv Area:                   8112.83
-Total Buffer Area:              2844.35
-Total Inverter Area:            5268.48
+Buf/Inv Area:                   8119.10
+Total Buffer Area:              2831.81
+Total Inverter Area:            5287.30
 Macro/Black Box Area:              0.00
 Net Area:                             0
-Net XLength:                  389953.88
-Net YLength:                  348815.44
+Net XLength:                  389907.55
+Net YLength:                  348792.02
 ----------------------------------------
-Cell Area (netlist):                         225889.22
-Cell Area (netlist and physical only):       225889.22
-Net Length:                   738769.31
+Cell Area (netlist):                         225895.49
+Cell Area (netlist and physical only):       225895.49
+Net Length:                   738699.56
 
 
 Design Rules
 ----------------------------------------
-Total Number of Nets:              8492
+Total Number of Nets:              8496
 Nets with Violations:                 0
 Max Trans Violations:                 0
 Max Cap Violations:                   0

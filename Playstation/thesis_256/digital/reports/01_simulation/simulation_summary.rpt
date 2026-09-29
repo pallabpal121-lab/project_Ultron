@@ -1,0 +1,21 @@
+SELF-CHECKING TEST SUMMARY
+Clock checks:             PASS
+Reset checks:             PASS
+Config protocol checks:   PASS
+f_sel timing checks:      PASS
+Data stability checks:    PASS
+Mode checks:              PASS
+Freeze checks:            PASS
+PWM duty checks:          PASS
+Sensor scan checks:       PASS
+Mode coverage:            1111
+f_sel coverage:           1111
+Freeze coverage:          11
+PWM activity seen:        YES
+Sensor activity seen:     YES
+Total errors:             0
+RESULT: TEST PASS
+========================================
+[TB INFO] Simulation finished successfully.
+$finish called from file "/home/user17/project_Ultron/Playstation/thesis_256/digital/dv/testbenches/asic_256_tb.v", line 1113.
+$finish at simulation time          44650000000

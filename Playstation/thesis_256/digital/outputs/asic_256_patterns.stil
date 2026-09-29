@@ -1,0 +1,1509 @@
+STIL 1.0 { Design 2005; }
+Header {
+   Title "  TetraMAX(R)  W-2024.09-SP1-i20241018_184514 STIL output";
+   Date "Tue Sep 29 15:33:17 2026";
+   Source "Minimal STIL for design `asic_256'";
+   History {
+      Ann {*  Incoming_Date "Tue Sep 29 15:32:21 2026"  *}
+      Ann {*  Incoming_Src "DFT Compiler W-2024.09-SP1"  *}
+      Ann {*     Uncollapsed Stuck Fault Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* fault class                     code   #faults *}
+      Ann {* ------------------------------  ----  --------- *}
+      Ann {* Detected                         DT      11946 *}
+      Ann {* Possibly detected                PT          0 *}
+      Ann {* Undetectable                     UD       4454 *}
+      Ann {* ATPG untestable                  AU      52630 *}
+      Ann {* Not detected                     ND          0 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* total faults                             69030 *}
+      Ann {* test coverage                            18.50% *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {*            Pattern Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* #internal patterns                          58 *}
+      Ann {*     #basic_scan patterns                    58 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {* rule  severity  #fails  description *}
+      Ann {* ----  --------  ------  --------------------------------- *}
+      Ann {* N2    warning      419  unsupported construct *}
+      Ann {* N21   warning        2  unsupported UDP entry *}
+      Ann {* B8    warning     1068  unconnected module input pin *}
+      Ann {* B9    warning        8  undriven module internal net *}
+      Ann {* B10   warning       14  unconnected module internal net *}
+      Ann {* S19   warning     1438  nonscan cell disturb *}
+      Ann {* C2    warning     1166  unstable nonscan DFF when clocks off  (nomask) *}
+      Ann {* C25   warning     1182  unstable cell clock input connected from multiple sources  (nomask) *}
+      Ann {*  *}
+      Ann {* clock_name        off  usage *}
+      Ann {* ----------------  ---  -------------------------- *}
+      Ann {* clk                0   master shift  *}
+      Ann {* clk_pwm            0   master shift nonscan_DLAT nonscan_DFF  *}
+      Ann {* rst                0   master reset nonscan_DFF  *}
+      Ann {*  *}
+      Ann {* There are no constraint ports *}
+      Ann {* There are no equivalent pins *}
+      Ann {* There are no net connections *}
+      Ann {* top_module_name = asic_256 *}
+      Ann {* Unified STIL Flow *}
+      Ann {* serial_flag = 0 *}
+      Ann {* PSDF = NO_PSD_FILE *}
+      Ann {* PSDS = 0 *}
+      Ann {* PSDA = #58#2#240/0 *}
+      Ann {* internal_clock = clk *}
+   }
+}
+Signals {
+   "clk" In; "clk_pwm" In; "rst" In; "cfg_wr" In; "lane_sel[3]" In; "lane_sel[2]" In;
+   "lane_sel[1]" In; "lane_sel[0]" In; "f_sel[3]" In; "f_sel[2]" In; "f_sel[1]" In;
+   "f_sel[0]" In; "mode_wr" In; "mode_in[1]" In; "mode_in[0]" In; "data_valid" In;
+   "digital_data[127]" In; "digital_data[126]" In; "digital_data[125]" In; "digital_data[124]" In;
+   "digital_data[123]" In; "digital_data[122]" In; "digital_data[121]" In; "digital_data[120]" In;
+   "digital_data[119]" In; "digital_data[118]" In; "digital_data[117]" In; "digital_data[116]" In;
+   "digital_data[115]" In; "digital_data[114]" In; "digital_data[113]" In; "digital_data[112]" In;
+   "digital_data[111]" In; "digital_data[110]" In; "digital_data[109]" In; "digital_data[108]" In;
+   "digital_data[107]" In; "digital_data[106]" In; "digital_data[105]" In; "digital_data[104]" In;
+   "digital_data[103]" In; "digital_data[102]" In; "digital_data[101]" In; "digital_data[100]" In;
+   "digital_data[99]" In; "digital_data[98]" In; "digital_data[97]" In; "digital_data[96]" In;
+   "digital_data[95]" In; "digital_data[94]" In; "digital_data[93]" In; "digital_data[92]" In;
+   "digital_data[91]" In; "digital_data[90]" In; "digital_data[89]" In; "digital_data[88]" In;
+   "digital_data[87]" In; "digital_data[86]" In; "digital_data[85]" In; "digital_data[84]" In;
+   "digital_data[83]" In; "digital_data[82]" In; "digital_data[81]" In; "digital_data[80]" In;
+   "digital_data[79]" In; "digital_data[78]" In; "digital_data[77]" In; "digital_data[76]" In;
+   "digital_data[75]" In; "digital_data[74]" In; "digital_data[73]" In; "digital_data[72]" In;
+   "digital_data[71]" In; "digital_data[70]" In; "digital_data[69]" In; "digital_data[68]" In;
+   "digital_data[67]" In; "digital_data[66]" In; "digital_data[65]" In; "digital_data[64]" In;
+   "digital_data[63]" In; "digital_data[62]" In; "digital_data[61]" In; "digital_data[60]" In;
+   "digital_data[59]" In; "digital_data[58]" In; "digital_data[57]" In; "digital_data[56]" In;
+   "digital_data[55]" In; "digital_data[54]" In; "digital_data[53]" In; "digital_data[52]" In;
+   "digital_data[51]" In; "digital_data[50]" In; "digital_data[49]" In; "digital_data[48]" In;
+   "digital_data[47]" In; "digital_data[46]" In; "digital_data[45]" In; "digital_data[44]" In;
+   "digital_data[43]" In; "digital_data[42]" In; "digital_data[41]" In; "digital_data[40]" In;
+   "digital_data[39]" In; "digital_data[38]" In; "digital_data[37]" In; "digital_data[36]" In;
+   "digital_data[35]" In; "digital_data[34]" In; "digital_data[33]" In; "digital_data[32]" In;
+   "digital_data[31]" In; "digital_data[30]" In; "digital_data[29]" In; "digital_data[28]" In;
+   "digital_data[27]" In; "digital_data[26]" In; "digital_data[25]" In; "digital_data[24]" In;
+   "digital_data[23]" In; "digital_data[22]" In; "digital_data[21]" In; "digital_data[20]" In;
+   "digital_data[19]" In; "digital_data[18]" In; "digital_data[17]" In; "digital_data[16]" In;
+   "digital_data[15]" In; "digital_data[14]" In; "digital_data[13]" In; "digital_data[12]" In;
+   "digital_data[11]" In; "digital_data[10]" In; "digital_data[9]" In; "digital_data[8]" In;
+   "digital_data[7]" In; "digital_data[6]" In; "digital_data[5]" In; "digital_data[4]" In;
+   "digital_data[3]" In; "digital_data[2]" In; "digital_data[1]" In; "digital_data[0]" In;
+   "freeze" In; "test_se" In; "test_si" In { ScanIn; } "test_si2" In { ScanIn; } 
+   "sensor_sel[255]" Out; "sensor_sel[254]" Out; "sensor_sel[253]" Out; "sensor_sel[252]" Out;
+   "sensor_sel[251]" Out; "sensor_sel[250]" Out; "sensor_sel[249]" Out; "sensor_sel[248]" Out;
+   "sensor_sel[247]" Out; "sensor_sel[246]" Out; "sensor_sel[245]" Out; "sensor_sel[244]" Out;
+   "sensor_sel[243]" Out; "sensor_sel[242]" Out; "sensor_sel[241]" Out; "sensor_sel[240]" Out;
+   "sensor_sel[239]" Out; "sensor_sel[238]" Out; "sensor_sel[237]" Out; "sensor_sel[236]" Out;
+   "sensor_sel[235]" Out; "sensor_sel[234]" Out; "sensor_sel[233]" Out; "sensor_sel[232]" Out;
+   "sensor_sel[231]" Out; "sensor_sel[230]" Out; "sensor_sel[229]" Out; "sensor_sel[228]" Out;
+   "sensor_sel[227]" Out; "sensor_sel[226]" Out; "sensor_sel[225]" Out; "sensor_sel[224]" Out;
+   "sensor_sel[223]" Out; "sensor_sel[222]" Out; "sensor_sel[221]" Out; "sensor_sel[220]" Out;
+   "sensor_sel[219]" Out; "sensor_sel[218]" Out; "sensor_sel[217]" Out; "sensor_sel[216]" Out;
+   "sensor_sel[215]" Out; "sensor_sel[214]" Out; "sensor_sel[213]" Out; "sensor_sel[212]" Out;
+   "sensor_sel[211]" Out; "sensor_sel[210]" Out; "sensor_sel[209]" Out; "sensor_sel[208]" Out;
+   "sensor_sel[207]" Out; "sensor_sel[206]" Out; "sensor_sel[205]" Out; "sensor_sel[204]" Out;
+   "sensor_sel[203]" Out; "sensor_sel[202]" Out; "sensor_sel[201]" Out; "sensor_sel[200]" Out;
+   "sensor_sel[199]" Out; "sensor_sel[198]" Out; "sensor_sel[197]" Out; "sensor_sel[196]" Out;
+   "sensor_sel[195]" Out; "sensor_sel[194]" Out; "sensor_sel[193]" Out; "sensor_sel[192]" Out;
+   "sensor_sel[191]" Out; "sensor_sel[190]" Out; "sensor_sel[189]" Out; "sensor_sel[188]" Out;
+   "sensor_sel[187]" Out; "sensor_sel[186]" Out; "sensor_sel[185]" Out; "sensor_sel[184]" Out;
+   "sensor_sel[183]" Out; "sensor_sel[182]" Out; "sensor_sel[181]" Out; "sensor_sel[180]" Out;
+   "sensor_sel[179]" Out; "sensor_sel[178]" Out; "sensor_sel[177]" Out; "sensor_sel[176]" Out;
+   "sensor_sel[175]" Out; "sensor_sel[174]" Out; "sensor_sel[173]" Out; "sensor_sel[172]" Out;
+   "sensor_sel[171]" Out; "sensor_sel[170]" Out; "sensor_sel[169]" Out; "sensor_sel[168]" Out;
+   "sensor_sel[167]" Out; "sensor_sel[166]" Out; "sensor_sel[165]" Out; "sensor_sel[164]" Out;
+   "sensor_sel[163]" Out; "sensor_sel[162]" Out; "sensor_sel[161]" Out; "sensor_sel[160]" Out;
+   "sensor_sel[159]" Out; "sensor_sel[158]" Out; "sensor_sel[157]" Out; "sensor_sel[156]" Out;
+   "sensor_sel[155]" Out; "sensor_sel[154]" Out; "sensor_sel[153]" Out; "sensor_sel[152]" Out;
+   "sensor_sel[151]" Out; "sensor_sel[150]" Out; "sensor_sel[149]" Out; "sensor_sel[148]" Out;
+   "sensor_sel[147]" Out; "sensor_sel[146]" Out; "sensor_sel[145]" Out; "sensor_sel[144]" Out;
+   "sensor_sel[143]" Out; "sensor_sel[142]" Out; "sensor_sel[141]" Out; "sensor_sel[140]" Out;
+   "sensor_sel[139]" Out; "sensor_sel[138]" Out; "sensor_sel[137]" Out; "sensor_sel[136]" Out;
+   "sensor_sel[135]" Out; "sensor_sel[134]" Out; "sensor_sel[133]" Out; "sensor_sel[132]" Out;
+   "sensor_sel[131]" Out; "sensor_sel[130]" Out; "sensor_sel[129]" Out; "sensor_sel[128]" Out;
+   "sensor_sel[127]" Out; "sensor_sel[126]" Out; "sensor_sel[125]" Out; "sensor_sel[124]" Out;
+   "sensor_sel[123]" Out; "sensor_sel[122]" Out; "sensor_sel[121]" Out; "sensor_sel[120]" Out;
+   "sensor_sel[119]" Out; "sensor_sel[118]" Out; "sensor_sel[117]" Out; "sensor_sel[116]" Out;
+   "sensor_sel[115]" Out; "sensor_sel[114]" Out; "sensor_sel[113]" Out; "sensor_sel[112]" Out;
+   "sensor_sel[111]" Out; "sensor_sel[110]" Out; "sensor_sel[109]" Out; "sensor_sel[108]" Out;
+   "sensor_sel[107]" Out; "sensor_sel[106]" Out; "sensor_sel[105]" Out; "sensor_sel[104]" Out;
+   "sensor_sel[103]" Out; "sensor_sel[102]" Out; "sensor_sel[101]" Out; "sensor_sel[100]" Out;
+   "sensor_sel[99]" Out; "sensor_sel[98]" Out; "sensor_sel[97]" Out; "sensor_sel[96]" Out;
+   "sensor_sel[95]" Out; "sensor_sel[94]" Out; "sensor_sel[93]" Out; "sensor_sel[92]" Out;
+   "sensor_sel[91]" Out; "sensor_sel[90]" Out; "sensor_sel[89]" Out; "sensor_sel[88]" Out;
+   "sensor_sel[87]" Out; "sensor_sel[86]" Out; "sensor_sel[85]" Out; "sensor_sel[84]" Out;
+   "sensor_sel[83]" Out; "sensor_sel[82]" Out; "sensor_sel[81]" Out; "sensor_sel[80]" Out;
+   "sensor_sel[79]" Out; "sensor_sel[78]" Out; "sensor_sel[77]" Out; "sensor_sel[76]" Out;
+   "sensor_sel[75]" Out; "sensor_sel[74]" Out; "sensor_sel[73]" Out; "sensor_sel[72]" Out;
+   "sensor_sel[71]" Out; "sensor_sel[70]" Out; "sensor_sel[69]" Out; "sensor_sel[68]" Out;
+   "sensor_sel[67]" Out; "sensor_sel[66]" Out; "sensor_sel[65]" Out; "sensor_sel[64]" Out;
+   "sensor_sel[63]" Out; "sensor_sel[62]" Out; "sensor_sel[61]" Out; "sensor_sel[60]" Out;
+   "sensor_sel[59]" Out; "sensor_sel[58]" Out; "sensor_sel[57]" Out; "sensor_sel[56]" Out;
+   "sensor_sel[55]" Out; "sensor_sel[54]" Out; "sensor_sel[53]" Out; "sensor_sel[52]" Out;
+   "sensor_sel[51]" Out; "sensor_sel[50]" Out; "sensor_sel[49]" Out; "sensor_sel[48]" Out;
+   "sensor_sel[47]" Out; "sensor_sel[46]" Out; "sensor_sel[45]" Out; "sensor_sel[44]" Out;
+   "sensor_sel[43]" Out; "sensor_sel[42]" Out; "sensor_sel[41]" Out; "sensor_sel[40]" Out;
+   "sensor_sel[39]" Out; "sensor_sel[38]" Out; "sensor_sel[37]" Out; "sensor_sel[36]" Out;
+   "sensor_sel[35]" Out; "sensor_sel[34]" Out; "sensor_sel[33]" Out; "sensor_sel[32]" Out;
+   "sensor_sel[31]" Out; "sensor_sel[30]" Out; "sensor_sel[29]" Out; "sensor_sel[28]" Out;
+   "sensor_sel[27]" Out; "sensor_sel[26]" Out; "sensor_sel[25]" Out; "sensor_sel[24]" Out;
+   "sensor_sel[23]" Out; "sensor_sel[22]" Out; "sensor_sel[21]" Out; "sensor_sel[20]" Out;
+   "sensor_sel[19]" Out; "sensor_sel[18]" Out; "sensor_sel[17]" Out; "sensor_sel[16]" Out;
+   "sensor_sel[15]" Out; "sensor_sel[14]" Out; "sensor_sel[13]" Out; "sensor_sel[12]" Out;
+   "sensor_sel[11]" Out; "sensor_sel[10]" Out; "sensor_sel[9]" Out; "sensor_sel[8]" Out;
+   "sensor_sel[7]" Out; "sensor_sel[6]" Out; "sensor_sel[5]" Out; "sensor_sel[4]" Out;
+   "sensor_sel[3]" Out; "sensor_sel[2]" Out; "sensor_sel[1]" Out; "sensor_sel[0]" Out;
+   "pwm_out[15]" Out; "pwm_out[14]" Out; "pwm_out[13]" Out; "pwm_out[12]" Out; "pwm_out[11]" Out;
+   "pwm_out[10]" Out; "pwm_out[9]" Out; "pwm_out[8]" Out; "pwm_out[7]" Out; "pwm_out[6]" Out;
+   "pwm_out[5]" Out; "pwm_out[4]" Out; "pwm_out[3]" Out; "pwm_out[2]" Out; "pwm_out[1]" Out;
+   "pwm_out[0]" Out; "test_so" Out { ScanOut; } "test_so2" Out { ScanOut; }
+}
+SignalGroups {
+   "_pi" = '"cfg_wr" + "clk" + "clk_pwm" + "data_valid" + "digital_data[0]" + "digital_data[100]"
+   + "digital_data[101]" + "digital_data[102]" + "digital_data[103]" + "digital_data[104]"
+   + "digital_data[105]" + "digital_data[106]" + "digital_data[107]" + "digital_data[108]"
+   + "digital_data[109]" + "digital_data[10]" + "digital_data[110]" + "digital_data[111]"
+   + "digital_data[112]" + "digital_data[113]" + "digital_data[114]" + "digital_data[115]"
+   + "digital_data[116]" + "digital_data[117]" + "digital_data[118]" + "digital_data[119]"
+   + "digital_data[11]" + "digital_data[120]" + "digital_data[121]" + "digital_data[122]"
+   + "digital_data[123]" + "digital_data[124]" + "digital_data[125]" + "digital_data[126]"
+   + "digital_data[127]" + "digital_data[12]" + "digital_data[13]" + "digital_data[14]"
+   + "digital_data[15]" + "digital_data[16]" + "digital_data[17]" + "digital_data[18]"
+   + "digital_data[19]" + "digital_data[1]" + "digital_data[20]" + "digital_data[21]"
+   + "digital_data[22]" + "digital_data[23]" + "digital_data[24]" + "digital_data[25]"
+   + "digital_data[26]" + "digital_data[27]" + "digital_data[28]" + "digital_data[29]"
+   + "digital_data[2]" + "digital_data[30]" + "digital_data[31]" + "digital_data[32]"
+   + "digital_data[33]" + "digital_data[34]" + "digital_data[35]" + "digital_data[36]"
+   + "digital_data[37]" + "digital_data[38]" + "digital_data[39]" + "digital_data[3]"
+   + "digital_data[40]" + "digital_data[41]" + "digital_data[42]" + "digital_data[43]"
+   + "digital_data[44]" + "digital_data[45]" + "digital_data[46]" + "digital_data[47]"
+   + "digital_data[48]" + "digital_data[49]" + "digital_data[4]" + "digital_data[50]"
+   + "digital_data[51]" + "digital_data[52]" + "digital_data[53]" + "digital_data[54]"
+   + "digital_data[55]" + "digital_data[56]" + "digital_data[57]" + "digital_data[58]"
+   + "digital_data[59]" + "digital_data[5]" + "digital_data[60]" + "digital_data[61]"
+   + "digital_data[62]" + "digital_data[63]" + "digital_data[64]" + "digital_data[65]"
+   + "digital_data[66]" + "digital_data[67]" + "digital_data[68]" + "digital_data[69]"
+   + "digital_data[6]" + "digital_data[70]" + "digital_data[71]" + "digital_data[72]"
+   + "digital_data[73]" + "digital_data[74]" + "digital_data[75]" + "digital_data[76]"
+   + "digital_data[77]" + "digital_data[78]" + "digital_data[79]" + "digital_data[7]"
+   + "digital_data[80]" + "digital_data[81]" + "digital_data[82]" + "digital_data[83]"
+   + "digital_data[84]" + "digital_data[85]" + "digital_data[86]" + "digital_data[87]"
+   + "digital_data[88]" + "digital_data[89]" + "digital_data[8]" + "digital_data[90]"
+   + "digital_data[91]" + "digital_data[92]" + "digital_data[93]" + "digital_data[94]"
+   + "digital_data[95]" + "digital_data[96]" + "digital_data[97]" + "digital_data[98]"
+   + "digital_data[99]" + "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + "f_sel[2]"
+   + "f_sel[3]" + "freeze" + "lane_sel[0]" + "lane_sel[1]" + "lane_sel[2]" + "lane_sel[3]"
+   + "mode_in[0]" + "mode_in[1]" + "mode_wr" + "rst" + "test_se" + "test_si" + "test_si2"';
+   // #signals=148
+   "_in" = '"clk" + "clk_pwm" + "rst" + "cfg_wr" + "lane_sel[3]" + "lane_sel[2]" + "lane_sel[1]"
+   + "lane_sel[0]" + "f_sel[3]" + "f_sel[2]" + "f_sel[1]" + "f_sel[0]" + "mode_wr"
+   + "mode_in[1]" + "mode_in[0]" + "data_valid" + "digital_data[127]" + "digital_data[126]"
+   + "digital_data[125]" + "digital_data[124]" + "digital_data[123]" + "digital_data[122]"
+   + "digital_data[121]" + "digital_data[120]" + "digital_data[119]" + "digital_data[118]"
+   + "digital_data[117]" + "digital_data[116]" + "digital_data[115]" + "digital_data[114]"
+   + "digital_data[113]" + "digital_data[112]" + "digital_data[111]" + "digital_data[110]"
+   + "digital_data[109]" + "digital_data[108]" + "digital_data[107]" + "digital_data[106]"
+   + "digital_data[105]" + "digital_data[104]" + "digital_data[103]" + "digital_data[102]"
+   + "digital_data[101]" + "digital_data[100]" + "digital_data[99]" + "digital_data[98]"
+   + "digital_data[97]" + "digital_data[96]" + "digital_data[95]" + "digital_data[94]"
+   + "digital_data[93]" + "digital_data[92]" + "digital_data[91]" + "digital_data[90]"
+   + "digital_data[89]" + "digital_data[88]" + "digital_data[87]" + "digital_data[86]"
+   + "digital_data[85]" + "digital_data[84]" + "digital_data[83]" + "digital_data[82]"
+   + "digital_data[81]" + "digital_data[80]" + "digital_data[79]" + "digital_data[78]"
+   + "digital_data[77]" + "digital_data[76]" + "digital_data[75]" + "digital_data[74]"
+   + "digital_data[73]" + "digital_data[72]" + "digital_data[71]" + "digital_data[70]"
+   + "digital_data[69]" + "digital_data[68]" + "digital_data[67]" + "digital_data[66]"
+   + "digital_data[65]" + "digital_data[64]" + "digital_data[63]" + "digital_data[62]"
+   + "digital_data[61]" + "digital_data[60]" + "digital_data[59]" + "digital_data[58]"
+   + "digital_data[57]" + "digital_data[56]" + "digital_data[55]" + "digital_data[54]"
+   + "digital_data[53]" + "digital_data[52]" + "digital_data[51]" + "digital_data[50]"
+   + "digital_data[49]" + "digital_data[48]" + "digital_data[47]" + "digital_data[46]"
+   + "digital_data[45]" + "digital_data[44]" + "digital_data[43]" + "digital_data[42]"
+   + "digital_data[41]" + "digital_data[40]" + "digital_data[39]" + "digital_data[38]"
+   + "digital_data[37]" + "digital_data[36]" + "digital_data[35]" + "digital_data[34]"
+   + "digital_data[33]" + "digital_data[32]" + "digital_data[31]" + "digital_data[30]"
+   + "digital_data[29]" + "digital_data[28]" + "digital_data[27]" + "digital_data[26]"
+   + "digital_data[25]" + "digital_data[24]" + "digital_data[23]" + "digital_data[22]"
+   + "digital_data[21]" + "digital_data[20]" + "digital_data[19]" + "digital_data[18]"
+   + "digital_data[17]" + "digital_data[16]" + "digital_data[15]" + "digital_data[14]"
+   + "digital_data[13]" + "digital_data[12]" + "digital_data[11]" + "digital_data[10]"
+   + "digital_data[9]" + "digital_data[8]" + "digital_data[7]" + "digital_data[6]"
+   + "digital_data[5]" + "digital_data[4]" + "digital_data[3]" + "digital_data[2]"
+   + "digital_data[1]" + "digital_data[0]" + "freeze" + "test_se" + "test_si" + "test_si2"';
+   // #signals=148
+   "all_inputs" = '"cfg_wr" + "clk" + "clk_pwm" + "data_valid" + "digital_data[0]"
+   + "digital_data[100]" + "digital_data[101]" + "digital_data[102]" + "digital_data[103]"
+   + "digital_data[104]" + "digital_data[105]" + "digital_data[106]" + "digital_data[107]"
+   + "digital_data[108]" + "digital_data[109]" + "digital_data[10]" + "digital_data[110]"
+   + "digital_data[111]" + "digital_data[112]" + "digital_data[113]" + "digital_data[114]"
+   + "digital_data[115]" + "digital_data[116]" + "digital_data[117]" + "digital_data[118]"
+   + "digital_data[119]" + "digital_data[11]" + "digital_data[120]" + "digital_data[121]"
+   + "digital_data[122]" + "digital_data[123]" + "digital_data[124]" + "digital_data[125]"
+   + "digital_data[126]" + "digital_data[127]" + "digital_data[12]" + "digital_data[13]"
+   + "digital_data[14]" + "digital_data[15]" + "digital_data[16]" + "digital_data[17]"
+   + "digital_data[18]" + "digital_data[19]" + "digital_data[1]" + "digital_data[20]"
+   + "digital_data[21]" + "digital_data[22]" + "digital_data[23]" + "digital_data[24]"
+   + "digital_data[25]" + "digital_data[26]" + "digital_data[27]" + "digital_data[28]"
+   + "digital_data[29]" + "digital_data[2]" + "digital_data[30]" + "digital_data[31]"
+   + "digital_data[32]" + "digital_data[33]" + "digital_data[34]" + "digital_data[35]"
+   + "digital_data[36]" + "digital_data[37]" + "digital_data[38]" + "digital_data[39]"
+   + "digital_data[3]" + "digital_data[40]" + "digital_data[41]" + "digital_data[42]"
+   + "digital_data[43]" + "digital_data[44]" + "digital_data[45]" + "digital_data[46]"
+   + "digital_data[47]" + "digital_data[48]" + "digital_data[49]" + "digital_data[4]"
+   + "digital_data[50]" + "digital_data[51]" + "digital_data[52]" + "digital_data[53]"
+   + "digital_data[54]" + "digital_data[55]" + "digital_data[56]" + "digital_data[57]"
+   + "digital_data[58]" + "digital_data[59]" + "digital_data[5]" + "digital_data[60]"
+   + "digital_data[61]" + "digital_data[62]" + "digital_data[63]" + "digital_data[64]"
+   + "digital_data[65]" + "digital_data[66]" + "digital_data[67]" + "digital_data[68]"
+   + "digital_data[69]" + "digital_data[6]" + "digital_data[70]" + "digital_data[71]"
+   + "digital_data[72]" + "digital_data[73]" + "digital_data[74]" + "digital_data[75]"
+   + "digital_data[76]" + "digital_data[77]" + "digital_data[78]" + "digital_data[79]"
+   + "digital_data[7]" + "digital_data[80]" + "digital_data[81]" + "digital_data[82]"
+   + "digital_data[83]" + "digital_data[84]" + "digital_data[85]" + "digital_data[86]"
+   + "digital_data[87]" + "digital_data[88]" + "digital_data[89]" + "digital_data[8]"
+   + "digital_data[90]" + "digital_data[91]" + "digital_data[92]" + "digital_data[93]"
+   + "digital_data[94]" + "digital_data[95]" + "digital_data[96]" + "digital_data[97]"
+   + "digital_data[98]" + "digital_data[99]" + "digital_data[9]" + "f_sel[0]" + "f_sel[1]"
+   + "f_sel[2]" + "f_sel[3]" + "freeze" + "lane_sel[0]" + "lane_sel[1]" + "lane_sel[2]"
+   + "lane_sel[3]" + "mode_in[0]" + "mode_in[1]" + "mode_wr" + "rst" + "test_se" + "test_si"
+   + "test_si2"'; // #signals=148
+   "_po" = '"pwm_out[0]" + "pwm_out[10]" + "pwm_out[11]" + "pwm_out[12]" + "pwm_out[13]"
+   + "pwm_out[14]" + "pwm_out[15]" + "pwm_out[1]" + "pwm_out[2]" + "pwm_out[3]" + "pwm_out[4]"
+   + "pwm_out[5]" + "pwm_out[6]" + "pwm_out[7]" + "pwm_out[8]" + "pwm_out[9]" + "sensor_sel[0]"
+   + "sensor_sel[100]" + "sensor_sel[101]" + "sensor_sel[102]" + "sensor_sel[103]"
+   + "sensor_sel[104]" + "sensor_sel[105]" + "sensor_sel[106]" + "sensor_sel[107]"
+   + "sensor_sel[108]" + "sensor_sel[109]" + "sensor_sel[10]" + "sensor_sel[110]"
+   + "sensor_sel[111]" + "sensor_sel[112]" + "sensor_sel[113]" + "sensor_sel[114]"
+   + "sensor_sel[115]" + "sensor_sel[116]" + "sensor_sel[117]" + "sensor_sel[118]"
+   + "sensor_sel[119]" + "sensor_sel[11]" + "sensor_sel[120]" + "sensor_sel[121]"
+   + "sensor_sel[122]" + "sensor_sel[123]" + "sensor_sel[124]" + "sensor_sel[125]"
+   + "sensor_sel[126]" + "sensor_sel[127]" + "sensor_sel[128]" + "sensor_sel[129]"
+   + "sensor_sel[12]" + "sensor_sel[130]" + "sensor_sel[131]" + "sensor_sel[132]"
+   + "sensor_sel[133]" + "sensor_sel[134]" + "sensor_sel[135]" + "sensor_sel[136]"
+   + "sensor_sel[137]" + "sensor_sel[138]" + "sensor_sel[139]" + "sensor_sel[13]"
+   + "sensor_sel[140]" + "sensor_sel[141]" + "sensor_sel[142]" + "sensor_sel[143]"
+   + "sensor_sel[144]" + "sensor_sel[145]" + "sensor_sel[146]" + "sensor_sel[147]"
+   + "sensor_sel[148]" + "sensor_sel[149]" + "sensor_sel[14]" + "sensor_sel[150]"
+   + "sensor_sel[151]" + "sensor_sel[152]" + "sensor_sel[153]" + "sensor_sel[154]"
+   + "sensor_sel[155]" + "sensor_sel[156]" + "sensor_sel[157]" + "sensor_sel[158]"
+   + "sensor_sel[159]" + "sensor_sel[15]" + "sensor_sel[160]" + "sensor_sel[161]"
+   + "sensor_sel[162]" + "sensor_sel[163]" + "sensor_sel[164]" + "sensor_sel[165]"
+   + "sensor_sel[166]" + "sensor_sel[167]" + "sensor_sel[168]" + "sensor_sel[169]"
+   + "sensor_sel[16]" + "sensor_sel[170]" + "sensor_sel[171]" + "sensor_sel[172]"
+   + "sensor_sel[173]" + "sensor_sel[174]" + "sensor_sel[175]" + "sensor_sel[176]"
+   + "sensor_sel[177]" + "sensor_sel[178]" + "sensor_sel[179]" + "sensor_sel[17]"
+   + "sensor_sel[180]" + "sensor_sel[181]" + "sensor_sel[182]" + "sensor_sel[183]"
+   + "sensor_sel[184]" + "sensor_sel[185]" + "sensor_sel[186]" + "sensor_sel[187]"
+   + "sensor_sel[188]" + "sensor_sel[189]" + "sensor_sel[18]" + "sensor_sel[190]"
+   + "sensor_sel[191]" + "sensor_sel[192]" + "sensor_sel[193]" + "sensor_sel[194]"
+   + "sensor_sel[195]" + "sensor_sel[196]" + "sensor_sel[197]" + "sensor_sel[198]"
+   + "sensor_sel[199]" + "sensor_sel[19]" + "sensor_sel[1]" + "sensor_sel[200]" + "sensor_sel[201]"
+   + "sensor_sel[202]" + "sensor_sel[203]" + "sensor_sel[204]" + "sensor_sel[205]"
+   + "sensor_sel[206]" + "sensor_sel[207]" + "sensor_sel[208]" + "sensor_sel[209]"
+   + "sensor_sel[20]" + "sensor_sel[210]" + "sensor_sel[211]" + "sensor_sel[212]"
+   + "sensor_sel[213]" + "sensor_sel[214]" + "sensor_sel[215]" + "sensor_sel[216]"
+   + "sensor_sel[217]" + "sensor_sel[218]" + "sensor_sel[219]" + "sensor_sel[21]"
+   + "sensor_sel[220]" + "sensor_sel[221]" + "sensor_sel[222]" + "sensor_sel[223]"
+   + "sensor_sel[224]" + "sensor_sel[225]" + "sensor_sel[226]" + "sensor_sel[227]"
+   + "sensor_sel[228]" + "sensor_sel[229]" + "sensor_sel[22]" + "sensor_sel[230]"
+   + "sensor_sel[231]" + "sensor_sel[232]" + "sensor_sel[233]" + "sensor_sel[234]"
+   + "sensor_sel[235]" + "sensor_sel[236]" + "sensor_sel[237]" + "sensor_sel[238]"
+   + "sensor_sel[239]" + "sensor_sel[23]" + "sensor_sel[240]" + "sensor_sel[241]"
+   + "sensor_sel[242]" + "sensor_sel[243]" + "sensor_sel[244]" + "sensor_sel[245]"
+   + "sensor_sel[246]" + "sensor_sel[247]" + "sensor_sel[248]" + "sensor_sel[249]"
+   + "sensor_sel[24]" + "sensor_sel[250]" + "sensor_sel[251]" + "sensor_sel[252]"
+   + "sensor_sel[253]" + "sensor_sel[254]" + "sensor_sel[255]" + "sensor_sel[25]"
+   + "sensor_sel[26]" + "sensor_sel[27]" + "sensor_sel[28]" + "sensor_sel[29]" + "sensor_sel[2]"
+   + "sensor_sel[30]" + "sensor_sel[31]" + "sensor_sel[32]" + "sensor_sel[33]" + "sensor_sel[34]"
+   + "sensor_sel[35]" + "sensor_sel[36]" + "sensor_sel[37]" + "sensor_sel[38]" + "sensor_sel[39]"
+   + "sensor_sel[3]" + "sensor_sel[40]" + "sensor_sel[41]" + "sensor_sel[42]" + "sensor_sel[43]"
+   + "sensor_sel[44]" + "sensor_sel[45]" + "sensor_sel[46]" + "sensor_sel[47]" + "sensor_sel[48]"
+   + "sensor_sel[49]" + "sensor_sel[4]" + "sensor_sel[50]" + "sensor_sel[51]" + "sensor_sel[52]"
+   + "sensor_sel[53]" + "sensor_sel[54]" + "sensor_sel[55]" + "sensor_sel[56]" + "sensor_sel[57]"
+   + "sensor_sel[58]" + "sensor_sel[59]" + "sensor_sel[5]" + "sensor_sel[60]" + "sensor_sel[61]"
+   + "sensor_sel[62]" + "sensor_sel[63]" + "sensor_sel[64]" + "sensor_sel[65]" + "sensor_sel[66]"
+   + "sensor_sel[67]" + "sensor_sel[68]" + "sensor_sel[69]" + "sensor_sel[6]" + "sensor_sel[70]"
+   + "sensor_sel[71]" + "sensor_sel[72]" + "sensor_sel[73]" + "sensor_sel[74]" + "sensor_sel[75]"
+   + "sensor_sel[76]" + "sensor_sel[77]" + "sensor_sel[78]" + "sensor_sel[79]" + "sensor_sel[7]"
+   + "sensor_sel[80]" + "sensor_sel[81]" + "sensor_sel[82]" + "sensor_sel[83]" + "sensor_sel[84]"
+   + "sensor_sel[85]" + "sensor_sel[86]" + "sensor_sel[87]" + "sensor_sel[88]" + "sensor_sel[89]"
+   + "sensor_sel[8]" + "sensor_sel[90]" + "sensor_sel[91]" + "sensor_sel[92]" + "sensor_sel[93]"
+   + "sensor_sel[94]" + "sensor_sel[95]" + "sensor_sel[96]" + "sensor_sel[97]" + "sensor_sel[98]"
+   + "sensor_sel[99]" + "sensor_sel[9]" + "test_so" + "test_so2"'; // #signals=274
+   "_si" = '"test_si" + "test_si2"' { ScanIn; } // #signals=2
+   "all_outputs" = '"pwm_out[0]" + "pwm_out[10]" + "pwm_out[11]" + "pwm_out[12]" + "pwm_out[13]"
+   + "pwm_out[14]" + "pwm_out[15]" + "pwm_out[1]" + "pwm_out[2]" + "pwm_out[3]" + "pwm_out[4]"
+   + "pwm_out[5]" + "pwm_out[6]" + "pwm_out[7]" + "pwm_out[8]" + "pwm_out[9]" + "sensor_sel[0]"
+   + "sensor_sel[100]" + "sensor_sel[101]" + "sensor_sel[102]" + "sensor_sel[103]"
+   + "sensor_sel[104]" + "sensor_sel[105]" + "sensor_sel[106]" + "sensor_sel[107]"
+   + "sensor_sel[108]" + "sensor_sel[109]" + "sensor_sel[10]" + "sensor_sel[110]"
+   + "sensor_sel[111]" + "sensor_sel[112]" + "sensor_sel[113]" + "sensor_sel[114]"
+   + "sensor_sel[115]" + "sensor_sel[116]" + "sensor_sel[117]" + "sensor_sel[118]"
+   + "sensor_sel[119]" + "sensor_sel[11]" + "sensor_sel[120]" + "sensor_sel[121]"
+   + "sensor_sel[122]" + "sensor_sel[123]" + "sensor_sel[124]" + "sensor_sel[125]"
+   + "sensor_sel[126]" + "sensor_sel[127]" + "sensor_sel[128]" + "sensor_sel[129]"
+   + "sensor_sel[12]" + "sensor_sel[130]" + "sensor_sel[131]" + "sensor_sel[132]"
+   + "sensor_sel[133]" + "sensor_sel[134]" + "sensor_sel[135]" + "sensor_sel[136]"
+   + "sensor_sel[137]" + "sensor_sel[138]" + "sensor_sel[139]" + "sensor_sel[13]"
+   + "sensor_sel[140]" + "sensor_sel[141]" + "sensor_sel[142]" + "sensor_sel[143]"
+   + "sensor_sel[144]" + "sensor_sel[145]" + "sensor_sel[146]" + "sensor_sel[147]"
+   + "sensor_sel[148]" + "sensor_sel[149]" + "sensor_sel[14]" + "sensor_sel[150]"
+   + "sensor_sel[151]" + "sensor_sel[152]" + "sensor_sel[153]" + "sensor_sel[154]"
+   + "sensor_sel[155]" + "sensor_sel[156]" + "sensor_sel[157]" + "sensor_sel[158]"
+   + "sensor_sel[159]" + "sensor_sel[15]" + "sensor_sel[160]" + "sensor_sel[161]"
+   + "sensor_sel[162]" + "sensor_sel[163]" + "sensor_sel[164]" + "sensor_sel[165]"
+   + "sensor_sel[166]" + "sensor_sel[167]" + "sensor_sel[168]" + "sensor_sel[169]"
+   + "sensor_sel[16]" + "sensor_sel[170]" + "sensor_sel[171]" + "sensor_sel[172]"
+   + "sensor_sel[173]" + "sensor_sel[174]" + "sensor_sel[175]" + "sensor_sel[176]"
+   + "sensor_sel[177]" + "sensor_sel[178]" + "sensor_sel[179]" + "sensor_sel[17]"
+   + "sensor_sel[180]" + "sensor_sel[181]" + "sensor_sel[182]" + "sensor_sel[183]"
+   + "sensor_sel[184]" + "sensor_sel[185]" + "sensor_sel[186]" + "sensor_sel[187]"
+   + "sensor_sel[188]" + "sensor_sel[189]" + "sensor_sel[18]" + "sensor_sel[190]"
+   + "sensor_sel[191]" + "sensor_sel[192]" + "sensor_sel[193]" + "sensor_sel[194]"
+   + "sensor_sel[195]" + "sensor_sel[196]" + "sensor_sel[197]" + "sensor_sel[198]"
+   + "sensor_sel[199]" + "sensor_sel[19]" + "sensor_sel[1]" + "sensor_sel[200]" + "sensor_sel[201]"
+   + "sensor_sel[202]" + "sensor_sel[203]" + "sensor_sel[204]" + "sensor_sel[205]"
+   + "sensor_sel[206]" + "sensor_sel[207]" + "sensor_sel[208]" + "sensor_sel[209]"
+   + "sensor_sel[20]" + "sensor_sel[210]" + "sensor_sel[211]" + "sensor_sel[212]"
+   + "sensor_sel[213]" + "sensor_sel[214]" + "sensor_sel[215]" + "sensor_sel[216]"
+   + "sensor_sel[217]" + "sensor_sel[218]" + "sensor_sel[219]" + "sensor_sel[21]"
+   + "sensor_sel[220]" + "sensor_sel[221]" + "sensor_sel[222]" + "sensor_sel[223]"
+   + "sensor_sel[224]" + "sensor_sel[225]" + "sensor_sel[226]" + "sensor_sel[227]"
+   + "sensor_sel[228]" + "sensor_sel[229]" + "sensor_sel[22]" + "sensor_sel[230]"
+   + "sensor_sel[231]" + "sensor_sel[232]" + "sensor_sel[233]" + "sensor_sel[234]"
+   + "sensor_sel[235]" + "sensor_sel[236]" + "sensor_sel[237]" + "sensor_sel[238]"
+   + "sensor_sel[239]" + "sensor_sel[23]" + "sensor_sel[240]" + "sensor_sel[241]"
+   + "sensor_sel[242]" + "sensor_sel[243]" + "sensor_sel[244]" + "sensor_sel[245]"
+   + "sensor_sel[246]" + "sensor_sel[247]" + "sensor_sel[248]" + "sensor_sel[249]"
+   + "sensor_sel[24]" + "sensor_sel[250]" + "sensor_sel[251]" + "sensor_sel[252]"
+   + "sensor_sel[253]" + "sensor_sel[254]" + "sensor_sel[255]" + "sensor_sel[25]"
+   + "sensor_sel[26]" + "sensor_sel[27]" + "sensor_sel[28]" + "sensor_sel[29]" + "sensor_sel[2]"
+   + "sensor_sel[30]" + "sensor_sel[31]" + "sensor_sel[32]" + "sensor_sel[33]" + "sensor_sel[34]"
+   + "sensor_sel[35]" + "sensor_sel[36]" + "sensor_sel[37]" + "sensor_sel[38]" + "sensor_sel[39]"
+   + "sensor_sel[3]" + "sensor_sel[40]" + "sensor_sel[41]" + "sensor_sel[42]" + "sensor_sel[43]"
+   + "sensor_sel[44]" + "sensor_sel[45]" + "sensor_sel[46]" + "sensor_sel[47]" + "sensor_sel[48]"
+   + "sensor_sel[49]" + "sensor_sel[4]" + "sensor_sel[50]" + "sensor_sel[51]" + "sensor_sel[52]"
+   + "sensor_sel[53]" + "sensor_sel[54]" + "sensor_sel[55]" + "sensor_sel[56]" + "sensor_sel[57]"
+   + "sensor_sel[58]" + "sensor_sel[59]" + "sensor_sel[5]" + "sensor_sel[60]" + "sensor_sel[61]"
+   + "sensor_sel[62]" + "sensor_sel[63]" + "sensor_sel[64]" + "sensor_sel[65]" + "sensor_sel[66]"
+   + "sensor_sel[67]" + "sensor_sel[68]" + "sensor_sel[69]" + "sensor_sel[6]" + "sensor_sel[70]"
+   + "sensor_sel[71]" + "sensor_sel[72]" + "sensor_sel[73]" + "sensor_sel[74]" + "sensor_sel[75]"
+   + "sensor_sel[76]" + "sensor_sel[77]" + "sensor_sel[78]" + "sensor_sel[79]" + "sensor_sel[7]"
+   + "sensor_sel[80]" + "sensor_sel[81]" + "sensor_sel[82]" + "sensor_sel[83]" + "sensor_sel[84]"
+   + "sensor_sel[85]" + "sensor_sel[86]" + "sensor_sel[87]" + "sensor_sel[88]" + "sensor_sel[89]"
+   + "sensor_sel[8]" + "sensor_sel[90]" + "sensor_sel[91]" + "sensor_sel[92]" + "sensor_sel[93]"
+   + "sensor_sel[94]" + "sensor_sel[95]" + "sensor_sel[96]" + "sensor_sel[97]" + "sensor_sel[98]"
+   + "sensor_sel[99]" + "sensor_sel[9]" + "test_so" + "test_so2"'; // #signals=274
+   "all_ports" = '"all_inputs" + "all_outputs"'; // #signals=422
+   "_clk" = '"clk" + "clk_pwm" + "rst"'; // #signals=3
+   "_so" = '"test_so" + "test_so2"' { ScanOut; } // #signals=2
+   "_out" = '"sensor_sel[255]" + "sensor_sel[254]" + "sensor_sel[253]" + "sensor_sel[252]"
+   + "sensor_sel[251]" + "sensor_sel[250]" + "sensor_sel[249]" + "sensor_sel[248]"
+   + "sensor_sel[247]" + "sensor_sel[246]" + "sensor_sel[245]" + "sensor_sel[244]"
+   + "sensor_sel[243]" + "sensor_sel[242]" + "sensor_sel[241]" + "sensor_sel[240]"
+   + "sensor_sel[239]" + "sensor_sel[238]" + "sensor_sel[237]" + "sensor_sel[236]"
+   + "sensor_sel[235]" + "sensor_sel[234]" + "sensor_sel[233]" + "sensor_sel[232]"
+   + "sensor_sel[231]" + "sensor_sel[230]" + "sensor_sel[229]" + "sensor_sel[228]"
+   + "sensor_sel[227]" + "sensor_sel[226]" + "sensor_sel[225]" + "sensor_sel[224]"
+   + "sensor_sel[223]" + "sensor_sel[222]" + "sensor_sel[221]" + "sensor_sel[220]"
+   + "sensor_sel[219]" + "sensor_sel[218]" + "sensor_sel[217]" + "sensor_sel[216]"
+   + "sensor_sel[215]" + "sensor_sel[214]" + "sensor_sel[213]" + "sensor_sel[212]"
+   + "sensor_sel[211]" + "sensor_sel[210]" + "sensor_sel[209]" + "sensor_sel[208]"
+   + "sensor_sel[207]" + "sensor_sel[206]" + "sensor_sel[205]" + "sensor_sel[204]"
+   + "sensor_sel[203]" + "sensor_sel[202]" + "sensor_sel[201]" + "sensor_sel[200]"
+   + "sensor_sel[199]" + "sensor_sel[198]" + "sensor_sel[197]" + "sensor_sel[196]"
+   + "sensor_sel[195]" + "sensor_sel[194]" + "sensor_sel[193]" + "sensor_sel[192]"
+   + "sensor_sel[191]" + "sensor_sel[190]" + "sensor_sel[189]" + "sensor_sel[188]"
+   + "sensor_sel[187]" + "sensor_sel[186]" + "sensor_sel[185]" + "sensor_sel[184]"
+   + "sensor_sel[183]" + "sensor_sel[182]" + "sensor_sel[181]" + "sensor_sel[180]"
+   + "sensor_sel[179]" + "sensor_sel[178]" + "sensor_sel[177]" + "sensor_sel[176]"
+   + "sensor_sel[175]" + "sensor_sel[174]" + "sensor_sel[173]" + "sensor_sel[172]"
+   + "sensor_sel[171]" + "sensor_sel[170]" + "sensor_sel[169]" + "sensor_sel[168]"
+   + "sensor_sel[167]" + "sensor_sel[166]" + "sensor_sel[165]" + "sensor_sel[164]"
+   + "sensor_sel[163]" + "sensor_sel[162]" + "sensor_sel[161]" + "sensor_sel[160]"
+   + "sensor_sel[159]" + "sensor_sel[158]" + "sensor_sel[157]" + "sensor_sel[156]"
+   + "sensor_sel[155]" + "sensor_sel[154]" + "sensor_sel[153]" + "sensor_sel[152]"
+   + "sensor_sel[151]" + "sensor_sel[150]" + "sensor_sel[149]" + "sensor_sel[148]"
+   + "sensor_sel[147]" + "sensor_sel[146]" + "sensor_sel[145]" + "sensor_sel[144]"
+   + "sensor_sel[143]" + "sensor_sel[142]" + "sensor_sel[141]" + "sensor_sel[140]"
+   + "sensor_sel[139]" + "sensor_sel[138]" + "sensor_sel[137]" + "sensor_sel[136]"
+   + "sensor_sel[135]" + "sensor_sel[134]" + "sensor_sel[133]" + "sensor_sel[132]"
+   + "sensor_sel[131]" + "sensor_sel[130]" + "sensor_sel[129]" + "sensor_sel[128]"
+   + "sensor_sel[127]" + "sensor_sel[126]" + "sensor_sel[125]" + "sensor_sel[124]"
+   + "sensor_sel[123]" + "sensor_sel[122]" + "sensor_sel[121]" + "sensor_sel[120]"
+   + "sensor_sel[119]" + "sensor_sel[118]" + "sensor_sel[117]" + "sensor_sel[116]"
+   + "sensor_sel[115]" + "sensor_sel[114]" + "sensor_sel[113]" + "sensor_sel[112]"
+   + "sensor_sel[111]" + "sensor_sel[110]" + "sensor_sel[109]" + "sensor_sel[108]"
+   + "sensor_sel[107]" + "sensor_sel[106]" + "sensor_sel[105]" + "sensor_sel[104]"
+   + "sensor_sel[103]" + "sensor_sel[102]" + "sensor_sel[101]" + "sensor_sel[100]"
+   + "sensor_sel[99]" + "sensor_sel[98]" + "sensor_sel[97]" + "sensor_sel[96]" + "sensor_sel[95]"
+   + "sensor_sel[94]" + "sensor_sel[93]" + "sensor_sel[92]" + "sensor_sel[91]" + "sensor_sel[90]"
+   + "sensor_sel[89]" + "sensor_sel[88]" + "sensor_sel[87]" + "sensor_sel[86]" + "sensor_sel[85]"
+   + "sensor_sel[84]" + "sensor_sel[83]" + "sensor_sel[82]" + "sensor_sel[81]" + "sensor_sel[80]"
+   + "sensor_sel[79]" + "sensor_sel[78]" + "sensor_sel[77]" + "sensor_sel[76]" + "sensor_sel[75]"
+   + "sensor_sel[74]" + "sensor_sel[73]" + "sensor_sel[72]" + "sensor_sel[71]" + "sensor_sel[70]"
+   + "sensor_sel[69]" + "sensor_sel[68]" + "sensor_sel[67]" + "sensor_sel[66]" + "sensor_sel[65]"
+   + "sensor_sel[64]" + "sensor_sel[63]" + "sensor_sel[62]" + "sensor_sel[61]" + "sensor_sel[60]"
+   + "sensor_sel[59]" + "sensor_sel[58]" + "sensor_sel[57]" + "sensor_sel[56]" + "sensor_sel[55]"
+   + "sensor_sel[54]" + "sensor_sel[53]" + "sensor_sel[52]" + "sensor_sel[51]" + "sensor_sel[50]"
+   + "sensor_sel[49]" + "sensor_sel[48]" + "sensor_sel[47]" + "sensor_sel[46]" + "sensor_sel[45]"
+   + "sensor_sel[44]" + "sensor_sel[43]" + "sensor_sel[42]" + "sensor_sel[41]" + "sensor_sel[40]"
+   + "sensor_sel[39]" + "sensor_sel[38]" + "sensor_sel[37]" + "sensor_sel[36]" + "sensor_sel[35]"
+   + "sensor_sel[34]" + "sensor_sel[33]" + "sensor_sel[32]" + "sensor_sel[31]" + "sensor_sel[30]"
+   + "sensor_sel[29]" + "sensor_sel[28]" + "sensor_sel[27]" + "sensor_sel[26]" + "sensor_sel[25]"
+   + "sensor_sel[24]" + "sensor_sel[23]" + "sensor_sel[22]" + "sensor_sel[21]" + "sensor_sel[20]"
+   + "sensor_sel[19]" + "sensor_sel[18]" + "sensor_sel[17]" + "sensor_sel[16]" + "sensor_sel[15]"
+   + "sensor_sel[14]" + "sensor_sel[13]" + "sensor_sel[12]" + "sensor_sel[11]" + "sensor_sel[10]"
+   + "sensor_sel[9]" + "sensor_sel[8]" + "sensor_sel[7]" + "sensor_sel[6]" + "sensor_sel[5]"
+   + "sensor_sel[4]" + "sensor_sel[3]" + "sensor_sel[2]" + "sensor_sel[1]" + "sensor_sel[0]"
+   + "pwm_out[15]" + "pwm_out[14]" + "pwm_out[13]" + "pwm_out[12]" + "pwm_out[11]"
+   + "pwm_out[10]" + "pwm_out[9]" + "pwm_out[8]" + "pwm_out[7]" + "pwm_out[6]" + "pwm_out[5]"
+   + "pwm_out[4]" + "pwm_out[3]" + "pwm_out[2]" + "pwm_out[1]" + "pwm_out[0]" + "test_so"
+   + "test_so2"'; // #signals=274
+}
+Timing {
+   WaveformTable "_allclock_launch_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "clk_pwm" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_multiclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "clk_pwm" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_launch_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "clk_pwm" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "clk_pwm" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_default_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "clk_pwm" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+      }
+   }
+}
+ScanStructures {
+   ScanChain "1" {
+      ScanLength 214;
+      ScanIn "test_si";
+      ScanOut "test_so";
+      ScanInversion 0;
+      ScanCellType A_ { CellIn "SD"; CellOut "Q"; }
+      ScanCellType B_ { CellIn "SD"; CellOut ! "QN"; }
+      ScanCells { "asic_256.u_actuators.\actuator_duty_cycles_reg[0][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[0][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[1][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][0] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][1] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][2] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][3] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][4] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][5] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][6] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[2][7] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][0] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][1] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][2] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][3] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][4] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][5] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][6] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[3][7] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][0] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][1] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][2] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][3] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][4] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][5] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][6] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[4][7] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][0] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][1] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][2] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][3] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][4] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][5] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][6] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[5][7] " B_; ! 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[6][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[7][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[8][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[9][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[10][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[11][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[12][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[13][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[14][7] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][0] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][1] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][2] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][3] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][4] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][5] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][6] " A_; 
+      "asic_256.u_actuators.\actuator_duty_cycles_reg[15][7] " A_; 
+      "asic_256.u_actuators.\bank_reg[0] " A_; "asic_256.u_actuators.\bank_reg[1] "
+      A_; "asic_256.u_actuators.\bank_reg[2] " A_; "asic_256.u_actuators.duty_update_toggle_reg"
+      A_; "asic_256.u_ctrl.\mode_out_reg[0] " A_; "asic_256.u_ctrl.\mode_out_reg[1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[0][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[0][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[0][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[0][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[1][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[1][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[1][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[1][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[2][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[2][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[2][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[2][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[3][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[3][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[3][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[3][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[4][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[4][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[4][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[4][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[5][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[5][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[5][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[5][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[6][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[6][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[6][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[6][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[7][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[7][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[7][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[7][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[8][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[8][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[8][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[8][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[9][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[9][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[9][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[9][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[10][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[10][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[10][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[10][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[11][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[11][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[11][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[11][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[12][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[12][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[12][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[12][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[13][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[13][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[13][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[13][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[14][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[14][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[14][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[14][3] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[15][0] " A_; "asic_256.u_ctrl.\sel_reg_reg[15][1] "
+      A_; "asic_256.u_ctrl.\sel_reg_reg[15][2] " A_; "asic_256.u_ctrl.\sel_reg_reg[15][3] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[0] " A_; "asic_256.u_ctrl.u_div.\taps_reg[1] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[2] " A_; "asic_256.u_ctrl.u_div.\taps_reg[3] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[4] " A_; "asic_256.u_ctrl.u_div.\taps_reg[5] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[6] " A_; "asic_256.u_ctrl.u_div.\taps_reg[7] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[8] " A_; "asic_256.u_ctrl.u_div.\taps_reg[9] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[10] " A_; "asic_256.u_ctrl.u_div.\taps_reg[11] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[12] " A_; "asic_256.u_ctrl.u_div.\taps_reg[13] "
+      A_; "asic_256.u_ctrl.u_div.\taps_reg[14] " A_; "asic_256.u_ctrl.u_div.\taps_reg[15] "
+      A_; }
+      ScanMasterClock "clk" ;
+   }
+   ScanChain "2" {
+      ScanLength 240;
+      ScanIn "test_si2";
+      ScanOut "test_so2";
+      ScanInversion 0;
+      ScanCellType A_ { CellIn "SD"; CellOut "Q"; }
+      ScanCellType B_ { CellIn "SD"; CellOut ! "QN"; }
+      ScanCells { "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\active_sync_reg[0] "
+      A_; "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[0].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[1].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[2].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[3].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[4].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[5].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[6].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[7].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[8].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[9].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[10].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[11].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[12].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[13].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[14].pwm_inst .\toggle_sync_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\active_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\active_sync_reg[1] " B_; ! 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[2] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[3] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[4] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[5] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[6] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\duty_sync_reg_reg[7] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\freeze_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\freeze_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\toggle_sync_reg[0] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\toggle_sync_reg[1] " A_; 
+      "asic_256.u_actuators.\PWM_GEN[15].pwm_inst .\toggle_sync_reg[2] " A_; }
+      ScanMasterClock "clk_pwm" ;
+   }
+}
+PatternBurst "_burst_" {
+   PatList { "_pattern_" {
+   }
+}}
+PatternExec {
+   PatternBurst "_burst_";
+}
+Procedures {
+   "multiclock_capture" {
+      W "_multiclock_capture_WFT_";
+      C { "all_inputs"=N00\r141 N 0NNN; 
+         "all_outputs"=\r274 X ; }
+      V { "_pi"=\r148 # ; 
+         "_po"=\r274 # ; }
+   }
+   "allclock_capture" {
+      W "_allclock_capture_WFT_";
+      C { "all_inputs"=N00\r141 N 0NNN; 
+         "all_outputs"=\r274 X ; }
+      V { "_pi"=\r148 # ; 
+         "_po"=\r274 # ; }
+   }
+   "allclock_launch" {
+      W "_allclock_launch_WFT_";
+      C { "all_inputs"=N00\r141 N 0NNN; 
+         "all_outputs"=\r274 X ; }
+      V { "_pi"=\r148 # ; 
+         "_po"=\r274 # ; }
+   }
+   "allclock_launch_capture" {
+      W "_allclock_launch_capture_WFT_";
+      C { "all_inputs"=N00\r141 N 0NNN; 
+         "all_outputs"=\r274 X ; }
+      V { "_pi"=\r148 # ; 
+         "_po"=\r274 # ; }
+   }
+   "load_unload" {
+      W "_default_WFT_";
+      C { "all_inputs"=N00\r141 N 0NNN; 
+         "all_outputs"=\r274 X ; }
+      "Internal_scan_pre_shift": V { "test_se"=1; }
+      Shift {          W "_default_WFT_";
+         V { "_clk"=PP0; "_si"=##; "_so"=##; }
+      }
+   }
+}
+MacroDefs {
+   "test_setup" {
+      W "_default_WFT_";
+      C { "all_inputs"=\r148 N ; 
+         "all_outputs"=\r274 X ; }
+      V { "clk"=0; "clk_pwm"=0; "rst"=0; }
+      V { }
+   }
+}
+Pattern "_pattern_" {
+   W "_multiclock_capture_WFT_";
+   "precondition all Signals": C { "_pi"=\r148 0 ; 
+      "_po"=\r274 X ; }
+   Macro "test_setup";
+   Ann {* chain_test *}
+   "pattern 0": Call "load_unload" { 
+      "test_si"=0011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100; 
+      "test_si2"=001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011; }
+   Call "multiclock_capture" { 
+      "_pi"=1001101101110000110000010000101100011000100100001010100101000001011111001001000100011000110010010100001101001111001100000100000001000010011000000110; 
+      "_po"=LLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 1": Call "load_unload" { 
+      "test_so"=LLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLL; 
+      "test_so2"=LLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHH; 
+      "test_si"=1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111010101010101010101010101010101011111111111111111; 
+      "test_si2"=100100100101001001000001010011111111111111100000000000000011111111111111100000000000000011111111111111100000000000000011111111111111100000000000000011111111111111100000000000000011111111111111100000000000000011111111111111100000000000000011; }
+   Call "multiclock_capture" { 
+      "_pi"=100011101110001010000010001101100011000100000001010101101000001010111001001000100011001010010010101001101001101001100001000000001000010111001000P001; 
+      "_po"=LLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 2": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLLLLLLLLLLLLLLLLL; 
+      "test_so2"=LLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLL; 
+      "test_si"=1111111111111111001100000000000000000000000000000000000000000000000000000000000010011111110001011100001011111011111101000000000000100001001011001101101010101010101001101010101010101010101010101010101010101001010101; 
+      "test_si2"=010001011000100111110101110101110110100111101011101100001011000101010011110011010010000001110100011001010110010111011101110101001010010100110011110011100110110100111000101001100011001010101100111110101110110111000111000111011100100111010111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01011010110111111011010111111101111100100101100011111000110101100101010101110101111111111011010111111101111111111111111111111101101111011001110010; 
+      "_po"=XLLXLLXLXLXLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 3": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLHHLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHHHHLLLLLLLLLLLLHHHLLLLLHHHHLLLHHLLLHLLHHHHHLHHHHHLHHLLLLLLLLLLLLLHLLLLHLLHLHHLLHHLHHLHLHLHLHLHLHLHLLHHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLLHLHLHLH; 
+      "test_so2"=LHLLLHLHHLLLHLLHHHHHLHLHHHLHLHHHLHHLHLLHHHHLHLHHHLHHLLLLHLHHLLLHLHLHLLHHHHLLHHLHLLHLLLLLLHHHLHLLLHHLLHLHLHHLLHLHHHLHHHLHHHLHLHLLHLHLLHLHLLHHLLHHHHLLHHHLLHHLHHLHLLHHHLLLHLHLLHHLLLHHLLHLHLHLHHLLHHHHHLHLHHHLHHLHHHLLLHHHLLLHHHLHHHLLHLLHHHLHLHHH; 
+      "test_si"=0111100111001000010000101010010101010010101101010110100101010101000001010100100110101000000000000100010000000000000000101111001101011111100011001110000110110101110111100010000101110010001010100100000010000100101010; 
+      "test_si2"=111100100110011001010111100100101000000000111010101111101000100110111111111100101101110000111110010010011100000100111011111110000111100010011011011100000000001010111001001001111111101001001100011101111100101110001110001111110101010011001000; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01011111011110110010111000010110100010000101011100101111111100111010101111101111100110110100011111111110100010110101011100001011101110000100000001; 
+      "_po"=LLLLLLLLXLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 4": Call "load_unload" { 
+      "test_so"=LHHHHLLHHHLLHLLHLHLLLLHLHLHLLHLHLHLHLLHLHLHHLHLHLHHLHLLHLHLHLHHHLLLLLHLHLHLLHLLHHLLLHHLLLLLLLLLLLHLLLHLLLLLLLLLLLLLLLLHHLHLLHHHLHLLLLLHLLLLLLHLHLHHHHLLHHLHHLHLHHHLHHHHLLLHLLLLHLHHHLLHLLLHLHLHLLHLLLLLLHLLLLHLLHLHLHL; 
+      "test_so2"=HHHHLLHLLHHLLHHLLHLHLHHHHLLHLLHLHLLLLLLLLLHHHLHLHLHHHHHLHLLLHLLHHLHHHHHHHHHHLLHLHHLHHHLLLLHHHHHLLHLLHLLHHHLLLLLHLLHHHLHHHHHHHLLLLHHHHLLLHLLHHLHHLHHHLLLLLLLLLLHLHLHHHLLHLLHLLHHHHHHHHLHLLHLLHHLLLHHHLHHHHHLLHLHHHLLLHHHLLLHHHHHHLHLHLHLLHHLLHLLL; 
+      "test_si"=1000011000100101101011111111101111111101111111101101011001111111111111101011111000110010111100001110111011111011111110111101111110110100010110101111001110001111100100011101011001111110000110000110101100101011101001; 
+      "test_si2"=000111011001010010110110101111101111010011010011110110011010111110001001101111011010001011110100010111101000101101001001011111100001001101100111001010010000010101110101011001110000011001111100001100001101100010100100101011100000001001000111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01111001110001110110101111100001111001111100011111111110111101001001001111101111010111101111010101111111111101101011000110000100110001010101100000; 
+      "_po"=LLLXLXLLLXLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 5": Call "load_unload" { 
+      "test_so"=HLLLLHHLLLHLLHHLHLHLHHHHHHHHHLHHHHHHHHLHHHHHHHHLHHLHLHHLHLLLHHHHHHHHHHHLHLHHHHHLLLLLLLHHLLLLHHHHLHLHHLHHLLLHHHLLHHHLLHLLLLHHLLHHLHLHHLHHHHHHHHHHHLHLHHHHLHHHLHLHHHHLHHLHHLLLHHHHHHLHLLLHLHLHLHLLHLLHLHLLHHHHHLHLHHLHHH; 
+      "test_so2"=LLLHHHLHHLLHLHLLHLHHLHHLHLHHHHHLHHHHLHLLHHLHLLHHHHLHHLLHHLHLHHHHHLLLHLLHHLHHHHLHHLHLLLHLHHHHLHLLLHLHHHHLHLLLHLHHLHLLHLLHLHHHHHHLLLLHLLHHLHHLLHHHLLHLHLLHLLLLLHLHLHHHLHLHLHHLLHHHLLLLLHHLLHHHHHLLLLHHLLLLHHLHHLLLHLHLLHLLHLHLHHHLLLLLLLHLLHLLLHHH; 
+      "test_si"=1011110001101111101110101111010101001111011011010110000110100101111010011110110111110001110111111011101111111111111111111111111111011100111101011110001001010011000000010111111100000101110111011010100101010111010010; 
+      "test_si2"=001000101100110100100011010110011010101001110001110011001110110111000100110010110101000101110101001011100000001110100110001101110000100011010011100100101100001010111011011100111001000111111110001011000110110001111001010101100100000100100001; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01111010011001101011100010001011101011001111111111100111101110110110011011010110101011110101111101100000011101001101110000101001110000010110010010; 
+      "_po"=LLLXLXLXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 6": Call "load_unload" { 
+      "test_so"=HLHHHHLLLHHHLLLLHLHHHLHLLLLLLHLHLHLLHHHHLHHLHHLHLHHLLLLHHLHLLHLHHHHLHLLHHHHLHHLHLLLHLHLHHHLHHHHHHLHHHLHHHHHHHHHHHHHHHHHHHHHHHHHHHHLHHHHLHLHHHLHLHLHLHHHLLHLHLLHHLLLLLLLHLHHHHHHHLLLLLHLHHHLHHHLHHLHLHLLHLHLHLHHHLHLLHL; 
+      "test_so2"=LLHLLLHLHHLLHHLHLLHLLLHHLHLHHLLHHLHLHLHLLHHHLLLHHHLLHHLLHHHLHHLHHHLLLHLLHHLLHLHHLHLHLLLHLHHHLHLHLLHLHHHLLLLLLLHHHLHLLHHLLLHHLHHHLLLLHLLLHHLHLLHHHLLHLLHLHHLLLLHLHLHHHLHHLHHHLLHHHLLHLLLHHHHHHHHLLLHLHHLLLHHLHHLLLHHHHLLHLHLHLHHLLHLLLLLHLLHLLLLH; 
+      "test_si"=1000100000011010001100101011111110011011110001111110100101011111001000000110101100000010011100111110000011100010011110000100110100000100110100110000000001001010010100111101111001011111110101010101111110001100110111; 
+      "test_si2"=111011011100001000101100110100110011000111100111001000001010110010110100011000111110010001011111111011001111101000000111001011011010101101100011010111000010010101101001110011010010001010100101010011100000101101110001000110111001011010110011; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01111001000011100110010010101011010110110111110101110000000100110111110110101001001111011001111011011101111101010111101101010010110100100110000001; 
+      "_po"=LLLLXLXLLLXXXXXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 7": Call "load_unload" { 
+      "test_so"=HLLLHLLLLLLHHLHHLLHHLLHLHLHHLLHLHLLHHLHHHHLLLHHHHHHLHLLHLHLHHHHHLLHLLLLLLHHLHLHHLLLLLLHLLHHHLLHHHHHLLLLLHHHLLLHLLHHHHLLLLHLLHHLHLLLLLHLLHHLHLLHHLLLLLLLLLHLLHLHLLHLHLLHHHHLHHHHLLHLHHHHHHHLHLHLHLHLHHHHHHLLLHHLLHHLHHH; 
+      "test_so2"=HHHLHHLHHHLLLLHLLLHLHHLLHHLHLLHHLLHHLLLHHHHLLHHHLLHLLLLLHLHLHHLLHLHHLHLLLHHLLLHHHHHLLHLLLHLHHHHHHHHLHHLLHHHHHLHLLLLLLHHHLLHLHHLHHLHLHLHHLHHLLLHHLHLHHHLLLLHLLHLHLHHLHLLHHHLLHHLHLLHLLLHLHLHLLHLHLHLLHHHLLLLLHLHHLHHHLLLHLLLHHLHHHLLHLHHLHLHHLLHH; 
+      "test_si"=0001000000110101001010110111100110111100011111111001010111110010000001101011111010100000101001111101011111001100111100001001011010101010010100011110110010011100101000000100001101000001010101010001111111111111111111; 
+      "test_si2"=010111101110001101001110011010111101100011101011110100000111010100011010011000001111001010000111111101100110110100000010100001101101000111000001101010100001001010111001010001101010001010010010101100111000010100110100100011011000010101011011; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01010010000110001100100001010110000110100011100001000000001101010011111100010010011100110001110110011011110010101111010010100101100000000010000000; 
+      "_po"=LLLXLLLLLXLLLXXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 8": Call "load_unload" { 
+      "test_so"=LLLHLLLLLLHHLHHLLLHLHLHHLHHHHLLHHLHHHHLLLHHHLLLLHLLHLHLHHHHHLLHLLLLLLHHLHLHHHHHLHLLLLHLLHLHLLHHHHHLHLHHHHHLLHHLLHHHHLLLLHLLHLHHLHLHLHLHLLHLHLLLHHHHLHHLLHLLHHHLLHLHLLLLLLHLLLLHHLHLLLLHLHLLLHLHHLHHLLLHHLLLLLLLHLLHLLL; 
+      "test_so2"=LHLHHHHLHHHLLLHHLHLLHHHLLHHLHLHHHHLHHLLLHHHLHLHHHHLHLLLLLHHHLHLHLLLHHLHLLHHLLLLLHHHHLLHLHLLLLHHHHHHHLHHLLHHLHHLHLLLLLLHLHLLLLHHLHHLHLLLHHHLLLLLHHLHLHLHLLLLHLLHLHLHHHLLHLHLLLHHLHLHLLLHLHLLHLLHLHLHHLLHHHLLLLHLHLLHHLHLLHLLLHHLHHLLLLHLHLHLHHLHH; 
+      "test_si"=1101000010101100001011000110100010101010111110001010011000101111110101010101000011001101110111000110001101000100011101110011010001011011111000001110110111110101111111111000101011011100111100100010110100000001001110; 
+      "test_si2"=010100111101000100111010010011101010100010101110101011101100001010011011001101010011010110001011100000011001001101010110110011010100010011101010010011000000110101100000011101111010101000010011001100010111111100011010111101100011010010001111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01001001111100101001010100000000000011111111111101101101011011001000110000000100100010010001111100111010100010010010101001001010100000000100000010; 
+      "_po"=LLXLXXLXLXLXXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 9": Call "load_unload" { 
+      "test_so"=HHLHLLLLHLHLHHLHLLHLHHLLLHHLHLLLHLHLHLHLHHHHHLLLHLHLLHHLLLHLLLLLHHLHLHLHLHLHLLLLHHHHLLLHHHLHHHLLLHHLLLHHLHLLLHLLLHHHLHHHLLHHLHLLLHLHHLHHHHHLLLLLHHHLHHHLLLLLLHLLLLLHHLHHHLLLHLHLHHLHHHLLHHHHLLHLLLHLHHLHLLLLLLLHLLHHHL; 
+      "test_so2"=LHLHLLHHHHLHLLLHLLHHHLHLLHLLHHHLHLHLHLLLHLHLHHHLHLHLHHHLHHLLLLHLHLLHHLHHLLHHLHLHLLHHLHLHHLLLHLHHHLLLLLLHHLLHLLHHLHLHLHHLHHLLHHLHLHLLLHLLHHHLHLHLLHLLHHLLLLLLHHLHLHHLLLLLLHHHLHHHHLHLHLHLLLLHLLHHLLHHLLLHLHHHHHHHLLLHHLHLHHHHLHHLLLHHLHLLHLLLHHHH; 
+      "test_si"=1010000101011000110001111000101010101111100010000110001000011101010101010001110011011111100110100101001000001000101011100110100010110111110010011101111010101010101110001010001001010010000100111000011000000010011100; 
+      "test_si2"=001101011110110010000101001010110011010001001111101101110110000011001101111111010001101011000010110000001101010110101011010110101010001001100101001000101001011010111001000110111101010011001001111111001011111111101111011110111100110001000101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01110011111011010010101010000000111101011110111011010010110110110001100000100001000101100011111011110101001100100101001010010101000111010000000001; 
+      "_po"=LLLXXLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 10": Call "load_unload" { 
+      "test_so"=HLHLLLLHLHLHHLLHHHLLLHHHHLLLHLHLHLHLHHHHHLLLHLLLLHHLLLHLLLLHHHLHLHLHLHLHHHHLHHLLHHHLLLLHHHHHLHHHHHHLHHHLLLLLHLLLHLHLHHHLLHHLHLLLHLHHLHHHHHLLHLLHHHLHHHHLHLHLHLHLHLHHHLLLHLHLLLHLLHLHLLHLLLLHLLHHHLLLLHHLLLLLLLHLLHHHLL; 
+      "test_so2"=LLHHLHLHHHHLHHLLHLLLLHLHLLHLHLHHLLHHLHLLLHLLHHHHHLHHLHHHLHHLLLLLHHLLHHLHHHHHHHLHLLLHHLHLHHLLLLHLHHLLLLLLHHLHLHLHHLHLHLHHLHLHHLHLHLHLLLHLLHHLLHLHLLHLLLHLHLLHLHHLHLHHHLLHLLLHHLHHHHLHLHLLHHLLHLLHHHHHHHLLHLHHHHHHHHHLHHHHLHHHHLHHHHLLHHLLLHLLLHLH; 
+      "test_si"=0100001010110001001110001010101011111000101001100010000111010101010100001100100101000111011101011010110000010101110111001101001101101111101100111010110101000101011001101011101101011111110110001110000000000100111001; 
+      "test_si2"=101010101111000001100010100111010101101000101111110110111010100000100110111010110000110111000001011000011010010011010111001101010101001001011010100100110010101101001100011011011111100100100100101110110101111111110010101111010110001000100000; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01100111110100100101010000000001011101111010100011011001000010100111111100111000101001000011110101101010010001001010001100101010101111011100000010; 
+      "_po"=LXLXLXXLXLLXLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 11": Call "load_unload" { 
+      "test_so"=LHLLLLHLHLHHLLHLLLHHHLLLHLHLHLHLHHHHHLLLHLHLLHHLLLHLLLLHHHLHLHLHLHLHLLLLHHLLHLLHLHHLLLLLLLLLHLHLLLHHLLHHHHHHHLHLHLLLLHLLHLHHLLLHLHHHHHLHHHLLLHLLHHLHLHLHLHLLLHLHLHHLLHHLHLHHHLHHLHLHHHHHHHLHHLLLHHHLLLLLLLLLLHLLHHHLLH; 
+      "test_so2"=HLHLHLHLHHHHLLLLLHHLLLHLHLLHHHLHLHLHHLHLLLHLHHHHHHLHHLHHHLHLHLLLLLHLLHHLHHHLHLHHLLLLHHLHHHLLLLLHLHHLLLLHHLHLLHLLHHLHLHHHLLHHLHLHLHLHLLHLLHLHHLHLHLLHLLHHLLHLHLHHLHLLHHLLLHHLHHLHHHHHHLLHLLHLLHLLHLHHHLHHLHLHHHHHHHHHLLHLHLHHHHLHLHHLLLHLLLHLLLLL; 
+      "test_si"=0111010110100100000100010100110011100111011100111110010001010100100110110010001001000010010100011000110010111110001010111011001111010000011001000100101011101110111111010101111111010011110000011100001100110011100011; 
+      "test_si2"=001010011101101011111100001110111000100111001001101010110000111110000101010000110100101001100010110010110110001110111111101001001000001101000111110101100101000110000111001000100000111010001000000101111001001010010010111011111000111100110001; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01100010011010111010110000101110000101010011000110110111000010100110110000110000101011010001111001011001101001011000011101010100000110001000000001; 
+      "_po"=LLLLXXXLXXLLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 12": Call "load_unload" { 
+      "test_so"=LHHHLHLHHLHLLHLHLLLHLLLHLHLLHHLLHHHLLHHHLHHHLLHHHHHLLHLLLHLHLHLLHLLHLHHLLLHLLLHLLHHLLHHLLHLHLLLHHLLLHHLLHLHHHHHLLLHLHLHHHLHHLLHHHHLHLLLLLHHLLHLLLHLLHLLLHLHLHLHLLLLHLLHLLHHHLLLLLLHLHHLHLHHHLLHLLHHHHHLHLLLLLHLLHHLLLH; 
+      "test_so2"=LLHLHLLHHHLHHLHLHHHHHHLLLLHHHLHHHLLLHLLHHHLLHLLHHLHLHLHHLLLLHHHHHLLLLHLHLHLLLLHHLHLLHLHLLHHLLLHLHHLLHLHHLHHLLLHHHLHHHHHHHLHLLHLLHLLLLLHHLHLLLHHHHHLHLHHLLHLHLLLHHLLLLHHHLLHLLLHLLLLLHHHLHLLLHLLLLLLHLHHHHLLHLLHLHLLHLLHLHHHLHHHHHLLLHHHHLLHHLLLH; 
+      "test_si"=0001101110001111100011110010110100011010001011111011110001001010111111001001011011000100011110011101110111101001110000010111011010101111100010111010010110110001111100111001110110000011100110111010100101010101010110; 
+      "test_si2"=110010000100111010011011011010001010000000110011000100110110010000010100111100011110100111011010000111100100001000001011110001000110111111010001011111101001110011111010110001011110010100011110001000001111010010101010110001101011011110111000; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01001001000110000101110001110000100001001011000101011001110111101101011011000100000010001001100010111110011001111100110110101001000000011000010000; 
+      "_po"=LLLLLLLXLLXLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 13": Call "load_unload" { 
+      "test_so"=LLLHHLHHHLLHLLLLHLLLHHHHLLHLHHLHLLLHHLHLLLHLHHHHHLHHHHLLLHLLHLHLLLLLHHLLHLLHLHHLLLHLHLLLLHHHHLLHHHLHHHLHHHHLHLLHHHLLLLLHLHHHLHHLHLHLHHHHHLLLHLHHHLHLLHLHHLHHLLLHHHHHLLHHHLLHHHLHHLLLLLHLHLHLHLHHHLHHHLLHLHLHLHLHLHLHHL; 
+      "test_so2"=HHLLHLLLLHLLHHHLHLLHHLHHLHHLHLLLHLHLLLLLLLHHLLHHLLLHLLHHLHHLLHLLLLLHLHLLHHHHLLLHHHHLHLLHHHLHHLHLLLLHHHHLLHLLLLHLLLLLHLHHHHLLLHLLLHHLHHHHHHLHLLLHLHHHHHHLHLLHHHLLHHHHHLHLHHLLLHLHHHHLLHLHLLLHHHHLLLHLLLLLHHHHLHLLHLHLHLHLHHLLLHHLHLHHLHHHHLHHHLLL; 
+      "test_si"=0011011100011110111100101101000110100010111110111100010010101001110010010110000110111000111100111001101111011011100000101110010101011011000101110100111101101011111000001100110011111000110000001000101010101010101100; 
+      "test_si2"=110100000010011001100101101111101010000000001101110010011001100100001010011110000111010011101111000011101010000100000101110100100011011110100000101100110010111001111101100000101100000101001111000001000111101011110011011000111001111111011101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01110010001100001011100101100001100011011011011100000111101111111010110110001000000100010011000001111100110011111001110101010010011111000010100010; 
+      "_po"=LLLLXXLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 14": Call "load_unload" { 
+      "test_so"=LLHHLHHHLLLHHHHHHHHHLLHLHHLHLLLHHLHLLLHLHHHHHHHHHHLLLHLLHLHLHLLHHHLLHLLHLHHLLLLHHLLLLLHHLLLLHHHLHHHHLHHLLLLLHLLLLLHLLHHLHHHLLHLHLHLHHLHHLLLHLHHHLHLLHHHHLHHLHLHHHHHLLLLLHHLLHHLLHHHHHLLLHHLLLLLLHLLLHLHLHLHLHLHLHLHHLL; 
+      "test_so2"=HHLHLLLLLLHLLHHLLHHLLHLHHLHHHHHLHLHLLLLLLLLLHHLHHHLLHLLHHLLHHLLHLLLLHLHLLHHHHLLLLHHHLHLLHHHLHHHHLLLLHHHLHLHLLLLHLLLLLHLHHHLHLLHLLLHHLHHHHLHLLLLLHLHHLLHHLLHLHHHLLHHHHHLHHLLLLLHLHHLLLLLHLHLLHHHHLLLLLHLLLHHHHLHLHHHHLLHHLHHLLLHHHLLHHHHHHHLHHHLH; 
+      "test_si"=1001111011111010101101101111100101000010101011010110001100011101001010001010001111000001011101011011001100100010100101111101101110111101011011011010101010110011110110101011100110100101110100010011111001101111001000; 
+      "test_si2"=000101001011000011111111101000001110010011000000000000100000011110010011001110110111011010010001111111001110000101010111111100110011010110100010110000000100001100010110010101011001000010111101110011001000000011111010000000001111001111001100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01101001101001100111011101101111010000011100011111100010011110111010100101010100010001010100010001110100100100111111110110100101101001011101000001; 
+      "_po"=LXLLLLLXLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 15": Call "load_unload" { 
+      "test_so"=HLLHHHHLHHHHHLHHHLHHLHHLHHHHHLLHLHLLLLHLHLHLHHLHHLLHLLHHLLLHHHLHLLHLHLLLHLHLLLHHHHHLLHLHLHHHLHLHHLHHLLHHLLHLLLHLHLLHLHHHHHLHHLHHHLHHHHLHLHHLHHLHHLHLHLHLHLHHLLHHHHLHHLHLHLHHHLLHHLHLLHLHHHLHLLLHLLHHHHLLLHLHLLHLHLHLHH; 
+      "test_so2"=LLLHLHLLHLHHLLLLHHHHHHHHHLHLLLLLHHHLLHLLHHLLLLLLLLLLLLHLLLLLLHHHHLLHLLHHLLHHHLHHLHHHLHHLHLLHLLLHHHHHHHLLHHHLLLLHLHLHLHHHHHHHLLHHLLHHLHLHHLHLLLHLHHLLLLLLLHLLLLHHLLLHLHHLLHLHLHLHHLLHLLLLHLHHHHLHHHLLHHLLHLLLLLLLHHHHHLHLLLLLLLLLHHHHLLHHHHLLHHLL; 
+      "test_si"=0011110111110101011011111001010000101010110110110011100111010010100010100011111110100110111000110110001001000101001011111011011101111110110110110101000101101111101101100000010010110000010011011000010011010110010001; 
+      "test_si2"=001001100101110001111111110110001011001001100001001000010011000111001001110011100011101100000101111111101110100010101001011110011001100011111001011001001000000110010010101010101111101000011110101000110100000011010111000000001111111111100101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01010011010010001110111101011110100010000000100000000000111101101101001011001000100000101000100101101001000001111111110101001011001111010110000010; 
+      "_po"=LLLLXXLLXXXLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 16": Call "load_unload" { 
+      "test_so"=LLHHHHLHHHHHLHHLLHHLHHHHHHHHLHLLLLHLHLHLHHLHHLHHLLHHHLLHHHLHLLHLHLLLHLHLLLHHHHHHHLLLHLHLHHHLLLHHLHHLLLHLLHLLLHLHLLHLHHHHHLHHLHHHLHHHHHHLHHLHHLHHLHLHLLLLLLLLLLLHLLLLLLLLHLHLHLHLHLHLHLLLLHLLHHLHHLLLLHLLHHLHLHHLLHLLLH; 
+      "test_so2"=LLHLLHHLLHLHHHLLLHHHHHHHHHLHHLLLHLHHLLHLLHHLLLLHLLHLLLLHLLHHLLLHHHLLHLLHHHLLHHHLLLHHHLHHLLLLLHLHHHHHHHHLHHHLHLLLHLHLHLLHLHHHHLLHHLLHHLLLHHHHHLLHLHHLLHLLHLLLLLLHHLLHLLHLHLHLHLHLHHHHHLHLLLLHHHHLHLHLLLHHLHLLLLLLHHLHLHHHLLLLLLLLHHHHHHHHHHHLLHLH; 
+      "test_si"=1000101100101100011000101010000111000000100100100110010000101001000111010100000011110101010111000000010000010111110011010111011110110010111111011001001010111011011101100010000100110000110010110010011010011110110011; 
+      "test_si2"=111011111000111010111010100100110110110111110010001101100111100110110010101001101101000101000011100001001000000110000000001111101110001000110110001011111010010011110101101000011001111000010101001011011001110110001011001100000101101111010010; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01101011010100101101101110010001111111000101110100111100111010010101011111110101011011100011011011011111001100110011111110010111110110010010010001; 
+      "_po"=XLLLLLLXLXLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 17": Call "load_unload" { 
+      "test_so"=HLLLHLHHLLHLHHLHLHHLLLHLHLHLLLLHHHLLLLLLLHHLLLHLLHHLLHLLLLHLHLLHLLLHHHLHLHLLLLLLLLLHHLLHLHLHHHLLLLLLLHLLLLLHLHHHHHLLHHHHHHHLHHHHHHHHHHHLHHHHHHLHHLLHLLHLHLHHHLHHLHHHLHHLLLHLLLLHLLHHLLLLHHLLHLHHLLHLLHHLHLLHHHHLHHLLHH; 
+      "test_so2"=HHHLHHHHHLLLHHHLHLHHHLHLHLLHLLHHLHHLHHLHHHHHLLHLLLHHLHHLLHHHHLLHHLHHLLHLHLHLLHHLHHLHLLLHLHLLLLHHHLLLLHLLHLLLLLLHHLLLLLLLLLHHHHHLHHHLLLHLLLHHLHHLLLHLHHHHHLHLLHLLHHHHLHLHHLHLLLLHHLLHHHHLLLLHLHLHLLHLHHLHHLLHHHLHHLLLHLHHLLHHLLLLLHLHHLHHHHLHLLHL; 
+      "test_si"=1110011010011111101100011111111101100111001101111011111110010000011010101011100011010110001010101100100010110010000010001111111011100010101100000001000100011010111100110110001000110001110001100110011000000111110110; 
+      "test_si2"=100111110110011010000000001100100001001000111110111111011111111111001111001000001010010011100011101110000011100100010101101001010101101000011001100000001110011001010011010001000001011100010000101110101111001111000101001010011000000111001000; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01011011011011101011001000001111100000100011100011010100110101000101110110001110101110110100100000110011011010101011110000101110000000001100110000; 
+      "_po"=LLLXLLLLXLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 18": Call "load_unload" { 
+      "test_so"=HHHLLHHLHLHLLLLLHLHHLLLHHHHHHHHHLHHLLHHHLLHHLHHHHLHHLLLLHLLHLLLLLHHLHLHLHLHHHLLLHLHHHLHLLLHLHLHLHHLLHLLLHLHHLLHLLLLLHLLLLLLHLLLLLLLLLLHLHLHHLLLLLLLHLLLHLLLHHLHLHHHHLLHHLHHLLLHLLLHHLLLHHHLLLHHLLHHLLHHLLLLLLHHHHHLHHL; 
+      "test_so2"=HLLHHHHHLHHLLHHLHLLLLLLLLLHHLLHLLLLHLLHLLLHHHHHLHHHHHHLHHHHHHHHHHHLLHHHHLLHLLLLLHLHLLHLLHHHLLLHHHLHHHLLLLLHHHLLHLLLHLHLHHLHLLHLHLHLHHLHLLLLHHLLHHLLLLLLLHHHLLHHLLHLHLLHHLHLLLHLLLLLHLHHHLLLHLLLLHLHHHLHLHHHHLLHHHHLLLHLHLLHLHLLHHLLLLLLHHHLLHLLL; 
+      "test_si"=1100110100111110000111111111011001110011011110111011100100000110101010111110111101101100010101111001010101101100000100011111010111000001011000000010011000111101101000010011101110011000011110110011010000001111101101; 
+      "test_si2"=010000111011000101101000000101110000100100011110100111101110010111100111100000000101001011011001110111001100111010001000110001101010110000011100110011001010001100110000111000100001100111001000000110100111100100000000100101000001001011100111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01010110110111010110010000011111110101001011000110111000111101011000000011000111010111111101000001100110111001010111101001011100101000010001110010; 
+      "_po"=LLLXLLXXLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 19": Call "load_unload" { 
+      "test_so"=HHLLHHLHLLHHHHHHLLLHHHHHHHHHLHHLLHHHLLHHLHHHHLHHHLHHHLLHLLLLLHHLHLHLHLHHLLLHHHHHHHLLLLHHHHHHLHLHHHLLHHLLLLLLLHLHLHHHHLLLHHLHHLLLHHHLLHLHLHLHLHLLHLHHLLHLLLHHHHLHHLHLLLLHLLHHHLHHHLLHHLLLLHHHHLHHLLHHLHLLLLLLHHHHHLHHLH; 
+      "test_so2"=LHLLLLHHHLHHLLLHLHHLHLLLLLLHLHHHLLLLHLLHLLLHHHHLHLLHHHHLHHHLLHLHHHHLLHHHHLLLLLLLLHLHLLHLHHLHHLLHHHLHHHLLHHLLHHHLHLLLHLLLHHLLLHHLHLHLHHLLLLLHHHLLHHLLHHLLHLHLLLHHLLHHLLLLHHHLLLHLLLLHHLLHHHLLHLLLLLLHHLHLLHHHHLLHLLLLLLLLHLLHLHLLLLLHLLHLHHHLLHHH; 
+      "test_si"=1001101001111100111101110110011100110111101110111001000001101010101110001111101011011100101010110010101011011000001000111110101110000010110010000100100001111011110001011000000011001111000010011001010000010111011010; 
+      "test_si2"=001101011101101110011100000000010100010010001111100011110110101101110011100000000010100101000111111011111011001101000100110110110101011000000110011011101010000110011000001100010010011001100100000111101011110000001001010010101100010101110001; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01001101101100101100100000111111000010011010001101101011010100100111011001011010111110010010000101001101110010101111000010111001110001001111100011; 
+      "_po"=LLLXLLLXLXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 20": Call "load_unload" { 
+      "test_so"=HLLHHLHLLHHHHHLHHHHHHLLLLHHLLHHHLLHHLHHHHLHHHLHHHLLHLLLLLHHLHLHLHLHHHLLLHHHHHLHLHHHLLLHLLLLLHLLLLLLHLLHLHHLHHLLLLLHLLLHHHHHLHLHHHLLLLLHLHHLLHLLLLHLLHLLLLHHHHLHHHHLLLHLHHLLLLLLLHHLLHHHHLLLLHLLHHLLHLHLLLLLHLHHHLHHLHL; 
+      "test_so2"=LLHHLHLHHHLHHLHHHLLHHHLLLLLLLLLHLHLLLHLLHLLLHHHHHLLLHHHHLHHLHLHHLHHHLLHHHLLLLLLLLLHLHLLHLHLLLHHHHHHLHHHHHLHHLLHHLHLLLHLLHHLHHLHHLHLHLHHLLLLLLHHLLHHLHHHLHLHLLLLHHLLHHLLLLLHHLLLHLLHLLHHLLHHLLHLLLLLHHHHLHLHHHHLLLLLLHLLHLHLLHLHLHHLLLHLHLHHHLLLH; 
+      "test_si"=0011010011111001111101100111001101111011101110010000011010101011100011111010111110001101010101100101000110111000010001111101011100000101100100001001010011111111100010001111111001100101111011001101000000100110110100; 
+      "test_si2"=100011101110110011101110000001000101001001000111110001111000111011111001100100001001010011100000111101100101111110100011011100011010101000000011001111010010000011001001000110001001001111110010001011111101111000100011101001011010001010111001; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01111011011011011001000001111110100110111100011011000110101001011110110011010101111100100100001110011011101001011110001101110011001110010101000011; 
+      "_po"=LLXLLLLLLLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 21": Call "load_unload" { 
+      "test_so"=LLHHLHLLHHHHHLHLHHHHLHHLLHHHLLHHLHHHHLHHHLHHHLLHLLLLLHHLLHHHHLHHHLLLHHHHHLHLHHHHHLHLLLHHLLHHLHHLLLHHHLHHLLLHLHLHLLHLHHHHHHLHLHHHLLLLLHLHHLLHLLLLHLLHLHLLHHHHHHHHHLLLHLLLHHHHHHHLLHHLLHLHHHHLHHLLHHLHLLLLLLHLLHHLHHLHLL; 
+      "test_so2"=HLLLHHHLHHHLHHLLHHHLHHHLLLLLLHLLLHLHLLHLLHLLLHHHHHLLLHHHHLLLHHHLHHHHHLLHHLLHLLLLHLLHLHLLHHHLLLLLHHHHLHHLLHLHHHHHHLHLLLHHLHHHLLLHHLHLHLHLLLLLLLHHLLHHHHLHLLHLLLLLHHLLHLLHLLLHHLLLHLLHLLHHHHHHLLHLLLHLHHHHHHLHHHHLLLHLLLHHHLHLLHLHHLHLLLHLHLHHHLLH; 
+      "test_si"=0110100111110011011001110011011110111011100100000110101010111000111110101111011110101011101011011111111111011111111110011111111111110111111011011111110111111110111111110101011101010101000101110101011111101111011111; 
+      "test_si2"=001001011010101010110011000000101001000110110101110000111000011011111000101010101100100001011001011111111100110011010000101001101001000010100001100111100001100001101010110011000111100011111100010011110011111110010001100111101010100100011111; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1110110110100110010000111111101101001110000110110011101010010101101100111001011111011001000011000110111010110111100010011100110111111010000000011; 
+      "_po"=XLXLLLXXXLXXXXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 22": Call "load_unload" { 
+      "test_so"=LHHLHLLHHHHHLLHHLHHLLHHHLLHHLHHHHLHHHLHHHLLHLLLLLHHLHLHLHLHHHLLLHHHHHLHLHHHHLHHHHLHLHLHHHLHLHHLHHHHHHHHHHHLHHHHHHHHHHLLHHHHHHHHHHHHHLHHHHHHLHHLHHHHHHHLHHHHHHHHLHHHHHHHHLHLHLHHHLHLHLHLHLLLHLHHHLHLHLHHHHHHLHHHHLHHHHH; 
+      "test_so2"=LHHLLHLHHLHLHHHHLLHHHLLLLLLLLLLHHLLHHHHLHHHLHLHLHHLLLLLLLHLLHHHHLLHHHHHHHHLHLLLHLLLLLLHLHHHHHLLHHHHHLHHHLLLLHHHLLLLLLLLHLHHLLLHHHHHHHLHHLLLHLHLLLLLLHLLLHLLLHHHHHHHHHHLLHHHLLLLLLLHLLLHHLHHHLHHHHLHHHLHHHLLLLLLLLLHLHLLHHHHHLHHHHHLLLHLLHLLLLLHL; 
+      "test_si"=0010001100100001111010001001100011010100000101110101001010001110000100011100000010000111111111010101010111110110111011110000100101010100010100100100101111111110111111001010010011011010111010010101011010101111001111; 
+      "test_si2"=100110010001011000100111010010000111001001010111101011101010101001001110001110110101010100100101111011110101000000100101111011010001011001011011101010010001111111001101001000111010010011111111111110000111111100111011001011011001011100111110; }
+   Call "multiclock_capture" { 
+      "_pi"=00P1100000011011010100011101010111101011000001100110010111100100110100000111110011101100100010100111100011100110110100101011001100101101111010010011; 
+      "_po"=LLXXLXLLLLLXLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 23": Call "load_unload" { 
+      "test_so"=LLHLLLHHLLHLLLLHHHHLHLLLHLLHHLLLHHLHLHLLLLLHLHHHLHLHLLHLHLLLHHHLLLLHLLLHHHLLLLLLHLLLLHHHHHHHHHLHLHLHLHLHHHHHLHHLHHHLHHHHLLLLHLLHLHLHLHLLLHLHLLHLLHLLHLHHHHHHHHHLHHHHHHLLHLHLLHLLHHLHHLHLHHHLHLLHLHLHLHHLHLHLHHHHLLHHHH; 
+      "test_so2"=LLLHHHHHHHHHHHHLLHLLLHHHLHLLLLLLLHHHLLHLLHLLHHHHLLHLHHHLHLLLLHLLHHHLLLLHLHHHLHHLLHLHLHLHLLLLLLHLLLHLHLLLHLHHLLLHHLHHLHHLHHLHHHLHLLLHLHLLHHHLHLHHHLHLLHHLLLHHLLLLLHHHLLHHLLLHHLLLHHLHHLLHHLLLHLLLLHHHLHLLLHHHHHHHLLHHLHHHLLHLHHLHHLHHHLHHLLHHHHLL; 
+      "test_si"=1011011010000101000100100110111000101100011001001101000111100000101000101011000110000011111111100000000000100000000001101011110000001011111111111111011000000001000000011101010101010101011101001010110000010000100000; 
+      "test_si2"=110000100101000100001000000000010001111011111011100000000100001000101000010101010000000001001110000000001110011111110101100100111111101011100100000011110100010000110110011111111110111010000100011100110000000111101101111111101010100010000011; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1101101000100011000101100000011101110100111000110011010001000000111000110000011000011110111011011001010000010100101000010011000011001001100110001; 
+      "_po"=XLLLLLXLXLLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 24": Call "load_unload" { 
+      "test_so"=HLHHLHHLHLLLLHLHLLLHLLHLLHHLHHHLLLHLHHLLLHHLLHLLHHLHLLLHHHHLLLLLHLHLLLHLHLHHLLLHHLLLLLHHHHHHHHHLLLLLLLLLLLHLLLLLLLLLLHHLHLHHHHLLLLLLHLHHHHHHHHHHHHHHLHHLLLLLLLLHLLLLLLLHHHLHLHLHLHLHLHLHLHHHLHLLHLHLHHLLLLLHLLLLHLLLLL; 
+      "test_so2"=HLLLLLHLLHLHLLHLLHLHLHHHHHHHLLHLLLLLLLLHLLLHHHHHLHHHHHHHHLLLLHLLLLHLHLLLLLHLHHHHHHHHHHLHHLLHLHLLLLLLLLLHHHLHHHHHHHHHLHHLLLLLLHLLLLLLLHHHHHLHHLHHHHHHHLHLLLLLLHLLLLHLHHLHHHHHHHHHHHLLHHLHLLLLLHLLLHLLLHHHLHHHHHHLHHLHLLLLLLLLHLLHLHLHLHHHLHHHHHHH; 
+      "test_si"=1001110111001101101111010000000110101011010111001110011100001011100101011010111010010000000000110111111011111101101111110110111111101001100100001111111011001101110111010011110000010100100010100010001111111010110101; 
+      "test_si2"=101101111111101000101000101111111100110110110001000100010100110001010111110110101010101010100001011101111000000000101011001100100110110110110100010111111101101111001110100000000010001001111011101011011001000000001000110100110001010011000000; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1010111111000000001001000101011100101101010000110000001010001010001000101100010011111011100100000011001000110000110001000110001000000100011110000; 
+      "_po"=LXLLLXLLLXXLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 25": Call "load_unload" { 
+      "test_so"=HLLHHHLHHHLLHHLHHLHHHHLHLLLLLLLHHLHLHLHHLHLHHHLLHHHLLHHHLLLLHLHHHLLHLHLHHLHLHHHLHLLHLLLLLLLLLLHHLHHHHHHLHHHHHHLHHLHHHHHHLHHLHHHHHHHLHLLHHLLHLLLLHHHHHHHLHHLLHHLHHHLHHHLHLLHHHHLLLLLHLHLLHLLLHLHLLLHLLLHHHHHHHLHLHHLHLH; 
+      "test_so2"=LHLLHLLLLLLLLHHLLHLLHLLLHLHHHLHHLLHLHHLHHLHLHLHHLLLHLLLHLHLLHLLLHHLHLHHHHLHHLHLLHLHLHLHLLLLLLLHLHHLLHLLHHLLHLLLLLLHLHLHLLHLLHLHLLHHLHLHHLHHLLHLLLHLHHLHHLLHHHLHHHHLHHHLHLLLLLLLLLLLLLHLLHHHHHLHHHHLHHHHLHHLHHHLHLHLHLLHLHHLHLLHLLLHHHLLLHHLLLLLH; 
+      "test_si"=0011101110011010110100000001101010110101110011100111000010111001010110101110111101010101110110101010110101111001010100100101001010010111001000011001000110000001101101001000101110101110101010011011011111110101101111; 
+      "test_si2"=010011010101100000100011101100111110100001000111111011000001101000110011101111000100100000000001111111101100000000010001111110111001010011100110101001010011010011100101100100000000100111100111011111111000000001001010010011111101011000111001; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1001111110000000010010001010111101011011000001100001010100010010010001010100100111100111001000010110010001100001100000001100010100000000111100010; 
+      "_po"=LLXLLLXLLLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 26": Call "load_unload" { 
+      "test_so"=LLHHHLHHHLLHHLHLHHLHLLLLLLLHHLHLHLHHLHLHHHLLHHHLLHHHLLLLHLHHHLLHLHLHHLHLHHHLHHHHLHLHLHLHHHLHHLHLHLHLHHLHLHHHHLLHLHLHLLHLLHLHLLHLHLLHLHHHLLHLLLLHHLLHLLLHHLLLLLLHHLHHLHLLHLLLHLHHHLHLHHHLHLHLHLLHHLHHLHHHHHHHLHLHHLHHHH; 
+      "test_so2"=HLLHLLHHHLHHLLLLLHLHLLHHHLHHLHHHLHLLHLLLLHLLLHHHHHHLHHLLLLHHLHLLLHLLHLHLLHLHHHLHLHLLHLLLLHLLLLLHHHHHHHHHLLLHLHHLLHHLHHHHHHLHLLHHHLLHLLHHHHLHHLLHLLHLHLHLLHLHLLLHLLLLHLHHLHHLHHHHHLLLLLLHLLLLLLLLLHHHHHHHHLLLLLLLHLLHLHLLLHLLHHHHHLHHHHHLLHLLLLHL; 
+      "test_si"=1000011111110010100110100100100000110001111101101111001010010100000100000100011111000111001001111001101001100111001100101010110000100101000010000100001101101111011101100011111111111101000011110100000011010001000110; 
+      "test_si2"=111100100000101000000101101000000010000011101000100100001100101101011111100101101110100000010111001001100010100111001001111010111010011000110001110001101001111001110000010111010111011011101001100001000101100110111100110101101011101100110101; }
+   Call "multiclock_capture" { 
+      "_pi"=100011001001000011010011010000001110111001000001001010100000010100101101110100110110001100000001011110100101111101010000011100010000001001011100P001; 
+      "_po"=LLLLXLLLLXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 27": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLLLLLLLLLLLLLLLLL; 
+      "test_so2"=LLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLL; 
+      "test_si"=0000111111100101101001001000001100011111011011110010100101000001000001000111101110001110010011110011010011001110011001010101100001001110000110001000001011010110111011111000000000000001111000010111110110100010001100; 
+      "test_si2"=110111010000000001001010110111100001000001101101001010000100111011101111100011011111010010101101100100100000101011000110010100011101010001001000111001111010111100111100000011101011101111110100101101010010110001110111011010100100111110011010; }
+   Call "multiclock_capture" { 
+      "_pi"=00P1000100100010101001101000000111011100100100100101000000001010100110111010111011000101000000101111010010111010101000010110001000100101101110000000; 
+      "_po"=XLXLXLLLLLLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 28": Call "load_unload" { 
+      "test_so"=LLLLHHHHHHHLLHLHHLHLLHLLHLLLLLHHLLLHHHHHLHHLHHHHLLHLHLLHLHLLLLLHLLLLLHLLLHHHHLHHHLLLHHHLLHLLHHHHLLHHLHLLHHLLHHHLLHHLLHLHLHLHHLLLLHLLHHHLLLLHHLLLHLLLLLHLHHLHLHHLHHHLHHHHHLLLLLLLLLLLLLLHHHHLLLLHLHHHHHLHHLHLLLHLLLHHLL; 
+      "test_so2"=HLLHHHLHLLLLLLLLHHLLHLHLHHLHHHLLLLHLLHHLLHHHLLHHLLLHHLLHHLLHHHLHHHHLHHHHHLHHHHHLHHHLHHLLLLLHLLHHLLLLHHLLHLLHLLHLHHLLLHLLHLLLHHLHHLHLHLHLHHLLHLLLHHHLHLHHLHHLHHHHLLHHHLLHLLLHLHLHLHHLLHLHHHHLHLLHLHHLHHHLLLLLHLHLHLHLLHHHLHHLHLHLHLLHHLLHHHLLHHLL; 
+      "test_si"=1110111100001100110100111101001010011011111000110110110100010001111110010000000111001000000011001010110100001001010110001010000110010011011100100011000111000001110000000010000001010011100100101101010001110110001001; 
+      "test_si2"=001100100010000011111000000111101100110011110101000100101111110001100001110101100011011000011001101100101111101010100110101110101100010001010110111001000110001110110011001100111010111000100000000001000010101111110011000001000000010111101100; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1000100110110100011000010100010100001100101000000100101010100000010111100110010010001110011001000101000110110011100110000010000001000000100000010; 
+      "_po"=LLLLLXLXLXLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 29": Call "load_unload" { 
+      "test_so"=HHHLHHHHLLLLHHLLHHLHLLHHHHLHLLHLHLLHHLHHHHHLLLHHLHHLHHLHLLLHLLLHHHHHHLLHLLLLLLLHHHLLHLLLLLLLHHLLHLHLHHLHLLLLHLLHLHLHHLLLHLHLLLLHHLLHLLHHLHHHLLHLLLHHLLLHHHLLLLLHHHLLLLLLLLHLLLLLLHLHLLHHHLLHLLHLHHLHLHLLLHHHLHHLLLHLLH; 
+      "test_so2"=LHLLLLHLLLHLLLHHHHHHHHLHLHLLHLLHLLLLHLLLLHLLHLHHLHHLHLHLLHHLHLLLLHHLLLLHHLHLHHLHHLLHHLHHLLHHLLLHHLHHHLLHHHHHLHHLHLHLLHLLLHLHLLHHHLLLLLHLHHHHLHHLHHHLHLLLLHLLLLHHHLHLLHHHLHLHLLLLLHLHHHLLLLHLLLLLLLHLHHLHLLHLHLHHHLHLLHLHLLLLLHLLHLLHHHLHHHHLHHLL; 
+      "test_si"=1101111000011000001111010010100110111110001101101101000100011111100100000001101111010000000100010101101000010010101100010100001100100010111011000110011110001011100000111011011101011100110110100101000011100100010010; 
+      "test_si2"=001011010001010100110100000000111010011001100110010010010101111100110000101011011001101100100111110110001111110101010010011010010110010000001011011110101000000111000001110110011101011111010000001100010001010111011101100000111101001011110101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00101001101111000110000001000101100011000010000001010010101000010101111001100100100010100110010011010001101000111001100000100000000110011100010011; 
+      "_po"=LLLLXLLLLLLXLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 30": Call "load_unload" { 
+      "test_so"=HHLHHHHLLLLHHLLHLLHHHHLHLLHLHLLHHLHHHHHLLLHHLHHLLHHLLLLHLLLHHHHHHLLHLLLLLLLHHLHHLLLHLLLLLLLHLLLHLHLHHLHLLLLHLLHLHLHHLLLHLHLLLLHHLLHLLLHLHHHLHHLLLHHLLHHHHLLLHLHHHLLLLLHHHLHHLHHHLHLHHHLLHHLHHLHLLHLHLLLLHHHLLHLLLHLLHL; 
+      "test_so2"=LLHLHHLHLLLHLHLHLLHHLHLLLLLLLLHHHLHLLHHLLHHLLHHLLHLLHLLHLHLHHHHHLLHHLLLLHLHLHHLHHLLHHLHHLLHLLHHHHHLHHLLLHHHHHHLHLHLHLLHLLHHLHLLHLHHLLHLLLLLLHLHHLHHHHLHLHLLLLLLHHHLLLLLHHHLHHLLHHHLHLHHHHHLHLLLLLLHHLLLHLLLHLHLHHHLHHHLHHLLLLLHHHHLHLLHLHHHHLHLH; 
+      "test_si"=1011110000110001110100101001101111100011011011010001000111111001000000011011111000000000001000101011000000100101011001101000011001000001110100001100111100011111000001001001100101000010010000110101110111001000100100; 
+      "test_si2"=001010101000111011001010000010111111001100111110101001001001110111011000010101111100110111010001111011010011110010101010000110001011000100010101101101011011000011111100011011001110000111101000010110000000101001100110110000000110011101111001; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01000110001110001001010000011110000110001000000010101101010000011011110010001001000101001100101000000000000010010100110001111011011111001100100001; 
+      "_po"=LXLLLLLLLLLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 31": Call "load_unload" { 
+      "test_so"=HLHHHHLLLLHHLLHLHHLHLLHLHLLHHLHHHHHLLLHHLHHLHHLHLLLHHHHHHHHHHLLHLLLLLLLHHLHHHHHLLLHLLLLLHHHHLLLLHLHLLHLLHHHLLLHHLLLHHLHHHHLLHHLLHLHLLHLLLLLLLLLLLHLHLLHHLLLHLLLHLLHLLHHLLHLHHHHLHLHHHHHHHHHHHLHLHLLLHLHHLLLLHLLLHLHHLL; 
+      "test_so2"=LLHLHLHLHLLLHHHLHHLLHLHLLLLLHLHHHHHHLLHHLLHHHHHLHLHLLHLLHLLHHHLHHHLHHLLLLHLHLHHHHHLLHHLHHHLHLLLHHHHLHHLHLLHHHHLLHLHLHLHLLLLHHLLLHLHHLLLHLLLHLHLHHLHHLHLHHLHHLLLLHHHHHHLLLHHLHHLLHHHLLLLHHHHLHLLLLHLHHLLLLLLLHLHLLHHLLHHLHHLLLLLLLHHLLHHHLHHHHLLH; 
+      "test_si"=0111100001100011111110011011111000110110110100010001111110010000000110111110101111111000010011010110000001001000110010010000110010000111101100011001101000110110000011101100011101111111011110010100001110011001001000; 
+      "test_si2"=100010010100001001110101000011110110100110000010101100100110011100101100010110010110011000001100111101111001110001010110001011000101111110001010110111100110100001111111000101100111001000110100000010101000010111011001011000010010101110111101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01000110111000011000001000010110001100010100000101011010100000100111100100110010001100011001001001000110100111100110001010000000100000011111000000; 
+      "_po"=LLLXLXXLXXLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 32": Call "load_unload" { 
+      "test_so"=LHHHHLLLLHHLLHLLLLLLHLLHHLHHHHHLLLHHLHHLHHLHLLLHLLLHHHHHHLLHLLLLLLLHHLHHHHHLHLHHHHLHHHLLLHLLHHLHLHHLLLLHHLLLLHHLLHLHHLLHLLLLHHLLHLLLLHHHHLHHLLLHHLLHHLHLLLHHLHHLLLLLHHHLHHLLLHHHLHHHHHHHLHHHHLLHLHLLLLHHHLLHHLLHLLHLLL; 
+      "test_so2"=HLLLHLLHLHLLLLHLLHHHLHLHLLLLHHHHLHHLHLLHHLLLLLHLHLHHLLHLLHHLLHHHLLHLHHLLLHLHHLLHLHHLLHHLLLLLHHLLHHHHLHHHHLLHHHLLLHLHLHHLLLHLHHLLLHLHHHHHHLLLHLHLHHLHHHHLLHHLHLLLLHHHHHHHLLLHLHHLLHHHLLHLLLHHLHLLLLLLHLHLHLLLLHLHHHLHHLLHLHHLLLLHLLHLHLHHHLHHHHLH; 
+      "test_si"=1011100100111000001000111010110111110000011011000111010010110101101000001110110110000101001101110000101110101000010101110010000001110100101011010000111110001110000001100001010001001011000110101001111100011000101101; 
+      "test_si2"=000111010010111111111101101000000111111000011100001011010001001010011001111110111011101100011100101101111101101110010100100101100111001111100100110011110000010111001000000111000110010110000000010101001011010001100100001110111111111000000010; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00001001000111101111100010101111000001101011010000011100101011011110111101001001111001010110101000000101111111110000001011110110011111011111110010; 
+      "_po"=XLLLLLLLLLLXXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 33": Call "load_unload" { 
+      "test_so"=HLHHHLLHLLHHHLLHHHHHLLHHHLHLHHLHHHHHLLLLLHHLHHLLLHHHLHLLHLHHLHLHHLHLLLLLHHHLHHLHHHLLLHLHLLHHLHHHLLLLHLHHHLHLHLLLLHLHLHHHLLHLLLLLLHHHLHLLHLHLHHLHLLLLHHHHHLLLHHHLLLLLLHHLLLLHLHLLLHLLHLHHLLLHHLHLHLLHHHHHLLLHHLLLHLHHLH; 
+      "test_so2"=LLLHHHLHLLHLHHHHHHHHHHLHHLHLLLLLLHHHHHHLLLLHHHLLLLHLHHLHLLLHLLHLHLLHHLLHHHHHHLHHHLHHHLHHLLLHHHLLHLHHLHHHHHLHHLHHHLLHLHLLHLLHLHHLLHHHLLHHHHHLLHLLHHLLHHHHLLLLLHLHHHLLHLLLLLLHHHLLLHHLLHLHHLLLLLLLLHLHLHLLHLHHLHLLLHHLLHLLLLHHHLHHHHHHHHHLLLLLLLHL; 
+      "test_si"=0111001001110000001110101101111111110110110001110100101101011010000011101101110010000110011001100001001101010000101011100100100011101101010110100001101100010100000011111101111101101001110000101100001000111001011011; 
+      "test_si2"=100000101001010011111110110110000000111100000010001101101011100010001100111111101101110100100110010110100111011111001000011001110011101011100010011000010101001011101101000011100011001100000000000010011101101001110000000111010011110100000000; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01110010001111011111000011011110011101111111011111111111010110111101111010110011110001101101010010001011111111100000001111101100010000011011110001; 
+      "_po"=LLLLXXLLLLLLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 34": Call "load_unload" { 
+      "test_so"=LHHHLLHLLHHHLLLHLLHHHLHLHHLHHHHHLLLLLHHLHHLLLHHHLHLLHLHHLHLHHLHLLLLLHHHLHHLHHHLLHHHLHLHLLHHLLHHLLLLHLLHHLHLHLLLLHLHLHHHLLHLLHLLLHHHLHHLHLHLHHLHLLLLHHLHHHHHHHHHLHHHHHHHHLHLHLHLHLHLHLHLHHHLLLLHLHHLLLLHLLLHHHLLHLHHLHH; 
+      "test_so2"=HLLLLLHLHLLHLHLLHHHHHHHLHHLHHLLLLLLLHHHHLLLLLLHLLLHHLHHLHLHHHLLLHLLLHHLLHHHHHHHLHHLHHHLHLLHLLHHLLHLHHLHLLHHHLHHHHHLLHLLLLHHLLHHHLLHHHLHLHHHLLLHLLHHLLLLHLHLHLLHLHHHLHHLHLLLLHHHLLLHHLLHHLLLLLLLLLLLLHLLHHHLHHLHLLHHHLLLLLLLHHHLHLLHHHHLHLLLLLLLL; 
+      "test_si"=0101110111011001100011100101110110011011000110001100000100010101010011010010101111101101111100110010110100001001000010111011100110101010000100010011110110101110000110001111111111001001110000100100101101101010011010; 
+      "test_si2"=011111000110011101110101001100001110100110001011010010011010111010011111101110111010101010100101100110110001101110001101000000011110110001100010000011010101110010110101101001001011011101000000011010011010011000111000001101011001111101111110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01101101011011010001100110010011111101010010010001110110000110110101001000101110011011001100001010010010000100110000010100101110110010001010000010; 
+      "_po"=XXXLLLLLLLXLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 35": Call "load_unload" { 
+      "test_so"=LHLHHHLHHHLHHLHLHLLLHHHLLHLHHHLHHLLHLHLLLLLHHLLLHHLLLLLHLLLHLHLHLHLLHHLHLLHLHLHHHHLHLLLHHHHHLLHHLLHLHHLHLLLLHLLHLLLLHLHHHLHHHLLHHLHLHLHLLLLHLLLHLLHHHHLHHHHHHLHHHHHLLHLLHHHHHHHHHHLLHLLHHHLLLLHLLHLLHLHHLHHLHLHLLHHLHL; 
+      "test_so2"=LHHHHHLLLHHLLHHHLHHHLHLHLLHHLLLLHHHLHLLHHLLLHLHHLHLLHLLHHLHLHHHLHLLHHHHHHLHHHLHHHLHLHLHLHLHLLHLHHLLHHLHHLLLHHLHHHLLLHHLHLLLLLLLHHHHLHHLLLHHLLLHLLLLLHHLHLHLHHHLLHLHHLHLHHLHLLHLLHLHHLHHHLHLLLLLLLHHLHLLHHLHLLHHLLLHHHLLLLLHHLHLHHLLHHHHHLHHHHHHL; 
+      "test_si"=0000001010001010110001100111010000110001111000000110010111100001011100100101111111000110110100010101000110111010010001000101101100100000100011110111000011011010001101101011011010001101110000110101100111000100011000; 
+      "test_si2"=000001110001110111011000110010000100101011010010000101100010111101010110011010100001000100100100011110100110001110101100000111101000011001011010001111011100101110010101101100011110010000100000011011011001100000110010001000011101010001000010; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01110011110011001100101010001000111111000111110011100000100110010100101101110101001101001110111000100001111110010000111010101011010000000001100011; 
+      "_po"=LLLLLLLLLLXLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 36": Call "load_unload" { 
+      "test_so"=LLLLLLHLHLLLHLHHHHLLLHHLLHHHLHLLLLHHLLLHHHHLLLLLLHHLLHLHHHHLLLLHLHHHLLHLLHLHLLLLHHHLHLHLHHLHLLLHLHLHLLLHHLHHHLHLLHLLLHLLLHLHHLHHLLHLLLLLHLLLHHHHLHHHLLLLHHLHHLHLLLHHLHHLHLHHLHHLHLLLHHLHLHLHLHLLLHLLLHLHHHLLLHLLLHHLLL; 
+      "test_so2"=LLLLLHHHLLLHHHLHHHLHHLLLHHLLHLLLLHLLHLHLHHLHLLHLLLLHLHHLLLHLHHHHLHLHLHHLLHHLHLHLLLLHLLLHLLHLLHLLLHHHHLHLLHHLLLHHHLHLHHLLLLLHHHHLHLLLLHHLLHLHHLHLLLHHHHLHHHLLHLHHHLLHLHLHHLHHLLLHHHHLLHLLLLHLLLLLLHHLHHLHHLLHHLLLLLHHLLHLLLHLLLLHHHLHLHLLLHLLLLHL; 
+      "test_si"=1011110000101101010001001110111011101100011010100010101010100010100001010010110001011000100101011010110011011100110111111001011000110101101110111110111000110010011011100010110000000001110000010111100010011000011101; 
+      "test_si2"=101111101010011011110110001101001111101101100010010110011100011100110010100100101100110000100101100010100101111110111111101101010011001100011110001011111110000000010000101110110110010010010000010011001000011110110000001010111011010111011111; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01101110100010110110110010111110011111100100110111010101100111010111100110000011100001001011011011000110000011010001101110100000111101101010110011; 
+      "_po"=LLLLLLLLLLXLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 37": Call "load_unload" { 
+      "test_so"=HLHHHHLLLLHLHHHLLHLLLHLLHHHLHHHLHHHLHHLLLHHLHLHLLLHLHLHLHLHLLLHLHLLLLHLHLLHLHHLLHLLHHLLLHLLHLHLHHLHLHHLLHHLHHHLLHHLHHHHHHLLHLHHLLLHHLHLHHLHHHLHHHHHLHHHLLLHHLLHLLHHLHHHLLLHLHHLLLLLLLLLHHHLLLLLHLHHHHLLLHLLHHLLLLHHHLH; 
+      "test_so2"=HLHHHHHLHLHLLHHLHHHHLHHLLLHHLHLLHHHHHLHHLHHLLLHLLHLHHLLHHHLLLHHHLLHHLLHLHLLHLLHLHHLLHHLLLLHLLHLHHLLLHLHLLHLHHHHHHLHHHHHHHLHHLHLHLLHHLLHHLLLHHHHLLLHLHHHHHHHLLLLLLLLHLLLLHLHHHLHHLHHLLHLLHLLHLLLLLHLLHHLLHLLLLHHHHLHHLLLLLLHLHLHHHLHHLHLHHHLHHHHH; 
+      "test_si"=0111100001011011010011101110111011100110111000101010101000101000010100101100100011101001001010110101100110111001101110110010010001101111011111111101100001100100110111111010001111111000011101010000110100111000111010; 
+      "test_si2"=010010110101010100111011000110101011110110110101101011001101101111011001000011001110011000111001110001010110010111011100011001101001110010000111000111011110000000000101000111011010001100001000001101110100001101110100000101011100110011101101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01111101000111101101100011111100111111000001101110111011001110001111001100100111000001010110110100001100001110100011011101000001001001010011110011; 
+      "_po"=LLLLLXLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 38": Call "load_unload" { 
+      "test_so"=LHHHHLLLLHLHHHLLLHLLHHHLHHHLHHHLHHHLLHHLHLLHLLHLHLHLHLHLLLHLHLLLLHLHLLHLHHLLHLLLHHLLHHLHLLHLHLHHLHLHHLLHHLHHHLLHHLHHHLHHLLHLLHLLLHHLHHHHLHHHHHHHHHLHHLLLLHHLLHLLHHLHHHLHLHLHHHLLLHHHHHLLLHHHLHLHLLLLHHLHLLHHHLLLHHHLHL; 
+      "test_so2"=LHLLHLHHLHLHLHLHLLHHHLHHLLLHHLHLHLHHHHLHHLHHLHLHHLHLHHLLHHLHHLHHHHLHHLLHLLLLHHLLHHHLLHHLLLHHHLLHHHLLLHLHLHHLLHLHHHLHHHLLLHHLLHHLHLLHHHLLHLLLLHHHLLLHHHLHHHHLLLLLLLLLLHLHLLLHHHLHHLHLLLHHLLLLHLLLLLHHLHHHLHLLLLHHLHHHLHLLLLLHLHLHHHLLHHLLHHHLHHLH; 
+      "test_si"=0100100110001111110011010100001110011010010001101101011000110000100011000110110111000111011000011011100011010011001001010110100010101010010110101011101101001111101111000000011011101010101001011101000101100001011001; 
+      "test_si2"=001011001000011111000111110110111101000011001101101001001011010001110101000000111011011101000010010101011101111010000101000011010011110100111000101100111111010111010100101011010111010101000100011100101110101001110000001100010110001110001000; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1010011001000110100100101010110011111101100001101111010110111100000100101100111111001111011000010011101100010110110111001110100101010110110010001; 
+      "_po"=LLXXLLLLLLXLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 39": Call "load_unload" { 
+      "test_so"=LHLLHLLHHLLLHHHHHHLLHHLHLHLLLLHHHLLHHLHLLHLLLHHLHHLHLHHLLLHHLLLLHLLLHHLLLHHLHHLHHHLLLHHHLHHLLLLHHLHHHLLLHHLHLLHHLLHLLHLHLHHLHLLLHLHLHLHLLHLHHLHLHLHHHLHHLHLLHHHHHLHHHHLLLLLLLHHLHHHLHLHLHLHLLHLHHHLHLLLHLHHLLLLHLHHLLH; 
+      "test_so2"=LHLHHHLLHLLLLHHHHHLLLHHHHHLHLLHHLLHHLLLLHHLHHLHHLLLLHHLHHLHLHLLLHLHLHHLHLLHLLHHLHLHHLHHHHLLLLHHLLHLHLHLHHLHHHLLHLHLLLHHLLLLHHHLHLLHHHLHLLHHLLLLHLLLLLLHHLHHHLHLHHHLLHLLHLLHHHLHHHHHLHLLLHLLLLLLHHHLLLHLLLLHLLLLHHHHLLLHLLLHHLLLLHHLHLLHHHLLLHLLL; 
+      "test_si"=1001001100011111110111000011100110100100011011010110001100001000110001101101000111101110110000110111010110100110010010101101100101010000101101010111011010010111011111111111001000101110101101000101101011001010110010; 
+      "test_si2"=000010100100001111110011111001010111100001100010010100100100001101111010111100001101101110000000001010111110011101000010100010101001111111011100010111011110101011100110000101101000000100100010000010001111010100011100000110001011101111000111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00100110010010101001001110101100111111010100011011100101101111010001001010101111110011110110000000111011001101101101100011101001101110001110110010; 
+      "_po"=XLLLLLXLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 40": Call "load_unload" { 
+      "test_so"=HLLHLLHHLLHLLLLLHHLHLHHHLLHHHLLHHLHLLHLLLHHLHHLHLHHLLLHHLLLLHLLLHHLLLHHLHHLHLLLHHLHLHHHLHHLLLLHHLHHHLHLHHLHLLHHLLHLLHLHLHHLHHLLHLHLHLLLLHLHHLHLHLHHHLHHLHLLHLHHHLHHHHHHHHHHHLLHLLLHLHHHLHLHHLHLLLHLHHLHLHHLLHLHLHHLLHL; 
+      "test_so2"=LLLLHLHLLHLLLLHHHHHHLLHHHHHLLHLHLHHHHLLLLHHLLLHLLHLHLLHLLHLLLLHHLHHHHLHLHHHHLLLLHHLHHLHHHLLLLLLLLLHLHLHHHHHLLHHHLHLLLLHLHLLLHLHLHLLHHHHHHHLHHHLLLHLHHHLHHHHLHLHLHHHLLHHLLLLHLHHLHLLLLLLHLLHLLLHLLLLLHLLLHHHHLHLHLLLHHHLLLLLHHLLLHLHHHLHHHHLLLHHH; 
+      "test_si"=1001111100000110011000000011011110110110101110100100010000111001110011011111011001001100101110011110010011101100110001101001101011010001110011111110011010101000111110001010010101000011001011110111111010000101001000; 
+      "test_si2"=000110000000111010111011101010101010001000110110011110111100101000100100100110000010100101111100101000111001110111001011010101110011101110111101000101011111000010110100010010001111011111010001001111011011000100100011001101100100110000011100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00100101100000111101111001110110011111001011100111000111110101001100101001110110011111111010101011110011101100101011001100100101011011100110010001; 
+      "_po"=LLXLLXLXLLLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 41": Call "load_unload" { 
+      "test_so"=HLLHHHHHLLLLLHHHLHHLLLLLLLHHHHLHHLHHLHHLHLHHHLHLLHLLLHLLLLHHHLLHHHLLHHLHHHHHLHHLLLLLHHLLHLHHHLLHHHHLLHLLHHHLHHLLHHLLLHHLHLLHHLHLHHLHLLLHHHLLHHHHHHHLLHHLHLHLHLLLHHHHHLLLHLHLLHLHLHLLLLHHLLHLHHHHLHHHHHHLHLLLLHLHLLHLLL; 
+      "test_so2"=LLLHHLLLLLLLHHHLHLHHHLHHHLHLHLHLHLHLLLHLLLHHLHHLLHHHHLHHHHLLHLHLLLHLLHLLHLLHHLLLLLHLHLLHLHHHHHLLHLHLLLHHHLLHHHLHHHLLHLHHLHLHLHHHLLHHHLHHHLHHHHLHLLLHLHLHHHHHLLLLHLHHLHLLLHLLHLLLHHHHLHHHHHLHLLLHLLHHHHLHHLHHLLLHLLHLLLHHLLHHLHHLLHLLHHLLLLLHHHLL; 
+      "test_si"=0011111000001101000000110111101101101011101001000100001110011100110111110110110010111001011110111100100111010001100010010011010110100111100101111100100101011001111101101011010101111101101000010000000100001010010001; 
+      "test_si2"=100000000000010001100101110110111010000100011111101111011101111011010010001110101001010001110110010100010000010011100100101101111001111111101110100011101110100001010110000001000111000111101000110111111101100011111001100110111111001000001110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00001011000010111011110111101100011110011011001110010111101010111001010011101100111111110101010111100111010101010110011001001010001111111010100000; 
+      "_po"=LLXLLXLLXLLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 42": Call "load_unload" { 
+      "test_so"=LLHHHHHLLLLLHHHLLLLLLLHHLHHHHLHHHHHHHLHHHLHLLHLLLHLLLLHHHLLHHHLLHHLHHHHHLHHLHHLLHLHHHLLHLHHHHLHHHHLLHLLHHHLHLLLHHLLLHLLHLLHHLHLHHLHLLHHHHLLHLHHHHHLLHLLHLHLHHLLHHHHHLHHLHLHHLHLHLHHHHHLHHLHLLLLHLLLLLLLHLLLLHLHLLHLLLH; 
+      "test_so2"=HLLLLLLLLLLLLHLLLHHLLHLHHHLHHLHHHLHLLLLHLLLHHHHHHLHHHHLHHHLHHHHLHHLHLLHLLLHHHLHLHLLHLHLLLHHHLHHLLHLHLLLHLLLLLHLLHHHLLHLLHLHHLHHHHLLHHHHHHHHLHHHLHLLLHHHLHHHLHLLLLHLHLHHLLLLLLHLLLHHHLLLHHHHLHLLLHHLHHHHHHHLHHLLLHHHHHLLHHLLHHLHHHHHHLLHLLLLLHHHL; 
+      "test_si"=0111110000011010001101111011011010111110010001000011100111001101111101101100000001101110111101111001001110101011000100100110001101001011001001111001011010110011111010101001110100000000101101011111111000010100100010; 
+      "test_si2"=011000000000001101010010111010010110000010001110111111101110010111101001001010101100101010011100001010010101001001110001111000111100100011100111010010011010010000100110100000100011101000110100010010110110110000110110110011001111110100000101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00010110000111110111101111011000011100111010011100111111010101110010100110111001111111101010101111001110100110101100100010010100001101001011010010; 
+      "_po"=LXLXLLXLLLXXXXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 43": Call "load_unload" { 
+      "test_so"=LHHHHHLLLLLHHLHHLLHHLHHHHLHHLHHLHLHHHLHHLHLLLHLLLLHHHLLHHHLLHHLHHHHHLHHLHHLLLLLLLHHLHHHLHHHHLHHHHLLHLLHHHLHLHLHHLLLHLLHLLHHLLLHHLHLLHLHHLLHLLHHHHLLHLHHLHLHHLLHHHHHLHLHLHLLHHHLHLLLLLLLLHLHHLHLHHHHHHHHLLLLHLHLLHLLLHL; 
+      "test_so2"=LHHLLLLLLLLLLLHHLHLHLLHLHHHLHLLHLHHLLLLLHLLLHHHLHHHHHHHLHHHLLHLHHHHLHLLHLLHLHLHLHHLLHLHLHLLHHHLLLLHLHLLHLHLHLLHLLHHHLLLHHHHLLLHHHHLLHLLLHHHLLHHHLHLLHLLHHLHLLHLLLLHLLHHLHLLLLLHLLLHHHLHLLLHHLHLLLHLLHLHHLHHLHHLLLLHHLHHLHHLLHHLLHHHHHHLHLLLLLHLH; 
+      "test_si"=0100000100001100010110001100011001010100001011111110100001101010110011001110101110111100110100000010110011111110011100111110011011100010111000100010001011100001110100100111101100011011001001000011001100111001101000; 
+      "test_si2"=000000010010111011010011001011000010111001010100010011011011001111101101000000100010000100010010101000100000001101010001010010111001010001101000100101011111011111011101011000101010001100011010010011011111110111110001010111010110111101111100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01000101001000000000111100011111011000010111101001100010000000001011110000111010000110000011110110011000110110101001001111011110101101000101000001; 
+      "_po"=LLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 44": Call "load_unload" { 
+      "test_so"=LHLLLLLHLLLLHHLHLHLHHLLLHHLLLHHLLHLHLHLLLLHLHHHHHHHLHLLLLHHLHLHHHHLLHHLLHHHLHLHHHLLLLLHLLHHLLHLHHHLHLLLLHHLLLHHHLHLLHLHHHHHLLHHLHHHLLLHLHHHLLLHLLLHLLLHLHHHLLLLHHHLHLLHLLHHHHLHHLLLHHLHHLLHLLHLLLLHHLLHHLLHHHLLHHLHLLL; 
+      "test_so2"=LLLLLLLHLLHLHHHLHHLHLLHHLLHLHHLLLLHLHHHLLHLHLHLLLHLLHHLHHLHHLLHHHHHLHHLHLLLLLLHLLLHLLLLHLLLHLLHLHLHLLLHLLLLLLLHHLHLHLLLHLHLLHLHHHLLHLHLLLHHLHLLLHLLHLHLHHHHHLHHHHHLHHHLHLHHLLLHLHLHLLLHHLLLHHLHLLHLLHHLHHHHHHHLHHHHHLLLHLHLHHHLHLHHLHHHHLHHHHHLL; 
+      "test_si"=0011101100100001101011111100100010110010100100101111001000011001011011100101111101110100100111110101001001010100101101001110010110110001011010010100101001001101101000111011011100101000000011111010110101101011111100; 
+      "test_si2"=100111011011111000110011110011001111100100111001110101000010000001101111000100001101010010110001111001101010011111000011100011111011111101010111011101110110111000100100101100101111011100001101011110000011010100111000100101011111101001000000; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01100011010111101110011000010001110001000000000011011000101011101001011100011101110100010001000010110100010010100010011101001011011001001001100010; 
+      "_po"=LLXXLXLLLLXLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 45": Call "load_unload" { 
+      "test_so"=LLHHHLHHLLHLLLHLHLHLHHHHHHLLHLLLHLHHLLHLHLLHLLHLHHHHLLHLLLLHHLLHLHHLHLLHLHLHHHHHLHLLLLLLHLLHLHHHLHHHLLHHHLHLLHHHHLHLHLLLHLHHLLLLLLLLLHLLLHLHHHLHLLLHLHHLLHLLHHLHHLHLLLHHHLHHLHHHLLHLHLLLLLLLHHHHHLHLHHLHLHHLHLHHHHHHLL; 
+      "test_so2"=HLLHHHLHHLHHHHHLLLHHLLHHHHLLHHLLHHHHHLLHLLHHHLLHHHLHLHLLLLHLLLLLLHHLHHHHLLLHLLLLHHLHLHLLHLHHLLLHHHHLLHHLHLHLLHHHHHLLLLHHHLLLHHHHHLHHHHHHLHLHLHHHLHHHLHHHLHHLHHHLLLHLLHLLHLHHLLHLHHHHLHHHLLLLHHLHLHHHHLLLLLHHLHLHLLHHHLLLHLLHLHLHHHHHHLHLLHLLLLLL; 
+      "test_si"=0111011001000010111111001000101100101001001011110010000110010110111001011111010100010101001111101010000010101001011011011100101101100010110110101001000010010011010001001001000110101011111000001010011011011111111000; 
+      "test_si2"=110000101101110000000001111010100010110010010001010010100000001001110111101011000110101001110101111100111000100111100011110000111101111110001011101110111101011100000110000110010100000110000110100111101001101001010110010010101011111100100010; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01000110101110011100110010100011100010000100000110100001010111100010111001011011101001100010000001101000101101000100111010010110011111100001000001; 
+      "_po"=XLXLLLLLLLLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 46": Call "load_unload" { 
+      "test_so"=LHHHLHHLLHLLLLHHHHHHHHLLHLLLHLHHLLHLHLLHLLHLHHHHLLHLLLLHHLLHLHHLHHHLLHLHHHHHHHHHLLLHLHLHLLHHHHHLHLHLLLLLHLHLHLLHLHHLHHLHHHLLHLHHLHHLLLHLHHLHHLHLHLLHLLLLHLLHLLHHLHLLLHLLHLLHLLLHHLHLHLHHHHHLLLLLHLHLLHHLHHLHHHHHHHHLLL; 
+      "test_so2"=HHLLLLHLHHLHHHLLLLLLLLLHHHHLHLHLLLHLHHLLHLLHLLLHLHLLHLHLLLLLLLHLLHHHLHHHHLHLHHLLLHHLHLHLLHHHLHLHHHHHLLHHHLLLHLLHHHHLLLHHHHLLLLHHHHLHHHHHHLLLHLHHHLHHHLHHHHLHLHHHLLLLLHHLLLLHHLLHLHLLLLLHHLLLLHHLHLLHHHHLHLLHHLHLLHLHLHHLLHLLHLHLHLHHHHHHLLHLLLHL; 
+      "test_si"=0101010110111101111010110001111101100010100111100110110111011011111111111011101011010011010000100100101011111010100011001011011010110101000100000010101010100000100011100110001001001101100011101000011010101111011100; 
+      "test_si2"=111011000100001001000010101011011111100001011010101101111100101001100010001001111111000101101000010011100010010010011000010001111001111110101110111010101111111001010000010011110001111111000011001000001000011011000001000111110001110001101110; }
+   Call "multiclock_capture" { 
+      "_pi"=00P1100100011010010110000011101000100101101011011101011110000100011011001110111110101011010010101111010100101001111001100111011010011100011111100010; 
+      "_po"=XLXLLLXLLLLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 47": Call "load_unload" { 
+      "test_so"=LHLHLHLHHLHHHHLHHHHLHLHHLLLHHHHHLHHLLLHLHLLHHHHLLHHLHHLHHHLHHLHHHHHHHHHHHLHHHLHLHHLHLLHHLHLLLLHLLHLLHLHLHHHHHLHLHLLLHHLLHLHHLHHLHLHHLHLHLLLHLLLLLLHLHLHLHLHLLLLLHLLLHHHLLHHLLLHLLHLLHHLHHLLLHHHLHLLLLHHLHLHLHHHHLHHHLL; 
+      "test_so2"=HHLHLHLLLHLLLHHLHHLHLLHLHLHLHLHHLHLHLHHHHHLHHHLHLHLHLHHHLLLLLHLLLLLHLHHLHHHLHHHHHHHHLLLHHLLHLLLLHLLLHLLLLHLHHHHHHHLHLHLHHLLLLHLHLHLLLHHHLHLHHHHLHHHLLLLHLHLLLHHLLHLLHLLHHHLLHHHHLLHLHHLHLHLLLLHHLHHLLHLHHLLLLHHLHLLLLLLHLLLHHHHLHLHHHHLLLHHLHHLL; 
+      "test_si"=1010101101111010101100011111011000101001111001101101110110111111111110111010010111001110100001001001010111111101000111010110010101101010001000000101000101001001000111110011101101100000111010101111010101011110111001; 
+      "test_si2"=010111100010001000010001010111000110110000100101101110111100010011110001011100011111100000111011001001111001101001001101100100111100101011110111011111011010111100110000001001111011010111100001100000000100001101101000100011111101010000110110; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1001000110101101100000101010001101011011110111010111100001000110110011101111101010101100101011100101001010011110011011110110100001001111101010011; 
+      "_po"=LLLLLLLLLLLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 48": Call "load_unload" { 
+      "test_so"=HLHLHLHHLHHHHLHLHLHHLLLHHHHHLHHLLLHLHLLHHHHLLHHLHHLHHHLHHLHHHHHHHHHHHLHHHLHLLHLHHHLLHHHLHLLLLHLLHLLHLHLHHHHHHHLHLLLHHHLHLHHLLHLHLHHLHLHLLLHLLLLLLHLHLLLHLHLLHLLHLLLHHHHHLLHHHLHHLHHLLLLLHHHLHLHLHHHHLHLHLHLHHHHLHHHLLH; 
+      "test_so2"=HLLHHHLHLLLLHHHLLHHLLLLHLHLHHLLLLHHLHHLLLLHLHLHHLLHLHHHLLLLLHLLHHLHLHHLLHHHLLHHLHLHLLHLHLLHHLHHHLLHLLHHHHLHHLLHLLHLLHHHLLLLLHLHLHLLHLHLHHHHLHLHHHLLLHHHHLHHLHHLLHLLLHLLHLLHLLHHHHLHLHLLHHHLLHLLLLLHLLHLLLHLLLLHHHLLHLLHLHLHLHHHHHLHHHLLHLLLHHLLL; 
+      "test_si"=1110111111001101001111001100111101101110000000011010111101001010000110101011001001010000001111100010010001010010011011011110001010100100111001011010100100010100001111010011011111011011100110100010000110100101011111; 
+      "test_si2"=000010100011110100000010111111101110100000000100101011110011001110100001011010001011100011101010001001001110001101001100011100111001001101111000100001011110001001011111111100000101111011110000101110111110101000010110011111011111010111100111; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1111000101101110111101110001100110111010110100101100100111010000010000110110011010011011100010001010111010000010110111110011110001111000101000011; 
+      "_po"=LLLXLLLLLXLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 49": Call "load_unload" { 
+      "test_so"=HHHLHHHHHHLLHHLHLLHHHHLLHHLLHHHHLHHLHHHLLLLLLLLHHLHLHHHHLHLLHLHLLLLHHLHLHLHHLLHLLHLHLLLLLLHHHHHLLLHLLHLLLHLHLLHLLHHLHHLHHHHLLLHLHLHLLHLLHHHLLHLHHLHLHLLHLLLHLHLLLLHHHHLHLLHHLHHHHHLHHLHHHLLHHLHLLLHLLLLHHLHLLHLHLHHHHH; 
+      "test_so2"=LLLHLLHLLLHHHLHLLHLHLHHHLHHLHLLHLHLLLLHLHLLLHLLHLHLHHLLHLLHLLHLHLLHLLLLHLHHHLHLHLHLHLHHLHLLHLHLLLHHHLLHHHHLHLHHHLHLLHHLLHHLLLLHLLLHLHHLLHHHHHHHHLLLLHHHHLHLHHHLLHHHHLHHHHHHHLLLLLHHHHHLHLHHHLLLLHHLHLHHHHHHLHLHLLHHLLHLLHHLHLLHHLHHHHHLHHHHLLHHH; 
+      "test_si"=0110011010100011111011110101101100010000011101101000000000010100000010111100001100001101010000110100001100001100100011001110110100111101011001100101110110100110011111010010111010101101011100111000110001010010010011; 
+      "test_si2"=101111000011001110000011001011011100101000000001110001010111001000001001000001100001100011001111101001001101111111001101101000111011100011010111011101110110010011100001000110111000100001111000010001011011111011100000000001010110110100001111; }
+   Call "multiclock_capture" { 
+      "_pi"=00P1111000011100000000111000110110101111000010011011001101011111001010110000101111011101101110001100101011011011011101111111001010100010110101100001; 
+      "_po"=XXXXLLLLLLLLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 50": Call "load_unload" { 
+      "test_so"=LHHLLHHLHLHLLLHHHHHLHHHHLHLHHLHHLLLHLLLLLHHHLHHLHLLLLLLLLLLHLHLLLLLLHLHHHHLLLLHHLLLLHHLHLHLLLLHHLHLLLLHHLLLLHHLLHLLLHHLLHHHLHHLHLLHHHHLHLHHLLHHLLHLHHHLHHLHLLHHLLHHHHHLHLLHLHHHLHLHLHHLHLHHHLLHHHLLLHHLLLHLHLLHLLHLLHH; 
+      "test_so2"=LHLHHLHLHLLLLHLHLHLLLLHHLLHLHHHHLLHHHLLLLHHLLLHHHLLLLHLHLHHHLHLLHLLLHLLHLLLLHHLLLLLHHLLLHHLHLHHHHLHLLHLHLLHHHLLHHLHLLLHHLHLLHLHHLHLLHLLHHHHLLHHLLLLLHHHLLHHLLHLLHHHLLLHHLLLHHLHHHLLHLLLLHHHHHLHHLLLLHHHLHLHHHHHLHHLLLLHLLLHLHLLLLHLHHLLHLLLLHHHH; 
+      "test_si"=1100110101000111111101011011000100000111011010000000000101000000101111000011010111110110100011101000001000011001000111011101101001111010110001001011101101000100111110011010001010100101000100001110010010101100100110; 
+      "test_si2"=010011100001100010100001100101001111010100010100010000101000001011000100101000010000110010000011110100110110011111100100110011011101110100101011101110111101001001100001011011011101011000111100011000010101111101011000000000111110100010000100; }
+   Call "multiclock_capture" { 
+      "_pi"=00P1010000111000000001110001101101111110001100110110010010111110110101100000111110111010011100011001010110111110111011110110010101100101101001000000; 
+      "_po"=LLXLLLXLLLLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 51": Call "load_unload" { 
+      "test_so"=HHLLHHLHLHLLLHHHHHHHLHLHHLHHLLLHLLLLLHHHLHHLHLLLLLLLLLLHLHLLLLLLHLHHHHLLLLHHLHLHHHHHLHHLHLLLHHHLHLLLLLHLLLLHHLLHLLLHHHLHHHLHHLHLLHHHHLHLHHLLLHLLHLHHHLHHLHLLLHLLHHHHHLLHHLHLLLHLHLHLLHLHLLLHLLLLHHHLLHLLHLHLHHLLHLLHHL; 
+      "test_so2"=HLHHHHLHLLLHHLHHLLLLLHLHHHHHHLLHHHHHLHLHLLLLHLLLHLHLHHHLLLLLLHHHHHLLLHLLHHLLLLHLLLLLHHLLLHLLHHHHHHLHLLHLHHLLHLHHHHHLLHLLHLHHHHLHHHLHHLHLLLLLHHLLLLLHLLHHHLHHLLHLLHHLHLHLHLHLHHLHHHHLHHHLHHHHLHHHLHHLLLHLLHLHHHHHHLHHHLHLLHLHLHHHHHLLLLLLHLLLLHLL; 
+      "test_si"=1001101010001110010110110001000001110110100000000001010000001011110000110101111100101001000101010000010000110010001111111011110011110001100010010111011010001001111101001011001010110101110111100011010101011001001100; 
+      "test_si2"=101101110000101100101000110010001010101010010011001000010111100011100010011001000000011011101000111010011111101111110011110110101110101111010101110101111111100100110100011101101101000110011110011100001010111101100110000000001111101001000000; }
+   Call "multiclock_capture" { 
+      "_pi"=00P1100001110000000011100111011011111100010001101100101101111101011011000001011101110100111000110110101101111001110111110100101011101010010000000010; 
+      "_po"=LLLLLXLLLLLLLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHH; }
+   "pattern 52": Call "load_unload" { 
+      "test_so"=HLLHHLHLHLLLHHHLLHLHHLHHLLLHLLLLLHHHLHHLHLLLLLLLLLLHLHLLLLLLHLHHHHLLLLHHLHLHHHHHLLHLHLLHLLLHLHLHLLLLLHLLLLHHLLHLLLHHHHHHHLHHHHLLHHHHLLLHHLLLHLLHLHHHLHHLHLLLHLLHHHHHLHLLHLHHLLHLHLHHLHLHHHLHHHHLLLHHLHLHLHLHHLLHLLHHLL; 
+      "test_so2"=LHHLLLHLLLHLHHLLLLLHHLHHHHHLLHLHHHLLHLHLHLLLLHHLLHLHHHLLLLHHLLHHLHHHLHHHHHLLHLLHLLLLLHHLHHLHHLLLHHLLLHLHLHHLLHHHHHHHLLHHHLHHLLHLHHHLHHLHHLHHLHLHHHLHHHHHHHLHHLLHLLHLLLLLHHHHHHHLLLHHLLHHLLLHHHHLLHLLLLLHHHLHHLLLHHLLHHLLHLHLHHLHLHHLLHHLLHLLLLLH; 
+      "test_si"=0011010100011100101100010000011101101000000000010100000010111100001101011111101011111110001000100000100001101100011110110111000111100111000110101110100100010011111011101001001010010100010010111001011010110010011000; 
+      "test_si2"=110011111000000011000100011010001010010101001100110100001011010000110001001000010000001101010010011101001010110111111010111101010111011110101010111010111110110010010110001110110111000000001111000110001101011111010001000000000011111100100010; }
+   Call "multiclock_capture" { 
+      "_pi"=00P0000011100001000111001110110111111000100111011001011011111010100110000011011011101011110001101001011011110011101111110001010111000101100000010011; 
+      "_po"=XLXXXLXXLXLLXLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 53": Call "load_unload" { 
+      "test_so"=LLHHLHLHLLLHHHLLHLHHLLLHLLLLLHHHLHHLHLLLLLLLLLLHLHLLLLLLHLHHHHLLLLHHLHLHHHHHHLHLHHHHHHHLLLHLLLHLLLLLHLLLLHHLHHLLLHHHHLHHLHHHLLLHHHHLLHHHLLLHHLHLHHHLHLLHLLLHLLHHHHHLHHHLHLLHLLHLHLLHLHLLLHLLHLHHHLLHLHHLHLHHLLHLLHHLLL; 
+      "test_so2"=HLHHHHHHHLLLLLLHHLLLLHHHHHLHLHLHHHHLLHLHLHLHHLLLHLHHHLLLLHHLHLHLHHHLHHHLLHHLLLHLLLLLLLHHHLHLHHHHHLLLHHLHHHLLHLLHLLLHLHLLHHHLHHLHLHHHLHHHLLLLHLHLHHHLLLHHHHHLHHLLHLLLHHLLLLHHHLHHLHHLLLHLHLLLHHHHLLHHLLLLHHLHLHHHHLHLHLHHLHLHHLLLHHHLHLLHHLLHHHLL; 
+      "test_si"=0110101000111001000100000111011010000000000101000000101111000011010111111010011101010100010011000001010011010000111100101110001111001110001101011101011000100111110110101101001011010011011010001101010101101100110001; 
+      "test_si2"=011101111100001001110010001111000011001010111010000010000100000101011000111100001000000111000101001110111001100011111100011100101011100011110101011111011110011001000110100111011001001001000111101110100110101101001101100000011001110110010000; }
+   Call "multiclock_capture" { 
+      "_pi"=100010011100000100111001101110111101000100111011001010011111010100110000011111011101011010001101010011011110101101111110001010111001101000000010P101; 
+      "_po"=LLLLLXLLLXLLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 54": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLLLLLLLLLLLLLLLLL; 
+      "test_so2"=LLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLL; 
+      "test_si"=0110110101001011001001001100010111110001001011001100100010000000010110101001111110011001101001110010001000001001101101101110111111101000110001101010001111000001101100101110110010111000100111100110010111001001001111; 
+      "test_si2"=000000101110110100010011010010100111011101001110011101101100101010110101100111000000010001111100001010100111001000010100001010110010100101111001100001111111011011110101010011010110110101100011100100011111111001100110111110110001011100110110; }
+   Call "multiclock_capture" { 
+      "_pi"=000010011100011011001101010111000100001111001011010100101100000110011011001000011101011101000000000110101010010100111100011010101000100011110010P000; 
+      "_po"=LLXLLLLLLLLLLXLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "pattern 55": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLLLLLLLLLLLLLLLLL; 
+      "test_so2"=LLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLL; 
+      "test_si"=0110001110101110011011111111001011100010101000001111110010110000000010010001100111101010011100010100101110110011001110101111011110100001001000000100110000001101011000101001000001101011011100110000000010001010110011; 
+      "test_si2"=101111001100111011000011111111010110010110110100011010011010110001000011001011111100011001100011101000100101101101100011000110111110000011010111111101001110111010100000101001010011101011110001111000111011010010011100010001110101010001100101; }
+   Call "multiclock_capture" { 
+      "_pi"=100000011100100100100100111100110100011000011011101001101010100001001101100110011101010111011010111101000011110110111001111010001001110110011010P110; 
+      "_po"=LLXLLLLLXLXLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLH; }
+   "pattern 56": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLHLLLLLLLLLLLLLLLLL; 
+      "test_so2"=LLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLLLLLLLLLLLLLLLHHHHHHHHHHHHHHHLL; 
+      "test_si"=1011101110010011010101000011111000100011101011011111000001101100011101001011010111011000100100101111000101111011000001110111001010000100110010000101000001111010011000001010000111000101111101000010101101110000100010; 
+      "test_si2"=010100101001010111101010111101010010000001001000100100100001111000011000001011101011111100101001011011001100110101101110000001110101011000011100111111000111110110010001000001000100010100000011110101110100100000001001101101001111110000111110; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1011000100100001110111111000010111110000111011101000000110010100110111011011010100110110001011011010000010111111111000000001111010111011001100001; 
+      "_po"=XLXLXLLXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXHL; }
+   "pattern 57": Call "load_unload" { 
+      "test_so"=HLHHHLHHHLLHLLHHLHLHLHLLLLHHHHHLLLHLLLHHHLHLHHLHHHHHLLLLLHHLHHLLLHHHLHLLHLHHLHLHHHLHHLLLHLLHLLHLHHHHLLLHLHHHHLHHLLLLLHHHLHHHLLHLHLLLLHLLHHLLHLLLLHLHLLLLLHHHHLHLLHHLLLLLHLHLLLLHHHLLLHLHHHHHLHLLLLHLHLHHLHHHLLLLHLLLHL; 
+      "test_so2"=HLLLLLLHLLHLLLHHHHLHHLHLHHHHHLHLLHLLHLHHHHLHLLLHLHLHLLHLLLHHHHLLLLLHHLLLLHHHHHLHLHLHHHHLLLLHLLLLLHHLLHLHHLLHHHHHHLHLHHLLLLLLLHHHLHLHLHHLLHHHHHLLHHHHHLLLLHLHHHLHHLLLHLHHLHLLLHLLLHLLHLLLLHHLHLHHHLHLHHHHLHLHHHHHLLLHLLLHHLHHLHLHHHHHHHLLLLHHHHLL; 
+      "test_si"=0111011100100111010000111110001000111010110111110000011011000111010010110101101011100001001001011110001011110110000010101110010100001101100100001010000011110100110000101011110001110100000111111010111011100001000101; 
+      "test_si2"=001100010100100110111101011110000101000000101000001010010000010111001100001101111101111100010011101101111111000010110100000000111010111100000110011111001000111011000101011000100001101100000001110011011010010000000011110110111111110000011110; }
+   Call "multiclock_capture" { 
+      "_pi"=10P1110001001001011101111110000101111100001010111010000001100101001101110111010101001111100010110110100000101011111110001000011110101111010011000000; 
+      "_po"=XLLLLXLLLLLXLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLL; }
+   "end 57 unload": Call "load_unload" { 
+      "test_so"=LHHHLHHHLLHLLHHHLHLLLLHHHHHLLLHLLLHHHLHLHHLHHHHHLLLLLHHLHHLLLHHHLHLLHLHHLHLHHLHLHHHLLLLHLLHLLHLHHHHLLLHLHHHHLHHLLLLLHLHLHHHLLHLHLLLLHHLHHLLHLLLLHLHLLLLLHHHHLHLLHHLLLLHLHLHHHHLLLHHHLHLLLLLHHHHHHLHLHHHLHHHLLLLHLLLHLH; 
+      "test_so2"=LHHLLLLHLHLLHLHHLLHHHHLHLHHHLLLLHLLHLLLLLLHHHLLLLHHLHLLHLLLLHLHHLHLHHHLLHHHLHLHHHLHHHHLLLLHLHHLLHHLLHLLHHHHLLHLLHLHHLHLLLLHLLLHHHLHLHHHLLLLHHHLLHHHHHLLHHLLLHHHLHHLLHLHLHHLHLLHLLLHLLHHLLHLHLHHLHLHHHLHHHLHHHHHLLLLLHHLHHHLHHLHHLHHLHHLLLLLHHHLH; }
+}
+
+// Patterns reference 178 V statements, generating 14279 test cycles

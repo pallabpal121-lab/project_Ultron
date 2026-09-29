@@ -4,7 +4,7 @@ Information: Updating design information... (UID-85)
 Report : qor
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:50:13 2026
+Date   : Tue Sep 29 15:32:57 2026
 ****************************************
 
 
@@ -78,12 +78,12 @@ Date   : Thu Aug 27 16:50:13 2026
 
   Compile CPU Statistics
   -----------------------------------------
-  Resource Sharing:                    3.77
-  Logic Optimization:                  1.59
-  Mapping Optimization:                3.76
+  Resource Sharing:                    3.44
+  Logic Optimization:                  1.41
+  Mapping Optimization:                3.48
   -----------------------------------------
-  Overall Compile Time:               11.36
-  Overall Compile Wall Clock Time:    11.79
+  Overall Compile Time:               10.39
+  Overall Compile Wall Clock Time:    10.80
 
   --------------------------------------------------------------------
 

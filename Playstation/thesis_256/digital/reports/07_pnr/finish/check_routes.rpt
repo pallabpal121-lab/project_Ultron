@@ -1,0 +1,130 @@
+Using libraries: asic_256.nlib scl180_ref
+Warning: In library asic_256.nlib, no block views exist for block asic_256. (LNK-064)
+Visiting block asic_256.nlib:asic_256/route.design
+Design 'asic_256' was successfully linked.
+NEX(Warning): extract.rc_techfile_for_diode_mode_26_thickness not set, will igonre it
+Cell Min-Routing-Layer = M1
+Cell Max-Routing-Layer = TOP_M
+Turn off antenna since no rule is specified
+Information: Option route.detail.force_end_on_preferred_grid will be ignored since none of the layers have preferred grid. (ZRT-703)
+Info: number of net_type_blockage: 0 
+Information: Via ladder engine would be activated for pattern must join connection in certain commands. Please refer to man-page for the command list. (ZRT-619)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 10.73 outside the layer range. (ZRT-707)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 10.73 outside the layer range on clock nets. (ZRT-718)
+Information: When applicable layer based tapering will taper up to 0.00 in distance from the pin. (ZRT-706)
+
+
+Start checking for open nets ... 
+
+Total number of nets = 8475, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 8475 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used   26  Alloctr   27  Proc 4040 
+Printing options for 'route.common.*'
+common.eco_route_fix_existing_drc                       :	 true                
+common.verbose_level                                    :	 0                   
+
+Printing options for 'route.detail.*'
+detail.eco_route_use_soft_spacing_for_timing_optimization:	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+Checked	1/9 Partitions, Violations =	248
+Checked	2/9 Partitions, Violations =	604
+Checked	3/9 Partitions, Violations =	821
+Checked	4/9 Partitions, Violations =	1028
+Checked	5/9 Partitions, Violations =	1265
+Checked	6/9 Partitions, Violations =	1530
+Checked	7/9 Partitions, Violations =	1852
+Checked	8/9 Partitions, Violations =	2111
+Checked	9/9 Partitions, Violations =	2369
+[DRC CHECK] Elapsed real time: 0:00:01 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:01 total=0:00:01
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc  121 
+[DRC CHECK] Total (MB): Used  108  Alloctr  109  Proc 4242 
+Warning: No antenna rules defined, Skip antenna analysis. (ZRT-309)
+Information: Merged away 974 aligned/redundant DRCs. (ZRT-305)
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	1395
+	Diff net spacing : 322
+	Diff net via-cut spacing : 7
+	Same net spacing : 30
+	Short : 1036
+
+
+Total Wire Length =                    461698 micron
+Total Number of Contacts =             57005
+Total Number of Wires =                63593
+Total Number of PtConns =              4457
+Total Number of Routed Wires =       61215
+Total Routed Wire Length =           460294 micron
+Total Number of Routed Contacts =       57005
+	Layer          M1 :      17073 micron
+	Layer          M2 :     165003 micron
+	Layer          M3 :     216185 micron
+	Layer       TOP_M :      62032 micron
+	Via         VIA34 :       2269
+	Via         VIA23 :      26122
+	Via    VIA23(rot) :         11
+	Via        VIA12A :      25658
+	Via   VIA12A(rot) :       2945
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate =  0.00% (0 / 57005 vias)
+ 
+    Layer V2         =  0.00% (0      / 28603   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (28603   vias)
+    Layer V3         =  0.00% (0      / 26133   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (26133   vias)
+    Layer TOP_V      =  0.00% (0      / 2269    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (2269    vias)
+ 
+  Total double via conversion rate    =  0.00% (0 / 57005 vias)
+ 
+    Layer V2         =  0.00% (0      / 28603   vias)
+    Layer V3         =  0.00% (0      / 26133   vias)
+    Layer TOP_V      =  0.00% (0      / 2269    vias)
+ 
+  The optimized via conversion rate based on total routed via count =  0.00% (0 / 57005 vias)
+ 
+    Layer V2         =  0.00% (0      / 28603   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (28603   vias)
+    Layer V3         =  0.00% (0      / 26133   vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (26133   vias)
+    Layer TOP_V      =  0.00% (0      / 2269    vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    = 100.00% (2269    vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 8475, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 1395
+Total number of antenna violations = no antenna rules defined
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+

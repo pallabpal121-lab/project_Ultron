@@ -1,0 +1,69 @@
+****************************************
+Report : power
+        -significant_digits 2
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Tue Sep 29 15:33:55 2026
+****************************************
+Information: Activity propagation will be performed for scenario default.
+Information: Doing activity propagation for mode 'default' and corner 'default' with effort level 'medium'. (POW-024)
+Information: Timer-derived activity data is cached on scenario default (POW-052)
+Infomation: Fast mode activity propagation power.rtl_activity_annotation setup is ignored. Always use accurate mode.
+Information: Running switching activity propagation in scalar mode!
+
+ **** Information : No. of simulation cycles = 7 ****
+Mode: default
+Corner: default
+Scenario: default
+Voltage: 1.80
+Temperature: 25.00
+
+Voltage Unit         : 1V
+Capacitance Unit     : 1pF
+Time Unit            : 1ns
+Temperature Unit     : 1C
+Dynamic Power Unit   : 1pW
+Leakage Power Unit   : 1pW
+
+Switched supply net power scaling:
+scaling for leakage power
+
+Supply nets:
+VDD (power) probability 1.00 (default)
+VSS (ground) probability 1.00 (default)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[1] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port Q on cell u_ctrl/u_div/taps_reg[1] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[2] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port Q on cell u_ctrl/u_div/taps_reg[2] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[3] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[4] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[5] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[6] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[7] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CP on cell u_ctrl/u_div/taps_reg[8] for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000000 (POW-046)
+Note - message 'POW-046' limit (10) exceeded. Remainder will be suppressed.
+
+  Cell Internal Power    = 2.59e+08 pW ( 97.5%)
+  Net Switching Power    = 6.59e+06 pW (  2.5%)
+Total Dynamic Power      = 2.65e+08 pW (100.0%)
+
+Cell Leakage Power       = 4.20e+05 pW
+
+
+  Attributes
+  ----------
+      u  -  User defined power group
+      i  -  Includes clock pin internal power
+
+Power Group         Internal Power        Switching Power          Leakage Power            Total Power    (   %  )    Attrs
+-----------------------------------------------------------------------------------------------------------------------------
+io_pad                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+memory                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+black_box                 0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+clock_network             2.51e+08               4.07e+06               5.07e+02               2.55e+08    ( 96.0%)        i
+register                  4.79e+06               1.54e+06               9.21e+04               6.42e+06    (  2.4%)         
+sequential                3.05e+05               2.07e+03               1.48e+05               4.55e+05    (  0.2%)         
+combinational             2.72e+06               9.87e+05               1.79e+05               3.88e+06    (  1.5%)         
+-----------------------------------------------------------------------------------------------------------------------------
+Total                     2.59e+08 pW            6.59e+06 pW            4.20e+05 pW            2.66e+08 pW
+1

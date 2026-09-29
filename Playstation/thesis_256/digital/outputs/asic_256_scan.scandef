@@ -4,31 +4,10 @@ DIVIDERCHAR "/" ;
 BUSBITCHARS "[]" ;
 DESIGN asic_256 ;
 
-SCANCHAINS 4 ;
+SCANCHAINS 2 ;
 
 - 1
 + START PIN test_si
-+ FLOATING u_ctrl/CLK_GATE[0].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[1].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[2].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[3].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[4].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[5].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[6].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[7].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[8].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[9].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[10].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[11].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[12].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[13].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[14].latch_en_reg ( IN SD ) ( OUT SO )
-           u_ctrl/CLK_GATE[15].latch_en_reg ( IN SD ) ( OUT SO )
-+ PARTITION _SNPS_UNIQUE_PARTITION_NAME_00001
-+ STOP PIN test_so ;
-
-- 2
-+ START PIN test_si2
 + FLOATING u_actuators/actuator_duty_cycles_reg[0][0] ( IN SD ) ( OUT Q )
            u_actuators/actuator_duty_cycles_reg[0][1] ( IN SD ) ( OUT Q )
            u_actuators/actuator_duty_cycles_reg[0][2] ( IN SD ) ( OUT Q )
@@ -244,10 +223,10 @@ SCANCHAINS 4 ;
            u_ctrl/u_div/taps_reg[14] ( IN SD ) ( OUT Q )
            u_ctrl/u_div/taps_reg[15] ( IN SD ) ( OUT Q )
 + PARTITION clk_45_45
-+ STOP PIN test_so2 ;
++ STOP PIN test_so ;
 
-- 3
-+ START PIN test_si3
+- 2
++ START PIN test_si2
 + FLOATING u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[0] ( IN SD ) ( OUT Q )
            u_actuators/PWM_GEN[0].pwm_inst/active_sync_reg[1] ( IN SD ) ( OUT QN )
            u_actuators/PWM_GEN[0].pwm_inst/duty_sync_reg_reg[0] ( IN SD ) ( OUT Q )
@@ -489,28 +468,7 @@ SCANCHAINS 4 ;
            u_actuators/PWM_GEN[15].pwm_inst/toggle_sync_reg[1] ( IN SD ) ( OUT Q )
            u_actuators/PWM_GEN[15].pwm_inst/toggle_sync_reg[2] ( IN SD ) ( OUT Q )
 + PARTITION clk_pwm_45_45
-+ STOP PIN test_so3 ;
-
-- 4
-+ START PIN test_si4
-+ FLOATING u_actuators/PWM_GEN[0].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[1].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[2].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[3].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[4].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[5].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[6].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[7].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[8].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[9].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[10].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[11].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[12].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[13].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[14].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-           u_actuators/PWM_GEN[15].pwm_inst/latch_en_reg ( IN SD ) ( OUT SO )
-+ PARTITION clk_pwm_55_55
-+ STOP PIN test_so4 ;
++ STOP PIN test_so2 ;
 
 END SCANCHAINS
 

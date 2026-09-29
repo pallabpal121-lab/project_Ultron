@@ -7,7 +7,7 @@ Report : timing
 	-sort_by slack
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:37:22 2026
+Date   : Tue Sep 29 15:32:00 2026
 ****************************************
 
 No paths with slack less than 0.00.

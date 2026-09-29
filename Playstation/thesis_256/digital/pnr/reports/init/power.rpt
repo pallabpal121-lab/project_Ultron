@@ -3,7 +3,7 @@ Report : power
         -significant_digits 2
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:38:49 2026
+Date   : Tue Sep 29 15:33:55 2026
 ****************************************
 Information: Activity propagation will be performed for scenario default.
 Information: Doing activity propagation for mode 'default' and corner 'default' with effort level 'medium'. (POW-024)

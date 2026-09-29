@@ -3,7 +3,7 @@ STIL 1.0 {
 }
 Header {
     Title "Minimal STIL for design `asic_256'";
-    Date "Thu Aug 27 15:29:43 2026";
+    Date "Tue Sep 29 15:32:21 2026";
     Source "DFT Compiler W-2024.09-SP1";
 }
 Signals {
@@ -429,16 +429,12 @@ Signals {
     "test_so" Out;
     "test_si2" In;
     "test_so2" Out;
-    "test_si3" In;
-    "test_so3" Out;
-    "test_si4" In;
-    "test_so4" Out;
 }
 SignalGroups {
-    "_si" = '"test_si" + "test_si2" + "test_si3" + "test_si4"' {
+    "_si" = '"test_si" + "test_si2"' {
         ScanIn;
     }
-    "_so" = '"test_so" + "test_so2" + "test_so3" + "test_so4"' {
+    "_so" = '"test_so" + "test_so2"' {
         ScanOut;
     }
     "_clk" = '"clk" + "clk_pwm" + "rst"';
@@ -488,7 +484,7 @@ SignalGroups {
     "digital_data[99]" + "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + 
     "f_sel[2]" + "f_sel[3]" + "freeze" + "lane_sel[0]" + "lane_sel[1]" + 
     "lane_sel[2]" + "lane_sel[3]" + "mode_in[0]" + "mode_in[1]" + "mode_wr" + 
-    "rst" + "test_se" + "test_si" + "test_si2" + "test_si3" + "test_si4"';
+    "rst" + "test_se" + "test_si" + "test_si2"';
     "all_outputs" = '"pwm_out[0]" + "pwm_out[10]" + "pwm_out[11]" + 
     "pwm_out[12]" + "pwm_out[13]" + "pwm_out[14]" + "pwm_out[15]" + "pwm_out[1]" 
     + "pwm_out[2]" + "pwm_out[3]" + "pwm_out[4]" + "pwm_out[5]" + "pwm_out[6]" + 
@@ -566,7 +562,7 @@ SignalGroups {
     "sensor_sel[8]" + "sensor_sel[90]" + "sensor_sel[91]" + "sensor_sel[92]" + 
     "sensor_sel[93]" + "sensor_sel[94]" + "sensor_sel[95]" + "sensor_sel[96]" + 
     "sensor_sel[97]" + "sensor_sel[98]" + "sensor_sel[99]" + "sensor_sel[9]" + 
-    "test_so" + "test_so2" + "test_so3" + "test_so4"';
+    "test_so" + "test_so2"';
     "all_ports" = '"all_inputs" + "all_outputs"';
     "_pi" = '"cfg_wr" + "clk" + "clk_pwm" + "data_valid" + "digital_data[0]" + 
     "digital_data[100]" + "digital_data[101]" + "digital_data[102]" + 
@@ -614,7 +610,7 @@ SignalGroups {
     "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + "f_sel[2]" + "f_sel[3]" + 
     "freeze" + "lane_sel[0]" + "lane_sel[1]" + "lane_sel[2]" + "lane_sel[3]" + 
     "mode_in[0]" + "mode_in[1]" + "mode_wr" + "rst" + "test_se" + "test_si" + 
-    "test_si2" + "test_si3" + "test_si4"';
+    "test_si2"';
     "_po" = '"pwm_out[0]" + "pwm_out[10]" + "pwm_out[11]" + "pwm_out[12]" + 
     "pwm_out[13]" + "pwm_out[14]" + "pwm_out[15]" + "pwm_out[1]" + "pwm_out[2]" 
     + "pwm_out[3]" + "pwm_out[4]" + "pwm_out[5]" + "pwm_out[6]" + "pwm_out[7]" + 
@@ -691,34 +687,20 @@ SignalGroups {
     "sensor_sel[88]" + "sensor_sel[89]" + "sensor_sel[8]" + "sensor_sel[90]" + 
     "sensor_sel[91]" + "sensor_sel[92]" + "sensor_sel[93]" + "sensor_sel[94]" + 
     "sensor_sel[95]" + "sensor_sel[96]" + "sensor_sel[97]" + "sensor_sel[98]" + 
-    "sensor_sel[99]" + "sensor_sel[9]" + "test_so" + "test_so2" + "test_so3" + 
-    "test_so4"';
+    "sensor_sel[99]" + "sensor_sel[9]" + "test_so" + "test_so2"';
 }
 ScanStructures {
     ScanChain "1" {
-        ScanLength 16;
+        ScanLength 214;
         ScanIn "test_si";
         ScanOut "test_so";
         ScanEnable "test_se";
-    }
-    ScanChain "2" {
-        ScanLength 214;
-        ScanIn "test_si2";
-        ScanOut "test_so2";
-        ScanEnable "test_se";
         ScanMasterClock "clk";
     }
-    ScanChain "3" {
+    ScanChain "2" {
         ScanLength 240;
-        ScanIn "test_si3";
-        ScanOut "test_so3";
-        ScanEnable "test_se";
-        ScanMasterClock "clk_pwm";
-    }
-    ScanChain "4" {
-        ScanLength 16;
-        ScanIn "test_si4";
-        ScanOut "test_so4";
+        ScanIn "test_si2";
+        ScanOut "test_so2";
         ScanEnable "test_se";
         ScanMasterClock "clk_pwm";
     }
@@ -1079,52 +1061,52 @@ Procedures {
     "multiclock_capture" {
         W "_multiclock_capture_WFT_";
         C {
-            "all_inputs" = N00 \r141 N 0 \r5 N;
-            "all_outputs" = \r276 X;
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
         }
         V {
-            "_pi" = \r150 #;
-            "_po" = \r276 #;
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
         }
     }
     "allclock_capture" {
         W "_allclock_capture_WFT_";
         C {
-            "all_inputs" = N00 \r141 N 0 \r5 N;
-            "all_outputs" = \r276 X;
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
         }
         V {
-            "_pi" = \r150 #;
-            "_po" = \r276 #;
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
         }
     }
     "allclock_launch" {
         W "_allclock_launch_WFT_";
         C {
-            "all_inputs" = N00 \r141 N 0 \r5 N;
-            "all_outputs" = \r276 X;
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
         }
         V {
-            "_pi" = \r150 #;
-            "_po" = \r276 #;
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
         }
     }
     "allclock_launch_capture" {
         W "_allclock_launch_capture_WFT_";
         C {
-            "all_inputs" = N00 \r141 N 0 \r5 N;
-            "all_outputs" = \r276 X;
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
         }
         V {
-            "_pi" = \r150 #;
-            "_po" = \r276 #;
+            "_pi" = \r148 #;
+            "_po" = \r274 #;
         }
     }
     "load_unload" {
         W "_default_WFT_";
         C {
-            "all_inputs" = N00 \r141 N 0 \r5 N;
-            "all_outputs" = \r276 X;
+            "all_inputs" = N00 \r141 N 0NNN;
+            "all_outputs" = \r274 X;
         }
         "Internal_scan_pre_shift" : V {
             "test_se" = 1;
@@ -1132,8 +1114,8 @@ Procedures {
         Shift {
             V {
                 "_clk" = PP0;
-                "_si" = ####;
-                "_so" = ####;
+                "_si" = ##;
+                "_so" = ##;
             }
         }
     }
@@ -1142,8 +1124,8 @@ MacroDefs {
     "test_setup" {
         W "_default_WFT_";
         C {
-            "all_inputs" = \r150 N;
-            "all_outputs" = \r276 X;
+            "all_inputs" = \r148 N;
+            "all_outputs" = \r274 X;
         }
         V {
             "clk" = 0;

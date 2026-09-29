@@ -1,0 +1,8 @@
+========================================================================
+ PARASITIC EXTRACTION SUMMARY: asic_256
+========================================================================
+Design:           asic_256
+Technology Node:  SCL 180nm CMOS (4 Metal, 1 Poly)
+Extraction Mode:  Detailed RC parasitic extraction
+SPEF Deliverable: /home/user17/project_Ultron/Playstation/thesis_256/digital/starrc/outputs/asic_256.spef (13941634 bytes)
+Status:           COMPLETED / PASS

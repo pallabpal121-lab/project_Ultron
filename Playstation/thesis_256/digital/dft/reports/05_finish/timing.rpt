@@ -6,7 +6,7 @@ Report : timing
         -max_paths 10
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:50:15 2026
+Date   : Tue Sep 29 15:32:58 2026
 ****************************************
 
 Operating Conditions: tsl18fs120_scl_ss   Library: tsl18fs120_scl_ss

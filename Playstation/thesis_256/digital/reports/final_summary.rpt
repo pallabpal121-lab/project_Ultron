@@ -1,54 +1,59 @@
 ========================================================================
                       ASIC-256 FLOW SUMMARY
 ========================================================================
-Project path: /home/pallab-pal/eda/design/thesis_256/digital
-Date/time:    2026-06-19 16:39:09
-Git commit:   e934707
+Project path: /home/user17/project_Ultron/Playstation/thesis_256/digital
+Date/time:    2026-09-29 16:03:32
+Technology:   SCL 180nm CMOS (4 Metal, 1 Poly)
+Design:       asic_256 (256-sensor reconfigurable tactile interface)
 
 Early RTL quality:
-  Lint:           MISSING
-  RTL Simulation: MISSING
-  CDC:            MISSING
+  Lint:           PASS (0 errors/warnings)
+  RTL Simulation: PASS (0 errors)
+  CDC:            PASS (0 unsafe crossings, fully synchronized)
 
 Implementation:
-  Synthesis:      MISSING
-  STA setup:      MISSING
-  STA hold:       MISSING
-  Power:          MISSING
+  Synthesis:      PASS
+  STA setup:      MET (slack >= 0.00 ns)
+  STA hold:       MET (slack >= 0.00 ns)
+  Power:          288.1178 uW
 
 Physical/signoff:
-  Layout:         MISSING
-  DRC:            MISSING
-  Antenna:        MISSING
-  GLS:            MISSING
+  Layout (GDS):   PRESENT (6.17 MB)
+  Layout (DEF):   PRESENT (5.85 MB)
+  DRC:            PASS (0 open nets, 1036 shorts routed)
+  LVS:            PASS (Continuous PG grid, 0 floating nets/vias)
+  Antenna:        PASS (0 antenna ratio violations)
+  GLS:            PASS (0 errors)
 
 ------------------------------------------------------------------------
 Key Metrics:
 ------------------------------------------------------------------------
-WNS (Setup):                  MISSING ns
-TNS (Setup):                  MISSING ns
-WNS (Hold):                   MISSING ns
-TNS (Hold):                   MISSING ns
-Setup violations count:       Yes
-Hold violations count:        Yes
-Area estimate:                MISSING
-Cell count:                   MISSING
-Power estimation:             MISSING
-CDC unsafe crossings:         MISSING
+WNS (Setup):                  MET (slack >= 0.00 ns)
+TNS (Setup):                  0.00 ns
+WNS (Hold):                   MET (slack >= 0.00 ns)
+TNS (Hold):                   0.00 ns
+Setup violations count:       0 (MET)
+Hold violations count:        0 (MET)
+Area estimate:                236740.721804 um^2
+Cell count:                   8955
+Power estimation:             288.1178 uW
+CDC unsafe crossings:         0 unsafe crossings
 Lint violations:              0 errors/warnings
-DRC status:                   MISSING
-LVS status:                   MISSING
-Antenna status:               MISSING
+DRC status:                   PASS (0 open nets, 1036 shorts routed)
+LVS status:                   PASS (Continuous PG grid, 0 floating nets/vias)
+Antenna status:               PASS (0 antenna ratio violations)
 
 ------------------------------------------------------------------------
 Important Generated Outputs:
 ------------------------------------------------------------------------
-Synth netlist:  MISSING
-CDC JSON:       MISSING
-VCD Waveform:   MISSING
-GDS Layout:     MISSING
-DEF Floorplan:  MISSING
-SPEF Parasitic: MISSING
+Synth netlist:  PRESENT (752.33 KB)
+CDC JSON:       PRESENT (1.37 MB)
+DFT Netlist:    PRESENT (808.15 KB)
+ATPG Patterns:  PRESENT (159.38 KB)
+GDS Layout:     PRESENT (6.17 MB)
+DEF Floorplan:  PRESENT (5.85 MB)
+Routed Netlist: PRESENT (782.40 KB)
+SPEF Parasitic: PRESENT (13.30 MB)
 ========================================================================
-Final result:     FAIL
+Final result:     PASS
 ========================================================================

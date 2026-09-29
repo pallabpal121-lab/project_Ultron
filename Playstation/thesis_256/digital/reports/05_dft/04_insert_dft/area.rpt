@@ -1,0 +1,142 @@
+ 
+****************************************
+Report : area
+Design : asic_256
+Version: W-2024.09-SP1
+Date   : Tue Sep 29 15:32:57 2026
+****************************************
+
+Library(s) Used:
+
+    tsl18fs120_scl_ss (File: /home/user17/project_Ultron/Playstation/thesis_256/digital/lib/tsl18fs120_scl_ss.db)
+
+Number of ports:                         4525
+Number of nets:                         13678
+Number of cells:                        10418
+Number of combinational cells:           6931
+Number of sequential cells:              1924
+Number of macros/black boxes:               0
+Number of buf/inv:                       1507
+Number of references:                       3
+
+Combinational area:             111061.320609
+Buf/Inv area:                    14650.959944
+Noncombinational area:          185395.122314
+Macro/Black Box area:                0.000000
+Net Interconnect area:            9388.173293
+
+Total cell area:                296456.442923
+Total area:                     305844.616216
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  -------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-    Black-
+                                  Total        Total    national     national     boxes   Design
+--------------------------------  -----------  -------  -----------  -----------  ------  ----------------------------------------------------------------------------------------
+asic_256                          296456.4429    100.0       0.0000       0.0000  0.0000  asic_256
+u_actuators                        89209.5108     30.1    7733.2699   12833.0402  0.0000  reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1
+u_actuators/PWM_GEN[0].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_15
+u_actuators/PWM_GEN[0].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_0_DW01_inc_0_DW01_inc_17
+u_actuators/PWM_GEN[10].pwm_inst    4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_9
+u_actuators/PWM_GEN[10].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_6_DW01_inc_0_DW01_inc_7
+u_actuators/PWM_GEN[11].pwm_inst    4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_10
+u_actuators/PWM_GEN[11].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_5_DW01_inc_0_DW01_inc_6
+u_actuators/PWM_GEN[12].pwm_inst    4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_11
+u_actuators/PWM_GEN[12].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_4_DW01_inc_0_DW01_inc_5
+u_actuators/PWM_GEN[13].pwm_inst    4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_12
+u_actuators/PWM_GEN[13].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_3_DW01_inc_0_DW01_inc_4
+u_actuators/PWM_GEN[14].pwm_inst    4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_13
+u_actuators/PWM_GEN[14].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_2_DW01_inc_0_DW01_inc_3
+u_actuators/PWM_GEN[15].pwm_inst    4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_14
+u_actuators/PWM_GEN[15].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_1_DW01_inc_0_DW01_inc_2
+u_actuators/PWM_GEN[1].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_0
+u_actuators/PWM_GEN[1].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_15_DW01_inc_0_DW01_inc_16
+u_actuators/PWM_GEN[2].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_1
+u_actuators/PWM_GEN[2].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_14_DW01_inc_0_DW01_inc_15
+u_actuators/PWM_GEN[3].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_2
+u_actuators/PWM_GEN[3].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_13_DW01_inc_0_DW01_inc_14
+u_actuators/PWM_GEN[4].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_3
+u_actuators/PWM_GEN[4].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_12_DW01_inc_0_DW01_inc_13
+u_actuators/PWM_GEN[5].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_4
+u_actuators/PWM_GEN[5].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_11_DW01_inc_0_DW01_inc_12
+u_actuators/PWM_GEN[6].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_5
+u_actuators/PWM_GEN[6].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_10_DW01_inc_0_DW01_inc_11
+u_actuators/PWM_GEN[7].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_6
+u_actuators/PWM_GEN[7].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_9_DW01_inc_0_DW01_inc_10
+u_actuators/PWM_GEN[8].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_7
+u_actuators/PWM_GEN[8].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_8_DW01_inc_0_DW01_inc_9
+u_actuators/PWM_GEN[9].pwm_inst     4290.2000      1.4     890.6300    3154.9400  0.0000  actuator_pwm_gen_DATA_WIDTH8_test_8
+u_actuators/PWM_GEN[9].pwm_inst/add_676
+                                     244.6300      0.1     244.6300       0.0000  0.0000  actuator_pwm_gen_DATA_WIDTH8_7_DW01_inc_0_DW01_inc_8
+u_ctrl                             16935.0900      5.7    7658.5900    7118.9201  0.0000  controller_NUM_LANES16_test_1
+u_ctrl/u_div                        2157.5800      0.7      31.3500    1605.6000  0.0000  f_div_WIDTH16_test_1
+u_ctrl/u_div/U20                     520.6300      0.2     520.6300       0.0000  0.0000  f_div_WIDTH16_DW01_inc_0_DW01_inc_32
+u_sensor                          190311.8421     64.2   14162.9398       0.0000  0.0000  reconfigurable_sensor_system_256_NUM_SENSORS256_NUM_LANES16
+u_sensor/G0[0].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_1
+u_sensor/G0[10].U0                  2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_6
+u_sensor/G0[11].U0                  2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_5
+u_sensor/G0[12].U0                  2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_4
+u_sensor/G0[13].U0                  2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_3
+u_sensor/G0[14].U0                  2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_2
+u_sensor/G0[15].U0                  2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_0
+u_sensor/G0[1].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_15
+u_sensor/G0[2].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_14
+u_sensor/G0[3].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_13
+u_sensor/G0[4].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_12
+u_sensor/G0[5].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_11
+u_sensor/G0[6].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_10
+u_sensor/G0[7].U0                   2938.4100      1.0     994.0100    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_9
+u_sensor/G0[8].U0                   2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_8
+u_sensor/G0[9].U0                   2903.9300      1.0     959.5300    1944.4000  0.0000  addr_counter_WIDTH4_MAX_COUNT15_7
+u_sensor/G1[0].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_1
+u_sensor/G1[0].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_1_DW01_ash_0_DW01_ash_13
+u_sensor/G1[1].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_7
+u_sensor/G1[1].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_7_DW01_ash_0_DW01_ash_12
+u_sensor/G1[2].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_6
+u_sensor/G1[2].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_6_DW01_ash_0_DW01_ash_11
+u_sensor/G1[3].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_5
+u_sensor/G1[3].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_5_DW01_ash_0_DW01_ash_10
+u_sensor/G1[4].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_4
+u_sensor/G1[4].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_4_DW01_ash_0_DW01_ash_9
+u_sensor/G1[5].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_3
+u_sensor/G1[5].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_3_DW01_ash_0_DW01_ash_8
+u_sensor/G1[6].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_2
+u_sensor/G1[6].U1/sll_320           1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_2_DW01_ash_0_DW01_ash_7
+u_sensor/G1[7].U1                   5685.5601      1.9    1069.3200    3597.1400  0.0000  addr_counter_WIDTH5_MAX_COUNT31_0
+u_sensor/G1[7].U1/U6                1019.1000      0.3    1019.1000       0.0000  0.0000  addr_counter_WIDTH5_MAX_COUNT31_0_DW01_ash_0_DW01_ash_6
+u_sensor/G2[0].U2                  10703.1601      3.6    1828.1800    6805.4001  0.0000  addr_counter_WIDTH6_MAX_COUNT63_1
+u_sensor/G2[0].U2/sll_320           2069.5800      0.7    2069.5800       0.0000  0.0000  addr_counter_WIDTH6_MAX_COUNT63_1_DW01_ash_0_DW01_ash_5
+u_sensor/G2[1].U2                  10709.4301      3.6    1834.4500    6805.4001  0.0000  addr_counter_WIDTH6_MAX_COUNT63_3
+u_sensor/G2[1].U2/sll_320           2069.5800      0.7    2069.5800       0.0000  0.0000  addr_counter_WIDTH6_MAX_COUNT63_3_DW01_ash_0_DW01_ash_4
+u_sensor/G2[2].U2                  10709.4301      3.6    1834.4500    6805.4001  0.0000  addr_counter_WIDTH6_MAX_COUNT63_2
+u_sensor/G2[2].U2/sll_320           2069.5800      0.7    2069.5800       0.0000  0.0000  addr_counter_WIDTH6_MAX_COUNT63_2_DW01_ash_0_DW01_ash_3
+u_sensor/G2[3].U2                  10703.1601      3.6    1828.1800    6805.4001  0.0000  addr_counter_WIDTH6_MAX_COUNT63_0
+u_sensor/G2[3].U2/U6                2069.5800      0.7    2069.5800       0.0000  0.0000  addr_counter_WIDTH6_MAX_COUNT63_0_DW01_ash_0_DW01_ash_2
+u_sensor/G3[0].U3                  20534.5803      6.9    2963.3800   13124.7002  0.0000  addr_counter_WIDTH7_MAX_COUNT127_1
+u_sensor/G3[0].U3/add_313            210.1300      0.1     210.1300       0.0000  0.0000  addr_counter_WIDTH7_MAX_COUNT127_1_DW01_inc_0_DW01_inc_19
+u_sensor/G3[0].U3/sll_320           4236.3701      1.4    4236.3701       0.0000  0.0000  addr_counter_WIDTH7_MAX_COUNT127_1_DW01_ash_0_DW01_ash_1
+u_sensor/G3[1].U3                  20565.9403      6.9    2994.7400   13124.7002  0.0000  addr_counter_WIDTH7_MAX_COUNT127_0
+u_sensor/G3[1].U3/U6                4236.3701      1.4    4236.3701       0.0000  0.0000  addr_counter_WIDTH7_MAX_COUNT127_0_DW01_ash_0
+u_sensor/G3[1].U3/U8                 210.1300      0.1     210.1300       0.0000  0.0000  addr_counter_WIDTH7_MAX_COUNT127_0_DW01_inc_0_DW01_inc_18
+--------------------------------  -----------  -------  -----------  -----------  ------  ----------------------------------------------------------------------------------------
+Total                                                   111061.3206  185395.1223  0.0000
+
+1

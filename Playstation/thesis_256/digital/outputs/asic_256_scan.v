@@ -1,7 +1,7 @@
 /////////////////////////////////////////////////////////////
 // Created by: Synopsys DC Expert(TM) in wire load mode
 // Version   : W-2024.09-SP1
-// Date      : Thu Aug 27 15:30:20 2026
+// Date      : Tue Sep 29 15:32:57 2026
 /////////////////////////////////////////////////////////////
 
 
@@ -10276,15 +10276,15 @@ endmodule
 
 
 module controller_NUM_LANES16_test_1 ( clk, rst, cfg_wr, lane_sel, f_sel, 
-        mode_wr, mode_in, mode_out, freeze, f_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        mode_wr, mode_in, mode_out, freeze, f_out, test_si, test_so, test_se
+ );
   input [3:0] lane_sel;
   input [3:0] f_sel;
   input [1:0] mode_in;
   output [1:0] mode_out;
   output [15:0] f_out;
-  input clk, rst, cfg_wr, mode_wr, freeze, test_si2, test_si1, test_se;
-  output test_so2, test_so1;
+  input clk, rst, cfg_wr, mode_wr, freeze, test_si, test_se;
+  output test_so;
   wire   N29, N30, N31, N32, N33, N34, N35, N36, N37, N38, N39, N40, N41, N42,
          N43, N44, N45, N46, N47, N48, N49, N50, N51, N52, N53, N54, N55, N56,
          N57, N58, N59, N60, N61, N62, N63, N64, N65, N66, N67, N68, N69, N70,
@@ -10299,152 +10299,151 @@ module controller_NUM_LANES16_test_1 ( clk, rst, cfg_wr, lane_sel, f_sel,
          \CLK_GATE[13].latch_en , N136, \CLK_GATE[14].latch_en , N138,
          \CLK_GATE[15].latch_en , N140, n2, n7, n8, n9, n10, n11, n12, n13,
          n14, n15, n16, n17, n18, n19, n20, n22, n23, n24, n25, n28, n29, n30,
-         n31, n32, n33, n34, n54, n56, n58, n60, n62, n64, n66, n68, n70, n72,
-         n74, n76, n78, n80, n82, n84, n86, n88, n90, n92, n94, n96, n98, n100,
-         n102, n104, n106, n108, n110, n112, n114, n116, n118, n120, n122,
-         n124, n126, n128, n130, n132, n134, n136, n138, n140, n142, n144,
-         n146, n148, n150, n152, n154, n156, n158, n160, n162, n164, n166,
-         n168, n170, n172, n174, n176, n178, n180, n182, n185, n187, n188,
-         n189, n1, n3, n4, n5, n6, n21, n26, n27, n35, n36, n183, n186, n190,
-         n191, n192, n193, n194, n195, n196, n197, n198, n199, n200, n201,
-         n202, n203, n204, n205, n206, n207, n208, n209, n210, n211, n212,
-         n213, n214, n215, n216, n217, n218, n219, n220, n221, n222, n223,
-         n224, n225, n226, n227, n228, n229, n230, n231, n232, n233, n234,
-         n235, n236, n237, n238, n239, n240, n241, n242, n243, n244, n245,
-         n246, n247, n248, n249, n250, n251, n252, n253, n254, n255, n256,
-         n257, n258, n259, n260, n261, n262, n263, n264, n265, n266, n267,
-         n268, n269, n270, n271, n272, n273, n274, n275, n276, n277, n278,
-         n279, n280, n281, n282, n283, n284, n285, n286, n287, n288, n289,
-         n290, n291, n292, n293, n294, n295, n296, n297, n298, n299, n300,
-         n301, n302, n303, n304, n305, n306, n307, n308, n309, n310, n311,
-         n312, n313, n314, n315, n316, n317, n318, n319, n320, n321, n322,
-         n323, n324, n325, n326, n327, n328, n329, n330, n331, n332, n333,
-         n334, n335, n336, n337, n338, n339, n340, n341, n342, n343, n344,
-         n345, n346, n347, n348, n349, n350, n351, n352, n353, n354, n355,
-         n356, n357, n358, n359, n360, n361, n362, n363, n364, n365, n366,
-         n367, n368, n369, n370, n371, n372, n373, n374, n375, n376, n377,
-         n378, n379, n380, n381, n382, n383, n384, n385, n386, n387, n388,
-         n389, n390, n391, n392, n393, n394, n395, n396, n397, n398, n399,
-         n400, n401, n402, n403, n404, n405, n406, n407, n408, n409, n410,
-         n411, n412, n413, n414, n415, n416, n417, n418, n419, n420, n421,
-         n422, n423, n424, n425, n426, n427, n428, n429, n430, n431, n432,
-         n433, n434, n435, n436, n437, n438, n439, n440, n441, n442, n443,
-         n444, n445, n446, n447, n448, n449, n450, n451, n452, n453, n454,
-         n455, n456, n457, n458, n459, n460, n461, n462, n463, n464, n465,
-         n466, n467, n468, n469, n470, n471, n472, n473, n474, n475, n476,
-         n477, n478, n479, n480, n481, n482, n483, n484, n485, n486, n487,
-         n488, n489, n490, n491, n492, n493, n494, n495, n496, n497, n498,
-         n499, n500, n501, n502, n503, n504, n507, n508, n509, n510, n511,
-         n512, n513, n514, n515, n516, n517, n518, n519, n520, n521;
+         n31, n32, n33, n34, n38, n40, n42, n44, n46, n48, n50, n52, n54, n56,
+         n58, n60, n62, n64, n66, n68, n70, n72, n74, n76, n78, n80, n82, n84,
+         n86, n88, n90, n92, n94, n96, n98, n100, n102, n104, n106, n108, n110,
+         n112, n114, n116, n118, n120, n122, n124, n126, n128, n130, n132,
+         n134, n136, n138, n140, n142, n144, n146, n148, n150, n152, n154,
+         n156, n158, n160, n162, n164, n166, n169, n171, n172, n173, n1, n3,
+         n4, n5, n6, n21, n26, n27, n35, n36, n167, n170, n174, n175, n176,
+         n177, n178, n179, n180, n181, n182, n183, n184, n185, n186, n187,
+         n188, n189, n190, n191, n192, n193, n194, n195, n196, n197, n198,
+         n199, n200, n201, n202, n203, n204, n205, n206, n207, n208, n209,
+         n210, n211, n212, n213, n214, n215, n216, n217, n218, n219, n220,
+         n221, n222, n223, n224, n225, n226, n227, n228, n229, n230, n231,
+         n232, n233, n234, n235, n236, n237, n238, n239, n240, n241, n242,
+         n243, n244, n245, n246, n247, n248, n249, n250, n251, n252, n253,
+         n254, n255, n256, n257, n258, n259, n260, n261, n262, n263, n264,
+         n265, n266, n267, n268, n269, n270, n271, n272, n273, n274, n275,
+         n276, n277, n278, n279, n280, n281, n282, n283, n284, n285, n286,
+         n287, n288, n289, n290, n291, n292, n293, n294, n295, n296, n297,
+         n298, n299, n300, n301, n302, n303, n304, n305, n306, n307, n308,
+         n309, n310, n311, n312, n313, n314, n315, n316, n317, n318, n319,
+         n320, n321, n322, n323, n324, n325, n326, n327, n328, n329, n330,
+         n331, n332, n333, n334, n335, n336, n337, n338, n339, n340, n341,
+         n342, n343, n344, n345, n346, n347, n348, n349, n350, n351, n352,
+         n353, n354, n355, n356, n357, n358, n359, n360, n361, n362, n363,
+         n364, n365, n366, n367, n368, n369, n370, n371, n372, n373, n374,
+         n375, n376, n377, n378, n379, n380, n381, n382, n383, n384, n385,
+         n386, n387, n388, n389, n390, n391, n392, n393, n394, n395, n396,
+         n397, n398, n399, n400, n401, n402, n403, n404, n405, n406, n407,
+         n408, n409, n410, n411, n412, n413, n414, n415, n416, n417, n418,
+         n419, n420, n421, n422, n423, n424, n425, n426, n427, n428, n429,
+         n430, n431, n432, n433, n434, n435, n436, n437, n438, n439, n440,
+         n441, n442, n443, n444, n445, n446, n447, n448, n449, n450, n451,
+         n452, n453, n454, n455, n456, n457, n458, n459, n460, n461, n462,
+         n463, n464, n465, n466, n467, n468, n469, n470, n471, n472, n473,
+         n474, n475, n476, n477, n478, n479, n480, n481, n482, n483, n484,
+         n485, n486, n487, n488;
   wire   [15:0] clk_taps;
-  assign test_so2 = clk_taps[15];
+  assign test_so = clk_taps[15];
 
-  slnlq1 \CLK_GATE[0].latch_en_reg  ( .D(n504), .EN(N110), .SC(test_se), .SD(
-        test_si1), .Q(\CLK_GATE[0].latch_en ), .SO(n521) );
-  slnlq1 \CLK_GATE[1].latch_en_reg  ( .D(n504), .EN(N112), .SC(test_se), .SD(
-        n521), .Q(\CLK_GATE[1].latch_en ), .SO(n520) );
-  slnlq1 \CLK_GATE[2].latch_en_reg  ( .D(n189), .EN(N114), .SC(test_se), .SD(
-        n520), .Q(\CLK_GATE[2].latch_en ), .SO(n519) );
-  slnlq1 \CLK_GATE[3].latch_en_reg  ( .D(n189), .EN(N116), .SC(test_se), .SD(
-        n519), .Q(\CLK_GATE[3].latch_en ), .SO(n518) );
-  slnlq1 \CLK_GATE[4].latch_en_reg  ( .D(n188), .EN(N118), .SC(test_se), .SD(
-        n518), .Q(\CLK_GATE[4].latch_en ), .SO(n517) );
-  slnlq1 \CLK_GATE[5].latch_en_reg  ( .D(n188), .EN(N120), .SC(test_se), .SD(
-        n517), .Q(\CLK_GATE[5].latch_en ), .SO(n516) );
-  slnlq1 \CLK_GATE[6].latch_en_reg  ( .D(n188), .EN(N122), .SC(test_se), .SD(
-        n516), .Q(\CLK_GATE[6].latch_en ), .SO(n515) );
-  slnlq1 \CLK_GATE[7].latch_en_reg  ( .D(n188), .EN(N124), .SC(test_se), .SD(
-        n515), .Q(\CLK_GATE[7].latch_en ), .SO(n514) );
-  slnlq1 \CLK_GATE[8].latch_en_reg  ( .D(n187), .EN(N126), .SC(test_se), .SD(
-        n514), .Q(\CLK_GATE[8].latch_en ), .SO(n513) );
-  slnlq1 \CLK_GATE[9].latch_en_reg  ( .D(n187), .EN(N128), .SC(test_se), .SD(
-        n513), .Q(\CLK_GATE[9].latch_en ), .SO(n512) );
-  slnlq1 \CLK_GATE[10].latch_en_reg  ( .D(n187), .EN(N130), .SC(test_se), .SD(
-        n512), .Q(\CLK_GATE[10].latch_en ), .SO(n511) );
-  slnlq1 \CLK_GATE[11].latch_en_reg  ( .D(n187), .EN(N132), .SC(test_se), .SD(
-        n511), .Q(\CLK_GATE[11].latch_en ), .SO(n510) );
-  slnlq1 \CLK_GATE[12].latch_en_reg  ( .D(n187), .EN(N134), .SC(test_se), .SD(
-        n510), .Q(\CLK_GATE[12].latch_en ), .SO(n509) );
-  slnlq1 \CLK_GATE[13].latch_en_reg  ( .D(n187), .EN(N136), .SC(test_se), .SD(
-        n509), .Q(\CLK_GATE[13].latch_en ), .SO(n508) );
-  slnlq1 \CLK_GATE[14].latch_en_reg  ( .D(n187), .EN(N138), .SC(test_se), .SD(
-        n508), .Q(\CLK_GATE[14].latch_en ), .SO(n507) );
-  slnlq1 \CLK_GATE[15].latch_en_reg  ( .D(n187), .EN(N140), .SC(test_se), .SD(
-        n507), .Q(\CLK_GATE[15].latch_en ), .SO(test_so1) );
-  aor22d1 U3 ( .A1(n503), .A2(mode_out[0]), .B1(mode_wr), .B2(mode_in[0]), .Z(
-        n54) );
-  aor22d1 U4 ( .A1(n503), .A2(mode_out[1]), .B1(mode_in[1]), .B2(mode_wr), .Z(
-        n56) );
-  oaim22d1 U6 ( .A1(n2), .A2(n502), .B1(N89), .B2(n2), .ZN(n58) );
-  oaim22d1 U7 ( .A1(n2), .A2(n501), .B1(N90), .B2(n2), .ZN(n60) );
-  oaim22d1 U8 ( .A1(n2), .A2(n500), .B1(N91), .B2(n2), .ZN(n62) );
-  oaim22d1 U9 ( .A1(n2), .A2(n499), .B1(N92), .B2(n2), .ZN(n64) );
-  oaim22d1 U11 ( .A1(n502), .A2(n9), .B1(N85), .B2(n9), .ZN(n66) );
-  oaim22d1 U12 ( .A1(n501), .A2(n9), .B1(N86), .B2(n9), .ZN(n68) );
-  oaim22d1 U13 ( .A1(n500), .A2(n9), .B1(N87), .B2(n9), .ZN(n70) );
-  oaim22d1 U14 ( .A1(n499), .A2(n9), .B1(N88), .B2(n9), .ZN(n72) );
-  oaim22d1 U16 ( .A1(n502), .A2(n11), .B1(N81), .B2(n11), .ZN(n74) );
-  oaim22d1 U17 ( .A1(n501), .A2(n11), .B1(N82), .B2(n11), .ZN(n76) );
-  oaim22d1 U18 ( .A1(n500), .A2(n11), .B1(N83), .B2(n11), .ZN(n78) );
-  oaim22d1 U19 ( .A1(n499), .A2(n11), .B1(N84), .B2(n11), .ZN(n80) );
-  oaim22d1 U21 ( .A1(n502), .A2(n13), .B1(N77), .B2(n13), .ZN(n82) );
-  oaim22d1 U22 ( .A1(n501), .A2(n13), .B1(N78), .B2(n13), .ZN(n84) );
-  oaim22d1 U23 ( .A1(n500), .A2(n13), .B1(N79), .B2(n13), .ZN(n86) );
-  oaim22d1 U24 ( .A1(n499), .A2(n13), .B1(N80), .B2(n13), .ZN(n88) );
-  oaim22d1 U26 ( .A1(n502), .A2(n14), .B1(N73), .B2(n14), .ZN(n90) );
-  oaim22d1 U27 ( .A1(n501), .A2(n14), .B1(N74), .B2(n14), .ZN(n92) );
-  oaim22d1 U28 ( .A1(n500), .A2(n14), .B1(N75), .B2(n14), .ZN(n94) );
-  oaim22d1 U29 ( .A1(n499), .A2(n14), .B1(N76), .B2(n14), .ZN(n96) );
-  oaim22d1 U31 ( .A1(n502), .A2(n16), .B1(N69), .B2(n16), .ZN(n98) );
-  oaim22d1 U32 ( .A1(n501), .A2(n16), .B1(N70), .B2(n16), .ZN(n100) );
-  oaim22d1 U33 ( .A1(n500), .A2(n16), .B1(N71), .B2(n16), .ZN(n102) );
-  oaim22d1 U34 ( .A1(n499), .A2(n16), .B1(N72), .B2(n16), .ZN(n104) );
-  oaim22d1 U36 ( .A1(n502), .A2(n17), .B1(N65), .B2(n17), .ZN(n106) );
-  oaim22d1 U37 ( .A1(n501), .A2(n17), .B1(N66), .B2(n17), .ZN(n108) );
-  oaim22d1 U38 ( .A1(n500), .A2(n17), .B1(N67), .B2(n17), .ZN(n110) );
-  oaim22d1 U39 ( .A1(n499), .A2(n17), .B1(N68), .B2(n17), .ZN(n112) );
-  oaim22d1 U42 ( .A1(n502), .A2(n20), .B1(N61), .B2(n20), .ZN(n114) );
-  oaim22d1 U43 ( .A1(n501), .A2(n20), .B1(N62), .B2(n20), .ZN(n116) );
-  oaim22d1 U44 ( .A1(n500), .A2(n20), .B1(N63), .B2(n20), .ZN(n118) );
-  oaim22d1 U45 ( .A1(n499), .A2(n20), .B1(N64), .B2(n20), .ZN(n120) );
-  oaim22d1 U49 ( .A1(n502), .A2(n22), .B1(N57), .B2(n22), .ZN(n122) );
-  oaim22d1 U50 ( .A1(n501), .A2(n22), .B1(N58), .B2(n22), .ZN(n124) );
-  oaim22d1 U51 ( .A1(n500), .A2(n22), .B1(N59), .B2(n22), .ZN(n126) );
-  oaim22d1 U52 ( .A1(n499), .A2(n22), .B1(N60), .B2(n22), .ZN(n128) );
-  oaim22d1 U54 ( .A1(n502), .A2(n24), .B1(N53), .B2(n24), .ZN(n130) );
-  oaim22d1 U55 ( .A1(n501), .A2(n24), .B1(N54), .B2(n24), .ZN(n132) );
-  oaim22d1 U56 ( .A1(n500), .A2(n24), .B1(N55), .B2(n24), .ZN(n134) );
-  oaim22d1 U57 ( .A1(n499), .A2(n24), .B1(N56), .B2(n24), .ZN(n136) );
-  oaim22d1 U60 ( .A1(n502), .A2(n28), .B1(N49), .B2(n28), .ZN(n138) );
-  oaim22d1 U61 ( .A1(n501), .A2(n28), .B1(N50), .B2(n28), .ZN(n140) );
-  oaim22d1 U62 ( .A1(n500), .A2(n28), .B1(N51), .B2(n28), .ZN(n142) );
-  oaim22d1 U63 ( .A1(n499), .A2(n28), .B1(N52), .B2(n28), .ZN(n144) );
-  oaim22d1 U65 ( .A1(n502), .A2(n29), .B1(N45), .B2(n29), .ZN(n146) );
-  oaim22d1 U66 ( .A1(n501), .A2(n29), .B1(N46), .B2(n29), .ZN(n148) );
-  oaim22d1 U67 ( .A1(n500), .A2(n29), .B1(N47), .B2(n29), .ZN(n150) );
-  oaim22d1 U68 ( .A1(n499), .A2(n29), .B1(N48), .B2(n29), .ZN(n152) );
-  oaim22d1 U72 ( .A1(n502), .A2(n30), .B1(N41), .B2(n30), .ZN(n154) );
-  oaim22d1 U73 ( .A1(n501), .A2(n30), .B1(N42), .B2(n30), .ZN(n156) );
-  oaim22d1 U74 ( .A1(n500), .A2(n30), .B1(N43), .B2(n30), .ZN(n158) );
-  oaim22d1 U75 ( .A1(n499), .A2(n30), .B1(N44), .B2(n30), .ZN(n160) );
-  oaim22d1 U77 ( .A1(n502), .A2(n31), .B1(N37), .B2(n31), .ZN(n162) );
-  oaim22d1 U78 ( .A1(n501), .A2(n31), .B1(N38), .B2(n31), .ZN(n164) );
-  oaim22d1 U79 ( .A1(n500), .A2(n31), .B1(N39), .B2(n31), .ZN(n166) );
-  oaim22d1 U80 ( .A1(n499), .A2(n31), .B1(N40), .B2(n31), .ZN(n168) );
-  oaim22d1 U84 ( .A1(n502), .A2(n32), .B1(N33), .B2(n32), .ZN(n170) );
-  oaim22d1 U85 ( .A1(n501), .A2(n32), .B1(N34), .B2(n32), .ZN(n172) );
-  oaim22d1 U86 ( .A1(n500), .A2(n32), .B1(N35), .B2(n32), .ZN(n174) );
-  oaim22d1 U87 ( .A1(n499), .A2(n32), .B1(N36), .B2(n32), .ZN(n176) );
-  oaim22d1 U90 ( .A1(n502), .A2(n34), .B1(N29), .B2(n34), .ZN(n178) );
-  oaim22d1 U92 ( .A1(n501), .A2(n34), .B1(N30), .B2(n34), .ZN(n180) );
-  oaim22d1 U94 ( .A1(n500), .A2(n34), .B1(N31), .B2(n34), .ZN(n182) );
-  oaim22d1 U97 ( .A1(n499), .A2(n34), .B1(N32), .B2(n34), .ZN(n185) );
-  oai21d1 U107 ( .B1(mode_out[0]), .B2(freeze), .A(n494), .ZN(n189) );
+  lanlq1 \CLK_GATE[0].latch_en_reg  ( .D(n488), .EN(N110), .Q(
+        \CLK_GATE[0].latch_en ) );
+  lanlq1 \CLK_GATE[1].latch_en_reg  ( .D(n488), .EN(N112), .Q(
+        \CLK_GATE[1].latch_en ) );
+  lanlq1 \CLK_GATE[2].latch_en_reg  ( .D(n173), .EN(N114), .Q(
+        \CLK_GATE[2].latch_en ) );
+  lanlq1 \CLK_GATE[3].latch_en_reg  ( .D(n173), .EN(N116), .Q(
+        \CLK_GATE[3].latch_en ) );
+  lanlq1 \CLK_GATE[4].latch_en_reg  ( .D(n172), .EN(N118), .Q(
+        \CLK_GATE[4].latch_en ) );
+  lanlq1 \CLK_GATE[5].latch_en_reg  ( .D(n172), .EN(N120), .Q(
+        \CLK_GATE[5].latch_en ) );
+  lanlq1 \CLK_GATE[6].latch_en_reg  ( .D(n172), .EN(N122), .Q(
+        \CLK_GATE[6].latch_en ) );
+  lanlq1 \CLK_GATE[7].latch_en_reg  ( .D(n172), .EN(N124), .Q(
+        \CLK_GATE[7].latch_en ) );
+  lanlq1 \CLK_GATE[8].latch_en_reg  ( .D(n171), .EN(N126), .Q(
+        \CLK_GATE[8].latch_en ) );
+  lanlq1 \CLK_GATE[9].latch_en_reg  ( .D(n171), .EN(N128), .Q(
+        \CLK_GATE[9].latch_en ) );
+  lanlq1 \CLK_GATE[10].latch_en_reg  ( .D(n171), .EN(N130), .Q(
+        \CLK_GATE[10].latch_en ) );
+  lanlq1 \CLK_GATE[11].latch_en_reg  ( .D(n171), .EN(N132), .Q(
+        \CLK_GATE[11].latch_en ) );
+  lanlq1 \CLK_GATE[12].latch_en_reg  ( .D(n171), .EN(N134), .Q(
+        \CLK_GATE[12].latch_en ) );
+  lanlq1 \CLK_GATE[13].latch_en_reg  ( .D(n171), .EN(N136), .Q(
+        \CLK_GATE[13].latch_en ) );
+  lanlq1 \CLK_GATE[14].latch_en_reg  ( .D(n171), .EN(N138), .Q(
+        \CLK_GATE[14].latch_en ) );
+  lanlq1 \CLK_GATE[15].latch_en_reg  ( .D(n171), .EN(N140), .Q(
+        \CLK_GATE[15].latch_en ) );
+  aor22d1 U3 ( .A1(n487), .A2(mode_out[0]), .B1(mode_wr), .B2(mode_in[0]), .Z(
+        n38) );
+  aor22d1 U4 ( .A1(n487), .A2(mode_out[1]), .B1(mode_in[1]), .B2(mode_wr), .Z(
+        n40) );
+  oaim22d1 U6 ( .A1(n2), .A2(n486), .B1(N89), .B2(n2), .ZN(n42) );
+  oaim22d1 U7 ( .A1(n2), .A2(n485), .B1(N90), .B2(n2), .ZN(n44) );
+  oaim22d1 U8 ( .A1(n2), .A2(n484), .B1(N91), .B2(n2), .ZN(n46) );
+  oaim22d1 U9 ( .A1(n2), .A2(n483), .B1(N92), .B2(n2), .ZN(n48) );
+  oaim22d1 U11 ( .A1(n486), .A2(n9), .B1(N85), .B2(n9), .ZN(n50) );
+  oaim22d1 U12 ( .A1(n485), .A2(n9), .B1(N86), .B2(n9), .ZN(n52) );
+  oaim22d1 U13 ( .A1(n484), .A2(n9), .B1(N87), .B2(n9), .ZN(n54) );
+  oaim22d1 U14 ( .A1(n483), .A2(n9), .B1(N88), .B2(n9), .ZN(n56) );
+  oaim22d1 U16 ( .A1(n486), .A2(n11), .B1(N81), .B2(n11), .ZN(n58) );
+  oaim22d1 U17 ( .A1(n485), .A2(n11), .B1(N82), .B2(n11), .ZN(n60) );
+  oaim22d1 U18 ( .A1(n484), .A2(n11), .B1(N83), .B2(n11), .ZN(n62) );
+  oaim22d1 U19 ( .A1(n483), .A2(n11), .B1(N84), .B2(n11), .ZN(n64) );
+  oaim22d1 U21 ( .A1(n486), .A2(n13), .B1(N77), .B2(n13), .ZN(n66) );
+  oaim22d1 U22 ( .A1(n485), .A2(n13), .B1(N78), .B2(n13), .ZN(n68) );
+  oaim22d1 U23 ( .A1(n484), .A2(n13), .B1(N79), .B2(n13), .ZN(n70) );
+  oaim22d1 U24 ( .A1(n483), .A2(n13), .B1(N80), .B2(n13), .ZN(n72) );
+  oaim22d1 U26 ( .A1(n486), .A2(n14), .B1(N73), .B2(n14), .ZN(n74) );
+  oaim22d1 U27 ( .A1(n485), .A2(n14), .B1(N74), .B2(n14), .ZN(n76) );
+  oaim22d1 U28 ( .A1(n484), .A2(n14), .B1(N75), .B2(n14), .ZN(n78) );
+  oaim22d1 U29 ( .A1(n483), .A2(n14), .B1(N76), .B2(n14), .ZN(n80) );
+  oaim22d1 U31 ( .A1(n486), .A2(n16), .B1(N69), .B2(n16), .ZN(n82) );
+  oaim22d1 U32 ( .A1(n485), .A2(n16), .B1(N70), .B2(n16), .ZN(n84) );
+  oaim22d1 U33 ( .A1(n484), .A2(n16), .B1(N71), .B2(n16), .ZN(n86) );
+  oaim22d1 U34 ( .A1(n483), .A2(n16), .B1(N72), .B2(n16), .ZN(n88) );
+  oaim22d1 U36 ( .A1(n486), .A2(n17), .B1(N65), .B2(n17), .ZN(n90) );
+  oaim22d1 U37 ( .A1(n485), .A2(n17), .B1(N66), .B2(n17), .ZN(n92) );
+  oaim22d1 U38 ( .A1(n484), .A2(n17), .B1(N67), .B2(n17), .ZN(n94) );
+  oaim22d1 U39 ( .A1(n483), .A2(n17), .B1(N68), .B2(n17), .ZN(n96) );
+  oaim22d1 U42 ( .A1(n486), .A2(n20), .B1(N61), .B2(n20), .ZN(n98) );
+  oaim22d1 U43 ( .A1(n485), .A2(n20), .B1(N62), .B2(n20), .ZN(n100) );
+  oaim22d1 U44 ( .A1(n484), .A2(n20), .B1(N63), .B2(n20), .ZN(n102) );
+  oaim22d1 U45 ( .A1(n483), .A2(n20), .B1(N64), .B2(n20), .ZN(n104) );
+  oaim22d1 U49 ( .A1(n486), .A2(n22), .B1(N57), .B2(n22), .ZN(n106) );
+  oaim22d1 U50 ( .A1(n485), .A2(n22), .B1(N58), .B2(n22), .ZN(n108) );
+  oaim22d1 U51 ( .A1(n484), .A2(n22), .B1(N59), .B2(n22), .ZN(n110) );
+  oaim22d1 U52 ( .A1(n483), .A2(n22), .B1(N60), .B2(n22), .ZN(n112) );
+  oaim22d1 U54 ( .A1(n486), .A2(n24), .B1(N53), .B2(n24), .ZN(n114) );
+  oaim22d1 U55 ( .A1(n485), .A2(n24), .B1(N54), .B2(n24), .ZN(n116) );
+  oaim22d1 U56 ( .A1(n484), .A2(n24), .B1(N55), .B2(n24), .ZN(n118) );
+  oaim22d1 U57 ( .A1(n483), .A2(n24), .B1(N56), .B2(n24), .ZN(n120) );
+  oaim22d1 U60 ( .A1(n486), .A2(n28), .B1(N49), .B2(n28), .ZN(n122) );
+  oaim22d1 U61 ( .A1(n485), .A2(n28), .B1(N50), .B2(n28), .ZN(n124) );
+  oaim22d1 U62 ( .A1(n484), .A2(n28), .B1(N51), .B2(n28), .ZN(n126) );
+  oaim22d1 U63 ( .A1(n483), .A2(n28), .B1(N52), .B2(n28), .ZN(n128) );
+  oaim22d1 U65 ( .A1(n486), .A2(n29), .B1(N45), .B2(n29), .ZN(n130) );
+  oaim22d1 U66 ( .A1(n485), .A2(n29), .B1(N46), .B2(n29), .ZN(n132) );
+  oaim22d1 U67 ( .A1(n484), .A2(n29), .B1(N47), .B2(n29), .ZN(n134) );
+  oaim22d1 U68 ( .A1(n483), .A2(n29), .B1(N48), .B2(n29), .ZN(n136) );
+  oaim22d1 U72 ( .A1(n486), .A2(n30), .B1(N41), .B2(n30), .ZN(n138) );
+  oaim22d1 U73 ( .A1(n485), .A2(n30), .B1(N42), .B2(n30), .ZN(n140) );
+  oaim22d1 U74 ( .A1(n484), .A2(n30), .B1(N43), .B2(n30), .ZN(n142) );
+  oaim22d1 U75 ( .A1(n483), .A2(n30), .B1(N44), .B2(n30), .ZN(n144) );
+  oaim22d1 U77 ( .A1(n486), .A2(n31), .B1(N37), .B2(n31), .ZN(n146) );
+  oaim22d1 U78 ( .A1(n485), .A2(n31), .B1(N38), .B2(n31), .ZN(n148) );
+  oaim22d1 U79 ( .A1(n484), .A2(n31), .B1(N39), .B2(n31), .ZN(n150) );
+  oaim22d1 U80 ( .A1(n483), .A2(n31), .B1(N40), .B2(n31), .ZN(n152) );
+  oaim22d1 U84 ( .A1(n486), .A2(n32), .B1(N33), .B2(n32), .ZN(n154) );
+  oaim22d1 U85 ( .A1(n485), .A2(n32), .B1(N34), .B2(n32), .ZN(n156) );
+  oaim22d1 U86 ( .A1(n484), .A2(n32), .B1(N35), .B2(n32), .ZN(n158) );
+  oaim22d1 U87 ( .A1(n483), .A2(n32), .B1(N36), .B2(n32), .ZN(n160) );
+  oaim22d1 U90 ( .A1(n486), .A2(n34), .B1(N29), .B2(n34), .ZN(n162) );
+  oaim22d1 U92 ( .A1(n485), .A2(n34), .B1(N30), .B2(n34), .ZN(n164) );
+  oaim22d1 U94 ( .A1(n484), .A2(n34), .B1(N31), .B2(n34), .ZN(n166) );
+  oaim22d1 U97 ( .A1(n483), .A2(n34), .B1(N32), .B2(n34), .ZN(n169) );
+  oai21d1 U107 ( .B1(mode_out[0]), .B2(freeze), .A(n478), .ZN(n173) );
   an02d1 U41 ( .A1(lane_sel[0]), .A2(n19), .Z(n8) );
-  an02d1 U47 ( .A1(n19), .A2(n498), .Z(n10) );
+  an02d1 U47 ( .A1(n19), .A2(n482), .Z(n10) );
   an02d1 U48 ( .A1(lane_sel[3]), .A2(cfg_wr), .Z(n19) );
   an02d1 U89 ( .A1(n33), .A2(lane_sel[0]), .Z(n23) );
-  an02d1 U100 ( .A1(n33), .A2(n498), .Z(n25) );
+  an02d1 U100 ( .A1(n33), .A2(n482), .Z(n25) );
   an02d1 U112 ( .A1(N124), .A2(\CLK_GATE[7].latch_en ), .Z(f_out[7]) );
   an02d1 U113 ( .A1(N122), .A2(\CLK_GATE[6].latch_en ), .Z(f_out[6]) );
   an02d1 U114 ( .A1(N120), .A2(\CLK_GATE[5].latch_en ), .Z(f_out[5]) );
@@ -10455,137 +10454,137 @@ module controller_NUM_LANES16_test_1 ( clk, rst, cfg_wr, lane_sel, f_sel,
   an02d1 U125 ( .A1(N110), .A2(\CLK_GATE[0].latch_en ), .Z(f_out[0]) );
   f_div_WIDTH16_test_1 u_div ( .clk(clk), .rst(n35), .taps(clk_taps), 
         .test_si(N92), .test_se(test_se) );
-  sdcrq1 \sel_reg_reg[0][3]  ( .D(n185), .SD(N31), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[0][3]  ( .D(n169), .SD(N31), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N32) );
-  sdcrq1 \sel_reg_reg[1][3]  ( .D(n176), .SD(N35), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[1][3]  ( .D(n160), .SD(N35), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N36) );
-  sdcrq1 \sel_reg_reg[2][3]  ( .D(n168), .SD(N39), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[2][3]  ( .D(n152), .SD(N39), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N40) );
-  sdcrq1 \sel_reg_reg[3][3]  ( .D(n160), .SD(N43), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[3][3]  ( .D(n144), .SD(N43), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N44) );
-  sdcrq1 \sel_reg_reg[4][3]  ( .D(n152), .SD(N47), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[4][3]  ( .D(n136), .SD(N47), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N48) );
-  sdcrq1 \sel_reg_reg[5][3]  ( .D(n144), .SD(N51), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[5][3]  ( .D(n128), .SD(N51), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N52) );
-  sdcrq1 \sel_reg_reg[6][3]  ( .D(n136), .SD(N55), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[6][3]  ( .D(n120), .SD(N55), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N56) );
-  sdcrq1 \sel_reg_reg[7][3]  ( .D(n128), .SD(N59), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[7][3]  ( .D(n112), .SD(N59), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N60) );
-  sdcrq1 \sel_reg_reg[8][3]  ( .D(n120), .SD(N63), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[8][3]  ( .D(n104), .SD(N63), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N64) );
-  sdcrq1 \sel_reg_reg[9][3]  ( .D(n112), .SD(N67), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[9][3]  ( .D(n96), .SD(N67), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N68) );
-  sdcrq1 \sel_reg_reg[10][3]  ( .D(n104), .SD(N71), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[10][3]  ( .D(n88), .SD(N71), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N72) );
-  sdcrq1 \sel_reg_reg[11][3]  ( .D(n96), .SD(N75), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[11][3]  ( .D(n80), .SD(N75), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N76) );
-  sdcrq1 \sel_reg_reg[12][3]  ( .D(n88), .SD(N79), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[12][3]  ( .D(n72), .SD(N79), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N80) );
-  sdcrq1 \sel_reg_reg[13][3]  ( .D(n80), .SD(N83), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[13][3]  ( .D(n64), .SD(N83), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N84) );
-  sdcrq1 \sel_reg_reg[14][3]  ( .D(n72), .SD(N87), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[14][3]  ( .D(n56), .SD(N87), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N88) );
-  sdcrq1 \sel_reg_reg[15][3]  ( .D(n64), .SD(N91), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[15][3]  ( .D(n48), .SD(N91), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N92) );
-  sdcrq1 \sel_reg_reg[0][0]  ( .D(n178), .SD(mode_out[1]), .SC(test_se), .CP(
+  sdcrq1 \sel_reg_reg[0][0]  ( .D(n162), .SD(mode_out[1]), .SC(test_se), .CP(
         clk), .CDN(n4), .Q(N29) );
-  sdcrq1 \sel_reg_reg[1][0]  ( .D(n170), .SD(N32), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[1][0]  ( .D(n154), .SD(N32), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N33) );
-  sdcrq1 \sel_reg_reg[2][0]  ( .D(n162), .SD(N36), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[2][0]  ( .D(n146), .SD(N36), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N37) );
-  sdcrq1 \sel_reg_reg[3][0]  ( .D(n154), .SD(N40), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[3][0]  ( .D(n138), .SD(N40), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N41) );
-  sdcrq1 \sel_reg_reg[4][0]  ( .D(n146), .SD(N44), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[4][0]  ( .D(n130), .SD(N44), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N45) );
-  sdcrq1 \sel_reg_reg[5][0]  ( .D(n138), .SD(N48), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[5][0]  ( .D(n122), .SD(N48), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N49) );
-  sdcrq1 \sel_reg_reg[6][0]  ( .D(n130), .SD(N52), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[6][0]  ( .D(n114), .SD(N52), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N53) );
-  sdcrq1 \sel_reg_reg[7][0]  ( .D(n122), .SD(N56), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[7][0]  ( .D(n106), .SD(N56), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N57) );
-  sdcrq1 \sel_reg_reg[8][0]  ( .D(n114), .SD(N60), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[8][0]  ( .D(n98), .SD(N60), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N61) );
-  sdcrq1 \sel_reg_reg[9][0]  ( .D(n106), .SD(N64), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[9][0]  ( .D(n90), .SD(N64), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N65) );
-  sdcrq1 \sel_reg_reg[10][0]  ( .D(n98), .SD(N68), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[10][0]  ( .D(n82), .SD(N68), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N69) );
-  sdcrq1 \sel_reg_reg[11][0]  ( .D(n90), .SD(N72), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[11][0]  ( .D(n74), .SD(N72), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N73) );
-  sdcrq1 \sel_reg_reg[12][0]  ( .D(n82), .SD(N76), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[12][0]  ( .D(n66), .SD(N76), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N77) );
-  sdcrq1 \sel_reg_reg[13][0]  ( .D(n74), .SD(N80), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[13][0]  ( .D(n58), .SD(N80), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N81) );
-  sdcrq1 \sel_reg_reg[14][0]  ( .D(n66), .SD(N84), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[14][0]  ( .D(n50), .SD(N84), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N85) );
-  sdcrq1 \sel_reg_reg[15][0]  ( .D(n58), .SD(N88), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[15][0]  ( .D(n42), .SD(N88), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N89) );
-  sdcrq1 \sel_reg_reg[0][1]  ( .D(n180), .SD(N29), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[0][1]  ( .D(n164), .SD(N29), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N30) );
-  sdcrq1 \sel_reg_reg[1][1]  ( .D(n172), .SD(N33), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[1][1]  ( .D(n156), .SD(N33), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N34) );
-  sdcrq1 \sel_reg_reg[2][1]  ( .D(n164), .SD(N37), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[2][1]  ( .D(n148), .SD(N37), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N38) );
-  sdcrq1 \sel_reg_reg[3][1]  ( .D(n156), .SD(N41), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[3][1]  ( .D(n140), .SD(N41), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N42) );
-  sdcrq1 \sel_reg_reg[4][1]  ( .D(n148), .SD(N45), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[4][1]  ( .D(n132), .SD(N45), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N46) );
-  sdcrq1 \sel_reg_reg[5][1]  ( .D(n140), .SD(N49), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[5][1]  ( .D(n124), .SD(N49), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N50) );
-  sdcrq1 \sel_reg_reg[6][1]  ( .D(n132), .SD(N53), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[6][1]  ( .D(n116), .SD(N53), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N54) );
-  sdcrq1 \sel_reg_reg[7][1]  ( .D(n124), .SD(N57), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[7][1]  ( .D(n108), .SD(N57), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N58) );
-  sdcrq1 \sel_reg_reg[8][1]  ( .D(n116), .SD(N61), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[8][1]  ( .D(n100), .SD(N61), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N62) );
-  sdcrq1 \sel_reg_reg[9][1]  ( .D(n108), .SD(N65), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[9][1]  ( .D(n92), .SD(N65), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N66) );
-  sdcrq1 \sel_reg_reg[10][1]  ( .D(n100), .SD(N69), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[10][1]  ( .D(n84), .SD(N69), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N70) );
-  sdcrq1 \sel_reg_reg[11][1]  ( .D(n92), .SD(N73), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[11][1]  ( .D(n76), .SD(N73), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N74) );
-  sdcrq1 \sel_reg_reg[12][1]  ( .D(n84), .SD(N77), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[12][1]  ( .D(n68), .SD(N77), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N78) );
-  sdcrq1 \sel_reg_reg[13][1]  ( .D(n76), .SD(N81), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[13][1]  ( .D(n60), .SD(N81), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N82) );
-  sdcrq1 \sel_reg_reg[14][1]  ( .D(n68), .SD(N85), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[14][1]  ( .D(n52), .SD(N85), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N86) );
-  sdcrq1 \sel_reg_reg[15][1]  ( .D(n60), .SD(N89), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[15][1]  ( .D(n44), .SD(N89), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N90) );
-  sdcrq1 \sel_reg_reg[0][2]  ( .D(n182), .SD(N30), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[0][2]  ( .D(n166), .SD(N30), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N31) );
-  sdcrq1 \sel_reg_reg[1][2]  ( .D(n174), .SD(N34), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[1][2]  ( .D(n158), .SD(N34), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N35) );
-  sdcrq1 \sel_reg_reg[2][2]  ( .D(n166), .SD(N38), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[2][2]  ( .D(n150), .SD(N38), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N39) );
-  sdcrq1 \sel_reg_reg[3][2]  ( .D(n158), .SD(N42), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[3][2]  ( .D(n142), .SD(N42), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N43) );
-  sdcrq1 \sel_reg_reg[4][2]  ( .D(n150), .SD(N46), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[4][2]  ( .D(n134), .SD(N46), .SC(test_se), .CP(clk), 
         .CDN(n27), .Q(N47) );
-  sdcrq1 \sel_reg_reg[5][2]  ( .D(n142), .SD(N50), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[5][2]  ( .D(n126), .SD(N50), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N51) );
-  sdcrq1 \sel_reg_reg[6][2]  ( .D(n134), .SD(N54), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[6][2]  ( .D(n118), .SD(N54), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N55) );
-  sdcrq1 \sel_reg_reg[7][2]  ( .D(n126), .SD(N58), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[7][2]  ( .D(n110), .SD(N58), .SC(test_se), .CP(clk), 
         .CDN(n26), .Q(N59) );
-  sdcrq1 \sel_reg_reg[8][2]  ( .D(n118), .SD(N62), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[8][2]  ( .D(n102), .SD(N62), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N63) );
-  sdcrq1 \sel_reg_reg[9][2]  ( .D(n110), .SD(N66), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[9][2]  ( .D(n94), .SD(N66), .SC(test_se), .CP(clk), 
         .CDN(n21), .Q(N67) );
-  sdcrq1 \sel_reg_reg[10][2]  ( .D(n102), .SD(N70), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[10][2]  ( .D(n86), .SD(N70), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N71) );
-  sdcrq1 \sel_reg_reg[11][2]  ( .D(n94), .SD(N74), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[11][2]  ( .D(n78), .SD(N74), .SC(test_se), .CP(clk), 
         .CDN(n6), .Q(N75) );
-  sdcrq1 \sel_reg_reg[12][2]  ( .D(n86), .SD(N78), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[12][2]  ( .D(n70), .SD(N78), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N79) );
-  sdcrq1 \sel_reg_reg[13][2]  ( .D(n78), .SD(N82), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[13][2]  ( .D(n62), .SD(N82), .SC(test_se), .CP(clk), 
         .CDN(n5), .Q(N83) );
-  sdcrq1 \sel_reg_reg[14][2]  ( .D(n70), .SD(N86), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[14][2]  ( .D(n54), .SD(N86), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N87) );
-  sdcrq1 \sel_reg_reg[15][2]  ( .D(n62), .SD(N90), .SC(test_se), .CP(clk), 
+  sdcrq1 \sel_reg_reg[15][2]  ( .D(n46), .SD(N90), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(N91) );
-  sdcrq1 \mode_out_reg[1]  ( .D(n56), .SD(mode_out[0]), .SC(test_se), .CP(clk), 
+  sdcrq1 \mode_out_reg[1]  ( .D(n40), .SD(mode_out[0]), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(mode_out[1]) );
-  sdcrq1 \mode_out_reg[0]  ( .D(n54), .SD(test_si2), .SC(test_se), .CP(clk), 
+  sdcrq1 \mode_out_reg[0]  ( .D(n38), .SD(test_si), .SC(test_se), .CP(clk), 
         .CDN(n4), .Q(mode_out[0]) );
   an02d2 U5 ( .A1(N140), .A2(\CLK_GATE[15].latch_en ), .Z(f_out[15]) );
   an02d2 U10 ( .A1(N138), .A2(\CLK_GATE[14].latch_en ), .Z(f_out[14]) );
@@ -10600,9 +10599,9 @@ module controller_NUM_LANES16_test_1 ( clk, rst, cfg_wr, lane_sel, f_sel,
   inv0d1 U58 ( .I(n35), .ZN(n4) );
   inv0d1 U59 ( .I(n36), .ZN(n5) );
   inv0d1 U64 ( .I(n36), .ZN(n6) );
-  inv0d1 U69 ( .I(n183), .ZN(n21) );
-  inv0d1 U70 ( .I(n183), .ZN(n26) );
-  inv0d1 U71 ( .I(n186), .ZN(n27) );
+  inv0d1 U69 ( .I(n167), .ZN(n21) );
+  inv0d1 U70 ( .I(n167), .ZN(n26) );
+  inv0d1 U71 ( .I(n170), .ZN(n27) );
   nd02d1 U76 ( .A1(n12), .A2(n8), .ZN(n11) );
   nd02d1 U81 ( .A1(n12), .A2(n10), .ZN(n13) );
   nd02d1 U82 ( .A1(n15), .A2(n8), .ZN(n14) );
@@ -10617,478 +10616,478 @@ module controller_NUM_LANES16_test_1 ( clk, rst, cfg_wr, lane_sel, f_sel,
   nd02d1 U101 ( .A1(n23), .A2(n18), .ZN(n32) );
   nd02d1 U102 ( .A1(n25), .A2(n18), .ZN(n34) );
   nd02d1 U103 ( .A1(n7), .A2(n8), .ZN(n2) );
-  nr02d1 U104 ( .A1(n496), .A2(n497), .ZN(n7) );
-  inv0d0 U105 ( .I(n188), .ZN(n494) );
+  nr02d1 U104 ( .A1(n480), .A2(n481), .ZN(n7) );
+  inv0d0 U105 ( .I(n172), .ZN(n478) );
   buffd1 U106 ( .I(n1), .Z(n35) );
   buffd1 U108 ( .I(n1), .Z(n36) );
-  buffd1 U109 ( .I(n1), .Z(n183) );
-  buffd1 U110 ( .I(n3), .Z(n186) );
-  nr02d1 U111 ( .A1(mode_out[0]), .A2(n494), .ZN(n187) );
-  nr02d1 U119 ( .A1(freeze), .A2(mode_out[1]), .ZN(n188) );
-  nr02d1 U120 ( .A1(n496), .A2(lane_sel[1]), .ZN(n12) );
-  nr02d1 U121 ( .A1(n497), .A2(lane_sel[2]), .ZN(n15) );
+  buffd1 U109 ( .I(n1), .Z(n167) );
+  buffd1 U110 ( .I(n3), .Z(n170) );
+  nr02d1 U111 ( .A1(mode_out[0]), .A2(n478), .ZN(n171) );
+  nr02d1 U119 ( .A1(freeze), .A2(mode_out[1]), .ZN(n172) );
+  nr02d1 U120 ( .A1(n480), .A2(lane_sel[1]), .ZN(n12) );
+  nr02d1 U121 ( .A1(n481), .A2(lane_sel[2]), .ZN(n15) );
   nr02d1 U122 ( .A1(lane_sel[2]), .A2(lane_sel[1]), .ZN(n18) );
-  inv0d0 U123 ( .I(N92), .ZN(n493) );
-  inv0d0 U124 ( .I(N88), .ZN(n474) );
-  inv0d0 U208 ( .I(N84), .ZN(n455) );
-  inv0d0 U209 ( .I(N80), .ZN(n436) );
-  inv0d0 U210 ( .I(N76), .ZN(n417) );
-  inv0d0 U211 ( .I(N72), .ZN(n398) );
-  inv0d0 U212 ( .I(N68), .ZN(n379) );
-  inv0d0 U213 ( .I(N64), .ZN(n360) );
-  inv0d0 U214 ( .I(N60), .ZN(n341) );
-  inv0d0 U215 ( .I(N56), .ZN(n322) );
-  inv0d0 U216 ( .I(N52), .ZN(n303) );
-  inv0d0 U217 ( .I(N48), .ZN(n284) );
-  inv0d0 U218 ( .I(N44), .ZN(n265) );
-  inv0d0 U219 ( .I(N40), .ZN(n246) );
-  inv0d0 U220 ( .I(N36), .ZN(n227) );
-  inv0d0 U221 ( .I(N32), .ZN(n208) );
-  nr02d1 U222 ( .A1(n495), .A2(lane_sel[3]), .ZN(n33) );
-  inv0d0 U223 ( .I(cfg_wr), .ZN(n495) );
-  inv0d0 U224 ( .I(lane_sel[1]), .ZN(n497) );
-  inv0d2 U225 ( .I(f_sel[0]), .ZN(n502) );
-  inv0d2 U226 ( .I(f_sel[1]), .ZN(n501) );
-  inv0d2 U227 ( .I(f_sel[2]), .ZN(n500) );
-  inv0d2 U228 ( .I(f_sel[3]), .ZN(n499) );
-  inv0d0 U229 ( .I(lane_sel[2]), .ZN(n496) );
-  buffd1 U230 ( .I(rst), .Z(n1) );
-  buffd1 U231 ( .I(rst), .Z(n3) );
-  inv0d0 U232 ( .I(N89), .ZN(n491) );
-  inv0d0 U233 ( .I(N85), .ZN(n472) );
-  inv0d0 U234 ( .I(N81), .ZN(n453) );
-  inv0d0 U235 ( .I(N77), .ZN(n434) );
-  inv0d0 U236 ( .I(N73), .ZN(n415) );
-  inv0d0 U237 ( .I(N69), .ZN(n396) );
-  inv0d0 U238 ( .I(N65), .ZN(n377) );
-  inv0d0 U239 ( .I(N61), .ZN(n358) );
-  inv0d0 U240 ( .I(N57), .ZN(n339) );
-  inv0d0 U241 ( .I(N53), .ZN(n320) );
-  inv0d0 U242 ( .I(N49), .ZN(n301) );
-  inv0d0 U243 ( .I(N45), .ZN(n282) );
-  inv0d0 U244 ( .I(N41), .ZN(n263) );
-  inv0d0 U245 ( .I(N37), .ZN(n244) );
-  inv0d0 U246 ( .I(N33), .ZN(n225) );
-  inv0d0 U247 ( .I(N29), .ZN(n206) );
-  inv0d0 U248 ( .I(N90), .ZN(n492) );
-  inv0d0 U249 ( .I(N86), .ZN(n473) );
-  inv0d0 U250 ( .I(N82), .ZN(n454) );
-  inv0d0 U251 ( .I(N78), .ZN(n435) );
-  inv0d0 U252 ( .I(N74), .ZN(n416) );
-  inv0d0 U253 ( .I(N70), .ZN(n397) );
-  inv0d0 U254 ( .I(N66), .ZN(n378) );
-  inv0d0 U255 ( .I(N62), .ZN(n359) );
-  inv0d0 U256 ( .I(N58), .ZN(n340) );
-  inv0d0 U257 ( .I(N54), .ZN(n321) );
-  inv0d0 U258 ( .I(N50), .ZN(n302) );
-  inv0d0 U259 ( .I(N46), .ZN(n283) );
-  inv0d0 U260 ( .I(N42), .ZN(n264) );
-  inv0d0 U261 ( .I(N38), .ZN(n245) );
-  inv0d0 U262 ( .I(N34), .ZN(n226) );
-  inv0d0 U263 ( .I(N30), .ZN(n207) );
-  inv0d0 U264 ( .I(freeze), .ZN(n504) );
-  inv0d0 U265 ( .I(mode_wr), .ZN(n503) );
-  inv0d0 U266 ( .I(lane_sel[0]), .ZN(n498) );
-  nr02d0 U267 ( .A1(n207), .A2(N29), .ZN(n196) );
-  nr02d0 U268 ( .A1(n207), .A2(n206), .ZN(n195) );
-  aoi22d1 U269 ( .A1(clk_taps[2]), .A2(n196), .B1(clk_taps[3]), .B2(n195), 
+  inv0d0 U123 ( .I(N92), .ZN(n477) );
+  inv0d0 U124 ( .I(N88), .ZN(n458) );
+  inv0d0 U192 ( .I(N84), .ZN(n439) );
+  inv0d0 U193 ( .I(N80), .ZN(n420) );
+  inv0d0 U194 ( .I(N76), .ZN(n401) );
+  inv0d0 U195 ( .I(N72), .ZN(n382) );
+  inv0d0 U196 ( .I(N68), .ZN(n363) );
+  inv0d0 U197 ( .I(N64), .ZN(n344) );
+  inv0d0 U198 ( .I(N60), .ZN(n325) );
+  inv0d0 U199 ( .I(N56), .ZN(n306) );
+  inv0d0 U200 ( .I(N52), .ZN(n287) );
+  inv0d0 U201 ( .I(N48), .ZN(n268) );
+  inv0d0 U202 ( .I(N44), .ZN(n249) );
+  inv0d0 U203 ( .I(N40), .ZN(n230) );
+  inv0d0 U204 ( .I(N36), .ZN(n211) );
+  inv0d0 U205 ( .I(N32), .ZN(n192) );
+  nr02d1 U206 ( .A1(n479), .A2(lane_sel[3]), .ZN(n33) );
+  inv0d0 U207 ( .I(cfg_wr), .ZN(n479) );
+  inv0d0 U208 ( .I(lane_sel[1]), .ZN(n481) );
+  inv0d2 U209 ( .I(f_sel[0]), .ZN(n486) );
+  inv0d2 U210 ( .I(f_sel[1]), .ZN(n485) );
+  inv0d2 U211 ( .I(f_sel[2]), .ZN(n484) );
+  inv0d2 U212 ( .I(f_sel[3]), .ZN(n483) );
+  inv0d0 U213 ( .I(lane_sel[2]), .ZN(n480) );
+  buffd1 U214 ( .I(rst), .Z(n1) );
+  buffd1 U215 ( .I(rst), .Z(n3) );
+  inv0d0 U216 ( .I(N89), .ZN(n475) );
+  inv0d0 U217 ( .I(N85), .ZN(n456) );
+  inv0d0 U218 ( .I(N81), .ZN(n437) );
+  inv0d0 U219 ( .I(N77), .ZN(n418) );
+  inv0d0 U220 ( .I(N73), .ZN(n399) );
+  inv0d0 U221 ( .I(N69), .ZN(n380) );
+  inv0d0 U222 ( .I(N65), .ZN(n361) );
+  inv0d0 U223 ( .I(N61), .ZN(n342) );
+  inv0d0 U224 ( .I(N57), .ZN(n323) );
+  inv0d0 U225 ( .I(N53), .ZN(n304) );
+  inv0d0 U226 ( .I(N49), .ZN(n285) );
+  inv0d0 U227 ( .I(N45), .ZN(n266) );
+  inv0d0 U228 ( .I(N41), .ZN(n247) );
+  inv0d0 U229 ( .I(N37), .ZN(n228) );
+  inv0d0 U230 ( .I(N33), .ZN(n209) );
+  inv0d0 U231 ( .I(N29), .ZN(n190) );
+  inv0d0 U232 ( .I(N90), .ZN(n476) );
+  inv0d0 U233 ( .I(N86), .ZN(n457) );
+  inv0d0 U234 ( .I(N82), .ZN(n438) );
+  inv0d0 U235 ( .I(N78), .ZN(n419) );
+  inv0d0 U236 ( .I(N74), .ZN(n400) );
+  inv0d0 U237 ( .I(N70), .ZN(n381) );
+  inv0d0 U238 ( .I(N66), .ZN(n362) );
+  inv0d0 U239 ( .I(N62), .ZN(n343) );
+  inv0d0 U240 ( .I(N58), .ZN(n324) );
+  inv0d0 U241 ( .I(N54), .ZN(n305) );
+  inv0d0 U242 ( .I(N50), .ZN(n286) );
+  inv0d0 U243 ( .I(N46), .ZN(n267) );
+  inv0d0 U244 ( .I(N42), .ZN(n248) );
+  inv0d0 U245 ( .I(N38), .ZN(n229) );
+  inv0d0 U246 ( .I(N34), .ZN(n210) );
+  inv0d0 U247 ( .I(N30), .ZN(n191) );
+  inv0d0 U248 ( .I(mode_wr), .ZN(n487) );
+  inv0d0 U249 ( .I(freeze), .ZN(n488) );
+  inv0d0 U250 ( .I(lane_sel[0]), .ZN(n482) );
+  nr02d0 U251 ( .A1(n191), .A2(N29), .ZN(n180) );
+  nr02d0 U252 ( .A1(n191), .A2(n190), .ZN(n179) );
+  aoi22d1 U253 ( .A1(clk_taps[2]), .A2(n180), .B1(clk_taps[3]), .B2(n179), 
+        .ZN(n178) );
+  nr02d0 U254 ( .A1(N29), .A2(N30), .ZN(n182) );
+  nr02d0 U255 ( .A1(n190), .A2(N30), .ZN(n181) );
+  aoi22d1 U256 ( .A1(clk_taps[0]), .A2(n182), .B1(clk_taps[1]), .B2(n181), 
+        .ZN(n177) );
+  aoi22d1 U257 ( .A1(clk_taps[6]), .A2(n180), .B1(clk_taps[7]), .B2(n179), 
+        .ZN(n175) );
+  aoi22d1 U258 ( .A1(clk_taps[4]), .A2(n182), .B1(clk_taps[5]), .B2(n181), 
+        .ZN(n174) );
+  oaim21d1 U259 ( .B1(n175), .B2(n174), .A(N31), .ZN(n176) );
+  aon211d1 U260 ( .C1(n178), .C2(n177), .B(N31), .A(n176), .ZN(n189) );
+  aoi22d1 U261 ( .A1(clk_taps[10]), .A2(n180), .B1(clk_taps[11]), .B2(n179), 
+        .ZN(n187) );
+  aoi22d1 U262 ( .A1(clk_taps[8]), .A2(n182), .B1(clk_taps[9]), .B2(n181), 
+        .ZN(n186) );
+  aoi22d1 U263 ( .A1(clk_taps[14]), .A2(n180), .B1(clk_taps[15]), .B2(n179), 
+        .ZN(n184) );
+  aoi22d1 U264 ( .A1(clk_taps[12]), .A2(n182), .B1(clk_taps[13]), .B2(n181), 
+        .ZN(n183) );
+  oaim21d1 U265 ( .B1(n184), .B2(n183), .A(N31), .ZN(n185) );
+  aon211d1 U266 ( .C1(n187), .C2(n186), .B(N31), .A(n185), .ZN(n188) );
+  aor22d1 U267 ( .A1(n189), .A2(n192), .B1(N32), .B2(n188), .Z(N110) );
+  nr02d0 U268 ( .A1(n210), .A2(N33), .ZN(n199) );
+  nr02d0 U269 ( .A1(n210), .A2(n209), .ZN(n198) );
+  aoi22d1 U270 ( .A1(clk_taps[2]), .A2(n199), .B1(clk_taps[3]), .B2(n198), 
+        .ZN(n197) );
+  nr02d0 U271 ( .A1(N33), .A2(N34), .ZN(n201) );
+  nr02d0 U272 ( .A1(n209), .A2(N34), .ZN(n200) );
+  aoi22d1 U273 ( .A1(clk_taps[0]), .A2(n201), .B1(clk_taps[1]), .B2(n200), 
+        .ZN(n196) );
+  aoi22d1 U274 ( .A1(clk_taps[6]), .A2(n199), .B1(clk_taps[7]), .B2(n198), 
         .ZN(n194) );
-  nr02d0 U270 ( .A1(N29), .A2(N30), .ZN(n198) );
-  nr02d0 U271 ( .A1(n206), .A2(N30), .ZN(n197) );
-  aoi22d1 U272 ( .A1(clk_taps[0]), .A2(n198), .B1(clk_taps[1]), .B2(n197), 
+  aoi22d1 U275 ( .A1(clk_taps[4]), .A2(n201), .B1(clk_taps[5]), .B2(n200), 
         .ZN(n193) );
-  aoi22d1 U273 ( .A1(clk_taps[6]), .A2(n196), .B1(clk_taps[7]), .B2(n195), 
-        .ZN(n191) );
-  aoi22d1 U274 ( .A1(clk_taps[4]), .A2(n198), .B1(clk_taps[5]), .B2(n197), 
-        .ZN(n190) );
-  oaim21d1 U275 ( .B1(n191), .B2(n190), .A(N31), .ZN(n192) );
-  aon211d1 U276 ( .C1(n194), .C2(n193), .B(N31), .A(n192), .ZN(n205) );
-  aoi22d1 U277 ( .A1(clk_taps[10]), .A2(n196), .B1(clk_taps[11]), .B2(n195), 
+  oaim21d1 U276 ( .B1(n194), .B2(n193), .A(N35), .ZN(n195) );
+  aon211d1 U277 ( .C1(n197), .C2(n196), .B(N35), .A(n195), .ZN(n208) );
+  aoi22d1 U278 ( .A1(clk_taps[10]), .A2(n199), .B1(clk_taps[11]), .B2(n198), 
+        .ZN(n206) );
+  aoi22d1 U279 ( .A1(clk_taps[8]), .A2(n201), .B1(clk_taps[9]), .B2(n200), 
+        .ZN(n205) );
+  aoi22d1 U280 ( .A1(clk_taps[14]), .A2(n199), .B1(clk_taps[15]), .B2(n198), 
         .ZN(n203) );
-  aoi22d1 U278 ( .A1(clk_taps[8]), .A2(n198), .B1(clk_taps[9]), .B2(n197), 
+  aoi22d1 U281 ( .A1(clk_taps[12]), .A2(n201), .B1(clk_taps[13]), .B2(n200), 
         .ZN(n202) );
-  aoi22d1 U279 ( .A1(clk_taps[14]), .A2(n196), .B1(clk_taps[15]), .B2(n195), 
-        .ZN(n200) );
-  aoi22d1 U280 ( .A1(clk_taps[12]), .A2(n198), .B1(clk_taps[13]), .B2(n197), 
-        .ZN(n199) );
-  oaim21d1 U281 ( .B1(n200), .B2(n199), .A(N31), .ZN(n201) );
-  aon211d1 U282 ( .C1(n203), .C2(n202), .B(N31), .A(n201), .ZN(n204) );
-  aor22d1 U283 ( .A1(n205), .A2(n208), .B1(N32), .B2(n204), .Z(N110) );
-  nr02d0 U284 ( .A1(n226), .A2(N33), .ZN(n215) );
-  nr02d0 U285 ( .A1(n226), .A2(n225), .ZN(n214) );
-  aoi22d1 U286 ( .A1(clk_taps[2]), .A2(n215), .B1(clk_taps[3]), .B2(n214), 
+  oaim21d1 U282 ( .B1(n203), .B2(n202), .A(N35), .ZN(n204) );
+  aon211d1 U283 ( .C1(n206), .C2(n205), .B(N35), .A(n204), .ZN(n207) );
+  aor22d1 U284 ( .A1(n208), .A2(n211), .B1(N36), .B2(n207), .Z(N112) );
+  nr02d0 U285 ( .A1(n229), .A2(N37), .ZN(n218) );
+  nr02d0 U286 ( .A1(n229), .A2(n228), .ZN(n217) );
+  aoi22d1 U287 ( .A1(clk_taps[2]), .A2(n218), .B1(clk_taps[3]), .B2(n217), 
+        .ZN(n216) );
+  nr02d0 U288 ( .A1(N37), .A2(N38), .ZN(n220) );
+  nr02d0 U289 ( .A1(n228), .A2(N38), .ZN(n219) );
+  aoi22d1 U290 ( .A1(clk_taps[0]), .A2(n220), .B1(clk_taps[1]), .B2(n219), 
+        .ZN(n215) );
+  aoi22d1 U291 ( .A1(clk_taps[6]), .A2(n218), .B1(clk_taps[7]), .B2(n217), 
         .ZN(n213) );
-  nr02d0 U287 ( .A1(N33), .A2(N34), .ZN(n217) );
-  nr02d0 U288 ( .A1(n225), .A2(N34), .ZN(n216) );
-  aoi22d1 U289 ( .A1(clk_taps[0]), .A2(n217), .B1(clk_taps[1]), .B2(n216), 
+  aoi22d1 U292 ( .A1(clk_taps[4]), .A2(n220), .B1(clk_taps[5]), .B2(n219), 
         .ZN(n212) );
-  aoi22d1 U290 ( .A1(clk_taps[6]), .A2(n215), .B1(clk_taps[7]), .B2(n214), 
-        .ZN(n210) );
-  aoi22d1 U291 ( .A1(clk_taps[4]), .A2(n217), .B1(clk_taps[5]), .B2(n216), 
-        .ZN(n209) );
-  oaim21d1 U292 ( .B1(n210), .B2(n209), .A(N35), .ZN(n211) );
-  aon211d1 U293 ( .C1(n213), .C2(n212), .B(N35), .A(n211), .ZN(n224) );
-  aoi22d1 U294 ( .A1(clk_taps[10]), .A2(n215), .B1(clk_taps[11]), .B2(n214), 
+  oaim21d1 U293 ( .B1(n213), .B2(n212), .A(N39), .ZN(n214) );
+  aon211d1 U294 ( .C1(n216), .C2(n215), .B(N39), .A(n214), .ZN(n227) );
+  aoi22d1 U295 ( .A1(clk_taps[10]), .A2(n218), .B1(clk_taps[11]), .B2(n217), 
+        .ZN(n225) );
+  aoi22d1 U296 ( .A1(clk_taps[8]), .A2(n220), .B1(clk_taps[9]), .B2(n219), 
+        .ZN(n224) );
+  aoi22d1 U297 ( .A1(clk_taps[14]), .A2(n218), .B1(clk_taps[15]), .B2(n217), 
         .ZN(n222) );
-  aoi22d1 U295 ( .A1(clk_taps[8]), .A2(n217), .B1(clk_taps[9]), .B2(n216), 
+  aoi22d1 U298 ( .A1(clk_taps[12]), .A2(n220), .B1(clk_taps[13]), .B2(n219), 
         .ZN(n221) );
-  aoi22d1 U296 ( .A1(clk_taps[14]), .A2(n215), .B1(clk_taps[15]), .B2(n214), 
-        .ZN(n219) );
-  aoi22d1 U297 ( .A1(clk_taps[12]), .A2(n217), .B1(clk_taps[13]), .B2(n216), 
-        .ZN(n218) );
-  oaim21d1 U298 ( .B1(n219), .B2(n218), .A(N35), .ZN(n220) );
-  aon211d1 U299 ( .C1(n222), .C2(n221), .B(N35), .A(n220), .ZN(n223) );
-  aor22d1 U300 ( .A1(n224), .A2(n227), .B1(N36), .B2(n223), .Z(N112) );
-  nr02d0 U301 ( .A1(n245), .A2(N37), .ZN(n234) );
-  nr02d0 U302 ( .A1(n245), .A2(n244), .ZN(n233) );
-  aoi22d1 U303 ( .A1(clk_taps[2]), .A2(n234), .B1(clk_taps[3]), .B2(n233), 
+  oaim21d1 U299 ( .B1(n222), .B2(n221), .A(N39), .ZN(n223) );
+  aon211d1 U300 ( .C1(n225), .C2(n224), .B(N39), .A(n223), .ZN(n226) );
+  aor22d1 U301 ( .A1(n227), .A2(n230), .B1(N40), .B2(n226), .Z(N114) );
+  nr02d0 U302 ( .A1(n248), .A2(N41), .ZN(n237) );
+  nr02d0 U303 ( .A1(n248), .A2(n247), .ZN(n236) );
+  aoi22d1 U304 ( .A1(clk_taps[2]), .A2(n237), .B1(clk_taps[3]), .B2(n236), 
+        .ZN(n235) );
+  nr02d0 U305 ( .A1(N41), .A2(N42), .ZN(n239) );
+  nr02d0 U306 ( .A1(n247), .A2(N42), .ZN(n238) );
+  aoi22d1 U307 ( .A1(clk_taps[0]), .A2(n239), .B1(clk_taps[1]), .B2(n238), 
+        .ZN(n234) );
+  aoi22d1 U308 ( .A1(clk_taps[6]), .A2(n237), .B1(clk_taps[7]), .B2(n236), 
         .ZN(n232) );
-  nr02d0 U304 ( .A1(N37), .A2(N38), .ZN(n236) );
-  nr02d0 U305 ( .A1(n244), .A2(N38), .ZN(n235) );
-  aoi22d1 U306 ( .A1(clk_taps[0]), .A2(n236), .B1(clk_taps[1]), .B2(n235), 
+  aoi22d1 U309 ( .A1(clk_taps[4]), .A2(n239), .B1(clk_taps[5]), .B2(n238), 
         .ZN(n231) );
-  aoi22d1 U307 ( .A1(clk_taps[6]), .A2(n234), .B1(clk_taps[7]), .B2(n233), 
-        .ZN(n229) );
-  aoi22d1 U308 ( .A1(clk_taps[4]), .A2(n236), .B1(clk_taps[5]), .B2(n235), 
-        .ZN(n228) );
-  oaim21d1 U309 ( .B1(n229), .B2(n228), .A(N39), .ZN(n230) );
-  aon211d1 U310 ( .C1(n232), .C2(n231), .B(N39), .A(n230), .ZN(n243) );
-  aoi22d1 U311 ( .A1(clk_taps[10]), .A2(n234), .B1(clk_taps[11]), .B2(n233), 
+  oaim21d1 U310 ( .B1(n232), .B2(n231), .A(N43), .ZN(n233) );
+  aon211d1 U311 ( .C1(n235), .C2(n234), .B(N43), .A(n233), .ZN(n246) );
+  aoi22d1 U312 ( .A1(clk_taps[10]), .A2(n237), .B1(clk_taps[11]), .B2(n236), 
+        .ZN(n244) );
+  aoi22d1 U313 ( .A1(clk_taps[8]), .A2(n239), .B1(clk_taps[9]), .B2(n238), 
+        .ZN(n243) );
+  aoi22d1 U314 ( .A1(clk_taps[14]), .A2(n237), .B1(clk_taps[15]), .B2(n236), 
         .ZN(n241) );
-  aoi22d1 U312 ( .A1(clk_taps[8]), .A2(n236), .B1(clk_taps[9]), .B2(n235), 
+  aoi22d1 U315 ( .A1(clk_taps[12]), .A2(n239), .B1(clk_taps[13]), .B2(n238), 
         .ZN(n240) );
-  aoi22d1 U313 ( .A1(clk_taps[14]), .A2(n234), .B1(clk_taps[15]), .B2(n233), 
-        .ZN(n238) );
-  aoi22d1 U314 ( .A1(clk_taps[12]), .A2(n236), .B1(clk_taps[13]), .B2(n235), 
-        .ZN(n237) );
-  oaim21d1 U315 ( .B1(n238), .B2(n237), .A(N39), .ZN(n239) );
-  aon211d1 U316 ( .C1(n241), .C2(n240), .B(N39), .A(n239), .ZN(n242) );
-  aor22d1 U317 ( .A1(n243), .A2(n246), .B1(N40), .B2(n242), .Z(N114) );
-  nr02d0 U318 ( .A1(n264), .A2(N41), .ZN(n253) );
-  nr02d0 U319 ( .A1(n264), .A2(n263), .ZN(n252) );
-  aoi22d1 U320 ( .A1(clk_taps[2]), .A2(n253), .B1(clk_taps[3]), .B2(n252), 
+  oaim21d1 U316 ( .B1(n241), .B2(n240), .A(N43), .ZN(n242) );
+  aon211d1 U317 ( .C1(n244), .C2(n243), .B(N43), .A(n242), .ZN(n245) );
+  aor22d1 U318 ( .A1(n246), .A2(n249), .B1(N44), .B2(n245), .Z(N116) );
+  nr02d0 U319 ( .A1(n267), .A2(N45), .ZN(n256) );
+  nr02d0 U320 ( .A1(n267), .A2(n266), .ZN(n255) );
+  aoi22d1 U321 ( .A1(clk_taps[2]), .A2(n256), .B1(clk_taps[3]), .B2(n255), 
+        .ZN(n254) );
+  nr02d0 U322 ( .A1(N45), .A2(N46), .ZN(n258) );
+  nr02d0 U323 ( .A1(n266), .A2(N46), .ZN(n257) );
+  aoi22d1 U324 ( .A1(clk_taps[0]), .A2(n258), .B1(clk_taps[1]), .B2(n257), 
+        .ZN(n253) );
+  aoi22d1 U325 ( .A1(clk_taps[6]), .A2(n256), .B1(clk_taps[7]), .B2(n255), 
         .ZN(n251) );
-  nr02d0 U321 ( .A1(N41), .A2(N42), .ZN(n255) );
-  nr02d0 U322 ( .A1(n263), .A2(N42), .ZN(n254) );
-  aoi22d1 U323 ( .A1(clk_taps[0]), .A2(n255), .B1(clk_taps[1]), .B2(n254), 
+  aoi22d1 U326 ( .A1(clk_taps[4]), .A2(n258), .B1(clk_taps[5]), .B2(n257), 
         .ZN(n250) );
-  aoi22d1 U324 ( .A1(clk_taps[6]), .A2(n253), .B1(clk_taps[7]), .B2(n252), 
-        .ZN(n248) );
-  aoi22d1 U325 ( .A1(clk_taps[4]), .A2(n255), .B1(clk_taps[5]), .B2(n254), 
-        .ZN(n247) );
-  oaim21d1 U326 ( .B1(n248), .B2(n247), .A(N43), .ZN(n249) );
-  aon211d1 U327 ( .C1(n251), .C2(n250), .B(N43), .A(n249), .ZN(n262) );
-  aoi22d1 U328 ( .A1(clk_taps[10]), .A2(n253), .B1(clk_taps[11]), .B2(n252), 
+  oaim21d1 U327 ( .B1(n251), .B2(n250), .A(N47), .ZN(n252) );
+  aon211d1 U328 ( .C1(n254), .C2(n253), .B(N47), .A(n252), .ZN(n265) );
+  aoi22d1 U329 ( .A1(clk_taps[10]), .A2(n256), .B1(clk_taps[11]), .B2(n255), 
+        .ZN(n263) );
+  aoi22d1 U330 ( .A1(clk_taps[8]), .A2(n258), .B1(clk_taps[9]), .B2(n257), 
+        .ZN(n262) );
+  aoi22d1 U331 ( .A1(clk_taps[14]), .A2(n256), .B1(clk_taps[15]), .B2(n255), 
         .ZN(n260) );
-  aoi22d1 U329 ( .A1(clk_taps[8]), .A2(n255), .B1(clk_taps[9]), .B2(n254), 
+  aoi22d1 U332 ( .A1(clk_taps[12]), .A2(n258), .B1(clk_taps[13]), .B2(n257), 
         .ZN(n259) );
-  aoi22d1 U330 ( .A1(clk_taps[14]), .A2(n253), .B1(clk_taps[15]), .B2(n252), 
-        .ZN(n257) );
-  aoi22d1 U331 ( .A1(clk_taps[12]), .A2(n255), .B1(clk_taps[13]), .B2(n254), 
-        .ZN(n256) );
-  oaim21d1 U332 ( .B1(n257), .B2(n256), .A(N43), .ZN(n258) );
-  aon211d1 U333 ( .C1(n260), .C2(n259), .B(N43), .A(n258), .ZN(n261) );
-  aor22d1 U334 ( .A1(n262), .A2(n265), .B1(N44), .B2(n261), .Z(N116) );
-  nr02d0 U335 ( .A1(n283), .A2(N45), .ZN(n272) );
-  nr02d0 U336 ( .A1(n283), .A2(n282), .ZN(n271) );
-  aoi22d1 U337 ( .A1(clk_taps[2]), .A2(n272), .B1(clk_taps[3]), .B2(n271), 
+  oaim21d1 U333 ( .B1(n260), .B2(n259), .A(N47), .ZN(n261) );
+  aon211d1 U334 ( .C1(n263), .C2(n262), .B(N47), .A(n261), .ZN(n264) );
+  aor22d1 U335 ( .A1(n265), .A2(n268), .B1(N48), .B2(n264), .Z(N118) );
+  nr02d0 U336 ( .A1(n286), .A2(N49), .ZN(n275) );
+  nr02d0 U337 ( .A1(n286), .A2(n285), .ZN(n274) );
+  aoi22d1 U338 ( .A1(clk_taps[2]), .A2(n275), .B1(clk_taps[3]), .B2(n274), 
+        .ZN(n273) );
+  nr02d0 U339 ( .A1(N49), .A2(N50), .ZN(n277) );
+  nr02d0 U340 ( .A1(n285), .A2(N50), .ZN(n276) );
+  aoi22d1 U341 ( .A1(clk_taps[0]), .A2(n277), .B1(clk_taps[1]), .B2(n276), 
+        .ZN(n272) );
+  aoi22d1 U342 ( .A1(clk_taps[6]), .A2(n275), .B1(clk_taps[7]), .B2(n274), 
         .ZN(n270) );
-  nr02d0 U338 ( .A1(N45), .A2(N46), .ZN(n274) );
-  nr02d0 U339 ( .A1(n282), .A2(N46), .ZN(n273) );
-  aoi22d1 U340 ( .A1(clk_taps[0]), .A2(n274), .B1(clk_taps[1]), .B2(n273), 
+  aoi22d1 U343 ( .A1(clk_taps[4]), .A2(n277), .B1(clk_taps[5]), .B2(n276), 
         .ZN(n269) );
-  aoi22d1 U341 ( .A1(clk_taps[6]), .A2(n272), .B1(clk_taps[7]), .B2(n271), 
-        .ZN(n267) );
-  aoi22d1 U342 ( .A1(clk_taps[4]), .A2(n274), .B1(clk_taps[5]), .B2(n273), 
-        .ZN(n266) );
-  oaim21d1 U343 ( .B1(n267), .B2(n266), .A(N47), .ZN(n268) );
-  aon211d1 U344 ( .C1(n270), .C2(n269), .B(N47), .A(n268), .ZN(n281) );
-  aoi22d1 U345 ( .A1(clk_taps[10]), .A2(n272), .B1(clk_taps[11]), .B2(n271), 
+  oaim21d1 U344 ( .B1(n270), .B2(n269), .A(N51), .ZN(n271) );
+  aon211d1 U345 ( .C1(n273), .C2(n272), .B(N51), .A(n271), .ZN(n284) );
+  aoi22d1 U346 ( .A1(clk_taps[10]), .A2(n275), .B1(clk_taps[11]), .B2(n274), 
+        .ZN(n282) );
+  aoi22d1 U347 ( .A1(clk_taps[8]), .A2(n277), .B1(clk_taps[9]), .B2(n276), 
+        .ZN(n281) );
+  aoi22d1 U348 ( .A1(clk_taps[14]), .A2(n275), .B1(clk_taps[15]), .B2(n274), 
         .ZN(n279) );
-  aoi22d1 U346 ( .A1(clk_taps[8]), .A2(n274), .B1(clk_taps[9]), .B2(n273), 
+  aoi22d1 U349 ( .A1(clk_taps[12]), .A2(n277), .B1(clk_taps[13]), .B2(n276), 
         .ZN(n278) );
-  aoi22d1 U347 ( .A1(clk_taps[14]), .A2(n272), .B1(clk_taps[15]), .B2(n271), 
-        .ZN(n276) );
-  aoi22d1 U348 ( .A1(clk_taps[12]), .A2(n274), .B1(clk_taps[13]), .B2(n273), 
-        .ZN(n275) );
-  oaim21d1 U349 ( .B1(n276), .B2(n275), .A(N47), .ZN(n277) );
-  aon211d1 U350 ( .C1(n279), .C2(n278), .B(N47), .A(n277), .ZN(n280) );
-  aor22d1 U351 ( .A1(n281), .A2(n284), .B1(N48), .B2(n280), .Z(N118) );
-  nr02d0 U352 ( .A1(n302), .A2(N49), .ZN(n291) );
-  nr02d0 U353 ( .A1(n302), .A2(n301), .ZN(n290) );
-  aoi22d1 U354 ( .A1(clk_taps[2]), .A2(n291), .B1(clk_taps[3]), .B2(n290), 
+  oaim21d1 U350 ( .B1(n279), .B2(n278), .A(N51), .ZN(n280) );
+  aon211d1 U351 ( .C1(n282), .C2(n281), .B(N51), .A(n280), .ZN(n283) );
+  aor22d1 U352 ( .A1(n284), .A2(n287), .B1(N52), .B2(n283), .Z(N120) );
+  nr02d0 U353 ( .A1(n305), .A2(N53), .ZN(n294) );
+  nr02d0 U354 ( .A1(n305), .A2(n304), .ZN(n293) );
+  aoi22d1 U355 ( .A1(clk_taps[2]), .A2(n294), .B1(clk_taps[3]), .B2(n293), 
+        .ZN(n292) );
+  nr02d0 U356 ( .A1(N53), .A2(N54), .ZN(n296) );
+  nr02d0 U357 ( .A1(n304), .A2(N54), .ZN(n295) );
+  aoi22d1 U358 ( .A1(clk_taps[0]), .A2(n296), .B1(clk_taps[1]), .B2(n295), 
+        .ZN(n291) );
+  aoi22d1 U359 ( .A1(clk_taps[6]), .A2(n294), .B1(clk_taps[7]), .B2(n293), 
         .ZN(n289) );
-  nr02d0 U355 ( .A1(N49), .A2(N50), .ZN(n293) );
-  nr02d0 U356 ( .A1(n301), .A2(N50), .ZN(n292) );
-  aoi22d1 U357 ( .A1(clk_taps[0]), .A2(n293), .B1(clk_taps[1]), .B2(n292), 
+  aoi22d1 U360 ( .A1(clk_taps[4]), .A2(n296), .B1(clk_taps[5]), .B2(n295), 
         .ZN(n288) );
-  aoi22d1 U358 ( .A1(clk_taps[6]), .A2(n291), .B1(clk_taps[7]), .B2(n290), 
-        .ZN(n286) );
-  aoi22d1 U359 ( .A1(clk_taps[4]), .A2(n293), .B1(clk_taps[5]), .B2(n292), 
-        .ZN(n285) );
-  oaim21d1 U360 ( .B1(n286), .B2(n285), .A(N51), .ZN(n287) );
-  aon211d1 U361 ( .C1(n289), .C2(n288), .B(N51), .A(n287), .ZN(n300) );
-  aoi22d1 U362 ( .A1(clk_taps[10]), .A2(n291), .B1(clk_taps[11]), .B2(n290), 
+  oaim21d1 U361 ( .B1(n289), .B2(n288), .A(N55), .ZN(n290) );
+  aon211d1 U362 ( .C1(n292), .C2(n291), .B(N55), .A(n290), .ZN(n303) );
+  aoi22d1 U363 ( .A1(clk_taps[10]), .A2(n294), .B1(clk_taps[11]), .B2(n293), 
+        .ZN(n301) );
+  aoi22d1 U364 ( .A1(clk_taps[8]), .A2(n296), .B1(clk_taps[9]), .B2(n295), 
+        .ZN(n300) );
+  aoi22d1 U365 ( .A1(clk_taps[14]), .A2(n294), .B1(clk_taps[15]), .B2(n293), 
         .ZN(n298) );
-  aoi22d1 U363 ( .A1(clk_taps[8]), .A2(n293), .B1(clk_taps[9]), .B2(n292), 
+  aoi22d1 U366 ( .A1(clk_taps[12]), .A2(n296), .B1(clk_taps[13]), .B2(n295), 
         .ZN(n297) );
-  aoi22d1 U364 ( .A1(clk_taps[14]), .A2(n291), .B1(clk_taps[15]), .B2(n290), 
-        .ZN(n295) );
-  aoi22d1 U365 ( .A1(clk_taps[12]), .A2(n293), .B1(clk_taps[13]), .B2(n292), 
-        .ZN(n294) );
-  oaim21d1 U366 ( .B1(n295), .B2(n294), .A(N51), .ZN(n296) );
-  aon211d1 U367 ( .C1(n298), .C2(n297), .B(N51), .A(n296), .ZN(n299) );
-  aor22d1 U368 ( .A1(n300), .A2(n303), .B1(N52), .B2(n299), .Z(N120) );
-  nr02d0 U369 ( .A1(n321), .A2(N53), .ZN(n310) );
-  nr02d0 U370 ( .A1(n321), .A2(n320), .ZN(n309) );
-  aoi22d1 U371 ( .A1(clk_taps[2]), .A2(n310), .B1(clk_taps[3]), .B2(n309), 
+  oaim21d1 U367 ( .B1(n298), .B2(n297), .A(N55), .ZN(n299) );
+  aon211d1 U368 ( .C1(n301), .C2(n300), .B(N55), .A(n299), .ZN(n302) );
+  aor22d1 U369 ( .A1(n303), .A2(n306), .B1(N56), .B2(n302), .Z(N122) );
+  nr02d0 U370 ( .A1(n324), .A2(N57), .ZN(n313) );
+  nr02d0 U371 ( .A1(n324), .A2(n323), .ZN(n312) );
+  aoi22d1 U372 ( .A1(clk_taps[2]), .A2(n313), .B1(clk_taps[3]), .B2(n312), 
+        .ZN(n311) );
+  nr02d0 U373 ( .A1(N57), .A2(N58), .ZN(n315) );
+  nr02d0 U374 ( .A1(n323), .A2(N58), .ZN(n314) );
+  aoi22d1 U375 ( .A1(clk_taps[0]), .A2(n315), .B1(clk_taps[1]), .B2(n314), 
+        .ZN(n310) );
+  aoi22d1 U376 ( .A1(clk_taps[6]), .A2(n313), .B1(clk_taps[7]), .B2(n312), 
         .ZN(n308) );
-  nr02d0 U372 ( .A1(N53), .A2(N54), .ZN(n312) );
-  nr02d0 U373 ( .A1(n320), .A2(N54), .ZN(n311) );
-  aoi22d1 U374 ( .A1(clk_taps[0]), .A2(n312), .B1(clk_taps[1]), .B2(n311), 
+  aoi22d1 U377 ( .A1(clk_taps[4]), .A2(n315), .B1(clk_taps[5]), .B2(n314), 
         .ZN(n307) );
-  aoi22d1 U375 ( .A1(clk_taps[6]), .A2(n310), .B1(clk_taps[7]), .B2(n309), 
-        .ZN(n305) );
-  aoi22d1 U376 ( .A1(clk_taps[4]), .A2(n312), .B1(clk_taps[5]), .B2(n311), 
-        .ZN(n304) );
-  oaim21d1 U377 ( .B1(n305), .B2(n304), .A(N55), .ZN(n306) );
-  aon211d1 U378 ( .C1(n308), .C2(n307), .B(N55), .A(n306), .ZN(n319) );
-  aoi22d1 U379 ( .A1(clk_taps[10]), .A2(n310), .B1(clk_taps[11]), .B2(n309), 
+  oaim21d1 U378 ( .B1(n308), .B2(n307), .A(N59), .ZN(n309) );
+  aon211d1 U379 ( .C1(n311), .C2(n310), .B(N59), .A(n309), .ZN(n322) );
+  aoi22d1 U380 ( .A1(clk_taps[10]), .A2(n313), .B1(clk_taps[11]), .B2(n312), 
+        .ZN(n320) );
+  aoi22d1 U381 ( .A1(clk_taps[8]), .A2(n315), .B1(clk_taps[9]), .B2(n314), 
+        .ZN(n319) );
+  aoi22d1 U382 ( .A1(clk_taps[14]), .A2(n313), .B1(clk_taps[15]), .B2(n312), 
         .ZN(n317) );
-  aoi22d1 U380 ( .A1(clk_taps[8]), .A2(n312), .B1(clk_taps[9]), .B2(n311), 
+  aoi22d1 U383 ( .A1(clk_taps[12]), .A2(n315), .B1(clk_taps[13]), .B2(n314), 
         .ZN(n316) );
-  aoi22d1 U381 ( .A1(clk_taps[14]), .A2(n310), .B1(clk_taps[15]), .B2(n309), 
-        .ZN(n314) );
-  aoi22d1 U382 ( .A1(clk_taps[12]), .A2(n312), .B1(clk_taps[13]), .B2(n311), 
-        .ZN(n313) );
-  oaim21d1 U383 ( .B1(n314), .B2(n313), .A(N55), .ZN(n315) );
-  aon211d1 U384 ( .C1(n317), .C2(n316), .B(N55), .A(n315), .ZN(n318) );
-  aor22d1 U385 ( .A1(n319), .A2(n322), .B1(N56), .B2(n318), .Z(N122) );
-  nr02d0 U386 ( .A1(n340), .A2(N57), .ZN(n329) );
-  nr02d0 U387 ( .A1(n340), .A2(n339), .ZN(n328) );
-  aoi22d1 U388 ( .A1(clk_taps[2]), .A2(n329), .B1(clk_taps[3]), .B2(n328), 
+  oaim21d1 U384 ( .B1(n317), .B2(n316), .A(N59), .ZN(n318) );
+  aon211d1 U385 ( .C1(n320), .C2(n319), .B(N59), .A(n318), .ZN(n321) );
+  aor22d1 U386 ( .A1(n322), .A2(n325), .B1(N60), .B2(n321), .Z(N124) );
+  nr02d0 U387 ( .A1(n343), .A2(N61), .ZN(n332) );
+  nr02d0 U388 ( .A1(n343), .A2(n342), .ZN(n331) );
+  aoi22d1 U389 ( .A1(clk_taps[2]), .A2(n332), .B1(clk_taps[3]), .B2(n331), 
+        .ZN(n330) );
+  nr02d0 U390 ( .A1(N61), .A2(N62), .ZN(n334) );
+  nr02d0 U391 ( .A1(n342), .A2(N62), .ZN(n333) );
+  aoi22d1 U392 ( .A1(clk_taps[0]), .A2(n334), .B1(clk_taps[1]), .B2(n333), 
+        .ZN(n329) );
+  aoi22d1 U393 ( .A1(clk_taps[6]), .A2(n332), .B1(clk_taps[7]), .B2(n331), 
         .ZN(n327) );
-  nr02d0 U389 ( .A1(N57), .A2(N58), .ZN(n331) );
-  nr02d0 U390 ( .A1(n339), .A2(N58), .ZN(n330) );
-  aoi22d1 U391 ( .A1(clk_taps[0]), .A2(n331), .B1(clk_taps[1]), .B2(n330), 
+  aoi22d1 U394 ( .A1(clk_taps[4]), .A2(n334), .B1(clk_taps[5]), .B2(n333), 
         .ZN(n326) );
-  aoi22d1 U392 ( .A1(clk_taps[6]), .A2(n329), .B1(clk_taps[7]), .B2(n328), 
-        .ZN(n324) );
-  aoi22d1 U393 ( .A1(clk_taps[4]), .A2(n331), .B1(clk_taps[5]), .B2(n330), 
-        .ZN(n323) );
-  oaim21d1 U394 ( .B1(n324), .B2(n323), .A(N59), .ZN(n325) );
-  aon211d1 U395 ( .C1(n327), .C2(n326), .B(N59), .A(n325), .ZN(n338) );
-  aoi22d1 U396 ( .A1(clk_taps[10]), .A2(n329), .B1(clk_taps[11]), .B2(n328), 
+  oaim21d1 U395 ( .B1(n327), .B2(n326), .A(N63), .ZN(n328) );
+  aon211d1 U396 ( .C1(n330), .C2(n329), .B(N63), .A(n328), .ZN(n341) );
+  aoi22d1 U397 ( .A1(clk_taps[10]), .A2(n332), .B1(clk_taps[11]), .B2(n331), 
+        .ZN(n339) );
+  aoi22d1 U398 ( .A1(clk_taps[8]), .A2(n334), .B1(clk_taps[9]), .B2(n333), 
+        .ZN(n338) );
+  aoi22d1 U399 ( .A1(clk_taps[14]), .A2(n332), .B1(clk_taps[15]), .B2(n331), 
         .ZN(n336) );
-  aoi22d1 U397 ( .A1(clk_taps[8]), .A2(n331), .B1(clk_taps[9]), .B2(n330), 
+  aoi22d1 U400 ( .A1(clk_taps[12]), .A2(n334), .B1(clk_taps[13]), .B2(n333), 
         .ZN(n335) );
-  aoi22d1 U398 ( .A1(clk_taps[14]), .A2(n329), .B1(clk_taps[15]), .B2(n328), 
-        .ZN(n333) );
-  aoi22d1 U399 ( .A1(clk_taps[12]), .A2(n331), .B1(clk_taps[13]), .B2(n330), 
-        .ZN(n332) );
-  oaim21d1 U400 ( .B1(n333), .B2(n332), .A(N59), .ZN(n334) );
-  aon211d1 U401 ( .C1(n336), .C2(n335), .B(N59), .A(n334), .ZN(n337) );
-  aor22d1 U402 ( .A1(n338), .A2(n341), .B1(N60), .B2(n337), .Z(N124) );
-  nr02d0 U403 ( .A1(n359), .A2(N61), .ZN(n348) );
-  nr02d0 U404 ( .A1(n359), .A2(n358), .ZN(n347) );
-  aoi22d1 U405 ( .A1(clk_taps[2]), .A2(n348), .B1(clk_taps[3]), .B2(n347), 
+  oaim21d1 U401 ( .B1(n336), .B2(n335), .A(N63), .ZN(n337) );
+  aon211d1 U402 ( .C1(n339), .C2(n338), .B(N63), .A(n337), .ZN(n340) );
+  aor22d1 U403 ( .A1(n341), .A2(n344), .B1(N64), .B2(n340), .Z(N126) );
+  nr02d0 U404 ( .A1(n362), .A2(N65), .ZN(n351) );
+  nr02d0 U405 ( .A1(n362), .A2(n361), .ZN(n350) );
+  aoi22d1 U406 ( .A1(clk_taps[2]), .A2(n351), .B1(clk_taps[3]), .B2(n350), 
+        .ZN(n349) );
+  nr02d0 U407 ( .A1(N65), .A2(N66), .ZN(n353) );
+  nr02d0 U408 ( .A1(n361), .A2(N66), .ZN(n352) );
+  aoi22d1 U409 ( .A1(clk_taps[0]), .A2(n353), .B1(clk_taps[1]), .B2(n352), 
+        .ZN(n348) );
+  aoi22d1 U410 ( .A1(clk_taps[6]), .A2(n351), .B1(clk_taps[7]), .B2(n350), 
         .ZN(n346) );
-  nr02d0 U406 ( .A1(N61), .A2(N62), .ZN(n350) );
-  nr02d0 U407 ( .A1(n358), .A2(N62), .ZN(n349) );
-  aoi22d1 U408 ( .A1(clk_taps[0]), .A2(n350), .B1(clk_taps[1]), .B2(n349), 
+  aoi22d1 U411 ( .A1(clk_taps[4]), .A2(n353), .B1(clk_taps[5]), .B2(n352), 
         .ZN(n345) );
-  aoi22d1 U409 ( .A1(clk_taps[6]), .A2(n348), .B1(clk_taps[7]), .B2(n347), 
-        .ZN(n343) );
-  aoi22d1 U410 ( .A1(clk_taps[4]), .A2(n350), .B1(clk_taps[5]), .B2(n349), 
-        .ZN(n342) );
-  oaim21d1 U411 ( .B1(n343), .B2(n342), .A(N63), .ZN(n344) );
-  aon211d1 U412 ( .C1(n346), .C2(n345), .B(N63), .A(n344), .ZN(n357) );
-  aoi22d1 U413 ( .A1(clk_taps[10]), .A2(n348), .B1(clk_taps[11]), .B2(n347), 
+  oaim21d1 U412 ( .B1(n346), .B2(n345), .A(N67), .ZN(n347) );
+  aon211d1 U413 ( .C1(n349), .C2(n348), .B(N67), .A(n347), .ZN(n360) );
+  aoi22d1 U414 ( .A1(clk_taps[10]), .A2(n351), .B1(clk_taps[11]), .B2(n350), 
+        .ZN(n358) );
+  aoi22d1 U415 ( .A1(clk_taps[8]), .A2(n353), .B1(clk_taps[9]), .B2(n352), 
+        .ZN(n357) );
+  aoi22d1 U416 ( .A1(clk_taps[14]), .A2(n351), .B1(clk_taps[15]), .B2(n350), 
         .ZN(n355) );
-  aoi22d1 U414 ( .A1(clk_taps[8]), .A2(n350), .B1(clk_taps[9]), .B2(n349), 
+  aoi22d1 U417 ( .A1(clk_taps[12]), .A2(n353), .B1(clk_taps[13]), .B2(n352), 
         .ZN(n354) );
-  aoi22d1 U415 ( .A1(clk_taps[14]), .A2(n348), .B1(clk_taps[15]), .B2(n347), 
-        .ZN(n352) );
-  aoi22d1 U416 ( .A1(clk_taps[12]), .A2(n350), .B1(clk_taps[13]), .B2(n349), 
-        .ZN(n351) );
-  oaim21d1 U417 ( .B1(n352), .B2(n351), .A(N63), .ZN(n353) );
-  aon211d1 U418 ( .C1(n355), .C2(n354), .B(N63), .A(n353), .ZN(n356) );
-  aor22d1 U419 ( .A1(n357), .A2(n360), .B1(N64), .B2(n356), .Z(N126) );
-  nr02d0 U420 ( .A1(n378), .A2(N65), .ZN(n367) );
-  nr02d0 U421 ( .A1(n378), .A2(n377), .ZN(n366) );
-  aoi22d1 U422 ( .A1(clk_taps[2]), .A2(n367), .B1(clk_taps[3]), .B2(n366), 
+  oaim21d1 U418 ( .B1(n355), .B2(n354), .A(N67), .ZN(n356) );
+  aon211d1 U419 ( .C1(n358), .C2(n357), .B(N67), .A(n356), .ZN(n359) );
+  aor22d1 U420 ( .A1(n360), .A2(n363), .B1(N68), .B2(n359), .Z(N128) );
+  nr02d0 U421 ( .A1(n381), .A2(N69), .ZN(n370) );
+  nr02d0 U422 ( .A1(n381), .A2(n380), .ZN(n369) );
+  aoi22d1 U423 ( .A1(clk_taps[2]), .A2(n370), .B1(clk_taps[3]), .B2(n369), 
+        .ZN(n368) );
+  nr02d0 U424 ( .A1(N69), .A2(N70), .ZN(n372) );
+  nr02d0 U425 ( .A1(n380), .A2(N70), .ZN(n371) );
+  aoi22d1 U426 ( .A1(clk_taps[0]), .A2(n372), .B1(clk_taps[1]), .B2(n371), 
+        .ZN(n367) );
+  aoi22d1 U427 ( .A1(clk_taps[6]), .A2(n370), .B1(clk_taps[7]), .B2(n369), 
         .ZN(n365) );
-  nr02d0 U423 ( .A1(N65), .A2(N66), .ZN(n369) );
-  nr02d0 U424 ( .A1(n377), .A2(N66), .ZN(n368) );
-  aoi22d1 U425 ( .A1(clk_taps[0]), .A2(n369), .B1(clk_taps[1]), .B2(n368), 
+  aoi22d1 U428 ( .A1(clk_taps[4]), .A2(n372), .B1(clk_taps[5]), .B2(n371), 
         .ZN(n364) );
-  aoi22d1 U426 ( .A1(clk_taps[6]), .A2(n367), .B1(clk_taps[7]), .B2(n366), 
-        .ZN(n362) );
-  aoi22d1 U427 ( .A1(clk_taps[4]), .A2(n369), .B1(clk_taps[5]), .B2(n368), 
-        .ZN(n361) );
-  oaim21d1 U428 ( .B1(n362), .B2(n361), .A(N67), .ZN(n363) );
-  aon211d1 U429 ( .C1(n365), .C2(n364), .B(N67), .A(n363), .ZN(n376) );
-  aoi22d1 U430 ( .A1(clk_taps[10]), .A2(n367), .B1(clk_taps[11]), .B2(n366), 
+  oaim21d1 U429 ( .B1(n365), .B2(n364), .A(N71), .ZN(n366) );
+  aon211d1 U430 ( .C1(n368), .C2(n367), .B(N71), .A(n366), .ZN(n379) );
+  aoi22d1 U431 ( .A1(clk_taps[10]), .A2(n370), .B1(clk_taps[11]), .B2(n369), 
+        .ZN(n377) );
+  aoi22d1 U432 ( .A1(clk_taps[8]), .A2(n372), .B1(clk_taps[9]), .B2(n371), 
+        .ZN(n376) );
+  aoi22d1 U433 ( .A1(clk_taps[14]), .A2(n370), .B1(clk_taps[15]), .B2(n369), 
         .ZN(n374) );
-  aoi22d1 U431 ( .A1(clk_taps[8]), .A2(n369), .B1(clk_taps[9]), .B2(n368), 
+  aoi22d1 U434 ( .A1(clk_taps[12]), .A2(n372), .B1(clk_taps[13]), .B2(n371), 
         .ZN(n373) );
-  aoi22d1 U432 ( .A1(clk_taps[14]), .A2(n367), .B1(clk_taps[15]), .B2(n366), 
-        .ZN(n371) );
-  aoi22d1 U433 ( .A1(clk_taps[12]), .A2(n369), .B1(clk_taps[13]), .B2(n368), 
-        .ZN(n370) );
-  oaim21d1 U434 ( .B1(n371), .B2(n370), .A(N67), .ZN(n372) );
-  aon211d1 U435 ( .C1(n374), .C2(n373), .B(N67), .A(n372), .ZN(n375) );
-  aor22d1 U436 ( .A1(n376), .A2(n379), .B1(N68), .B2(n375), .Z(N128) );
-  nr02d0 U437 ( .A1(n397), .A2(N69), .ZN(n386) );
-  nr02d0 U438 ( .A1(n397), .A2(n396), .ZN(n385) );
-  aoi22d1 U439 ( .A1(clk_taps[2]), .A2(n386), .B1(clk_taps[3]), .B2(n385), 
+  oaim21d1 U435 ( .B1(n374), .B2(n373), .A(N71), .ZN(n375) );
+  aon211d1 U436 ( .C1(n377), .C2(n376), .B(N71), .A(n375), .ZN(n378) );
+  aor22d1 U437 ( .A1(n379), .A2(n382), .B1(N72), .B2(n378), .Z(N130) );
+  nr02d0 U438 ( .A1(n400), .A2(N73), .ZN(n389) );
+  nr02d0 U439 ( .A1(n400), .A2(n399), .ZN(n388) );
+  aoi22d1 U440 ( .A1(clk_taps[2]), .A2(n389), .B1(clk_taps[3]), .B2(n388), 
+        .ZN(n387) );
+  nr02d0 U441 ( .A1(N73), .A2(N74), .ZN(n391) );
+  nr02d0 U442 ( .A1(n399), .A2(N74), .ZN(n390) );
+  aoi22d1 U443 ( .A1(clk_taps[0]), .A2(n391), .B1(clk_taps[1]), .B2(n390), 
+        .ZN(n386) );
+  aoi22d1 U444 ( .A1(clk_taps[6]), .A2(n389), .B1(clk_taps[7]), .B2(n388), 
         .ZN(n384) );
-  nr02d0 U440 ( .A1(N69), .A2(N70), .ZN(n388) );
-  nr02d0 U441 ( .A1(n396), .A2(N70), .ZN(n387) );
-  aoi22d1 U442 ( .A1(clk_taps[0]), .A2(n388), .B1(clk_taps[1]), .B2(n387), 
+  aoi22d1 U445 ( .A1(clk_taps[4]), .A2(n391), .B1(clk_taps[5]), .B2(n390), 
         .ZN(n383) );
-  aoi22d1 U443 ( .A1(clk_taps[6]), .A2(n386), .B1(clk_taps[7]), .B2(n385), 
-        .ZN(n381) );
-  aoi22d1 U444 ( .A1(clk_taps[4]), .A2(n388), .B1(clk_taps[5]), .B2(n387), 
-        .ZN(n380) );
-  oaim21d1 U445 ( .B1(n381), .B2(n380), .A(N71), .ZN(n382) );
-  aon211d1 U446 ( .C1(n384), .C2(n383), .B(N71), .A(n382), .ZN(n395) );
-  aoi22d1 U447 ( .A1(clk_taps[10]), .A2(n386), .B1(clk_taps[11]), .B2(n385), 
+  oaim21d1 U446 ( .B1(n384), .B2(n383), .A(N75), .ZN(n385) );
+  aon211d1 U447 ( .C1(n387), .C2(n386), .B(N75), .A(n385), .ZN(n398) );
+  aoi22d1 U448 ( .A1(clk_taps[10]), .A2(n389), .B1(clk_taps[11]), .B2(n388), 
+        .ZN(n396) );
+  aoi22d1 U449 ( .A1(clk_taps[8]), .A2(n391), .B1(clk_taps[9]), .B2(n390), 
+        .ZN(n395) );
+  aoi22d1 U450 ( .A1(clk_taps[14]), .A2(n389), .B1(clk_taps[15]), .B2(n388), 
         .ZN(n393) );
-  aoi22d1 U448 ( .A1(clk_taps[8]), .A2(n388), .B1(clk_taps[9]), .B2(n387), 
+  aoi22d1 U451 ( .A1(clk_taps[12]), .A2(n391), .B1(clk_taps[13]), .B2(n390), 
         .ZN(n392) );
-  aoi22d1 U449 ( .A1(clk_taps[14]), .A2(n386), .B1(clk_taps[15]), .B2(n385), 
-        .ZN(n390) );
-  aoi22d1 U450 ( .A1(clk_taps[12]), .A2(n388), .B1(clk_taps[13]), .B2(n387), 
-        .ZN(n389) );
-  oaim21d1 U451 ( .B1(n390), .B2(n389), .A(N71), .ZN(n391) );
-  aon211d1 U452 ( .C1(n393), .C2(n392), .B(N71), .A(n391), .ZN(n394) );
-  aor22d1 U453 ( .A1(n395), .A2(n398), .B1(N72), .B2(n394), .Z(N130) );
-  nr02d0 U454 ( .A1(n416), .A2(N73), .ZN(n405) );
-  nr02d0 U455 ( .A1(n416), .A2(n415), .ZN(n404) );
-  aoi22d1 U456 ( .A1(clk_taps[2]), .A2(n405), .B1(clk_taps[3]), .B2(n404), 
+  oaim21d1 U452 ( .B1(n393), .B2(n392), .A(N75), .ZN(n394) );
+  aon211d1 U453 ( .C1(n396), .C2(n395), .B(N75), .A(n394), .ZN(n397) );
+  aor22d1 U454 ( .A1(n398), .A2(n401), .B1(N76), .B2(n397), .Z(N132) );
+  nr02d0 U455 ( .A1(n419), .A2(N77), .ZN(n408) );
+  nr02d0 U456 ( .A1(n419), .A2(n418), .ZN(n407) );
+  aoi22d1 U457 ( .A1(clk_taps[2]), .A2(n408), .B1(clk_taps[3]), .B2(n407), 
+        .ZN(n406) );
+  nr02d0 U458 ( .A1(N77), .A2(N78), .ZN(n410) );
+  nr02d0 U459 ( .A1(n418), .A2(N78), .ZN(n409) );
+  aoi22d1 U460 ( .A1(clk_taps[0]), .A2(n410), .B1(clk_taps[1]), .B2(n409), 
+        .ZN(n405) );
+  aoi22d1 U461 ( .A1(clk_taps[6]), .A2(n408), .B1(clk_taps[7]), .B2(n407), 
         .ZN(n403) );
-  nr02d0 U457 ( .A1(N73), .A2(N74), .ZN(n407) );
-  nr02d0 U458 ( .A1(n415), .A2(N74), .ZN(n406) );
-  aoi22d1 U459 ( .A1(clk_taps[0]), .A2(n407), .B1(clk_taps[1]), .B2(n406), 
+  aoi22d1 U462 ( .A1(clk_taps[4]), .A2(n410), .B1(clk_taps[5]), .B2(n409), 
         .ZN(n402) );
-  aoi22d1 U460 ( .A1(clk_taps[6]), .A2(n405), .B1(clk_taps[7]), .B2(n404), 
-        .ZN(n400) );
-  aoi22d1 U461 ( .A1(clk_taps[4]), .A2(n407), .B1(clk_taps[5]), .B2(n406), 
-        .ZN(n399) );
-  oaim21d1 U462 ( .B1(n400), .B2(n399), .A(N75), .ZN(n401) );
-  aon211d1 U463 ( .C1(n403), .C2(n402), .B(N75), .A(n401), .ZN(n414) );
-  aoi22d1 U464 ( .A1(clk_taps[10]), .A2(n405), .B1(clk_taps[11]), .B2(n404), 
+  oaim21d1 U463 ( .B1(n403), .B2(n402), .A(N79), .ZN(n404) );
+  aon211d1 U464 ( .C1(n406), .C2(n405), .B(N79), .A(n404), .ZN(n417) );
+  aoi22d1 U465 ( .A1(clk_taps[10]), .A2(n408), .B1(clk_taps[11]), .B2(n407), 
+        .ZN(n415) );
+  aoi22d1 U466 ( .A1(clk_taps[8]), .A2(n410), .B1(clk_taps[9]), .B2(n409), 
+        .ZN(n414) );
+  aoi22d1 U467 ( .A1(clk_taps[14]), .A2(n408), .B1(clk_taps[15]), .B2(n407), 
         .ZN(n412) );
-  aoi22d1 U465 ( .A1(clk_taps[8]), .A2(n407), .B1(clk_taps[9]), .B2(n406), 
+  aoi22d1 U468 ( .A1(clk_taps[12]), .A2(n410), .B1(clk_taps[13]), .B2(n409), 
         .ZN(n411) );
-  aoi22d1 U466 ( .A1(clk_taps[14]), .A2(n405), .B1(clk_taps[15]), .B2(n404), 
-        .ZN(n409) );
-  aoi22d1 U467 ( .A1(clk_taps[12]), .A2(n407), .B1(clk_taps[13]), .B2(n406), 
-        .ZN(n408) );
-  oaim21d1 U468 ( .B1(n409), .B2(n408), .A(N75), .ZN(n410) );
-  aon211d1 U469 ( .C1(n412), .C2(n411), .B(N75), .A(n410), .ZN(n413) );
-  aor22d1 U470 ( .A1(n414), .A2(n417), .B1(N76), .B2(n413), .Z(N132) );
-  nr02d0 U471 ( .A1(n435), .A2(N77), .ZN(n424) );
-  nr02d0 U472 ( .A1(n435), .A2(n434), .ZN(n423) );
-  aoi22d1 U473 ( .A1(clk_taps[2]), .A2(n424), .B1(clk_taps[3]), .B2(n423), 
+  oaim21d1 U469 ( .B1(n412), .B2(n411), .A(N79), .ZN(n413) );
+  aon211d1 U470 ( .C1(n415), .C2(n414), .B(N79), .A(n413), .ZN(n416) );
+  aor22d1 U471 ( .A1(n417), .A2(n420), .B1(N80), .B2(n416), .Z(N134) );
+  nr02d0 U472 ( .A1(n438), .A2(N81), .ZN(n427) );
+  nr02d0 U473 ( .A1(n438), .A2(n437), .ZN(n426) );
+  aoi22d1 U474 ( .A1(clk_taps[2]), .A2(n427), .B1(clk_taps[3]), .B2(n426), 
+        .ZN(n425) );
+  nr02d0 U475 ( .A1(N81), .A2(N82), .ZN(n429) );
+  nr02d0 U476 ( .A1(n437), .A2(N82), .ZN(n428) );
+  aoi22d1 U477 ( .A1(clk_taps[0]), .A2(n429), .B1(clk_taps[1]), .B2(n428), 
+        .ZN(n424) );
+  aoi22d1 U478 ( .A1(clk_taps[6]), .A2(n427), .B1(clk_taps[7]), .B2(n426), 
         .ZN(n422) );
-  nr02d0 U474 ( .A1(N77), .A2(N78), .ZN(n426) );
-  nr02d0 U475 ( .A1(n434), .A2(N78), .ZN(n425) );
-  aoi22d1 U476 ( .A1(clk_taps[0]), .A2(n426), .B1(clk_taps[1]), .B2(n425), 
+  aoi22d1 U479 ( .A1(clk_taps[4]), .A2(n429), .B1(clk_taps[5]), .B2(n428), 
         .ZN(n421) );
-  aoi22d1 U477 ( .A1(clk_taps[6]), .A2(n424), .B1(clk_taps[7]), .B2(n423), 
-        .ZN(n419) );
-  aoi22d1 U478 ( .A1(clk_taps[4]), .A2(n426), .B1(clk_taps[5]), .B2(n425), 
-        .ZN(n418) );
-  oaim21d1 U479 ( .B1(n419), .B2(n418), .A(N79), .ZN(n420) );
-  aon211d1 U480 ( .C1(n422), .C2(n421), .B(N79), .A(n420), .ZN(n433) );
-  aoi22d1 U481 ( .A1(clk_taps[10]), .A2(n424), .B1(clk_taps[11]), .B2(n423), 
+  oaim21d1 U480 ( .B1(n422), .B2(n421), .A(N83), .ZN(n423) );
+  aon211d1 U481 ( .C1(n425), .C2(n424), .B(N83), .A(n423), .ZN(n436) );
+  aoi22d1 U482 ( .A1(clk_taps[10]), .A2(n427), .B1(clk_taps[11]), .B2(n426), 
+        .ZN(n434) );
+  aoi22d1 U483 ( .A1(clk_taps[8]), .A2(n429), .B1(clk_taps[9]), .B2(n428), 
+        .ZN(n433) );
+  aoi22d1 U484 ( .A1(clk_taps[14]), .A2(n427), .B1(clk_taps[15]), .B2(n426), 
         .ZN(n431) );
-  aoi22d1 U482 ( .A1(clk_taps[8]), .A2(n426), .B1(clk_taps[9]), .B2(n425), 
+  aoi22d1 U485 ( .A1(clk_taps[12]), .A2(n429), .B1(clk_taps[13]), .B2(n428), 
         .ZN(n430) );
-  aoi22d1 U483 ( .A1(clk_taps[14]), .A2(n424), .B1(clk_taps[15]), .B2(n423), 
-        .ZN(n428) );
-  aoi22d1 U484 ( .A1(clk_taps[12]), .A2(n426), .B1(clk_taps[13]), .B2(n425), 
-        .ZN(n427) );
-  oaim21d1 U485 ( .B1(n428), .B2(n427), .A(N79), .ZN(n429) );
-  aon211d1 U486 ( .C1(n431), .C2(n430), .B(N79), .A(n429), .ZN(n432) );
-  aor22d1 U487 ( .A1(n433), .A2(n436), .B1(N80), .B2(n432), .Z(N134) );
-  nr02d0 U488 ( .A1(n454), .A2(N81), .ZN(n443) );
-  nr02d0 U489 ( .A1(n454), .A2(n453), .ZN(n442) );
-  aoi22d1 U490 ( .A1(clk_taps[2]), .A2(n443), .B1(clk_taps[3]), .B2(n442), 
+  oaim21d1 U486 ( .B1(n431), .B2(n430), .A(N83), .ZN(n432) );
+  aon211d1 U487 ( .C1(n434), .C2(n433), .B(N83), .A(n432), .ZN(n435) );
+  aor22d1 U488 ( .A1(n436), .A2(n439), .B1(N84), .B2(n435), .Z(N136) );
+  nr02d0 U489 ( .A1(n457), .A2(N85), .ZN(n446) );
+  nr02d0 U490 ( .A1(n457), .A2(n456), .ZN(n445) );
+  aoi22d1 U491 ( .A1(clk_taps[2]), .A2(n446), .B1(clk_taps[3]), .B2(n445), 
+        .ZN(n444) );
+  nr02d0 U492 ( .A1(N85), .A2(N86), .ZN(n448) );
+  nr02d0 U493 ( .A1(n456), .A2(N86), .ZN(n447) );
+  aoi22d1 U494 ( .A1(clk_taps[0]), .A2(n448), .B1(clk_taps[1]), .B2(n447), 
+        .ZN(n443) );
+  aoi22d1 U495 ( .A1(clk_taps[6]), .A2(n446), .B1(clk_taps[7]), .B2(n445), 
         .ZN(n441) );
-  nr02d0 U491 ( .A1(N81), .A2(N82), .ZN(n445) );
-  nr02d0 U492 ( .A1(n453), .A2(N82), .ZN(n444) );
-  aoi22d1 U493 ( .A1(clk_taps[0]), .A2(n445), .B1(clk_taps[1]), .B2(n444), 
+  aoi22d1 U496 ( .A1(clk_taps[4]), .A2(n448), .B1(clk_taps[5]), .B2(n447), 
         .ZN(n440) );
-  aoi22d1 U494 ( .A1(clk_taps[6]), .A2(n443), .B1(clk_taps[7]), .B2(n442), 
-        .ZN(n438) );
-  aoi22d1 U495 ( .A1(clk_taps[4]), .A2(n445), .B1(clk_taps[5]), .B2(n444), 
-        .ZN(n437) );
-  oaim21d1 U496 ( .B1(n438), .B2(n437), .A(N83), .ZN(n439) );
-  aon211d1 U497 ( .C1(n441), .C2(n440), .B(N83), .A(n439), .ZN(n452) );
-  aoi22d1 U498 ( .A1(clk_taps[10]), .A2(n443), .B1(clk_taps[11]), .B2(n442), 
+  oaim21d1 U497 ( .B1(n441), .B2(n440), .A(N87), .ZN(n442) );
+  aon211d1 U498 ( .C1(n444), .C2(n443), .B(N87), .A(n442), .ZN(n455) );
+  aoi22d1 U499 ( .A1(clk_taps[10]), .A2(n446), .B1(clk_taps[11]), .B2(n445), 
+        .ZN(n453) );
+  aoi22d1 U500 ( .A1(clk_taps[8]), .A2(n448), .B1(clk_taps[9]), .B2(n447), 
+        .ZN(n452) );
+  aoi22d1 U501 ( .A1(clk_taps[14]), .A2(n446), .B1(clk_taps[15]), .B2(n445), 
         .ZN(n450) );
-  aoi22d1 U499 ( .A1(clk_taps[8]), .A2(n445), .B1(clk_taps[9]), .B2(n444), 
+  aoi22d1 U502 ( .A1(clk_taps[12]), .A2(n448), .B1(clk_taps[13]), .B2(n447), 
         .ZN(n449) );
-  aoi22d1 U500 ( .A1(clk_taps[14]), .A2(n443), .B1(clk_taps[15]), .B2(n442), 
-        .ZN(n447) );
-  aoi22d1 U501 ( .A1(clk_taps[12]), .A2(n445), .B1(clk_taps[13]), .B2(n444), 
-        .ZN(n446) );
-  oaim21d1 U502 ( .B1(n447), .B2(n446), .A(N83), .ZN(n448) );
-  aon211d1 U503 ( .C1(n450), .C2(n449), .B(N83), .A(n448), .ZN(n451) );
-  aor22d1 U504 ( .A1(n452), .A2(n455), .B1(N84), .B2(n451), .Z(N136) );
-  nr02d0 U505 ( .A1(n473), .A2(N85), .ZN(n462) );
-  nr02d0 U506 ( .A1(n473), .A2(n472), .ZN(n461) );
-  aoi22d1 U507 ( .A1(clk_taps[2]), .A2(n462), .B1(clk_taps[3]), .B2(n461), 
+  oaim21d1 U503 ( .B1(n450), .B2(n449), .A(N87), .ZN(n451) );
+  aon211d1 U504 ( .C1(n453), .C2(n452), .B(N87), .A(n451), .ZN(n454) );
+  aor22d1 U505 ( .A1(n455), .A2(n458), .B1(N88), .B2(n454), .Z(N138) );
+  nr02d0 U506 ( .A1(n476), .A2(N89), .ZN(n465) );
+  nr02d0 U507 ( .A1(n476), .A2(n475), .ZN(n464) );
+  aoi22d1 U508 ( .A1(clk_taps[2]), .A2(n465), .B1(clk_taps[3]), .B2(n464), 
+        .ZN(n463) );
+  nr02d0 U509 ( .A1(N89), .A2(N90), .ZN(n467) );
+  nr02d0 U510 ( .A1(n475), .A2(N90), .ZN(n466) );
+  aoi22d1 U511 ( .A1(clk_taps[0]), .A2(n467), .B1(clk_taps[1]), .B2(n466), 
+        .ZN(n462) );
+  aoi22d1 U512 ( .A1(clk_taps[6]), .A2(n465), .B1(clk_taps[7]), .B2(n464), 
         .ZN(n460) );
-  nr02d0 U508 ( .A1(N85), .A2(N86), .ZN(n464) );
-  nr02d0 U509 ( .A1(n472), .A2(N86), .ZN(n463) );
-  aoi22d1 U510 ( .A1(clk_taps[0]), .A2(n464), .B1(clk_taps[1]), .B2(n463), 
+  aoi22d1 U513 ( .A1(clk_taps[4]), .A2(n467), .B1(clk_taps[5]), .B2(n466), 
         .ZN(n459) );
-  aoi22d1 U511 ( .A1(clk_taps[6]), .A2(n462), .B1(clk_taps[7]), .B2(n461), 
-        .ZN(n457) );
-  aoi22d1 U512 ( .A1(clk_taps[4]), .A2(n464), .B1(clk_taps[5]), .B2(n463), 
-        .ZN(n456) );
-  oaim21d1 U513 ( .B1(n457), .B2(n456), .A(N87), .ZN(n458) );
-  aon211d1 U514 ( .C1(n460), .C2(n459), .B(N87), .A(n458), .ZN(n471) );
-  aoi22d1 U515 ( .A1(clk_taps[10]), .A2(n462), .B1(clk_taps[11]), .B2(n461), 
+  oaim21d1 U514 ( .B1(n460), .B2(n459), .A(N91), .ZN(n461) );
+  aon211d1 U515 ( .C1(n463), .C2(n462), .B(N91), .A(n461), .ZN(n474) );
+  aoi22d1 U516 ( .A1(clk_taps[10]), .A2(n465), .B1(clk_taps[11]), .B2(n464), 
+        .ZN(n472) );
+  aoi22d1 U517 ( .A1(clk_taps[8]), .A2(n467), .B1(clk_taps[9]), .B2(n466), 
+        .ZN(n471) );
+  aoi22d1 U518 ( .A1(clk_taps[14]), .A2(n465), .B1(clk_taps[15]), .B2(n464), 
         .ZN(n469) );
-  aoi22d1 U516 ( .A1(clk_taps[8]), .A2(n464), .B1(clk_taps[9]), .B2(n463), 
+  aoi22d1 U519 ( .A1(clk_taps[12]), .A2(n467), .B1(clk_taps[13]), .B2(n466), 
         .ZN(n468) );
-  aoi22d1 U517 ( .A1(clk_taps[14]), .A2(n462), .B1(clk_taps[15]), .B2(n461), 
-        .ZN(n466) );
-  aoi22d1 U518 ( .A1(clk_taps[12]), .A2(n464), .B1(clk_taps[13]), .B2(n463), 
-        .ZN(n465) );
-  oaim21d1 U519 ( .B1(n466), .B2(n465), .A(N87), .ZN(n467) );
-  aon211d1 U520 ( .C1(n469), .C2(n468), .B(N87), .A(n467), .ZN(n470) );
-  aor22d1 U521 ( .A1(n471), .A2(n474), .B1(N88), .B2(n470), .Z(N138) );
-  nr02d0 U522 ( .A1(n492), .A2(N89), .ZN(n481) );
-  nr02d0 U523 ( .A1(n492), .A2(n491), .ZN(n480) );
-  aoi22d1 U524 ( .A1(clk_taps[2]), .A2(n481), .B1(clk_taps[3]), .B2(n480), 
-        .ZN(n479) );
-  nr02d0 U525 ( .A1(N89), .A2(N90), .ZN(n483) );
-  nr02d0 U526 ( .A1(n491), .A2(N90), .ZN(n482) );
-  aoi22d1 U527 ( .A1(clk_taps[0]), .A2(n483), .B1(clk_taps[1]), .B2(n482), 
-        .ZN(n478) );
-  aoi22d1 U528 ( .A1(clk_taps[6]), .A2(n481), .B1(clk_taps[7]), .B2(n480), 
-        .ZN(n476) );
-  aoi22d1 U529 ( .A1(clk_taps[4]), .A2(n483), .B1(clk_taps[5]), .B2(n482), 
-        .ZN(n475) );
-  oaim21d1 U530 ( .B1(n476), .B2(n475), .A(N91), .ZN(n477) );
-  aon211d1 U531 ( .C1(n479), .C2(n478), .B(N91), .A(n477), .ZN(n490) );
-  aoi22d1 U532 ( .A1(clk_taps[10]), .A2(n481), .B1(clk_taps[11]), .B2(n480), 
-        .ZN(n488) );
-  aoi22d1 U533 ( .A1(clk_taps[8]), .A2(n483), .B1(clk_taps[9]), .B2(n482), 
-        .ZN(n487) );
-  aoi22d1 U534 ( .A1(clk_taps[14]), .A2(n481), .B1(clk_taps[15]), .B2(n480), 
-        .ZN(n485) );
-  aoi22d1 U535 ( .A1(clk_taps[12]), .A2(n483), .B1(clk_taps[13]), .B2(n482), 
-        .ZN(n484) );
-  oaim21d1 U536 ( .B1(n485), .B2(n484), .A(N91), .ZN(n486) );
-  aon211d1 U537 ( .C1(n488), .C2(n487), .B(N91), .A(n486), .ZN(n489) );
-  aor22d1 U538 ( .A1(n490), .A2(n493), .B1(N92), .B2(n489), .Z(N140) );
+  oaim21d1 U520 ( .B1(n469), .B2(n468), .A(N91), .ZN(n470) );
+  aon211d1 U521 ( .C1(n472), .C2(n471), .B(N91), .A(n470), .ZN(n473) );
+  aor22d1 U522 ( .A1(n474), .A2(n477), .B1(N92), .B2(n473), .Z(N140) );
 endmodule
 
 
@@ -11110,159 +11109,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_0 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_15_DW01_inc_0_DW01_inc_16 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -11284,159 +11281,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_1 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_14_DW01_inc_0_DW01_inc_15 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -11458,159 +11453,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_2 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_13_DW01_inc_0_DW01_inc_14 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -11632,159 +11625,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_3 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_12_DW01_inc_0_DW01_inc_13 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -11806,159 +11797,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_4 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_11_DW01_inc_0_DW01_inc_12 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -11980,159 +11969,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_5 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_10_DW01_inc_0_DW01_inc_11 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -12154,159 +12141,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_6 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_9_DW01_inc_0_DW01_inc_10 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -12328,159 +12313,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_7 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_8_DW01_inc_0_DW01_inc_9 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -12502,159 +12485,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_8 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_7_DW01_inc_0_DW01_inc_8 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -12676,159 +12657,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_9 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_6_DW01_inc_0_DW01_inc_7 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -12850,159 +12829,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_10 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_5_DW01_inc_0_DW01_inc_6 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -13024,159 +13001,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_11 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_4_DW01_inc_0_DW01_inc_5 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -13198,159 +13173,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_12 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_3_DW01_inc_0_DW01_inc_4 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -13372,159 +13345,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_13 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_2_DW01_inc_0_DW01_inc_3 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -13546,159 +13517,157 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_14 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
-         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n55, n58, n59, n60, n61, n62,
-         n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75, n76,
-         n77, n78, n79, n80, n81, n82, n83, n87, n89, n91, n93, n95, n97, n99,
-         n101, n116, n118, n120, n122, n124, n126, n128, n130, n133, n134,
-         n135, n136;
+         N3, N4, N5, N6, N7, N8, N9, N10, n1, n5, n54, n57, n58, n59, n60, n61,
+         n62, n63, n64, n65, n66, n67, n68, n69, n70, n71, n72, n73, n74, n75,
+         n76, n77, n78, n79, n80, n81, n82, n86, n88, n90, n92, n94, n96, n98,
+         n100, n114, n116, n118, n120, n122, n124, n126, n128, n131, n132,
+         n133, n134;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n83) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
-        n130) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n82) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n128) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n126) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n124) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n122) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n120) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
-        .Z(n118) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+        n118) );
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n116) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
-        n133), .Z(n101) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
-        n133), .Z(n99) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
-        n133), .Z(n97) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
-        n133), .Z(n95) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
-        n133), .Z(n93) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
-        n133), .Z(n91) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
-        n133), .Z(n89) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
-        n133), .Z(n87) );
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+        .Z(n114) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(
+        n131), .Z(n100) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(
+        n131), .Z(n98) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(
+        n131), .Z(n96) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(
+        n131), .Z(n94) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(
+        n131), .Z(n92) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(
+        n131), .Z(n90) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(
+        n131), .Z(n88) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(
+        n131), .Z(n86) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_1_DW01_inc_0_DW01_inc_2 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n87), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n86), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n89), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n88), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n91), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n90), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n93), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n92), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n95), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n94), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n97), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n99), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n101), .SD(n83), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
-  sdcrq1 \pwm_duty_reg[7]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[7]) );
-  sdcrq1 \pwm_duty_reg[6]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[6]) );
-  sdcrq1 \pwm_duty_reg[5]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[5]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n96), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n98), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n100), .SD(n82), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
+  sdcrq1 \pwm_duty_reg[7]  ( .D(n114), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[7]) );
+  sdcrq1 \pwm_duty_reg[6]  ( .D(n116), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[6]) );
+  sdcrq1 \pwm_duty_reg[5]  ( .D(n118), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
-  sdcrq1 \pwm_duty_reg[4]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[4]) );
-  sdcrq1 \pwm_duty_reg[3]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[3]) );
+  sdcrq1 \pwm_duty_reg[4]  ( .D(n120), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[4]) );
+  sdcrq1 \pwm_duty_reg[3]  ( .D(n122), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
-  sdcrq1 \pwm_duty_reg[1]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[1]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
+  sdcrq1 \pwm_duty_reg[1]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
-  sdcrq1 \pwm_duty_reg[2]  ( .D(n126), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
+  sdcrq1 \pwm_duty_reg[2]  ( .D(n124), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
-  sdcrq1 \pwm_duty_reg[0]  ( .D(n130), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n59), .Q(pwm_duty[0]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
+  sdcrq1 \pwm_duty_reg[0]  ( .D(n128), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n133), .ZN(n81) );
-  nr02d1 U28 ( .A1(n83), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n136), .Z(n1) );
-  nd02d1 U69 ( .A1(n135), .A2(n134), .ZN(n136) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
-        .A4(pwm_counter[0]), .ZN(n135) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
-        .A4(pwm_counter[4]), .ZN(n134) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n133) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n131), .ZN(n80) );
+  nr02d1 U28 ( .A1(n82), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n134), .Z(n1) );
+  nd02d1 U68 ( .A1(n133), .A2(n132), .ZN(n134) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .A4(pwm_counter[0]), .ZN(n133) );
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+        .A4(pwm_counter[4]), .ZN(n132) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n131) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
@@ -13720,173 +13689,169 @@ endmodule
 
 
 module actuator_pwm_gen_DATA_WIDTH8_test_15 ( clk_pwm, rst, duty_cycle_in, 
-        duty_update_toggle, freeze, active, pwm_out, test_si2, test_si1, 
-        test_so2, test_so1, test_se );
+        duty_update_toggle, freeze, active, pwm_out, test_si, test_so, test_se
+ );
   input [7:0] duty_cycle_in;
-  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si2, test_si1,
-         test_se;
-  output pwm_out, test_so2, test_so1;
+  input clk_pwm, rst, duty_update_toggle, freeze, active, test_si, test_se;
+  output pwm_out, test_so;
   wire   \active_sync[0] , clk_en, latch_en, gated_clk_pwm, pwm_out_reg, N2,
          N3, N4, N5, N6, N7, N8, N9, N10, n2, n3, n4, n6, n9, n11, n13, n15,
-         n17, n19, n21, n23, n38, n40, n42, n44, n46, n48, n50, n52, n57, n1,
-         n5, n55, n58, n59, n60, n61, n62, n63, n64, n65, n66, n67, n68, n69,
-         n70, n71, n72, n73, n74, n75, n76, n77, n78, n79, n80, n81, n82;
+         n17, n19, n21, n23, n37, n39, n41, n43, n45, n47, n49, n51, n56, n1,
+         n5, n54, n57, n58, n59, n60, n61, n62, n63, n64, n65, n66, n67, n68,
+         n69, n70, n71, n72, n73, n74, n75, n76, n77, n78, n79, n80, n81;
   wire   [2:0] toggle_sync;
   wire   [7:0] duty_sync_reg;
   wire   [1:0] freeze_sync;
   wire   [7:0] pwm_counter;
   wire   [7:0] pwm_duty;
-  assign test_so1 = toggle_sync[2];
+  assign test_so = toggle_sync[2];
 
   sdcrn4 \active_sync_reg[1]  ( .D(\active_sync[0] ), .SD(\active_sync[0] ), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n57) );
-  slnlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .SC(test_se), .SD(test_si2), 
-        .Q(latch_en), .SO(test_so2) );
-  aor22d1 U4 ( .A1(n82), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
+        .SC(test_se), .CP(clk_pwm), .CDN(n5), .QN(n56) );
+  lanlq1 latch_en_reg ( .D(clk_en), .EN(clk_pwm), .Q(latch_en) );
+  aor22d1 U4 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(pwm_duty[0]), .B2(n1), .Z(
         n9) );
-  aor22d1 U5 ( .A1(n82), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
+  aor22d1 U5 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(pwm_duty[1]), .B2(n1), .Z(
         n11) );
-  aor22d1 U6 ( .A1(n82), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
+  aor22d1 U6 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(pwm_duty[2]), .B2(n1), .Z(
         n13) );
-  aor22d1 U7 ( .A1(n82), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
+  aor22d1 U7 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(pwm_duty[3]), .B2(n1), .Z(
         n15) );
-  aor22d1 U8 ( .A1(n82), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
+  aor22d1 U8 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(pwm_duty[4]), .B2(n1), .Z(
         n17) );
-  aor22d1 U9 ( .A1(n82), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
+  aor22d1 U9 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(pwm_duty[5]), .B2(n1), .Z(
         n19) );
-  aor22d1 U10 ( .A1(n82), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
+  aor22d1 U10 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(pwm_duty[6]), .B2(n1), 
         .Z(n21) );
-  aor22d1 U11 ( .A1(n82), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
+  aor22d1 U11 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(pwm_duty[7]), .B2(n1), 
         .Z(n23) );
-  aor22d1 U16 ( .A1(n81), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(n6), .Z(n38) );
-  aor22d1 U17 ( .A1(n81), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(n6), .Z(n40) );
-  aor22d1 U18 ( .A1(n81), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(n6), .Z(n42) );
-  aor22d1 U19 ( .A1(n81), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(n6), .Z(n44) );
-  aor22d1 U20 ( .A1(n81), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(n6), .Z(n46) );
-  aor22d1 U21 ( .A1(n81), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(n6), .Z(n48) );
-  aor22d1 U22 ( .A1(n81), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(n6), .Z(n50) );
-  aor22d1 U23 ( .A1(n81), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(n6), .Z(n52) );
+  aor22d1 U16 ( .A1(n80), .A2(duty_sync_reg[0]), .B1(duty_cycle_in[0]), .B2(n6), .Z(n37) );
+  aor22d1 U17 ( .A1(n80), .A2(duty_sync_reg[1]), .B1(duty_cycle_in[1]), .B2(n6), .Z(n39) );
+  aor22d1 U18 ( .A1(n80), .A2(duty_sync_reg[2]), .B1(duty_cycle_in[2]), .B2(n6), .Z(n41) );
+  aor22d1 U19 ( .A1(n80), .A2(duty_sync_reg[3]), .B1(duty_cycle_in[3]), .B2(n6), .Z(n43) );
+  aor22d1 U20 ( .A1(n80), .A2(duty_sync_reg[4]), .B1(duty_cycle_in[4]), .B2(n6), .Z(n45) );
+  aor22d1 U21 ( .A1(n80), .A2(duty_sync_reg[5]), .B1(duty_cycle_in[5]), .B2(n6), .Z(n47) );
+  aor22d1 U22 ( .A1(n80), .A2(duty_sync_reg[6]), .B1(duty_cycle_in[6]), .B2(n6), .Z(n49) );
+  aor22d1 U23 ( .A1(n80), .A2(duty_sync_reg[7]), .B1(duty_cycle_in[7]), .B2(n6), .Z(n51) );
   an02d1 U3 ( .A1(pwm_out_reg), .A2(clk_en), .Z(pwm_out) );
   an02d1 U27 ( .A1(latch_en), .A2(clk_pwm), .Z(gated_clk_pwm) );
   actuator_pwm_gen_DATA_WIDTH8_0_DW01_inc_0_DW01_inc_17 add_676 ( .A(
         pwm_counter), .SUM({N10, N9, N8, N7, N6, N5, N4, N3}) );
   sdcrq1 pwm_out_reg_reg ( .D(N2), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
         .CDN(n5), .Q(pwm_out_reg) );
-  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n52), .SD(duty_sync_reg[6]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[7]  ( .D(n51), .SD(duty_sync_reg[6]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[7]) );
-  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n50), .SD(duty_sync_reg[5]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[6]  ( .D(n49), .SD(duty_sync_reg[5]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[6]) );
-  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n48), .SD(duty_sync_reg[4]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[5]  ( .D(n47), .SD(duty_sync_reg[4]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[5]) );
-  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n46), .SD(duty_sync_reg[3]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[4]  ( .D(n45), .SD(duty_sync_reg[3]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[4]) );
-  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n44), .SD(duty_sync_reg[2]), .SC(test_se), 
+  sdcrq1 \duty_sync_reg_reg[3]  ( .D(n43), .SD(duty_sync_reg[2]), .SC(test_se), 
         .CP(clk_pwm), .CDN(n5), .Q(duty_sync_reg[3]) );
-  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n42), .SD(duty_sync_reg[1]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[2]) );
-  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n40), .SD(duty_sync_reg[0]), .SC(test_se), 
-        .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[1]) );
-  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n38), .SD(n57), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(duty_sync_reg[0]) );
+  sdcrq1 \duty_sync_reg_reg[2]  ( .D(n41), .SD(duty_sync_reg[1]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[2]) );
+  sdcrq1 \duty_sync_reg_reg[1]  ( .D(n39), .SD(duty_sync_reg[0]), .SC(test_se), 
+        .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[1]) );
+  sdcrq1 \duty_sync_reg_reg[0]  ( .D(n37), .SD(n56), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(duty_sync_reg[0]) );
   sdcrq1 \pwm_duty_reg[7]  ( .D(n23), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n58), .Q(pwm_duty[7]) );
+        .CDN(n57), .Q(pwm_duty[7]) );
   sdcrq1 \pwm_duty_reg[6]  ( .D(n21), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n58), .Q(pwm_duty[6]) );
+        .CDN(n57), .Q(pwm_duty[6]) );
   sdcrq1 \pwm_duty_reg[5]  ( .D(n19), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n58), .Q(pwm_duty[5]) );
+        .CDN(n57), .Q(pwm_duty[5]) );
   sdcrq1 \toggle_sync_reg[2]  ( .D(toggle_sync[1]), .SD(toggle_sync[1]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[2]) );
   sdcrq1 \toggle_sync_reg[1]  ( .D(toggle_sync[0]), .SD(toggle_sync[0]), .SC(
         test_se), .CP(clk_pwm), .CDN(n5), .Q(toggle_sync[1]) );
   sdcrq1 \pwm_duty_reg[4]  ( .D(n17), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n59), .Q(pwm_duty[4]) );
+        .CDN(n58), .Q(pwm_duty[4]) );
   sdcrq1 \pwm_duty_reg[3]  ( .D(n15), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n59), .Q(pwm_duty[3]) );
+        .CDN(n58), .Q(pwm_duty[3]) );
   sdcrq1 \pwm_counter_reg[7]  ( .D(N10), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[7]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[7]) );
   sdcrq1 \pwm_duty_reg[1]  ( .D(n11), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n59), .Q(pwm_duty[1]) );
+        .CDN(n58), .Q(pwm_duty[1]) );
   sdcrq1 \pwm_counter_reg[6]  ( .D(N9), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[6]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[6]) );
   sdcrq1 \pwm_counter_reg[5]  ( .D(N8), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[5]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[5]) );
   sdcrq1 \pwm_duty_reg[2]  ( .D(n13), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n59), .Q(pwm_duty[2]) );
+        .CDN(n58), .Q(pwm_duty[2]) );
   sdcrq1 \pwm_counter_reg[4]  ( .D(N7), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[4]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[4]) );
   sdcrq1 \pwm_duty_reg[0]  ( .D(n9), .SD(1'b0), .SC(1'b0), .CP(gated_clk_pwm), 
-        .CDN(n59), .Q(pwm_duty[0]) );
+        .CDN(n58), .Q(pwm_duty[0]) );
   sdcrq1 \pwm_counter_reg[3]  ( .D(N6), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[3]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[3]) );
   sdcrq1 \pwm_counter_reg[2]  ( .D(N5), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n58), .Q(pwm_counter[2]) );
+        gated_clk_pwm), .CDN(n57), .Q(pwm_counter[2]) );
   sdcrq1 \pwm_counter_reg[1]  ( .D(N4), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[1]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[1]) );
   sdcrq1 \pwm_counter_reg[0]  ( .D(N3), .SD(1'b0), .SC(1'b0), .CP(
-        gated_clk_pwm), .CDN(n55), .Q(pwm_counter[0]) );
+        gated_clk_pwm), .CDN(n54), .Q(pwm_counter[0]) );
   sdcrq1 \freeze_sync_reg[1]  ( .D(freeze_sync[0]), .SD(freeze_sync[0]), .SC(
-        test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[1]) );
-  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si1), .SC(test_se), .CP(
-        clk_pwm), .CDN(n55), .Q(\active_sync[0] ) );
+        test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[1]) );
+  sdcrq1 \active_sync_reg[0]  ( .D(active), .SD(test_si), .SC(test_se), .CP(
+        clk_pwm), .CDN(n54), .Q(\active_sync[0] ) );
   sdcrq1 \toggle_sync_reg[0]  ( .D(duty_update_toggle), .SD(freeze_sync[1]), 
-        .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(toggle_sync[0]) );
-  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n55), .Q(freeze_sync[0]) );
-  inv0d0 U12 ( .I(rst), .ZN(n60) );
-  buffd1 U13 ( .I(n60), .Z(n5) );
-  buffd1 U14 ( .I(n60), .Z(n58) );
-  buffd1 U15 ( .I(n60), .Z(n55) );
-  buffd1 U24 ( .I(n60), .Z(n59) );
-  inv0d1 U25 ( .I(n1), .ZN(n82) );
-  inv0d1 U26 ( .I(n6), .ZN(n81) );
-  nr02d1 U28 ( .A1(n57), .A2(freeze_sync[1]), .ZN(clk_en) );
-  inv0d0 U62 ( .I(pwm_duty[2]), .ZN(n70) );
-  inv0d0 U63 ( .I(pwm_duty[6]), .ZN(n74) );
-  inv0d0 U64 ( .I(pwm_duty[5]), .ZN(n73) );
-  inv0d0 U65 ( .I(pwm_duty[4]), .ZN(n72) );
-  inv0d0 U66 ( .I(pwm_duty[3]), .ZN(n71) );
-  inv0d0 U67 ( .I(pwm_counter[6]), .ZN(n76) );
-  buffd1 U68 ( .I(n2), .Z(n1) );
-  nd02d1 U69 ( .A1(n3), .A2(n4), .ZN(n2) );
-  nr04d1 U70 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
+        .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(toggle_sync[0]) );
+  sdcrq1 \freeze_sync_reg[0]  ( .D(freeze), .SD(duty_sync_reg[7]), .SC(test_se), .CP(clk_pwm), .CDN(n54), .Q(freeze_sync[0]) );
+  inv0d0 U12 ( .I(rst), .ZN(n59) );
+  buffd1 U13 ( .I(n59), .Z(n5) );
+  buffd1 U14 ( .I(n59), .Z(n57) );
+  buffd1 U15 ( .I(n59), .Z(n54) );
+  buffd1 U24 ( .I(n59), .Z(n58) );
+  inv0d1 U25 ( .I(n1), .ZN(n81) );
+  inv0d1 U26 ( .I(n6), .ZN(n80) );
+  nr02d1 U28 ( .A1(n56), .A2(freeze_sync[1]), .ZN(clk_en) );
+  inv0d0 U61 ( .I(pwm_duty[2]), .ZN(n69) );
+  inv0d0 U62 ( .I(pwm_duty[6]), .ZN(n73) );
+  inv0d0 U63 ( .I(pwm_duty[5]), .ZN(n72) );
+  inv0d0 U64 ( .I(pwm_duty[4]), .ZN(n71) );
+  inv0d0 U65 ( .I(pwm_duty[3]), .ZN(n70) );
+  inv0d0 U66 ( .I(pwm_counter[6]), .ZN(n75) );
+  buffd1 U67 ( .I(n2), .Z(n1) );
+  nd02d1 U68 ( .A1(n3), .A2(n4), .ZN(n2) );
+  nr04d1 U69 ( .A1(pwm_counter[3]), .A2(pwm_counter[2]), .A3(pwm_counter[1]), 
         .A4(pwm_counter[0]), .ZN(n3) );
-  nr04d1 U71 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
+  nr04d1 U70 ( .A1(pwm_counter[7]), .A2(pwm_counter[6]), .A3(pwm_counter[5]), 
         .A4(pwm_counter[4]), .ZN(n4) );
-  inv0d0 U72 ( .I(pwm_counter[2]), .ZN(n80) );
-  inv0d0 U73 ( .I(pwm_counter[3]), .ZN(n79) );
-  xr02d1 U74 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n6) );
-  inv0d0 U75 ( .I(pwm_counter[4]), .ZN(n78) );
-  inv0d0 U76 ( .I(pwm_counter[5]), .ZN(n77) );
-  inv0d0 U77 ( .I(pwm_duty[7]), .ZN(n75) );
-  nd12d0 U78 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n62) );
-  aoim21d1 U79 ( .B1(n62), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n61) );
-  aoi221d1 U80 ( .B1(pwm_counter[2]), .B2(n70), .C1(pwm_counter[1]), .C2(n62), 
-        .A(n61), .ZN(n63) );
-  aoi221d1 U81 ( .B1(pwm_duty[3]), .B2(n79), .C1(pwm_duty[2]), .C2(n80), .A(
-        n63), .ZN(n64) );
-  aoi221d1 U82 ( .B1(pwm_counter[4]), .B2(n72), .C1(pwm_counter[3]), .C2(n71), 
-        .A(n64), .ZN(n65) );
-  aoi221d1 U83 ( .B1(pwm_duty[5]), .B2(n77), .C1(pwm_duty[4]), .C2(n78), .A(
-        n65), .ZN(n66) );
-  aoi221d1 U84 ( .B1(pwm_counter[6]), .B2(n74), .C1(pwm_counter[5]), .C2(n73), 
-        .A(n66), .ZN(n68) );
-  nd02d0 U85 ( .A1(pwm_counter[7]), .A2(n75), .ZN(n67) );
-  aon211d1 U86 ( .C1(pwm_duty[6]), .C2(n76), .B(n68), .A(n67), .ZN(n69) );
-  oai21d1 U87 ( .B1(pwm_counter[7]), .B2(n75), .A(n69), .ZN(N2) );
+  inv0d0 U71 ( .I(pwm_counter[2]), .ZN(n79) );
+  inv0d0 U72 ( .I(pwm_counter[3]), .ZN(n78) );
+  xr02d1 U73 ( .A1(toggle_sync[2]), .A2(toggle_sync[1]), .Z(n6) );
+  inv0d0 U74 ( .I(pwm_counter[4]), .ZN(n77) );
+  inv0d0 U75 ( .I(pwm_counter[5]), .ZN(n76) );
+  inv0d0 U76 ( .I(pwm_duty[7]), .ZN(n74) );
+  nd12d0 U77 ( .A1(pwm_counter[0]), .A2(pwm_duty[0]), .ZN(n61) );
+  aoim21d1 U78 ( .B1(n61), .B2(pwm_counter[1]), .A(pwm_duty[1]), .ZN(n60) );
+  aoi221d1 U79 ( .B1(pwm_counter[2]), .B2(n69), .C1(pwm_counter[1]), .C2(n61), 
+        .A(n60), .ZN(n62) );
+  aoi221d1 U80 ( .B1(pwm_duty[3]), .B2(n78), .C1(pwm_duty[2]), .C2(n79), .A(
+        n62), .ZN(n63) );
+  aoi221d1 U81 ( .B1(pwm_counter[4]), .B2(n71), .C1(pwm_counter[3]), .C2(n70), 
+        .A(n63), .ZN(n64) );
+  aoi221d1 U82 ( .B1(pwm_duty[5]), .B2(n76), .C1(pwm_duty[4]), .C2(n77), .A(
+        n64), .ZN(n65) );
+  aoi221d1 U83 ( .B1(pwm_counter[6]), .B2(n73), .C1(pwm_counter[5]), .C2(n72), 
+        .A(n65), .ZN(n67) );
+  nd02d0 U84 ( .A1(pwm_counter[7]), .A2(n74), .ZN(n66) );
+  aon211d1 U85 ( .C1(pwm_duty[6]), .C2(n75), .B(n67), .A(n66), .ZN(n68) );
+  oai21d1 U86 ( .B1(pwm_counter[7]), .B2(n74), .A(n68), .ZN(N2) );
 endmodule
 
 
 
     module reconfigurable_signal_fixed_actuators_256_NUM_ACTUATORS16_DATA_WIDTH8_NUM_LANES16_test_1 ( 
         clk, clk_pwm, rst, mode, f_clk, sensor_sel, data_valid, digital_data, 
-        freeze, pwm_out, test_si3, test_si2, test_si1, test_so3, test_so2, 
-        test_so1, test_se );
+        freeze, pwm_out, test_si2, test_si1, test_so2, test_so1, test_se );
   input [1:0] mode;
   input [15:0] f_clk;
   input [255:0] sensor_sel;
   input [127:0] digital_data;
   output [15:0] pwm_out;
-  input clk, clk_pwm, rst, data_valid, freeze, test_si3, test_si2, test_si1,
-         test_se;
-  output test_so3, test_so2, test_so1;
+  input clk, clk_pwm, rst, data_valid, freeze, test_si2, test_si1, test_se;
+  output test_so2, test_so1;
   wire   duty_update_toggle, \actuator_duty_cycles[0][7] ,
          \actuator_duty_cycles[0][6] , \actuator_duty_cycles[0][5] ,
          \actuator_duty_cycles[0][4] , \actuator_duty_cycles[0][3] ,
@@ -13979,8 +13944,7 @@ endmodule
          n601, n602, n603, n604, n605, n606, n607, n608, n609, n610, n611,
          n612, n613, n614, n615, n616, n617, n618, n619, n622, n623, n624,
          n625, n626, n627, n628, n629, n630, n631, n632, n633, n634, n635,
-         n636, n638, n639, n640, n641, n642, n643, n644, n645, n646, n647,
-         n648, n649, n650, n651, n652;
+         n636;
   wire   [2:0] bank;
   wire   [15:0] actuator_active_mask;
   assign test_so1 = duty_update_toggle;
@@ -14447,68 +14411,58 @@ endmodule
         \actuator_duty_cycles[0][2] , \actuator_duty_cycles[0][1] , 
         \actuator_duty_cycles[0][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[1]), .pwm_out(pwm_out[0]), 
-        .test_si2(test_si3), .test_si1(test_si2), .test_so2(n636), .test_so1(
-        n652), .test_se(test_se) );
+        .test_si(test_si2), .test_so(n636), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_0 \PWM_GEN[1].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n12), .duty_cycle_in({\actuator_duty_cycles[1][7] , 
         \actuator_duty_cycles[1][6] , \actuator_duty_cycles[1][5] , 
         \actuator_duty_cycles[1][4] , \actuator_duty_cycles[1][3] , 
         \actuator_duty_cycles[1][2] , \actuator_duty_cycles[1][1] , 
         \actuator_duty_cycles[1][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[1]), .pwm_out(pwm_out[1]), 
-        .test_si2(n636), .test_si1(n652), .test_so2(n635), .test_so1(n651), 
-        .test_se(test_se) );
+        .test_si(n636), .test_so(n635), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_1 \PWM_GEN[2].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n8), .duty_cycle_in({n564, n563, n562, n561, n560, n559, n558, n557}), 
         .duty_update_toggle(n33), .freeze(freeze), .active(
-        actuator_active_mask[3]), .pwm_out(pwm_out[2]), .test_si2(n635), 
-        .test_si1(n651), .test_so2(n634), .test_so1(n650), .test_se(test_se)
-         );
+        actuator_active_mask[3]), .pwm_out(pwm_out[2]), .test_si(n635), 
+        .test_so(n634), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_2 \PWM_GEN[3].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n6), .duty_cycle_in({n556, n555, n554, n553, n552, n551, n550, n565}), 
         .duty_update_toggle(n33), .freeze(freeze), .active(
-        actuator_active_mask[3]), .pwm_out(pwm_out[3]), .test_si2(n634), 
-        .test_si1(n650), .test_so2(n633), .test_so1(n649), .test_se(test_se)
-         );
+        actuator_active_mask[3]), .pwm_out(pwm_out[3]), .test_si(n634), 
+        .test_so(n633), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_3 \PWM_GEN[4].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n12), .duty_cycle_in({n548, n547, n546, n545, n544, n543, n542, n541}), 
         .duty_update_toggle(n33), .freeze(freeze), .active(
-        actuator_active_mask[5]), .pwm_out(pwm_out[4]), .test_si2(n633), 
-        .test_si1(n649), .test_so2(n632), .test_so1(n648), .test_se(test_se)
-         );
+        actuator_active_mask[5]), .pwm_out(pwm_out[4]), .test_si(n633), 
+        .test_so(n632), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_4 \PWM_GEN[5].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n8), .duty_cycle_in({n540, n539, n538, n407, n238, n236, n198, n549}), 
         .duty_update_toggle(n33), .freeze(freeze), .active(
-        actuator_active_mask[5]), .pwm_out(pwm_out[5]), .test_si2(n632), 
-        .test_si1(n648), .test_so2(n631), .test_so1(n647), .test_se(test_se)
-         );
+        actuator_active_mask[5]), .pwm_out(pwm_out[5]), .test_si(n632), 
+        .test_so(n631), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_5 \PWM_GEN[6].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n6), .duty_cycle_in({\actuator_duty_cycles[6][7] , 
         \actuator_duty_cycles[6][6] , \actuator_duty_cycles[6][5] , 
         \actuator_duty_cycles[6][4] , \actuator_duty_cycles[6][3] , 
         \actuator_duty_cycles[6][2] , \actuator_duty_cycles[6][1] , 
         \actuator_duty_cycles[6][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[7]), .pwm_out(pwm_out[6]), 
-        .test_si2(n631), .test_si1(n647), .test_so2(n630), .test_so1(n646), 
-        .test_se(test_se) );
+        .test_si(n631), .test_so(n630), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_6 \PWM_GEN[7].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n12), .duty_cycle_in({\actuator_duty_cycles[7][7] , 
         \actuator_duty_cycles[7][6] , \actuator_duty_cycles[7][5] , 
         \actuator_duty_cycles[7][4] , \actuator_duty_cycles[7][3] , 
         \actuator_duty_cycles[7][2] , \actuator_duty_cycles[7][1] , 
         \actuator_duty_cycles[7][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[7]), .pwm_out(pwm_out[7]), 
-        .test_si2(n630), .test_si1(n646), .test_so2(n629), .test_so1(n645), 
-        .test_se(test_se) );
+        .test_si(n630), .test_so(n629), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_7 \PWM_GEN[8].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n8), .duty_cycle_in({\actuator_duty_cycles[8][7] , 
         \actuator_duty_cycles[8][6] , \actuator_duty_cycles[8][5] , 
         \actuator_duty_cycles[8][4] , \actuator_duty_cycles[8][3] , 
         \actuator_duty_cycles[8][2] , \actuator_duty_cycles[8][1] , 
         \actuator_duty_cycles[8][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[9]), .pwm_out(pwm_out[8]), 
-        .test_si2(n629), .test_si1(n645), .test_so2(n628), .test_so1(n644), 
-        .test_se(test_se) );
+        .test_si(n629), .test_so(n628), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_8 \PWM_GEN[9].pwm_inst  ( .clk_pwm(clk_pwm), .rst(n6), .duty_cycle_in({\actuator_duty_cycles[9][7] , 
         \actuator_duty_cycles[9][6] , \actuator_duty_cycles[9][5] , 
         \actuator_duty_cycles[9][4] , \actuator_duty_cycles[9][3] , 
         \actuator_duty_cycles[9][2] , \actuator_duty_cycles[9][1] , 
         \actuator_duty_cycles[9][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[9]), .pwm_out(pwm_out[9]), 
-        .test_si2(n628), .test_si1(n644), .test_so2(n627), .test_so1(n643), 
-        .test_se(test_se) );
+        .test_si(n628), .test_so(n627), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_9 \PWM_GEN[10].pwm_inst  ( .clk_pwm(
         clk_pwm), .rst(n12), .duty_cycle_in({\actuator_duty_cycles[10][7] , 
         \actuator_duty_cycles[10][6] , \actuator_duty_cycles[10][5] , 
@@ -14516,8 +14470,7 @@ endmodule
         \actuator_duty_cycles[10][2] , \actuator_duty_cycles[10][1] , 
         \actuator_duty_cycles[10][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[11]), .pwm_out(pwm_out[10]), 
-        .test_si2(n627), .test_si1(n643), .test_so2(n626), .test_so1(n642), 
-        .test_se(test_se) );
+        .test_si(n627), .test_so(n626), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_10 \PWM_GEN[11].pwm_inst  ( .clk_pwm(
         clk_pwm), .rst(n8), .duty_cycle_in({\actuator_duty_cycles[11][7] , 
         \actuator_duty_cycles[11][6] , \actuator_duty_cycles[11][5] , 
@@ -14525,8 +14478,7 @@ endmodule
         \actuator_duty_cycles[11][2] , \actuator_duty_cycles[11][1] , 
         \actuator_duty_cycles[11][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[11]), .pwm_out(pwm_out[11]), 
-        .test_si2(n626), .test_si1(n642), .test_so2(n625), .test_so1(n641), 
-        .test_se(test_se) );
+        .test_si(n626), .test_so(n625), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_11 \PWM_GEN[12].pwm_inst  ( .clk_pwm(
         clk_pwm), .rst(n6), .duty_cycle_in({\actuator_duty_cycles[12][7] , 
         \actuator_duty_cycles[12][6] , \actuator_duty_cycles[12][5] , 
@@ -14534,8 +14486,7 @@ endmodule
         \actuator_duty_cycles[12][2] , \actuator_duty_cycles[12][1] , 
         \actuator_duty_cycles[12][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[13]), .pwm_out(pwm_out[12]), 
-        .test_si2(n625), .test_si1(n641), .test_so2(n624), .test_so1(n640), 
-        .test_se(test_se) );
+        .test_si(n625), .test_so(n624), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_12 \PWM_GEN[13].pwm_inst  ( .clk_pwm(
         clk_pwm), .rst(n43), .duty_cycle_in({\actuator_duty_cycles[13][7] , 
         \actuator_duty_cycles[13][6] , \actuator_duty_cycles[13][5] , 
@@ -14543,8 +14494,7 @@ endmodule
         \actuator_duty_cycles[13][2] , \actuator_duty_cycles[13][1] , 
         \actuator_duty_cycles[13][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[13]), .pwm_out(pwm_out[13]), 
-        .test_si2(n624), .test_si1(n640), .test_so2(n623), .test_so1(n639), 
-        .test_se(test_se) );
+        .test_si(n624), .test_so(n623), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_13 \PWM_GEN[14].pwm_inst  ( .clk_pwm(
         clk_pwm), .rst(n43), .duty_cycle_in({\actuator_duty_cycles[14][7] , 
         \actuator_duty_cycles[14][6] , \actuator_duty_cycles[14][5] , 
@@ -14552,8 +14502,7 @@ endmodule
         \actuator_duty_cycles[14][2] , \actuator_duty_cycles[14][1] , 
         \actuator_duty_cycles[14][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[15]), .pwm_out(pwm_out[14]), 
-        .test_si2(n623), .test_si1(n639), .test_so2(n622), .test_so1(n638), 
-        .test_se(test_se) );
+        .test_si(n623), .test_so(n622), .test_se(test_se) );
   actuator_pwm_gen_DATA_WIDTH8_test_14 \PWM_GEN[15].pwm_inst  ( .clk_pwm(
         clk_pwm), .rst(n43), .duty_cycle_in({\actuator_duty_cycles[15][7] , 
         \actuator_duty_cycles[15][6] , \actuator_duty_cycles[15][5] , 
@@ -14561,8 +14510,7 @@ endmodule
         \actuator_duty_cycles[15][2] , \actuator_duty_cycles[15][1] , 
         \actuator_duty_cycles[15][0] }), .duty_update_toggle(n33), .freeze(
         freeze), .active(actuator_active_mask[15]), .pwm_out(pwm_out[15]), 
-        .test_si2(n622), .test_si1(n638), .test_so2(test_so3), .test_so1(
-        test_so2), .test_se(test_se) );
+        .test_si(n622), .test_so(test_so2), .test_se(test_se) );
   sdcrq1 \actuator_duty_cycles_reg[1][1]  ( .D(n410), .SD(
         \actuator_duty_cycles[1][0] ), .SC(test_se), .CP(clk), .CDN(n48), .Q(
         \actuator_duty_cycles[1][1] ) );
@@ -15096,8 +15044,7 @@ endmodule
 
 module asic_256 ( clk, clk_pwm, rst, cfg_wr, lane_sel, f_sel, mode_wr, mode_in, 
         data_valid, digital_data, freeze, sensor_sel, pwm_out, test_se, 
-        test_si, test_so, test_si2, test_so2, test_si3, test_so3, test_si4, 
-        test_so4 );
+        test_si, test_so, test_si2, test_so2 );
   input [3:0] lane_sel;
   input [3:0] f_sel;
   input [1:0] mode_in;
@@ -15105,17 +15052,16 @@ module asic_256 ( clk, clk_pwm, rst, cfg_wr, lane_sel, f_sel, mode_wr, mode_in,
   output [255:0] sensor_sel;
   output [15:0] pwm_out;
   input clk, clk_pwm, rst, cfg_wr, mode_wr, data_valid, freeze, test_se,
-         test_si, test_si2, test_si3, test_si4;
-  output test_so, test_so2, test_so3, test_so4;
-  wire   n7;
+         test_si, test_si2;
+  output test_so, test_so2;
+  wire   n5;
   wire   [1:0] mode_out_w;
   wire   [15:0] f_out_w;
 
   controller_NUM_LANES16_test_1 u_ctrl ( .clk(clk), .rst(rst), .cfg_wr(cfg_wr), 
         .lane_sel(lane_sel), .f_sel(f_sel), .mode_wr(mode_wr), .mode_in(
         mode_in), .mode_out(mode_out_w), .freeze(freeze), .f_out(f_out_w), 
-        .test_si2(n7), .test_si1(test_si), .test_so2(test_so2), .test_so1(
-        test_so), .test_se(test_se) );
+        .test_si(n5), .test_so(test_so), .test_se(test_se) );
   reconfigurable_sensor_system_256_NUM_SENSORS256_NUM_LANES16 u_sensor ( 
         .f_clk(f_out_w), .rst(rst), .mode(mode_out_w), .sensor_sel(sensor_sel)
          );
@@ -15123,8 +15069,7 @@ module asic_256 ( clk, clk_pwm, rst, cfg_wr, lane_sel, f_sel, mode_wr, mode_in,
         .clk(clk), .clk_pwm(clk_pwm), .rst(rst), .mode(mode_out_w), .f_clk(
         f_out_w), .sensor_sel(sensor_sel), .data_valid(data_valid), 
         .digital_data(digital_data), .freeze(freeze), .pwm_out(pwm_out), 
-        .test_si3(test_si4), .test_si2(test_si3), .test_si1(test_si2), 
-        .test_so3(test_so4), .test_so2(test_so3), .test_so1(n7), .test_se(
-        test_se) );
+        .test_si2(test_si2), .test_si1(test_si), .test_so2(test_so2), 
+        .test_so1(n5), .test_se(test_se) );
 endmodule
 

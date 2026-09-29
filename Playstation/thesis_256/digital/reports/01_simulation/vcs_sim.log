@@ -1,0 +1,76 @@
+Command: /home/user17/project_Ultron/Playstation/thesis_256/digital/sim/work/./simv -l /home/user17/project_Ultron/Playstation/thesis_256/digital/sim/logs/vcs_sim.log
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version W-2024.09_Full64; Runtime version W-2024.09_Full64;  Sep 29 15:59 2026
+[TB INFO] Applying reset...
+[TB INFO] Running Test 1: clock and reset sanity
+[TB INFO] Running reset sanity checks...
+[TB INFO] Running Test 2: configuration and mode write protocol
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Driving cfg inputs without cfg_wr to verify write protection...
+[TB INFO] Configuring all lanes with f_sel=3
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Setting mode=0
+[TB INFO] Driving mode_in without mode_wr to verify write protection...
+[TB INFO] Setting mode=3
+[TB INFO] Setting mode=0
+[TB INFO] Running Test 3: f_sel-based data update timing
+[TB INFO] Setting mode=0
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Driving 4 synchronized random updates for f_sel=0
+[TB INFO] Configuring all lanes with f_sel=1
+[TB INFO] Driving 4 synchronized random updates for f_sel=1
+[TB INFO] Configuring all lanes with f_sel=2
+[TB INFO] Driving 4 synchronized random updates for f_sel=2
+[TB INFO] Configuring all lanes with f_sel=3
+[TB INFO] Driving 4 synchronized random updates for f_sel=3
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Running Test 6: PWM duty correctness
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Setting mode=0
+[TB INFO] Running Test 4: mode behavior and active masks
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Setting mode=0
+[TB INFO] Setting mode=0
+[TB INFO] Setting mode=1
+[TB INFO] Setting mode=0
+[TB INFO] Setting mode=2
+[TB INFO] Setting mode=0
+[TB INFO] Setting mode=3
+[TB INFO] Setting mode=0
+[TB INFO] Running Test 5: freeze behavior
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Setting mode=0
+[TB INFO] Running Test 7: sensor_sel scan correctness
+[TB INFO] Configuring all lanes with f_sel=0
+[TB INFO] Setting mode=0
+[TB INFO] Setting mode=1
+[TB INFO] Setting mode=2
+[TB INFO] Setting mode=3
+[TB INFO] Setting mode=0
+========================================
+SELF-CHECKING TEST SUMMARY
+Clock checks:             PASS
+Reset checks:             PASS
+Config protocol checks:   PASS
+f_sel timing checks:      PASS
+Data stability checks:    PASS
+Mode checks:              PASS
+Freeze checks:            PASS
+PWM duty checks:          PASS
+Sensor scan checks:       PASS
+Mode coverage:            1111
+f_sel coverage:           1111
+Freeze coverage:          11
+PWM activity seen:        YES
+Sensor activity seen:     YES
+Total errors:             0
+RESULT: TEST PASS
+========================================
+[TB INFO] Simulation finished successfully.
+$finish called from file "/home/user17/project_Ultron/Playstation/thesis_256/digital/dv/testbenches/asic_256_tb.v", line 1113.
+$finish at simulation time          44650000000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 44650000000 ps
+CPU Time:      0.860 seconds;       Data structure size:   0.2Mb
+Tue Sep 29 16:00:02 2026

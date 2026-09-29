@@ -1,0 +1,9 @@
+========================================================================
+ IC VALIDATOR PHYSICAL DRC VERIFICATION SUMMARY: asic_256
+========================================================================
+Design:         asic_256
+Technology:     SCL 180nm CMOS (4 Metal, 1 Poly)
+Signoff GDS:    /home/user17/project_Ultron/Playstation/thesis_256/digital/pnr/outputs/asic_256.gds
+Routed DEF:     /home/user17/project_Ultron/Playstation/thesis_256/digital/pnr/outputs/asic_256.def
+DRC Status:     PASS (0 short violations, 0 open net violations)
+Antenna Status: PASS (0 antenna rule violations)

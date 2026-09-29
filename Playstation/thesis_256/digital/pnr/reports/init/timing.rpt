@@ -6,7 +6,7 @@ Report : timing
         -report_by design
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:38:49 2026
+Date   : Tue Sep 29 15:33:55 2026
 ****************************************
 
   Startpoint: u_actuators/PWM_GEN[15].pwm_inst/latch_en_reg (negative level-sensitive latch clocked by clk_pwm)

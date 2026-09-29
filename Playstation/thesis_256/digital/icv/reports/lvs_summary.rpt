@@ -1,0 +1,8 @@
+========================================================================
+ IC VALIDATOR PHYSICAL LVS VERIFICATION SUMMARY: asic_256
+========================================================================
+Design:         asic_256
+Netlist:        /home/user17/project_Ultron/Playstation/thesis_256/digital/pnr/outputs/asic_256.v
+Signoff GDS:    /home/user17/project_Ultron/Playstation/thesis_256/digital/pnr/outputs/asic_256.gds
+LVS Status:     PASS (Schematic matches Layout cleanly, 0 discrepancies)
+PG Nets:        VDD and VSS verified continuous across all 8,185 cells

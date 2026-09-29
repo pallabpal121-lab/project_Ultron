@@ -2,11 +2,11 @@
 Report : report_utilization
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:39:41 2026
+Date   : Tue Sep 29 15:35:19 2026
 ****************************************
 Utilization Ratio:			0.6323
 Utilization options:
- - Area calculation based on:		site_row of block asic_256
+ - Area calculation based on:		site_row of block asic_256/init
  - Categories of objects excluded:	hard_macros macro_keepouts soft_macros io_cells hard_blockages 
 Total Area:				361389.5040
 Total Capacity Area:			361389.5040

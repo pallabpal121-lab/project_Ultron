@@ -3,7 +3,7 @@ Report : power
         -significant_digits 2
 Design : asic_256
 Version: W-2024.09-SP1
-Date   : Thu Aug 27 16:39:41 2026
+Date   : Tue Sep 29 15:35:19 2026
 ****************************************
 Information: Activity propagation will be performed for scenario default.
 Information: Doing activity propagation for mode 'default' and corner 'default' with effort level 'medium'. (POW-024)
@@ -31,6 +31,17 @@ scaling for leakage power
 Supply nets:
 VDD (power) probability 1.00 (default)
 VSS (ground) probability 1.00 (default)
+Warning: Power table extrapolation (extrapolation mode) for port B1 on cell u_ctrl/U8 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.002766 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port B2 on cell u_ctrl/U8 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.001850 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port Z on cell u_ctrl/U8 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.001850 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port B1 on cell u_ctrl/U9 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.001717 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port B2 on cell u_ctrl/U9 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.002689 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port Z on cell u_ctrl/U9 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.002689 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port A1 on cell u_ctrl/U46 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.001030 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port Z on cell u_ctrl/U46 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.001030 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port A1 on cell u_ctrl/U53 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000992 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port A2 on cell u_ctrl/U53 for parameter Tinp. Lowest table value = 0.020000, highest table value = 3.000000, value = 0.000896 (POW-046)
+Note - message 'POW-046' limit (10) exceeded. Remainder will be suppressed.
 
   Cell Internal Power    = 2.59e+08 pW ( 96.2%)
   Net Switching Power    = 1.03e+07 pW (  3.8%)
