@@ -3,6 +3,7 @@
 module tb_control_capture;
 
     reg clk;
+    reg clk_pwm;
     reg rst;
     reg cfg_wr;
     reg [1:0] lane_sel;
@@ -15,7 +16,6 @@ module tb_control_capture;
 
     wire [15:0] sensor_sel;
     wire [3:0] pwm_out;
-    wire data_ack;
 
     integer trace_fd;
     reg [15:0] last_sensor_sel;
@@ -24,6 +24,7 @@ module tb_control_capture;
 
     asic dut (
         .clk          (clk),
+        .clk_pwm      (clk_pwm),
         .rst          (rst),
         .cfg_wr       (cfg_wr),
         .lane_sel     (lane_sel),
@@ -34,13 +35,17 @@ module tb_control_capture;
         .digital_data (digital_data),
         .freeze       (freeze),
         .sensor_sel   (sensor_sel),
-        .pwm_out      (pwm_out),
-        .data_ack     (data_ack)
+        .pwm_out      (pwm_out)
     );
 
     initial begin
         clk = 1'b0;
         forever #5 clk = ~clk;
+    end
+
+    initial begin
+        clk_pwm = 1'b0;
+        forever #50 clk_pwm = ~clk_pwm;
     end
 
     task write_control_row;
@@ -76,7 +81,11 @@ module tb_control_capture;
     endtask
 
     initial begin
-        trace_fd = $fopen("C:/Users/palla/OneDrive/Desktop/Thesis_2026/04_mixed_signal_flow/generated/control/control_trace.csv", "w");
+        trace_fd = $fopen("mixed_signal/generated/control/control_trace.csv", "w");
+        if (trace_fd == 0)
+            trace_fd = $fopen("../generated/control/control_trace.csv", "w");
+        if (trace_fd == 0)
+            trace_fd = $fopen("generated/control/control_trace.csv", "w");
         if (trace_fd == 0) begin
             $display("ERROR: cannot open control_trace.csv");
             $finish;
@@ -114,6 +123,7 @@ module tb_control_capture;
 
         write_control_row();
         $fclose(trace_fd);
+        $display("[INFO] tb_control_capture simulation completed successfully.");
         $finish;
     end
 

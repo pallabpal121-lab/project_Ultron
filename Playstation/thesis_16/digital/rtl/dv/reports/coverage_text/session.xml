@@ -1,0 +1,42 @@
+<session version="1.1" release="W-2024.09" timestp="2026-11-19 08:15:25 GMT">
+  <info>
+    <attr name="datetime" value="Thu Nov 19 13:45:33 2026
+"/>
+    <attr name="command" value="urg -dir dv/work/simv_coverage.vdb -report dv/reports/coverage_text -format text"/>
+    <attr name="top_instance" value="top"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Line" value="205/212" />
+    <metric name="Cond" value="109/137" />
+    <metric name="Toggle" value="837/1244" />
+    <metric name="Branch" value="121/130" />
+    <metric name="Group" value="76.0317%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="asic_env_pkg::asic_coverage::out_cg">
+      <metric name="Group" value="52.5%" />
+    </scope>
+    <scope type="group" name="asic_env_pkg::asic_coverage::cfg_cg">
+      <metric name="Group" value="83.9286%" />
+    </scope>
+    <scope type="group" name="asic_env_pkg::asic_coverage::data_cg">
+      <metric name="Group" value="91.6667%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+  </scope>
+  </old_coverage>
+</session>

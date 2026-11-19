@@ -1,0 +1,27 @@
+ 
+****************************************
+check_design summary:
+Version:     W-2024.09-SP1
+Date:        Thu Nov 19 14:53:30 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                      4
+    Unconnected ports (LINT-28)                                     4
+
+Cells                                                               6
+    Cells do not drive (LINT-1)                                     6
+--------------------------------------------------------------------------------
+
+Warning: In design 'controller', cell 'B_30' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH2_MAX_COUNT3', cell 'C82' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH2_MAX_COUNT3', cell 'C86' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH3_MAX_COUNT7', cell 'C106' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH3_MAX_COUNT7', cell 'C110' does not drive any nets. (LINT-1)
+Warning: In design 'actuator_pwm_gen', cell 'C174' does not drive any nets. (LINT-1)
+Warning: In design 'reconfigurable_signal_fixed_actuators', port 'f_clk[3]' is not connected to any nets. (LINT-28)
+Warning: In design 'reconfigurable_signal_fixed_actuators', port 'f_clk[2]' is not connected to any nets. (LINT-28)
+Warning: In design 'reconfigurable_signal_fixed_actuators', port 'f_clk[1]' is not connected to any nets. (LINT-28)
+Warning: In design 'reconfigurable_signal_fixed_actuators', port 'f_clk[0]' is not connected to any nets. (LINT-28)
+1

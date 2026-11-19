@@ -1,0 +1,1929 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 50
+        -report_by design
+Design : asic
+Version: W-2024.09-SP1
+Date   : Thu Nov 19 15:48:20 2026
+****************************************
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: pwm_out[0] (output port clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U5/ZN (inv0d0)   0.83      1.70 r
+  u_actuators/PWM_GEN[0].pwm_inst/U3/Z (an02d0)    0.31      2.01 r
+  pwm_out[0] (out)                                 0.00      2.01 r
+  data arrival time                                          2.01
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.14    100.14
+  output external delay                           -2.00     98.14
+  data required time                                        98.14
+  ------------------------------------------------------------------------
+  data required time                                        98.14
+  data arrival time                                         -2.01
+  ------------------------------------------------------------------------
+  slack (MET)                                               96.13
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: pwm_out[1] (output port clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U5/ZN (inv0d0)   0.74      1.67 r
+  u_actuators/PWM_GEN[1].pwm_inst/U3/Z (an02d0)    0.25      1.92 r
+  pwm_out[1] (out)                                 0.00      1.92 r
+  data arrival time                                          1.92
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.14    100.14
+  output external delay                           -2.00     98.14
+  data required time                                        98.14
+  ------------------------------------------------------------------------
+  data required time                                        98.14
+  data arrival time                                         -1.92
+  ------------------------------------------------------------------------
+  slack (MET)                                               96.23
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: pwm_out[3] (output port clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U5/ZN (inv0d0)   0.79      1.72 r
+  u_actuators/PWM_GEN[3].pwm_inst/U3/Z (an02d0)    0.15      1.88 r
+  pwm_out[3] (out)                                 0.00      1.88 r
+  data arrival time                                          1.88
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.14    100.14
+  output external delay                           -2.00     98.14
+  data required time                                        98.14
+  ------------------------------------------------------------------------
+  data required time                                        98.14
+  data arrival time                                         -1.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               96.27
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: pwm_out[2] (output port clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: **reg2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U4/ZN (inv0d0)   0.65      1.54 r
+  u_actuators/PWM_GEN[2].pwm_inst/U3/Z (an02d0)    0.29      1.83 r
+  pwm_out[2] (out)                                 0.00      1.83 r
+  data arrival time                                          1.83
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.14    100.14
+  output external delay                           -2.00     98.14
+  data required time                                        98.14
+  ------------------------------------------------------------------------
+  data required time                                        98.14
+  data arrival time                                         -1.83
+  ------------------------------------------------------------------------
+  slack (MET)                                               96.31
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[2] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U24/ZN (oaim22d1)
+                                                   0.33      2.29 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[2]/D (dfcrq1)
+                                                   0.00      2.29 f
+  data arrival time                                          2.29
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[2]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.29
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.76
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[0] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U36/ZN (oaim22d1)
+                                                   0.33      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[0]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.16    100.16
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[0]/CP (dfcrq1)
+                                                   0.00    100.16 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[6] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U32/ZN (oaim22d1)
+                                                   0.32      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[6]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[6]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[4] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U28/ZN (oaim22d1)
+                                                   0.32      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[4]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.16    100.16
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[4]/CP (dfcrq1)
+                                                   0.00    100.16 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[3] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U26/ZN (oaim22d1)
+                                                   0.32      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[3]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[3]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U22/ZN (oaim22d1)
+                                                   0.34      2.27 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[1]/D (dfcrq1)
+                                                   0.00      2.27 f
+  data arrival time                                          2.27
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[1]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.05
+  data required time                                       100.05
+  ------------------------------------------------------------------------
+  data required time                                       100.05
+  data arrival time                                         -2.27
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[5] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U30/ZN (oaim22d1)
+                                                   0.32      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[5]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[5]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[7] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U34/ZN (oaim22d1)
+                                                   0.32      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[7]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[7]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[3].pwm_inst/U31/ZN (nd12d0)
+                                                   0.41      0.94 f
+  u_actuators/PWM_GEN[3].pwm_inst/U45/ZN (nr04d0)
+                                                   0.29      1.22 r
+  u_actuators/PWM_GEN[3].pwm_inst/U41/ZN (nd04d0)
+                                                   0.74      1.96 f
+  u_actuators/PWM_GEN[3].pwm_inst/U22/ZN (oaim22d1)
+                                                   0.32      2.28 f
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[1]/D (dfcrq1)
+                                                   0.00      2.28 f
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[1]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.78
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[3] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U26/ZN (oaim22d1)
+                                                   0.33      2.26 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[3]/D (dfcrq1)
+                                                   0.00      2.26 f
+  data arrival time                                          2.26
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[3]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.26
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.80
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[2] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U24/ZN (oaim22d1)
+                                                   0.33      2.26 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[2]/D (dfcrq1)
+                                                   0.00      2.26 f
+  data arrival time                                          2.26
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[2]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.26
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.80
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[6] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U32/ZN (oaim22d1)
+                                                   0.32      2.26 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[6]/D (dfcrq1)
+                                                   0.00      2.26 f
+  data arrival time                                          2.26
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[6]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.26
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.80
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[0] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U36/ZN (oaim22d1)
+                                                   0.32      2.25 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[0]/D (dfcrq1)
+                                                   0.00      2.25 f
+  data arrival time                                          2.25
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[0]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.25
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.81
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[5] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U30/ZN (oaim22d1)
+                                                   0.32      2.26 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[5]/D (dfcrq1)
+                                                   0.00      2.26 f
+  data arrival time                                          2.26
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[5]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.26
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.81
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[4] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U28/ZN (oaim22d1)
+                                                   0.32      2.25 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[4]/D (dfcrq1)
+                                                   0.00      2.25 f
+  data arrival time                                          2.25
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[4]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.25
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.81
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[7] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[0].pwm_inst/U33/ZN (nd12d0)
+                                                   0.35      0.88 f
+  u_actuators/PWM_GEN[0].pwm_inst/U46/ZN (nr04d0)
+                                                   0.32      1.20 r
+  u_actuators/PWM_GEN[0].pwm_inst/U42/ZN (nd04d0)
+                                                   0.73      1.93 f
+  u_actuators/PWM_GEN[0].pwm_inst/U34/ZN (oaim22d1)
+                                                   0.32      2.25 f
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[7]/D (dfcrq1)
+                                                   0.00      2.25 f
+  data arrival time                                          2.25
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[7]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.07
+  data required time                                       100.07
+  ------------------------------------------------------------------------
+  data required time                                       100.07
+  data arrival time                                         -2.25
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.81
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U28/ZN (oaim22d1)
+                                                   0.32      2.21 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4]/D (dfcrq1)
+                                                   0.00      2.21 f
+  data arrival time                                          2.21
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.21
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.85
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[3] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U26/ZN (oaim22d1)
+                                                   0.32      2.21 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[3]/D (dfcrq1)
+                                                   0.00      2.21 f
+  data arrival time                                          2.21
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[3]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.21
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.85
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[0] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U36/ZN (oaim22d1)
+                                                   0.32      2.20 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[0]/D (dfcrq1)
+                                                   0.00      2.20 f
+  data arrival time                                          2.20
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[0]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.85
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U22/ZN (oaim22d1)
+                                                   0.32      2.20 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[1]/D (dfcrq1)
+                                                   0.00      2.20 f
+  data arrival time                                          2.20
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[1]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.11    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.86
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[7] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U34/ZN (oaim22d1)
+                                                   0.31      2.20 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[7]/D (dfcrq1)
+                                                   0.00      2.20 f
+  data arrival time                                          2.20
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[7]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.86
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[6] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U32/ZN (oaim22d1)
+                                                   0.31      2.20 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[6]/D (dfcrq1)
+                                                   0.00      2.20 f
+  data arrival time                                          2.20
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[6]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.86
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U30/ZN (oaim22d1)
+                                                   0.31      2.20 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5]/D (dfcrq1)
+                                                   0.00      2.20 f
+  data arrival time                                          2.20
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.86
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[2].pwm_inst/U29/ZN (nd12d0)
+                                                   0.36      0.89 f
+  u_actuators/PWM_GEN[2].pwm_inst/U44/ZN (nr04d0)
+                                                   0.31      1.19 r
+  u_actuators/PWM_GEN[2].pwm_inst/U40/ZN (nd04d0)
+                                                   0.69      1.88 f
+  u_actuators/PWM_GEN[2].pwm_inst/U24/ZN (oaim22d1)
+                                                   0.31      2.20 f
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2]/D (dfcrq1)
+                                                   0.00      2.20 f
+  data arrival time                                          2.20
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.06
+  data required time                                       100.06
+  ------------------------------------------------------------------------
+  data required time                                       100.06
+  data arrival time                                         -2.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.87
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[6] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[6]/CDN (decrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.16    100.16
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[6]/CP (decrq1)
+                                                   0.00    100.16 r
+  library setup time                               0.02    100.18
+  data required time                                       100.18
+  ------------------------------------------------------------------------
+  data required time                                       100.18
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.90
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[7] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[7]/CDN (decrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[7]/CP (decrq1)
+                                                   0.00    100.17 r
+  library setup time                               0.02    100.18
+  data required time                                       100.18
+  ------------------------------------------------------------------------
+  data required time                                       100.18
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.90
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[0] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[0]/ENN (decrq1)
+                                                   0.00      1.88 f
+  data arrival time                                          1.88
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.16    100.16
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[0]/CP (decrq1)
+                                                   0.00    100.16 r
+  library setup time                              -0.38     99.79
+  data required time                                        99.79
+  ------------------------------------------------------------------------
+  data required time                                        99.79
+  data arrival time                                         -1.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.90
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[6] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/U32/ZN (oaim22d1)
+                                                   0.28      2.16 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[6]/D (dfcrq1)
+                                                   0.00      2.16 f
+  data arrival time                                          2.16
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[6]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.07
+  data required time                                       100.07
+  ------------------------------------------------------------------------
+  data required time                                       100.07
+  data arrival time                                         -2.16
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[1]/ENN (decrq1)
+                                                   0.00      1.88 f
+  data arrival time                                          1.88
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[1]/CP (decrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.38     99.79
+  data required time                                        99.79
+  ------------------------------------------------------------------------
+  data required time                                        99.79
+  data arrival time                                         -1.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[3] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[3]/ENN (decrq1)
+                                                   0.00      1.88 f
+  data arrival time                                          1.88
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[3]/CP (decrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.38     99.79
+  data required time                                        99.79
+  ------------------------------------------------------------------------
+  data required time                                        99.79
+  data arrival time                                         -1.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[4] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/U28/ZN (oaim22d1)
+                                                   0.28      2.16 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[4]/D (dfcrq1)
+                                                   0.00      2.16 f
+  data arrival time                                          2.16
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[4]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.07
+  data required time                                       100.07
+  ------------------------------------------------------------------------
+  data required time                                       100.07
+  data arrival time                                         -2.16
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[2] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[2]/ENN (decrq1)
+                                                   0.00      1.88 f
+  data arrival time                                          1.88
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[2]/CP (decrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.38     99.79
+  data required time                                        99.79
+  ------------------------------------------------------------------------
+  data required time                                        99.79
+  data arrival time                                         -1.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[5] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/U30/ZN (oaim22d1)
+                                                   0.28      2.16 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[5]/D (dfcrq1)
+                                                   0.00      2.16 f
+  data arrival time                                          2.16
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[5]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.10    100.07
+  data required time                                       100.07
+  ------------------------------------------------------------------------
+  data required time                                       100.07
+  data arrival time                                         -2.16
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: u_actuators/freeze_sync_reg[1] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[7] (rising edge-triggered flip-flop clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.17      0.17
+
+  u_actuators/freeze_sync_reg[1]/CP (dfcrq1)       0.00      0.17 r
+  u_actuators/freeze_sync_reg[1]/Q (dfcrq1)        0.36      0.53 f
+  u_actuators/PWM_GEN[1].pwm_inst/U26/ZN (nd12d0)
+                                                   0.41      0.93 f
+  u_actuators/PWM_GEN[1].pwm_inst/U40/ZN (nr04d0)
+                                                   0.37      1.30 r
+  u_actuators/PWM_GEN[1].pwm_inst/U37/ZN (nd04d0)
+                                                   0.58      1.88 f
+  u_actuators/PWM_GEN[1].pwm_inst/U34/ZN (oaim22d1)
+                                                   0.28      2.16 f
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[7]/D (dfcrq1)
+                                                   0.00      2.16 f
+  data arrival time                                          2.16
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[7]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                              -0.09    100.07
+  data required time                                       100.07
+  ------------------------------------------------------------------------
+  data required time                                       100.07
+  data arrival time                                         -2.16
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.91
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_out_reg_reg (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_out_reg_reg/CDN (dfcrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.16    100.16
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_out_reg_reg/CP (dfcrq1)
+                                                   0.00    100.16 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[0] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[0]/CDN (dfcrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[0]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[5] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[5]/CDN (dfcrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/duty_sync_reg_reg[5]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2]/CDN (dfcrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4]/CDN (dfcrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5]/CDN (dfcrq1)
+                                                   0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5]/CP (dfcrq1)
+                                                   0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/active_sync_1_reg[0] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/active_sync_1_reg[0]/CDN (dfcrq1)    0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/active_sync_1_reg[0]/CP (dfcrq1)     0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/active_sync_3_reg[1] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/active_sync_3_reg[1]/CDN (dfcrq1)    0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/active_sync_3_reg[1]/CP (dfcrq1)     0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/active_sync_2_reg[1] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/active_sync_2_reg[1]/CDN (dfcrq1)    0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/active_sync_2_reg[1]/CP (dfcrq1)     0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/active_sync_1_reg[1] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/active_sync_1_reg[1]/CDN (dfcrq1)    0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/active_sync_1_reg[1]/CP (dfcrq1)     0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/active_sync_0_reg[0] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/active_sync_0_reg[0]/CDN (dfcrq1)    0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/active_sync_0_reg[0]/CP (dfcrq1)     0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+
+  Startpoint: rst_pwm_sync2_reg (rising edge-triggered flip-flop clocked by clk_pwm)
+  Endpoint: u_actuators/freeze_sync_reg[0] (recovery check against rising-edge clock clocked by clk_pwm)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk_pwm
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk_pwm (rise edge)                        0.00      0.00
+  clock network delay (propagated)                 0.16      0.16
+
+  rst_pwm_sync2_reg/CP (dfprb1)                    0.00      0.16 r
+  rst_pwm_sync2_reg/Q (dfprb1)                     0.35      0.52 f
+  u_actuators/HFSINV_7515_15/ZN (inv0d1)           0.78      1.30 r
+  u_actuators/HFSBUF_5362_11/Z (buffd1)            0.96      2.26 r
+  u_actuators/freeze_sync_reg[0]/CDN (dfcrq1)      0.02      2.28 r
+  data arrival time                                          2.28
+
+  clock clk_pwm (rise edge)                      100.00    100.00
+  clock network delay (propagated)                 0.17    100.17
+  u_actuators/freeze_sync_reg[0]/CP (dfcrq1)       0.00    100.17 r
+  library setup time                               0.07    100.23
+  data required time                                       100.23
+  ------------------------------------------------------------------------
+  data required time                                       100.23
+  data arrival time                                         -2.28
+  ------------------------------------------------------------------------
+  slack (MET)                                               97.95
+
+
+1

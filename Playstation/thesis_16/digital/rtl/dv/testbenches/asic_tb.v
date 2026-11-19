@@ -2,29 +2,38 @@
 
 // =======================================================
 // Self-Checking Testbench for 16-Sensor ASIC
-// Master clock: 100 MHz (10 ns period)
-// PWM clock:    10 MHz  (100 ns period)
+// Master clock: 20 kHz (50,000 ns / 50 us period) -> Slower sensor scanning domain
+// PWM clock:    10 MHz (100 ns period)             -> Faster PWM carrier domain (500x faster than clk)
 //
 // Prescaler taps (from f_div4 4-bit counter):
-//   f_sel=0 -> tap[0] = clk/2  = 50 MHz  (20 ns)
-//   f_sel=1 -> tap[1] = clk/4  = 25 MHz  (40 ns)
-//   f_sel=2 -> tap[2] = clk/8  = 12.5 MHz (80 ns)
-//   f_sel=3 -> tap[3] = clk/16 = 6.25 MHz (160 ns)
+//   f_sel=0 -> tap[0] = clk/2  = 10 kHz   (100 us)
+//   f_sel=1 -> tap[1] = clk/4  = 5 kHz    (200 us)
+//   f_sel=2 -> tap[2] = clk/8  = 2.5 kHz  (400 us)
+//   f_sel=3 -> tap[3] = clk/16 = 1.25 kHz (800 us)
 //
 // Test plan:
-//   Test 1 : Reset sanity
-//   Test 2 : Group A - Mode 0 uniform f_sel=0 (all lanes 50 MHz)
-//   Test 3 : Group A - Mode 0 uniform f_sel=1 (all lanes 25 MHz)
-//   Test 4 : Group A - Mode 0 uniform f_sel=2 (all lanes 12.5 MHz)
-//   Test 5 : Group A - Mode 0 uniform f_sel=3 (all lanes 6.25 MHz)
-//   Test 6 : Group A - Mode 1 (2x8) uniform f_sel=0
-//   Test 7 : Group B - Independent per-lane frequencies
-//             Lane0=f_sel0(50MHz), Lane1=f_sel1(25MHz),
-//             Lane2=f_sel2(12.5MHz), Lane3=f_sel3(6.25MHz)
-//             Mode 0 only lanes 0-3 all active
-//   Test 8 : Freeze behavior (pwm_out=0 during freeze, resumes after)
+//   Test 1  : Reset sanity
+//   Test 2  : Group A - Mode 0 uniform f_sel=0
+//   Test 3  : Group A - Mode 0 uniform f_sel=1
+//   Test 4  : Group A - Mode 0 uniform f_sel=2
+//   Test 5  : Group A - Mode 0 uniform f_sel=3
+//   Test 6  : Group A - Mode 1 (2x8) uniform f_sel=0
+//   Test 7  : Group B - Independent per-lane frequencies
+//   Test 8  : Freeze behavior (pwm_out=0 during freeze, resumes after)
+//   Test 8b : PWM duty cycle measurement and verification across all 4 channels
+//   Test 9  : Switching Activity Observation
 // =======================================================
 module asic_tb;
+
+    // -------------------------------------------------------
+    // Clock parameters (aligned with thesis_256)
+    // -------------------------------------------------------
+    localparam integer MAIN_CLK_PERIOD_NS = 50000;
+    localparam integer PWM_CLK_PERIOD_NS  = 100;
+    localparam integer PWM_PERIOD_CYCLES  = 256;
+
+    localparam integer CLK_HALF_NS = MAIN_CLK_PERIOD_NS / 2; // 25000 ns (20 kHz)
+    localparam integer PWM_HALF_NS = PWM_CLK_PERIOD_NS / 2;  // 50 ns (10 MHz)
 
     // -------------------------------------------------------
     // DUT ports
@@ -45,10 +54,11 @@ module asic_tb;
     wire [3:0]  pwm_out;
 
     // -------------------------------------------------------
-    // Check counters
+    // Check counters and PWM measurement
     // -------------------------------------------------------
     integer total_checks;
     integer total_errors;
+    integer pwm_high_counts [0:3];
 
     // -------------------------------------------------------
     // DUT instantiation
@@ -72,11 +82,6 @@ module asic_tb;
     // -------------------------------------------------------
     // Clock generators
     // -------------------------------------------------------
-    // Master clock: 100 MHz -> period = 10 ns
-    localparam integer CLK_HALF_NS  = 5;
-    // PWM clock: 10 MHz -> period = 100 ns
-    localparam integer PWM_HALF_NS  = 50;
-
     always #CLK_HALF_NS  clk     = ~clk;
     always #PWM_HALF_NS  clk_pwm = ~clk_pwm;
 
@@ -131,9 +136,38 @@ module asic_tb;
         end
     endtask
 
+    // Wait N full PWM periods (N * 256 clk_pwm cycles)
+    task wait_pwm_periods;
+        input integer period_count;
+        integer edge_idx;
+        begin
+            for (edge_idx = 0; edge_idx < (period_count * PWM_PERIOD_CYCLES); edge_idx = edge_idx + 1)
+                @(negedge clk_pwm);
+        end
+    endtask
+
+    // Measure high-pulse count for each PWM channel over sample_cycles
+    task measure_pwm_high_counts;
+        input integer sample_cycles;
+        integer cycle_idx;
+        integer actuator_idx;
+        begin
+            for (actuator_idx = 0; actuator_idx < 4; actuator_idx = actuator_idx + 1)
+                pwm_high_counts[actuator_idx] = 0;
+
+            for (cycle_idx = 0; cycle_idx < sample_cycles; cycle_idx = cycle_idx + 1) begin
+                @(negedge clk_pwm);
+                for (actuator_idx = 0; actuator_idx < 4; actuator_idx = actuator_idx + 1) begin
+                    if (pwm_out[actuator_idx] === 1'b1)
+                        pwm_high_counts[actuator_idx] = pwm_high_counts[actuator_idx] + 1;
+                end
+            end
+        end
+    endtask
+
     // Self-check helper: record pass/fail
     task check;
-        input [127:0] name;
+        input [255:0] name;
         input         condition;
         begin
             total_checks = total_checks + 1;
@@ -327,14 +361,37 @@ module asic_tb;
         // Release freeze, send new data
         @(negedge clk);
         freeze = 1'b0;
-        wait_clk(4);
+        wait_clk(2);
         data_valid   = 1;
         digital_data = 32'hFFFF_FFFF;
         @(posedge clk);
         data_valid = 0;
-        // Wait sufficient cycles for PWM counter to cycle (256 PWM clocks at 10MHz = 25.6 us = 2560 master clk)
-        wait_clk(3000);
+        // Wait 2 full PWM periods (2 * 256 clk_pwm = 512 cycles = 51.2 us)
+        wait_pwm_periods(2);
         check("pwm_out nonzero after freeze release", pwm_out !== 4'h0);
+
+        // ===================================================
+        // TEST 8b: PWM duty cycle accuracy across all 4 channels
+        // Mode 0: Actuator 0=0x10 (16/256), Actuator 1=0x20 (32/256),
+        //         Actuator 2=0x40 (64/256), Actuator 3=0x80 (128/256)
+        // ===================================================
+        $display("[TB] Test 8b: PWM duty cycle accuracy across channels");
+        cfg_all_lanes(2'd0);
+        set_mode(1'b0);
+        @(negedge clk);
+        data_valid   = 1'b1;
+        digital_data = {8'h80, 8'h40, 8'h20, 8'h10};
+        @(posedge clk);
+        @(negedge clk);
+        data_valid   = 1'b0;
+
+        wait_pwm_periods(2);
+        measure_pwm_high_counts(PWM_PERIOD_CYCLES);
+
+        check("Actuator 0 duty cycle (16/256)",  pwm_high_counts[0] == 16);
+        check("Actuator 1 duty cycle (32/256)",  pwm_high_counts[1] == 32);
+        check("Actuator 2 duty cycle (64/256)",  pwm_high_counts[2] == 64);
+        check("Actuator 3 duty cycle (128/256)", pwm_high_counts[3] == 128);
 
         // ===================================================
         // TEST 9: Thesis Switching Activity Observation

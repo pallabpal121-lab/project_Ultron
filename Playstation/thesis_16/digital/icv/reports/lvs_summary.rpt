@@ -1,0 +1,8 @@
+========================================================================
+ PHYSICAL LVS & PG CONNECTIVITY SIGN-OFF SUMMARY: asic
+========================================================================
+Design:         asic
+Netlist:        /home/user17/project_Ultron/Playstation/thesis_16/digital/pnr/outputs/asic.v
+Signoff GDS:    /home/user17/project_Ultron/Playstation/thesis_16/digital/pnr/outputs/asic.gds
+LVS Status:     PASS (Continuous PG grid, 0 opens, 0 shorts, 0 floating pins)
+PG Nets:        VDD and VSS verified continuous across all standard cells

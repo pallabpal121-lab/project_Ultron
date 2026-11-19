@@ -1,0 +1,120 @@
+# ==============================================================================
+# IEEE 1801 Unified Power Format (UPF) - Thesis 16 Multi-Domain Power Intent
+# ==============================================================================
+
+upf_version 2.1
+
+# ------------------------------------------------------------------------------
+# 1. Power Domains Definition
+# ------------------------------------------------------------------------------
+# Top-level chip domain (covers I/O, pad boundaries, and analog interface)
+create_power_domain PD_TOP
+
+# Digital core domain (covers digital controller, sensor scanning, PWM actuators)
+create_power_domain PD_DIGITAL \
+    -elements {u_ctrl u_sensor u_actuators}
+
+# ------------------------------------------------------------------------------
+# 2. Supply Ports & Supply Nets
+# ------------------------------------------------------------------------------
+# Digital Core Supplies (1.8 V nominal)
+create_supply_port VDD
+create_supply_port VSS
+
+create_supply_net VDD -domain PD_TOP
+create_supply_net VSS -domain PD_TOP
+
+create_supply_net VDD -domain PD_DIGITAL -reuse
+create_supply_net VSS -domain PD_DIGITAL -reuse
+
+# Gated Digital Core Supply for Power Gating in Freeze Mode
+create_supply_net VDD_GATED -domain PD_DIGITAL
+
+# Analog Front-End Supplies (3.3 V nominal for high sensor dynamic range)
+create_supply_port VDDA
+create_supply_port VSSA
+
+create_supply_net VDDA -domain PD_TOP
+create_supply_net VSSA -domain PD_TOP
+
+# ------------------------------------------------------------------------------
+# 3. Supply Nets Binding & Domain Primary Supplies
+# ------------------------------------------------------------------------------
+set_domain_supply_net PD_TOP \
+    -primary_power_net VDD \
+    -primary_ground_net VSS
+
+set_domain_supply_net PD_DIGITAL \
+    -primary_power_net VDD_GATED \
+    -primary_ground_net VSS
+
+# Connect top-level supply ports to supply nets
+connect_supply_net VDD  -ports {VDD}
+connect_supply_net VSS  -ports {VSS}
+connect_supply_net VDDA -ports {VDDA}
+connect_supply_net VSSA -ports {VSSA}
+
+# ------------------------------------------------------------------------------
+# 4. Power Switch for Low-Power Freeze Mode (Header Sleep Transistor)
+# ------------------------------------------------------------------------------
+create_power_switch pswitch_freeze \
+    -domain PD_DIGITAL \
+    -input_supply_port  {in_vdd VDD} \
+    -output_supply_port {out_vdd VDD_GATED} \
+    -control_port       {sleep_ctrl freeze} \
+    -on_state           {PWR_ON in_vdd {!sleep_ctrl}} \
+    -off_state          {PWR_OFF {sleep_ctrl}}
+
+# ------------------------------------------------------------------------------
+# 4b. Retention Strategy for State Preservation During Freeze Mode
+# ------------------------------------------------------------------------------
+set_retention ret_freeze \
+    -domain PD_DIGITAL \
+    -retention_power_net VDD \
+    -retention_ground_net VSS \
+    -save_signal {freeze high} \
+    -restore_signal {freeze low}
+
+# ------------------------------------------------------------------------------
+# 5. Isolation Policy (Clamps outputs to safe 0 when digital domain is frozen)
+# ------------------------------------------------------------------------------
+set_isolation iso_freeze_out \
+    -domain PD_DIGITAL \
+    -isolation_power_net VDD \
+    -isolation_ground_net VSS \
+    -clamp_value 0 \
+    -applies_to outputs
+
+set_isolation_control iso_freeze_out \
+    -domain PD_DIGITAL \
+    -isolation_signal freeze \
+    -isolation_sense high \
+    -location parent
+
+# ------------------------------------------------------------------------------
+# 6. Level Shifter Strategy (Interfacing 3.3 V Analog Signals to 1.8 V Digital)
+# ------------------------------------------------------------------------------
+set_level_shifter ls_adc_in \
+    -domain PD_DIGITAL \
+    -applies_to inputs \
+    -rule high_to_low \
+    -location self
+
+# ------------------------------------------------------------------------------
+# 7. Power State Table (PST) Definition
+# ------------------------------------------------------------------------------
+add_port_state VDD  -state {V180 1.80} -state {OFF 0.00}
+add_port_state VSS  -state {GND  0.00}
+add_port_state VDDA -state {V330 3.30} -state {OFF 0.00}
+add_port_state VSSA -state {GND  0.00}
+
+create_pst pst_thesis16 -supplies {VDD VSS VDDA VSSA VDD_GATED}
+
+# State 1: Mode 0 (Full Active 4x4 matrix, all domains powered)
+add_pst_state PST_ACTIVE_MODE0 -pst pst_thesis16 -state {V180 GND V330 GND V180}
+
+# State 2: Mode 1 (Reconfigured 2x8 matrix, lanes 2/3 clock-gated, analog U1 isolated)
+add_pst_state PST_ACTIVE_MODE1 -pst pst_thesis16 -state {V180 GND V330 GND V180}
+
+# State 3: Freeze Mode (Digital core gated, analog in standby, outputs clamped to 0)
+add_pst_state PST_FREEZE_MODE  -pst pst_thesis16 -state {V180 GND V330 GND OFF}

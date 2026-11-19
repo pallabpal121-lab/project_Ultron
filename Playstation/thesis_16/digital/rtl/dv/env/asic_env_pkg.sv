@@ -18,6 +18,7 @@ package asic_env_pkg;
     `include "asic_env_cfg.sv"
     `include "asic_virtual_sequencer.sv"
     `include "asic_scoreboard.sv"
+    `include "asic_coverage.sv"
     `include "asic_env.sv"
 
 endpackage

@@ -15,6 +15,7 @@ class asic_env extends uvm_env;
     asic_output_agent      output_agent;
     asic_scoreboard        scoreboard;
     asic_virtual_sequencer virtual_sequencer;
+    asic_coverage          coverage_collector;
 
     `uvm_component_utils(asic_env)
 
@@ -49,6 +50,9 @@ class asic_env extends uvm_env;
         if (cfg.has_scoreboard) begin
             scoreboard = asic_scoreboard::type_id::create("scoreboard", this);
         end
+
+        // Instantiate functional coverage collector
+        coverage_collector = asic_coverage::type_id::create("coverage_collector", this);
     endfunction
 
     // Connect Phase
@@ -69,6 +73,11 @@ class asic_env extends uvm_env;
             data_agent.monitor.ap.connect(scoreboard.data_export);
             output_agent.monitor.ap.connect(scoreboard.output_export);
         end
+
+        // Connect monitors to functional coverage exports
+        config_agent.monitor.ap.connect(coverage_collector.cfg_export);
+        data_agent.monitor.ap.connect(coverage_collector.data_export);
+        output_agent.monitor.ap.connect(coverage_collector.out_export);
     endfunction
 
 endclass
