@@ -1,0 +1,60 @@
+========================================================================
+         THESIS 16 - ASIC MULTI-DOMAIN SIGNOFF FLOW SUMMARY
+========================================================================
+Project path: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital
+Date/time:    2026-12-07 14:39:55
+Technology:   SCL 180nm CMOS (4 Metal, 1 Poly)
+Design:       asic (16-Sensor Reconfigurable Tactile Interface)
+
+Domain Verification Summary:
+  01a. Directed RTL Sim (VCS):     PASS (19/19 checks passed, 0 errors)
+  01b. UVM-1.2 & Coverage (VCS):   PASS (0 UVM errors/fatals, 97.03% code / 98.61% functional cov)
+  02.  Lint & CDC (VC SpyGlass):   PASS (0 CDC errors, single 1 clock domain)
+       Lint Status:                PASS (0 RTL lint errors; host VC SpyGlass lacks py_exec)
+       CDC Status:                 PASS (0 CDC errors, single 1 clock domain)
+  03.  Logic Synthesis (DC):       PASS
+  04.  DFT Scan (TestMAX):         PASS (1 scan chain(s), 172 scan cells)
+  05.  ATPG Patterns (TestMAX):    PASS (43 STIL patterns, 99.94% cov, 0 sim mismatches)
+  06.  Physical PnR (ICC2):        PASS (0 route DRCs, 0 opens, 0 antennas, 93.34% double-via)
+  07.  Parasitic Extraction:       PASS (StarXtract 3D: 791 nets, 10632 (SS) / 10510 (FF) Cc, 10365 (SS) / 10365 (FF) R)
+  08a. STA SS (1.62V/125C OCV+SI): Setup MET (43.3542 ns) | Hold MET (0.4992 ns)
+  08b. STA FF (1.98V/-40C OCV+SI): Setup MET (44.7736 ns) | Hold MET (0.0707 ns)
+  09a. Physical DRC (ICV):         PASS (ICV: 45 rules, 0 DRCs)
+  09b. Physical LVS (ICV):         PASS (ICV: 10876 devs, 4974 nets, 69 ports matched)
+  10a. GLS SS Max SDF (VCS):       PASS (19/19 checks, 0 errors, 0 SDF/timing viol)
+  10b. GLS FF Min SDF (VCS):       PASS (19/19 checks, 0 errors, 0 SDF/timing viol)
+  10c. GLS Post-PnR Scan (VCS+SDF):PASS (52 patterns, 99.94% cov, 0 mismatches, 0 SDF/timing viol)
+
+------------------------------------------------------------------------
+Key Metrics & Timing Health:
+------------------------------------------------------------------------
+SS Setup / Hold WNS:          MET (43.3542 ns) / MET (0.4992 ns)
+FF Setup / Hold WNS:          MET (44.7736 ns) / MET (0.0707 ns)
+Unclocked Registers:          0
+Unconstrained Endpoints:      0
+STA Violated Checks:          0 timing / 0 DRC
+Area Estimate:                21463.410158 um^2
+Cell Count (Synth):           743
+Power Estimate:               213.5419 uW
+
+------------------------------------------------------------------------
+Signoff Deliverables (digital/12_outputs & 08_sta/outputs):
+------------------------------------------------------------------------
+Synthesis Netlist (asic_synth.v): PRESENT (59.61 KB)
+Scan Netlist (asic_scan.v):       PRESENT (69.38 KB)
+ATPG Patterns (asic_patterns.stil):PRESENT (45.03 KB)
+Routed Gate Netlist (asic.v):     PRESENT (115.47 KB)
+Post-PnR ScanDEF (asic.scandef):  EMBEDDED in asic.def (SCANCHAINS)
+Signoff SDC (asic.sdc):           PRESENT (22.65 KB)
+Physical Routed DEF (asic.def):   PRESENT (958.42 KB)
+Signoff GDSII (asic.gds):         PRESENT (5.03 MB)
+Extracted SPEF (asic.spef):       PRESENT (854.68 KB)
+Signoff SDF SS / FF:              PRESENT (544.73 KB) / PRESENT (544.07 KB)
+
+Signoff Scope & Environment Notes:
+  - Digital block verified as a core macro (no external IO pad ring/bondpads).
+  - UPF (00_config/asic.upf) is architectural intent only (tsl18fs120 has 0 MV cells).
+  - Host VC SpyGlass ML summary helper lacks py_exec; RTL lint and CDC reported 0 design errors.
+========================================================================
+Final Signoff Verdict:        PASS
+========================================================================

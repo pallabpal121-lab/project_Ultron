@@ -1,0 +1,883 @@
+Warning: Derate summary report may not match the output of report_timing without timing derates applied. (UITE-447)
+****************************************
+Report : timing
+	-path_type full_clock_expanded
+	-delay_type max
+	-nosplit
+	-input_pins
+	-nets
+	-slack_lesser_than 1000.0000
+	-max_paths 10
+	-transition_time
+	-capacitance
+	-crosstalk_delta
+	-derate
+	-sort_by slack
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:49 2026
+****************************************
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_31/B1 (oaim21d1)                 0.0474   0.3749   1.1000   0.0149   0.0177 &   5.6857 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_31/ZN (oaim21d1)                          0.1637   1.1000            0.2839 &   5.9696 f
+  u_sensor/G1_1__U1/n24 (net)                      1   0.0059 
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/D (sdcrq1)                0.0569   0.1637   1.1000   0.0168   0.0186 &   5.9882 f
+  data arrival time                                                                                            5.9882
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0060 &  50.2682 r
+  clock reconvergence pessimism                                                                     0.0000    50.2682
+  clock uncertainty                                                                                -0.5000    49.7682
+  library setup time                                                              1.0000           -0.4258    49.3424
+  data required time                                                                                          49.3424
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3424
+  data arrival time                                                                                           -5.9882
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.3542
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5444 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5742 
+
+  slack (with derating applied) (MET)                                                              43.3542 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9284 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_98/B1 (oaim21d1)                 0.0473   0.3750   1.1000   0.0149   0.0168 &   5.6848 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_98/ZN (oaim21d1)                          0.1632   1.1000            0.2841 &   5.9689 f
+  u_sensor/G1_1__U1/n27 (net)                      1   0.0059 
+  u_sensor/G1_1__U1/sensor_sel_reg_4_/D (sdcrq1)                0.0338   0.1632   1.1000   0.0110   0.0121 &   5.9811 f
+  data arrival time                                                                                            5.9811
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_4_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0056 &  50.2678 r
+  clock reconvergence pessimism                                                                     0.0000    50.2678
+  clock uncertainty                                                                                -0.5000    49.7678
+  library setup time                                                              1.0000           -0.4256    49.3422
+  data required time                                                                                          49.3422
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3422
+  data arrival time                                                                                           -5.9811
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.3611
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5437 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5735 
+
+  slack (with derating applied) (MET)                                                              43.3611 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9346 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_96/B1 (oaim21d1)                 0.0474   0.3748   1.1000   0.0149   0.0177 &   5.6857 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_96/ZN (oaim21d1)                          0.1177   1.1000            0.2837 &   5.9694 f
+  u_sensor/G1_1__U1/n26 (net)                      1   0.0059 
+  u_sensor/G1_1__U1/sensor_sel_reg_3_/D (sdcrq1)                0.0276   0.1177   1.1000   0.0088   0.0097 &   5.9792 f
+  data arrival time                                                                                            5.9792
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_3_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0059 &  50.2682 r
+  clock reconvergence pessimism                                                                     0.0000    50.2682
+  clock uncertainty                                                                                -0.5000    49.7682
+  library setup time                                                              1.0000           -0.4140    49.3542
+  data required time                                                                                          49.3542
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3542
+  data arrival time                                                                                           -5.9792
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.3750
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5436 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5734 
+
+  slack (with derating applied) (MET)                                                              43.3750 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9483 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_94/B1 (oaim21d1)                 0.0473   0.3749   1.1000   0.0149   0.0168 &   5.6848 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_94/ZN (oaim21d1)                          0.1493   1.1000            0.2744 &   5.9592 f
+  u_sensor/G1_1__U1/n23 (net)                      1   0.0043 
+  u_sensor/G1_1__U1/sensor_sel_reg_0_/D (sdcrq1)                0.0177   0.1493   1.1000   0.0056   0.0062 &   5.9654 f
+  data arrival time                                                                                            5.9654
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_0_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0055 &  50.2677 r
+  clock reconvergence pessimism                                                                     0.0000    50.2677
+  clock uncertainty                                                                                -0.5000    49.7677
+  library setup time                                                              1.0000           -0.4221    49.3456
+  data required time                                                                                          49.3456
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3456
+  data arrival time                                                                                           -5.9654
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.3802
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0297 
+  total derate : arrival time                                                                      -0.5423 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5721 
+
+  slack (with derating applied) (MET)                                                              43.3802 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9522 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_100/B1 (oaim21d1)                0.0473   0.3746   1.1000   0.0149   0.0174 &   5.6855 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_100/ZN (oaim21d1)                         0.1146   1.1000            0.2855 &   5.9709 f
+  u_sensor/G1_1__U1/n30 (net)                      1   0.0062 
+  u_sensor/G1_1__U1/sensor_sel_reg_7_/D (sdcrq1)                0.0092   0.1146   1.1000   0.0028   0.0032 &   5.9741 f
+  data arrival time                                                                                            5.9741
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_7_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0059 &  50.2681 r
+  clock reconvergence pessimism                                                                     0.0000    50.2681
+  clock uncertainty                                                                                -0.5000    49.7681
+  library setup time                                                              1.0000           -0.4133    49.3549
+  data required time                                                                                          49.3549
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3549
+  data arrival time                                                                                           -5.9741
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.3808
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5431 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5729 
+
+  slack (with derating applied) (MET)                                                              43.3808 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9537 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_33/B1 (oaim21d1)                 0.0473   0.3750   1.1000   0.0149   0.0168 &   5.6848 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_33/ZN (oaim21d1)                          0.1011   1.1000            0.2724 &   5.9573 f
+  u_sensor/G1_1__U1/n25 (net)                      1   0.0040 
+  u_sensor/G1_1__U1/sensor_sel_reg_2_/D (sdcrq1)                0.0087   0.1011   1.1000   0.0027   0.0030 &   5.9603 f
+  data arrival time                                                                                            5.9603
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_2_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0055 &  50.2678 r
+  clock reconvergence pessimism                                                                     0.0000    50.2678
+  clock uncertainty                                                                                -0.5000    49.7678
+  library setup time                                                              1.0000           -0.4098    49.3580
+  data required time                                                                                          49.3580
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3580
+  data arrival time                                                                                           -5.9603
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.3977
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5418 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5716 
+
+  slack (with derating applied) (MET)                                                              43.3977 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9693 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_35/B1 (oaim21d1)                 0.0473   0.3747   1.1000   0.0149   0.0175 &   5.6855 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_35/ZN (oaim21d1)                          0.0996   1.1000            0.2688 &   5.9543 f
+  u_sensor/G1_1__U1/n28 (net)                      1   0.0034 
+  u_sensor/G1_1__U1/sensor_sel_reg_5_/D (sdcrq1)                0.0061   0.0996   1.1000   0.0018   0.0020 &   5.9564 f
+  data arrival time                                                                                            5.9564
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_5_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0059 &  50.2682 r
+  clock reconvergence pessimism                                                                     0.0000    50.2682
+  clock uncertainty                                                                                -0.5000    49.7682
+  library setup time                                                              1.0000           -0.4094    49.3587
+  data required time                                                                                          49.3587
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3587
+  data arrival time                                                                                           -5.9564
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.4024
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5415 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5713 
+
+  slack (with derating applied) (MET)                                                              43.4024 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9737 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U34/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U34/ZN (aoi31d2)                                                0.4421   1.1000            0.7517 &   5.0397 r
+  u_ctrl/lane_tick_en[1] (net)                    10   0.0734 
+  u_sensor/G1_1__U1/U18/A1 (an02d2)                             0.0365   0.4426   1.1000   0.0112   0.0191 &   5.0588 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                                       0.3132   1.1000            0.3869 &   5.4457 r
+  u_sensor/G1_1__U1/n17 (net)                      9   0.0446 
+  u_sensor/G1_1__U1/U17/A2 (nr02d1)                             0.0269   0.3132   1.1000   0.0083   0.0099 &   5.4556 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                                      0.3754   1.1000            0.2125 &   5.6680 f
+  u_sensor/G1_1__U1/n16 (net)                      8   0.0365 
+  u_sensor/G1_1__U1/ctmTdsLR_2_37/B1 (oaim21d1)                 0.0472   0.3742   1.1000   0.0149   0.0170 &   5.6850 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_37/ZN (oaim21d1)                          0.0988   1.1000            0.2693 &   5.9543 f
+  u_sensor/G1_1__U1/n29 (net)                      1   0.0035 
+  u_sensor/G1_1__U1/sensor_sel_reg_6_/D (sdcrq1)                0.0000   0.0988   1.1000   0.0000   0.0000 &   5.9544 f
+  data arrival time                                                                                            5.9544
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_1__U1/sensor_sel_reg_6_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0059 &  50.2681 r
+  clock reconvergence pessimism                                                                     0.0000    50.2681
+  clock uncertainty                                                                                -0.5000    49.7681
+  library setup time                                                              1.0000           -0.4092    49.3589
+  data required time                                                                                          49.3589
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3589
+  data arrival time                                                                                           -5.9544
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.4046
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5413 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5711 
+
+  slack (with derating applied) (MET)                                                              43.4046 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   43.9757 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U36/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U36/ZN (aoi31d2)                                                0.3489   1.1000            0.7086 &   4.9966 r
+  u_ctrl/lane_tick_en[0] (net)                    10   0.0570 
+  u_sensor/G1_0__U1/U18/A1 (an02d2)                             0.0154   0.3490   1.1000   0.0047   0.0084 &   5.0050 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                                       0.2706   1.1000            0.3488 &   5.3537 r
+  u_sensor/G1_0__U1/n17 (net)                      9   0.0366 
+  u_sensor/G1_0__U1/U16/A2 (nr02d1)                             0.0031   0.2709   1.1000   0.0010   0.0017 &   5.3554 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                                      0.3570   1.1000            0.1899 &   5.5453 f
+  u_sensor/G1_0__U1/n16 (net)                      8   0.0327 
+  u_sensor/G1_0__U1/ctmTdsLR_2_50/B1 (oaim21d1)                 0.0000   0.3560   1.1000   0.0000   0.0007 &   5.5460 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_50/ZN (oaim21d1)                          0.1712   1.1000            0.2840 &   5.8300 f
+  u_sensor/G1_0__U1/n26 (net)                      1   0.0069 
+  u_sensor/G1_0__U1/sensor_sel_reg_3_/D (sdcrq1)                0.0139   0.1712   1.1000   0.0044   0.0049 &   5.8350 f
+  data arrival time                                                                                            5.8350
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_0__U1/sensor_sel_reg_3_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0058 &  50.2680 r
+  clock reconvergence pessimism                                                                     0.0000    50.2680
+  clock uncertainty                                                                                -0.5000    49.7680
+  library setup time                                                              1.0000           -0.4277    49.3404
+  data required time                                                                                          49.3404
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3404
+  data arrival time                                                                                           -5.8350
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.5054
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5305 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5602 
+
+  slack (with derating applied) (MET)                                                              43.5054 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   44.0656 
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                   0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                            0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                37   0.1684 
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)                        0.0000   0.3449   1.1000   0.0000   0.0028 &   0.2890 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)                                  0.3318   1.1000            0.6888 &   0.9778 r
+  u_ctrl/_gOb8_prescale_cnt[9] (net)               4   0.0265 
+  u_ctrl/ctmTdsLR_1_401/A4 (an04d0)                             0.0655   0.3318   1.1000   0.0208   0.0233 &   1.0010 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                                       0.5023   1.1000            0.5310 &   1.5320 r
+  u_ctrl/tmp_net39 (net)                           1   0.0125 
+  u_ctrl/U30/A3 (nd04d7)                                        0.1469   0.5023   1.1000   0.0460   0.0508 &   1.5828 r
+  u_ctrl/U30/ZN (nd04d7)                                                 0.1665   1.1000            0.6497 &   2.2325 f
+  u_ctrl/n7 (net)                                 13   0.0623 
+  u_ctrl/U4/A2 (nr02d4)                                         0.0000   0.1666   1.1000   0.0000   0.0013 &   2.2338 f
+  u_ctrl/U4/ZN (nr02d4)                                                  0.1302   1.1000            0.5155 &   2.7492 r
+  u_ctrl/n33 (net)                                 5   0.0278 
+  u_ctrl/U17/I (inv0d0)                                         0.0000   0.1302   1.1000   0.0000   0.0002 &   2.7495 r
+  u_ctrl/U17/ZN (inv0d0)                                                 0.1829   1.1000            0.1286 &   2.8781 f
+  u_ctrl/n1 (net)                                  2   0.0081 
+  u_ctrl/U28/A2 (nr02d4)                                        0.0159   0.1829   1.1000   0.0050   0.0056 &   2.8837 f
+  u_ctrl/U28/ZN (nr02d4)                                                 0.1287   1.1000            0.5180 &   3.4016 r
+  u_ctrl/n34 (net)                                 5   0.0272 
+  u_ctrl/U53/A1 (an02d0)                                        0.0000   0.1287   1.1000   0.0000   0.0002 &   3.4019 r
+  u_ctrl/U53/Z (an02d0)                                                  0.6982   1.1000            0.4594 &   3.8613 r
+  u_ctrl/n32 (net)                                 5   0.0217 
+  u_ctrl/U33/A2 (nd12d0)                                        0.0340   0.6982   1.1000   0.0103   0.0115 &   3.8728 r
+  u_ctrl/U33/ZN (nd12d0)                                                 0.5119   1.1000            0.3911 &   4.2639 f
+  u_ctrl/n30 (net)                                 4   0.0211 
+  u_ctrl/U36/B2 (aoi31d2)                                       0.0699   0.5119   1.1000   0.0217   0.0240 &   4.2880 f
+  u_ctrl/U36/ZN (aoi31d2)                                                0.3489   1.1000            0.7086 &   4.9966 r
+  u_ctrl/lane_tick_en[0] (net)                    10   0.0570 
+  u_sensor/G1_0__U1/U18/A1 (an02d2)                             0.0154   0.3490   1.1000   0.0047   0.0084 &   5.0050 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                                       0.2706   1.1000            0.3488 &   5.3537 r
+  u_sensor/G1_0__U1/n17 (net)                      9   0.0366 
+  u_sensor/G1_0__U1/U16/A2 (nr02d1)                             0.0031   0.2709   1.1000   0.0010   0.0017 &   5.3554 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                                      0.3570   1.1000            0.1899 &   5.5453 f
+  u_sensor/G1_0__U1/n16 (net)                      8   0.0327 
+  u_sensor/G1_0__U1/ctmTdsLR_2_56/B1 (oaim21d1)                 0.0000   0.3559   1.1000   0.0000   0.0007 &   5.5460 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_56/ZN (oaim21d1)                          0.1506   1.1000            0.2801 &   5.8261 f
+  u_sensor/G1_0__U1/n24 (net)                      1   0.0061 
+  u_sensor/G1_0__U1/sensor_sel_reg_1_/D (sdcrq1)                0.0288   0.1506   1.1000   0.0094   0.0104 &   5.8365 f
+  data arrival time                                                                                            5.8365
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock source latency                                                                              0.0000    50.0000
+  clk (in)                                                               0.0000                     0.0000 &  50.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   0.9000   0.0000   0.0016 &  50.0016 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   0.9000            0.2606 &  50.2622 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G1_0__U1/sensor_sel_reg_1_/CP (sdcrq1)               0.0000   0.4218   0.9000   0.0000   0.0055 &  50.2678 r
+  clock reconvergence pessimism                                                                     0.0000    50.2678
+  clock uncertainty                                                                                -0.5000    49.7678
+  library setup time                                                              1.0000           -0.4224    49.3453
+  data required time                                                                                          49.3453
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          49.3453
+  data arrival time                                                                                           -5.8365
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 43.5088
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0298 
+  total derate : arrival time                                                                      -0.5306 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.5603 
+
+  slack (with derating applied) (MET)                                                              43.5088 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   44.0692 
+
+
+Warning: report_timing has satisfied the max_paths criteria. There are 698 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
+
+1

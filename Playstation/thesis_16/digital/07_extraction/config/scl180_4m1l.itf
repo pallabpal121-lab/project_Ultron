@@ -1,0 +1,28 @@
+$$ SCL 180nm 4M1L ITF Stack derived verbatim from foundry SCL18_XRC_4M1L_FSG.mipt
+TECHNOLOGY = scl180_4m1l
+GLOBAL_TEMPERATURE = 25.0
+
+DIELECTRIC sin          { THICKNESS = 0.30    ER = 7.0  }
+DIELECTRIC teos         { THICKNESS = 0.80    ER = 3.81 }
+
+CONDUCTOR metal4        { THICKNESS = 0.84    WMIN = 0.44  SMIN = 0.46  RPSQ = 0.04  CRT1 = 3.215e-3  CRT2 = -3.87e-6 }
+DIELECTRIC ml_diel      { THICKNESS = 0.7605  ER = 3.91 }
+
+CONDUCTOR metal3        { THICKNESS = 0.54    WMIN = 0.28  SMIN = 0.28  RPSQ = 0.08  CRT1 = 3.248e-3  CRT2 = -0.43e-6 }
+DIELECTRIC v3_diel      { THICKNESS = 0.82    ER = 3.90 }
+DIELECTRIC metal2_diel  { THICKNESS = 0.54    ER = 3.77 }
+
+CONDUCTOR metal2        { THICKNESS = 0.54    WMIN = 0.28  SMIN = 0.28  RPSQ = 0.08  CRT1 = 3.248e-3  CRT2 = -0.43e-6 }
+DIELECTRIC v2_diel      { THICKNESS = 0.82    ER = 3.91 }
+DIELECTRIC metal1_diel  { THICKNESS = 0.54    ER = 3.77 }
+
+CONDUCTOR metal1        { THICKNESS = 0.54    WMIN = 0.23  SMIN = 0.23  RPSQ = 0.08  CRT1 = 3.248e-3  CRT2 = -0.43e-6 }
+DIELECTRIC poly_diel    { THICKNESS = 0.67    ER = 4.20 }
+
+CONDUCTOR poly          { THICKNESS = 0.20    WMIN = 0.18  SMIN = 0.25  RPSQ = 6.00  CRT1 = 1.420e-3  CRT2 = 0.032e-6 }
+DIELECTRIC diff_diel    { THICKNESS = 0.36    ER = 4.10 }
+
+VIA via3                { FROM = metal3 TO = metal4 RPV = 2.5  AREA = 0.1296 CRT1 = 1.184e-3  CRT2 = 0.11e-6 }
+VIA via2                { FROM = metal2 TO = metal3 RPV = 6.0  AREA = 0.0676 CRT1 = 9.46e-4   CRT2 = -0.41e-6 }
+VIA via1                { FROM = metal1 TO = metal2 RPV = 6.0  AREA = 0.0676 CRT1 = 9.46e-4   CRT2 = -0.41e-6 }
+VIA CC                  { FROM = poly   TO = metal1 RPV = 7.0  AREA = 0.0484 CRT1 = 1.420e-3  CRT2 = 0.032e-6 }

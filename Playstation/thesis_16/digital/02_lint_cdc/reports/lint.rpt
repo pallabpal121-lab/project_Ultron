@@ -1,0 +1,116 @@
+
+  -----------------------------------------------------------------------------
+  Management Summary
+  -----------------------------------------------------------------------------
+  Stage             Family      Fatals    Errors  Warnings     Infos
+  -----             --------  --------  --------  --------  --------
+  BUILTIN_CHECK     CODING           1         0         0         0
+  STRUCTURAL_CHECK  CODING           0         0         0         7
+  -----             --------  --------  --------  --------  --------
+  Total                              1         0         0         7
+
+
+  -----------------------------------------------------------------------------
+  Tree Summary
+  -----------------------------------------------------------------------------
+  Severity  Stage             Tag                  Count
+  --------  -----             -------------------  -----
+  fatal     BUILTIN_CHECK     RTLCheckerSummary        1
+  info      STRUCTURAL_CHECK  RegInputOutput-ML        7
+  --------  -----             -------------------  -----
+  Total                                                8
+
+
+
+  -----------------------------------------------------------------------------
+  RTLCheckerSummary  (1 fatal/0 waived)
+  -----------------------------------------------------------------------------
+  Tag          : RTLCheckerSummary
+  Description  : '[String1]'
+  Violation    : Lint:1
+  FileName     : Unknown
+  LineNumber   : 1
+  Statement    : File not found
+  String1      : Unexpected internal fatal during RTL checker execution.Please refer the /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/02_lint_cdc/work/vcst_rtdb/.internal/spyglass/vc_lint0/spyglass.out for details
+  Goal         : lint_rtl
+
+  -----------------------------------------------------------------------------
+  RegInputOutput-ML  (7 infos/0 waived)
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:2
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 137
+  Statement           :                 case (lane_sel)
+  Signal              : cfg_wr
+  Module              : asic
+  DesignObjHierarchy  : asic
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:3
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 285
+  Statement           :     wire update_en = data_valid && !freeze;
+  Signal              : data_valid
+  Module              : asic
+  DesignObjHierarchy  : asic
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:4
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 170
+  Statement           :             assign lane_tick_en[g] = tick && lane_active && !freeze;
+  Signal              : freeze
+  Module              : asic
+  DesignObjHierarchy  : asic
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:5
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 24
+  Statement           :     output wire [15:0] sensor_sel,
+  Signal              : sensor_sel[15:0]
+  Module              : asic
+  DesignObjHierarchy  : asic
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:6
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 304
+  Statement           :                 actuator_duty_cycles[0] <= digital_data[7:0];
+  Signal              : digital_data[31:0]
+  Module              : asic
+  DesignObjHierarchy  : asic
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:7
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 137
+  Statement           :                 case (lane_sel)
+  Signal              : lane_sel[1:0]
+  Module              : asic
+  DesignObjHierarchy  : asic
+  -----------------------------------------------------------------------------
+  Tag                 : RegInputOutput-ML
+  Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
+  Violation           : Lint:8
+  Goal                : lint_rtl
+  FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber          : 25
+  Statement           :     output wire [3:0]  pwm_out
+  Signal              : pwm_out[3:0]
+  Module              : asic
+  DesignObjHierarchy  : asic
+

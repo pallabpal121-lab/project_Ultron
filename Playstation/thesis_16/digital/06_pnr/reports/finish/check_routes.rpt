@@ -1,0 +1,211 @@
+Cell Min-Routing-Layer = M2
+Cell Max-Routing-Layer = TOP_M
+Found antenna rule mode 4, diode mode 4:
+	layer M1:  max ratio 400, diode ratio {0.203 0 400 2200} 
+	layer M2:  max ratio 400, diode ratio {0.203 0 400 2200} 
+	layer M3:  max ratio 400, diode ratio {0.203 0 400 2200} 
+	layer TOP_M:  max ratio 400, diode ratio {0.203 0 8000 30000} 
+	layer V2:  max ratio 20, diode ratio {0.203 0 83.33 75} 
+	layer V3:  max ratio 20, diode ratio {0.203 0 83.33 75} 
+	layer TOP_V:  max ratio 20, diode ratio {0.203 0 83.33 75} 
+Information: Option route.detail.force_end_on_preferred_grid will be ignored since none of the layers have preferred grid. (ZRT-703)
+Info: number of net_type_blockage: 0 
+Information: Via ladder engine would be activated for pattern must join connection in certain commands. Please refer to man-page for the command list. (ZRT-619)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 10.73 outside the layer range. (ZRT-707)
+Information: When applicable Min-max layer allow_pin_connection mode will allow paths of length 10.73 outside the layer range on clock nets. (ZRT-718)
+Information: When applicable layer based tapering will taper up to 0.00 in distance from the pin. (ZRT-706)
+
+
+Start checking for open nets ... 
+
+Total number of nets = 793, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+
+Check 793 nets, 0 have Errors
+
+[CHECK OPEN NETS] Elapsed real time: 0:00:00 
+[CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[CHECK OPEN NETS] Total (MB): Used   13  Alloctr   14  Proc 5003 
+Printing options for 'route.common.*'
+common.eco_route_fix_existing_drc                       :	 true                
+common.net_min_layer_mode                               :	 allow_pin_connection
+
+Printing options for 'route.detail.*'
+detail.antenna                                          :	 true                
+detail.diode_libcell_names                              :	 adiode              
+detail.drc_convergence_effort_level                     :	 high                
+detail.eco_route_use_soft_spacing_for_timing_optimization:	 true                
+detail.insert_diodes_during_routing                     :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+*****Start reporting antenna related parameters*****
+  Antenna/diode mode:
+    Antenna mode 4; diode mode 4
+      Metal lay (M1)0; maxRatio 400.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 400.000 2200.000 0.000)
+      Cut lay (V2)1; maxRatio 20.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 83.330 75.000 0.000)
+      Metal lay (M2)1; maxRatio 400.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 400.000 2200.000 0.000)
+      Cut lay (V3)2; maxRatio 20.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 83.330 75.000 0.000)
+      Metal lay (M3)2; maxRatio 400.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 400.000 2200.000 0.000)
+      Cut lay (TOP_V)3; maxRatio 20.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 83.330 75.000 0.000)
+      Metal lay (TOP_M)3; maxRatio 400.000 maxPRatio 2147483648.000 maxNRatio 2147483648.000; vector (0.203 0.000 8000.000 30000.000 0.000)
+  Top lay antenna ratio fix threshold == -1
+  Antenna max pin count threshold == -1
+  Check PG net == false
+  MergeGate == true
+  Break antenna to port mode == float
+  Break antenna to macro pin mode == normal
+*****End reporting antenna related parameters*****
+Warning: Skipping antenna analysis for net clk. The pin clk on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net rst. The pin rst on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net cfg_wr. The pin cfg_wr on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net lane_sel[1]. The pin lane_sel[1] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net lane_sel[0]. The pin lane_sel[0] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net f_sel[1]. The pin f_sel[1] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net f_sel[0]. The pin f_sel[0] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net mode_wr. The pin mode_wr on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net mode_in. The pin mode_in on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net data_valid. The pin data_valid on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[31]. The pin digital_data[31] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[30]. The pin digital_data[30] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[29]. The pin digital_data[29] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[28]. The pin digital_data[28] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[27]. The pin digital_data[27] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[26]. The pin digital_data[26] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[25]. The pin digital_data[25] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[24]. The pin digital_data[24] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[23]. The pin digital_data[23] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[22]. The pin digital_data[22] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[21]. The pin digital_data[21] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[20]. The pin digital_data[20] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[19]. The pin digital_data[19] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[18]. The pin digital_data[18] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[17]. The pin digital_data[17] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[16]. The pin digital_data[16] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[15]. The pin digital_data[15] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[14]. The pin digital_data[14] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[13]. The pin digital_data[13] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[12]. The pin digital_data[12] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[11]. The pin digital_data[11] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[10]. The pin digital_data[10] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[9]. The pin digital_data[9] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[8]. The pin digital_data[8] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[7]. The pin digital_data[7] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[6]. The pin digital_data[6] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[5]. The pin digital_data[5] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[4]. The pin digital_data[4] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[3]. The pin digital_data[3] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[2]. The pin digital_data[2] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[1]. The pin digital_data[1] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net digital_data[0]. The pin digital_data[0] on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net freeze. The pin freeze on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net test_se. The pin test_se on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net test_si. The pin test_si on cell asic does not have enough gate area information. (ZRT-311)
+Warning: Skipping antenna analysis for net test_mode. The pin test_mode on cell asic does not have enough gate area information. (ZRT-311)
+Skipping antenna analysis for 46 nets as they don't have enough gate area info.
+
+Begin full DRC check ...
+
+Information: Using 1 threads for routing. (ZRT-444)
+Checked	1/4 Partitions, Violations =	0
+Checked	2/4 Partitions, Violations =	0
+Checked	3/4 Partitions, Violations =	0
+Checked	4/4 Partitions, Violations =	0
+[DRC CHECK] Elapsed real time: 0:00:00 
+[DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[DRC CHECK] Total (MB): Used   95  Alloctr   96  Proc 5003 
+Start net based rule analysis
+Found 0 antenna instance ports
+End net based rule analysis
+[Antenna analysis] Elapsed real time: 0:00:00 
+[Antenna analysis] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
+[Antenna analysis] Stage (MB): Used    0  Alloctr    0  Proc    0 
+[Antenna analysis] Total (MB): Used   96  Alloctr   96  Proc 5003 
+
+DRC-SUMMARY:
+	@@@@@@@ TOTAL VIOLATIONS =	0
+
+
+Total Wire Length =                    37796 micron
+Total Number of Contacts =             6107
+Total Number of Wires =                6539
+Total Number of PtConns =              591
+Total Number of Routed Wires =       6147
+Total Routed Wire Length =           37597 micron
+Total Number of Routed Contacts =       6107
+	Layer              M1 :        797 micron
+	Layer              M2 :      19206 micron
+	Layer              M3 :      17486 micron
+	Layer           TOP_M :        108 micron
+	Via    VIA34(rot)_1x2 :          1
+	Via    VIA34(rot)_2x1 :          1
+	Via         VIA34_2x1 :         22
+	Via             VIA23 :         23
+	Via    VIA23(rot)_1x2 :        102
+	Via    VIA23(rot)_2x1 :         14
+	Via         VIA23_1x2 :       2278
+	Via         VIA23_2x1 :        628
+	Via            VIA12A :        271
+	Via       VIA12A(rot) :        113
+	Via   VIA12A(rot)_1x2 :        225
+	Via   VIA12A(rot)_2x1 :        284
+	Via        VIA12A_1x2 :       1723
+	Via        VIA12A_2x1 :        422
+
+ 
+Redundant via conversion report:
+--------------------------------
+
+  Total optimized via conversion rate = 93.34% (5700 / 6107 vias)
+ 
+    Layer V2         = 87.36% (2654   / 3038    vias)
+        Weight 2     = 87.36% (2654    vias)
+        Un-optimized = 12.64% (384     vias)
+        Un-mapped    =  0.00% (0       vias)
+    Layer V3         = 99.24% (3022   / 3045    vias)
+        Weight 2     = 99.24% (3022    vias)
+        Un-optimized =  0.76% (23      vias)
+        Un-mapped    =  0.00% (0       vias)
+    Layer TOP_V      = 100.00% (24     / 24      vias)
+        Weight 2     = 100.00% (24      vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    =  0.00% (0       vias)
+ 
+  Total double via conversion rate    = 93.34% (5700 / 6107 vias)
+ 
+    Layer V2         = 87.36% (2654   / 3038    vias)
+    Layer V3         = 99.24% (3022   / 3045    vias)
+    Layer TOP_V      = 100.00% (24     / 24      vias)
+ 
+  The optimized via conversion rate based on total routed via count = 93.34% (5700 / 6107 vias)
+ 
+    Layer V2         = 87.36% (2654   / 3038    vias)
+        Weight 2     = 87.36% (2654    vias)
+        Un-optimized = 12.64% (384     vias)
+        Un-mapped    =  0.00% (0       vias)
+    Layer V3         = 99.24% (3022   / 3045    vias)
+        Weight 2     = 99.24% (3022    vias)
+        Un-optimized =  0.76% (23      vias)
+        Un-mapped    =  0.00% (0       vias)
+    Layer TOP_V      = 100.00% (24     / 24      vias)
+        Weight 2     = 100.00% (24      vias)
+        Un-optimized =  0.00% (0       vias)
+        Un-mapped    =  0.00% (0       vias)
+ 
+
+
+Verify Summary:
+
+Total number of nets = 793, of which 0 are not extracted
+Total number of open nets = 0, of which 0 are frozen
+Total number of excluded ports = 0 ports of 0 unplaced cells connected to 0 nets
+                                 0 ports without pins of 0 cells connected to 0 nets
+                                 0 ports of 0 cover cells connected to 0 non-pg nets
+Total number of DRCs = 0
+Total number of antenna violations = 0
+Total number of tie to rail violations = not checked
+Total number of tie to rail directly violations = not checked
+
+

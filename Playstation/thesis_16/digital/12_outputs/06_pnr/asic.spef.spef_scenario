@@ -1,0 +1,6 @@
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.spef.default_125.spef for scenarios: 
+	 scenario: func_ss, corner type: late/early
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.spef.default_-40.spef for scenarios: 
+	 scenario: func_ff, corner type: late/early
+

@@ -1,0 +1,33 @@
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT       6241
+ Possibly detected                PT          0
+ Undetectable                     UD         11
+ ATPG untestable                  AU          4
+ Not detected                     ND          0
+ -----------------------------------------------
+ total faults                              6256
+ test coverage                            99.94%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                          52
+     #basic_scan patterns                    52
+
+XTB: Begin serial scan load for pattern 0 (T=200.00 ns, V=3)
+XTB: Begin serial scan load for pattern 5 (T=87200.00 ns, V=873)
+XTB: Begin serial scan load for pattern 10 (T=174200.00 ns, V=1743)
+XTB: Begin serial scan load for pattern 15 (T=261200.00 ns, V=2613)
+XTB: Begin serial scan load for pattern 20 (T=348200.00 ns, V=3483)
+XTB: Begin serial scan load for pattern 25 (T=435200.00 ns, V=4353)
+XTB: Begin serial scan load for pattern 30 (T=522200.00 ns, V=5223)
+XTB: Begin serial scan load for pattern 35 (T=609200.00 ns, V=6093)
+XTB: Begin serial scan load for pattern 40 (T=696200.00 ns, V=6963)
+XTB: Begin serial scan load for pattern 45 (T=783200.00 ns, V=7833)
+XTB: Begin serial scan load for pattern 50 (T=870200.00 ns, V=8703)
+XTB: Simulation of 52 patterns completed with 0 mismatches (time: 922300.00 ns, cycles: 9223)
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 922300000 ps

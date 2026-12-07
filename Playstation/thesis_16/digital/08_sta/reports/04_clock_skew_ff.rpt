@@ -1,0 +1,71 @@
+****************************************
+Report : clock timing
+	-type skew
+	-verbose
+	-nworst 1
+	-setup
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:59 2026
+****************************************
+
+  Clock: clk
+
+  Startpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_2_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_
+               (rising edge-triggered flip-flop clocked by clk)
+
+  Point                                                    Trans       Incr       Path
+  ---------------------------------------------------------------------------------------
+  clock clk (rise edge)
+  clock source latency                                                 0.00       0.00
+  clk (in)                                                  0.00       0.00 &     0.00 r
+  ZCTSBUF_7039_101/I (buffd4)                               0.00       0.00 &     0.00 r
+  ZCTSBUF_7039_101/Z (buffd4)                               0.20       0.15 &     0.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_2_/CP (sdcrq1)     0.20     0.00 &     0.15 r
+  startpoint clock latency                                                        0.15
+
+  clock clk (rise edge)
+  clock source latency                                                 0.00       0.00
+  clk (in)                                                  0.00       0.00 &     0.00 r
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                   0.00       0.00 &     0.00 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                   0.17       0.10 &     0.10 r
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_/CP (sdcrq1)     0.17     0.00 &     0.10 r
+  endpoint clock latency                                                          0.10
+  -------------------------------------------------------------------------------
+  startpoint clock latency                                                0.15
+  endpoint clock latency                                                 -0.10
+  clock reconvergence pessimism                                          -0.00
+  -------------------------------------------------------------------------------
+  skew                                                                    0.05
+
+1
+****************************************
+Report : clock timing
+	-type latency
+	-verbose
+	-launch
+	-nworst 1
+	-setup
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:59 2026
+****************************************
+
+  Clock: clk
+
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+
+  Point                                          Trans       Incr       Path
+  -----------------------------------------------------------------------------
+  clock clk (rise edge)
+  clock source latency                                       0.00       0.00
+  clk (in)                                        0.00       0.00 &     0.00 r
+  ZCTSBUF_7039_101/I (buffd4)                     0.00       0.00 &     0.00 r
+  ZCTSBUF_7039_101/Z (buffd4)                     0.20       0.15 &     0.15 r
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/CP (sdcrq1)     0.20     0.01 &     0.15 r
+  total clock latency                                                   0.15
+
+1

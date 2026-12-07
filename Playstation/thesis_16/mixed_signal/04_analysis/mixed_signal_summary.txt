@@ -1,0 +1,15 @@
+Mixed-Signal Closed-Loop Verification Summary (Thesis 16)
+=========================================================
+
+Control trace: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/01_control_capture/control_trace.csv
+ADC samples:   /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/02_adc_interface/adc_samples.csv
+ADC memory:    /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/02_adc_interface/adc_samples.mem
+PWM output:    /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/03_pwm_closed_loop/pwm_output.csv
+
+ADC sample count: 200
+PWM row count:    200
+
+pressure_u2_code: 10 to 3237
+pressure_u1_code: 13 to 875
+temperature_u2_code: 27 to 2821
+temperature_u1_code: 25 to 2972

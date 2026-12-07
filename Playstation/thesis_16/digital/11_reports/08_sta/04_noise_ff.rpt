@@ -1,0 +1,21 @@
+****************************************
+Report : noise
+	-all_violators
+	-nosplit
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:59 2026
+****************************************
+
+ analysis mode: report_at_source
+ slack type: height
+
+ noise_region: above_low
+ pin name (net name)       width    height     slack
+ -----------------------------------------------------
+
+ noise_region: below_high
+ pin name (net name)       width    height     slack
+ -----------------------------------------------------
+
+1

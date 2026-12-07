@@ -1,0 +1,85 @@
+ 
+****************************************
+Report : DFT signals
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:36:14 2026
+****************************************
+
+========================================
+TEST MODE: all_dft
+VIEW     : Specification
+========================================
+Port               SignalType          Active    Hookup    Timing    Usage
+----------         ----------          ------    ------    ------    -----
+test_se            ScanEnable          1         -         -         -
+test_si            ScanDataIn          -         -         Delay 0.0 -
+test_so            ScanDataOut         -         -         -         -
+test_mode          TestMode            1         -         -         -
+
+========================================
+TEST MODE: Internal_scan
+VIEW     : Specification
+========================================
+Port               SignalType          Active    Hookup    Timing    Usage
+----------         ----------          ------    ------    ------    -----
+test_se            ScanEnable          1         -         -         -
+test_si            ScanDataIn          -         -         Delay 0.0 -
+test_so            ScanDataOut         -         -         -         -
+test_mode          TestMode            1         -         -         -
+
+========================================
+TEST MODE: Mission_mode
+VIEW     : Specification
+========================================
+Port               SignalType          Active    Hookup    Timing    Usage
+----------         ----------          ------    ------    ------    -----
+test_se            ScanEnable          1         -         -         -
+test_si            ScanDataIn          -         -         Delay 0.0 -
+test_so            ScanDataOut         -         -         -         -
+test_mode          TestMode            1         -         -         -
+
+ 
+****************************************
+Report : DFT signals
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:36:14 2026
+****************************************
+
+========================================
+TEST MODE: all_dft
+VIEW     : Existing DFT
+========================================
+Port               SignalType          Active    Hookup    Timing    Usage
+----------         ----------          ------    ------    ------    -----
+rst                Reset               1         -         P 100.0 R 45.0 F 55.0
+clk                ScanMasterClock     1         -         P 100.0 R 45.0 F 55.0
+clk                MasterClock         1         -         P 100.0 R 45.0 F 55.0
+========================================
+TEST MODE: Internal_scan
+VIEW     : Existing DFT
+========================================
+Port               SignalType          Active    Hookup    Timing    Usage
+----------         ----------          ------    ------    ------    -----
+rst                Reset               1         -         P 100.0 R 45.0 F 55.0
+clk                ScanMasterClock     1         -         P 100.0 R 45.0 F 55.0
+clk                MasterClock         1         -         P 100.0 R 45.0 F 55.0
+test_mode          TestMode            1         -
+test_mode          TestData            1         -
+test_so            ScanDataOut         -         -
+test_si            ScanDataIn          -         -
+test_se            ScanEnable          1         -
+========================================
+TEST MODE: Mission_mode
+VIEW     : Existing DFT
+========================================
+Port               SignalType          Active    Hookup    Timing    Usage
+----------         ----------          ------    ------    ------    -----
+rst                Reset               1         -         P 100.0 R 45.0 F 55.0
+clk                ScanMasterClock     1         -         P 100.0 R 45.0 F 55.0
+clk                MasterClock         1         -         P 100.0 R 45.0 F 55.0
+test_mode          TestMode            1         -
+test_mode          TestData            1         -
+
+1

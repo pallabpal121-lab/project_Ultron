@@ -1,0 +1,11 @@
+SELF-CHECKING TEST SUMMARY
+Total checks : 19
+Total errors : 0
+RESULT: PASS
+========================================
+[TB] Simulation finished successfully.
+$finish called from file "/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/testbenches/asic_tb.v", line 407.
+$finish at simulation time           6982425000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 6982425000 ps
+CPU Time:      0.170 seconds;       Data structure size:   0.0Mb

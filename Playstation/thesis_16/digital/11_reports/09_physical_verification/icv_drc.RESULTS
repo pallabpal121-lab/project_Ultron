@@ -1,0 +1,137 @@
+                               RESULTS: CLEAN
+
+                      ####  #      #####   ###   #   #
+                     #      #      #      #   #  ##  #
+                     #      #      ####   #####  # # #
+                     #      #      #      #   #  #  ##
+                      ####  #####  #####  #   #  #   #
+
+===========================================================================
+
+
+---------------------------------------------------------------------------
+ICV Execution
+---------------------------------------------------------------------------
+
+
+                                 IC Validator 
+
+           Version W-2024.09-3 for linux64 - Oct 29, 2024 cl#10932488
+
+                    Copyright (c) 1996 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Called as: icv -i /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.gds -f GDSII -c asic /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/rules/scl180_4lm_drc.rs
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Input file name:        /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.gds
+Top cell name:          asic
+Layout format:          GDSII
+Runset file:            /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/rules/scl180_4lm_drc.rs
+Working directory:      /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/drc_run
+Run details directory:  /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/drc_run/run_details
+Layout error file:      asic.LAYOUT_ERRORS
+User name:              user17
+Time started:           2026/12/07 02:38:59PM
+Time ended:             2026/12/07 02:39:03PM
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+---------------------------------------------------------------------------
+Results Summary
+---------------------------------------------------------------------------
+
+Rule and DRC Error Summary
+
+45 total rules were run.
+0 rules NOT EXECUTED.
+0 rules have violations.
+There are 0 total violations.
+Refer to asic.LAYOUT_ERRORS
+
+
+---------------------------------------------------------------------------
+Assign Layer Statistics
+---------------------------------------------------------------------------
+
+Utilized Assign Layers = 13
+ Empty Utilized Assign Layers = 0
+ Non-Empty Utilized Assign Layers = 13
+Pruned Assign Layers = 0
+
+
+---------------------------------------------------------------------------
+Run Configuration
+---------------------------------------------------------------------------
+
+run_options()
+ verbose_results_file = { ERRORS }
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+hierarchy_options()
+ delete = { }
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+error_options()
+ error_limit_per_check = 1000
+ match_errors = { }
+ match_errors_processing_mode = HIERARCHICAL
+ match_errors_tolerance = 0.0000
+ violation_options = { }
+ report_empty_violations = false
+ clean_classifications = { }
+ report_error_details_limit_per_check = 100000
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Production Environment Variables
+
+HOME = "/home/user17"
+ICV_HOME_DIR = "/home/user17/Synopsys/ICValidator_Verification/tool/icv_install/icvalidator/W-2024.09-3"
+LM_LICENSE_FILE = "5280@14.139.1.126"
+PATH = "/home/user17/Synopsys/ICValidator_Verification/tool/icv_install/icvalidator/W-2024.09-3/bin/LINUX.64:/home/user17/Synopsys/ICValidator_Verification/tool/icv_install/icvalidator/W-2024.09-3/contrib/bin/LINUX.64:/home/user17/Cadence/PVS_Verification/tool/pvs222/bin:/home/user17/Cadence/PVS_Verification/tool/pvs222/tools.lnx86/bin/64bit:/home/user17/Cadence/PVS_Verification/tool/pvs222/tools.lnx86/bin:/home/user17/.gemini/antigravity/bin:/home/user17/.local/bin:/home/user17/.local/bin:/home/user17/.local/bin:/home/user17/Cadence/Virtuoso_CustomIC_Design/tool/ic618/bin:/home/user17/Cadence/Virtuoso_CustomIC_Design/tool/ic618/tools/bin:/home/user17/Cadence/Spectre_Simulation/tool/spectre211/bin:/home/user17/Cadence/Incisive_Simulation/tool/incisive152/bin:/home/user17/Cadence/Incisive_Simulation/tool/incisive152/tools/bin:/home/user17/Cadence/Incisive_Simulation/tool/incisive152/tools.lnx86/bin/64bit:/home/user17/Cadence/Incisive_Simulation/tool/incisive152/tools.lnx86/inca/bin/64bit:/home/user17/Cadence/PVS_Verification/tool/pvs222/tools/bin:/home/user17/Cadence/Quantus_Extraction/tool/quantus212/bin:/home/user17/Cadence/Quantus_Extraction/tool/quantus212/tools/bin:/home/user17/Cadence/Assura_Verification/tool/assura41/bin:/home/user17/Cadence/Assura_Verification/tool/assura41/tools/bin:/home/user17/Synopsys/VCS_Simulation/tool/vcs_install/vcs/W-2024.09/bin:/home/user17/Synopsys/VC_Spyglass/tool/vc_static/bin:/home/user17/Synopsys/Verdi_Debug/tool/verdi_install/verdi/W-2024.09-1/bin:/home/user17/Synopsys/Design_Compiler/tool/Synthesis/syn/W-2024.09-SP1/bin:/home/user17/Synopsys/CustomCompiler_Design/tool/customcompiler_install/customcompiler/W-2024.09-3/bin:/home/user17/Synopsys/HSPICE_Simulation/tool/hspice_install/hspice/W-2024.09-2/hspice/bin:/home/user17/Synopsys/ICC2/tool/icc2/W-2024.09-SP1/bin:/home/user17/Synopsys/ICValidator_Verification/tool/icv_install/icvalidator/W-2024.09-3/bin:/home/user17/Synopsys/LibraryCompiler_Build/tool/lc_install/lc/V-2023.12-SP5-2/bin:/home/user17/Synopsys/Common_Sim_Engines/PrimeSim/primesim/W-2024.09-2/bin:/home/user17/Synopsys/PrimeTime_STA/tool/PrimeTimeSuite/prime/W-2024.09-SP1/bin:/home/user17/Synopsys/Common_Sim_Engines/PrimeWave/primewave/W-2024.09-3/bin:/home/user17/Synopsys/StarRC_Extraction/tool/starrc_install/starrc/W-2024.09-SP1/bin:/home/user17/Synopsys/Synplify_FPGA/tool/synplify_install/fpga/W-2024.09/bin:/home/user17/Synopsys/TestMAX_ATPG/tool/TetraMAXATPG/txs/W-2024.09-SP1/bin:/home/user17/Synopsys/TestMAX_ATPG/tool/TestMAXALE/ale/W-2024.09-SP1/bin:/home/user17/Synopsys/Common_Sim_Engines/XA/xa/W-2024.09-2/bin:/home/user17/Synopsys/coreTools/coretools/W-2024.09-2/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin"
+SNPSLMD_LICENSE_FILE = "27020@14.139.1.126"
+USER = "user17"
+
+6 production environment variables set.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Debug Environment Variables
+
+_ICV_RESTORE_LD_LIBRARY_PATH = "/home/user17/Cadence/PVS_Verification/tool/pvs222/tools.lnx86/lib/64bit:/home/user17/Cadence/PVS_Verification/tool/pvs222/tools.lnx86/lib:/home/user17/Cadence/IC618/tools/lib:/home/user17/Cadence/IC618/tools/dfII/lib:/home/user17/Cadence/INCISIVE152/tools/lib"
+
+1 debug environment variable set.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+Distributed Processing
+ Distributed Cores = 2
+
+
+---------------------------------------------------------------------------
+Performance Statistics
+---------------------------------------------------------------------------
+
+IC Validator Run Time = 0:00:03
+Peak Single Command Memory = 0.000 GB
+
+Distributed Host Memory Usage
+ams17iccoe.jadavpuruniversity.in (2/2)  ....  Average=0.328 GB, Peak=0.328 GB / 15.318 GB
+IC Validator is done.

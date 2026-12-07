@@ -1,0 +1,623 @@
+STIL 1.0 { Design 2005; }
+Header {
+   Title "  TetraMAX(R)  W-2024.09-SP1-i20241018_184514 STIL output";
+   Date "Mon Dec  7 14:36:20 2026";
+   Source "Minimal STIL for design `asic'";
+   History {
+      Ann {*  Incoming_Date "Mon Dec  7 14:35:45 2026"  *}
+      Ann {*  Incoming_Src "DFT Compiler W-2024.09-SP1"  *}
+      Ann {*     Uncollapsed Stuck Fault Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* fault class                     code   #faults *}
+      Ann {* ------------------------------  ----  --------- *}
+      Ann {* Detected                         DT       6227 *}
+      Ann {* Possibly detected                PT          0 *}
+      Ann {* Undetectable                     UD         11 *}
+      Ann {* ATPG untestable                  AU          4 *}
+      Ann {* Not detected                     ND          0 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* total faults                              6242 *}
+      Ann {* test coverage                            99.94% *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {*            Pattern Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* #internal patterns                          43 *}
+      Ann {*     #basic_scan patterns                    43 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {* rule  severity  #fails  description *}
+      Ann {* ----  --------  ------  --------------------------------- *}
+      Ann {* N2    warning      419  unsupported construct *}
+      Ann {* N21   warning        2  unsupported UDP entry *}
+      Ann {* B10   warning        6  unconnected module internal net *}
+      Ann {*  *}
+      Ann {* clock_name        off  usage *}
+      Ann {* ----------------  ---  -------------------------- *}
+      Ann {* clk                0   master shift  *}
+      Ann {* rst                0   master set reset  *}
+      Ann {*  *}
+      Ann {* port_name         constraint_value *}
+      Ann {* ----------------  --------------- *}
+      Ann {* test_mode           1 *}
+      Ann {*  *}
+      Ann {* There are no equivalent pins *}
+      Ann {* There are no net connections *}
+      Ann {* top_module_name = asic *}
+      Ann {* Unified STIL Flow *}
+      Ann {* serial_flag = 0 *}
+      Ann {* PSDF = NO_PSD_FILE *}
+      Ann {* PSDS = 0 *}
+      Ann {* PSDA = #43#1#172/0 *}
+      Ann {* internal_clock = clk *}
+   }
+}
+Signals {
+   "clk" In; "rst" In; "cfg_wr" In; "lane_sel[1]" In; "lane_sel[0]" In; "f_sel[1]" In;
+   "f_sel[0]" In; "mode_wr" In; "mode_in" In; "data_valid" In; "digital_data[31]" In;
+   "digital_data[30]" In; "digital_data[29]" In; "digital_data[28]" In; "digital_data[27]" In;
+   "digital_data[26]" In; "digital_data[25]" In; "digital_data[24]" In; "digital_data[23]" In;
+   "digital_data[22]" In; "digital_data[21]" In; "digital_data[20]" In; "digital_data[19]" In;
+   "digital_data[18]" In; "digital_data[17]" In; "digital_data[16]" In; "digital_data[15]" In;
+   "digital_data[14]" In; "digital_data[13]" In; "digital_data[12]" In; "digital_data[11]" In;
+   "digital_data[10]" In; "digital_data[9]" In; "digital_data[8]" In; "digital_data[7]" In;
+   "digital_data[6]" In; "digital_data[5]" In; "digital_data[4]" In; "digital_data[3]" In;
+   "digital_data[2]" In; "digital_data[1]" In; "digital_data[0]" In; "freeze" In;
+   "test_se" In; "test_si" In { ScanIn; } "test_mode" In; "sensor_sel[15]" Out; "sensor_sel[14]" Out;
+   "sensor_sel[13]" Out; "sensor_sel[12]" Out; "sensor_sel[11]" Out; "sensor_sel[10]" Out;
+   "sensor_sel[9]" Out; "sensor_sel[8]" Out; "sensor_sel[7]" Out; "sensor_sel[6]" Out;
+   "sensor_sel[5]" Out; "sensor_sel[4]" Out; "sensor_sel[3]" Out; "sensor_sel[2]" Out;
+   "sensor_sel[1]" Out; "sensor_sel[0]" Out; "pwm_out[3]" Out; "pwm_out[2]" Out; "pwm_out[1]" Out;
+   "pwm_out[0]" Out; "test_so" Out { ScanOut; }
+}
+SignalGroups {
+   "_pi" = '"cfg_wr" + "clk" + "data_valid" + "digital_data[0]" + "digital_data[10]"
+   + "digital_data[11]" + "digital_data[12]" + "digital_data[13]" + "digital_data[14]"
+   + "digital_data[15]" + "digital_data[16]" + "digital_data[17]" + "digital_data[18]"
+   + "digital_data[19]" + "digital_data[1]" + "digital_data[20]" + "digital_data[21]"
+   + "digital_data[22]" + "digital_data[23]" + "digital_data[24]" + "digital_data[25]"
+   + "digital_data[26]" + "digital_data[27]" + "digital_data[28]" + "digital_data[29]"
+   + "digital_data[2]" + "digital_data[30]" + "digital_data[31]" + "digital_data[3]"
+   + "digital_data[4]" + "digital_data[5]" + "digital_data[6]" + "digital_data[7]"
+   + "digital_data[8]" + "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + "freeze" + "lane_sel[0]"
+   + "lane_sel[1]" + "mode_in" + "mode_wr" + "rst" + "test_se" + "test_si" + "test_mode"';
+   // #signals=46
+   "_in" = '"clk" + "rst" + "cfg_wr" + "lane_sel[1]" + "lane_sel[0]" + "f_sel[1]"
+   + "f_sel[0]" + "mode_wr" + "mode_in" + "data_valid" + "digital_data[31]" + "digital_data[30]"
+   + "digital_data[29]" + "digital_data[28]" + "digital_data[27]" + "digital_data[26]"
+   + "digital_data[25]" + "digital_data[24]" + "digital_data[23]" + "digital_data[22]"
+   + "digital_data[21]" + "digital_data[20]" + "digital_data[19]" + "digital_data[18]"
+   + "digital_data[17]" + "digital_data[16]" + "digital_data[15]" + "digital_data[14]"
+   + "digital_data[13]" + "digital_data[12]" + "digital_data[11]" + "digital_data[10]"
+   + "digital_data[9]" + "digital_data[8]" + "digital_data[7]" + "digital_data[6]"
+   + "digital_data[5]" + "digital_data[4]" + "digital_data[3]" + "digital_data[2]"
+   + "digital_data[1]" + "digital_data[0]" + "freeze" + "test_se" + "test_si" + "test_mode"';
+   // #signals=46
+   "all_inputs" = '"cfg_wr" + "clk" + "data_valid" + "digital_data[0]" + "digital_data[10]"
+   + "digital_data[11]" + "digital_data[12]" + "digital_data[13]" + "digital_data[14]"
+   + "digital_data[15]" + "digital_data[16]" + "digital_data[17]" + "digital_data[18]"
+   + "digital_data[19]" + "digital_data[1]" + "digital_data[20]" + "digital_data[21]"
+   + "digital_data[22]" + "digital_data[23]" + "digital_data[24]" + "digital_data[25]"
+   + "digital_data[26]" + "digital_data[27]" + "digital_data[28]" + "digital_data[29]"
+   + "digital_data[2]" + "digital_data[30]" + "digital_data[31]" + "digital_data[3]"
+   + "digital_data[4]" + "digital_data[5]" + "digital_data[6]" + "digital_data[7]"
+   + "digital_data[8]" + "digital_data[9]" + "f_sel[0]" + "f_sel[1]" + "freeze" + "lane_sel[0]"
+   + "lane_sel[1]" + "mode_in" + "mode_wr" + "rst" + "test_se" + "test_si" + "test_mode"';
+   // #signals=46
+   "_po" = '"pwm_out[0]" + "pwm_out[1]" + "pwm_out[2]" + "pwm_out[3]" + "sensor_sel[0]"
+   + "sensor_sel[10]" + "sensor_sel[11]" + "sensor_sel[12]" + "sensor_sel[13]" + "sensor_sel[14]"
+   + "sensor_sel[15]" + "sensor_sel[1]" + "sensor_sel[2]" + "sensor_sel[3]" + "sensor_sel[4]"
+   + "sensor_sel[5]" + "sensor_sel[6]" + "sensor_sel[7]" + "sensor_sel[8]" + "sensor_sel[9]"
+   + "test_so"'; // #signals=21
+   "_si" = '"test_si"' { ScanIn; } // #signals=1
+   "all_outputs" = '"pwm_out[0]" + "pwm_out[1]" + "pwm_out[2]" + "pwm_out[3]" + "sensor_sel[0]"
+   + "sensor_sel[10]" + "sensor_sel[11]" + "sensor_sel[12]" + "sensor_sel[13]" + "sensor_sel[14]"
+   + "sensor_sel[15]" + "sensor_sel[1]" + "sensor_sel[2]" + "sensor_sel[3]" + "sensor_sel[4]"
+   + "sensor_sel[5]" + "sensor_sel[6]" + "sensor_sel[7]" + "sensor_sel[8]" + "sensor_sel[9]"
+   + "test_so"'; // #signals=21
+   "all_ports" = '"all_inputs" + "all_outputs"'; // #signals=67
+   "_clk" = '"clk" + "rst"'; // #signals=2
+   "_so" = '"test_so"' { ScanOut; } // #signals=1
+   "_out" = '"sensor_sel[15]" + "sensor_sel[14]" + "sensor_sel[13]" + "sensor_sel[12]"
+   + "sensor_sel[11]" + "sensor_sel[10]" + "sensor_sel[9]" + "sensor_sel[8]" + "sensor_sel[7]"
+   + "sensor_sel[6]" + "sensor_sel[5]" + "sensor_sel[4]" + "sensor_sel[3]" + "sensor_sel[2]"
+   + "sensor_sel[1]" + "sensor_sel[0]" + "pwm_out[3]" + "pwm_out[2]" + "pwm_out[1]"
+   + "pwm_out[0]" + "test_so"'; // #signals=21
+}
+Timing {
+   WaveformTable "_allclock_launch_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_multiclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_launch_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_default_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "clk" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "rst" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+      }
+   }
+}
+ScanStructures {
+   ScanChain "1" {
+      ScanLength 172;
+      ScanIn "test_si";
+      ScanOut "test_so";
+      ScanInversion 1;
+      ScanCellType A_ { CellIn "SD"; CellOut ! "QN"; }
+      ScanCellType B_ { CellIn "SD"; CellOut "Q"; }
+      ScanCells { "asic.rst_clk_sync1_reg" A_; ! "asic.rst_clk_sync2_reg" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_counter_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_duty_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_0__pwm_inst.pwm_out_reg_reg" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_counter_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_duty_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_1__pwm_inst.pwm_out_reg_reg" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_counter_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_duty_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_2__pwm_inst.pwm_out_reg_reg" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_counter_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_0_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_1_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_2_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_3_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_4_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_5_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_6_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_duty_reg_7_" B_; 
+      "asic.u_actuators.PWM_GEN_3__pwm_inst.pwm_out_reg_reg" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__0_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__1_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__2_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__3_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__4_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__5_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__6_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_0__7_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__0_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__1_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__2_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__3_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__4_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__5_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__6_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_1__7_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__0_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__1_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__2_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__3_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__4_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__5_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__6_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_2__7_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__0_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__1_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__2_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__3_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__4_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__5_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__6_" B_; 
+      "asic.u_actuators.actuator_duty_cycles_reg_3__7_" B_; "asic.u_actuators.bank_reg"
+      B_; "asic.u_ctrl.clk_div_cnt_reg_0_" B_; "asic.u_ctrl.clk_div_cnt_reg_1_" B_; 
+      "asic.u_ctrl.clk_div_cnt_reg_2_" B_; "asic.u_ctrl.clk_div_cnt_reg_3_" B_; 
+      "asic.u_ctrl.mode_out_reg" B_; "asic.u_ctrl.prescale_cnt_reg_0_" B_; 
+      "asic.u_ctrl.prescale_cnt_reg_1_" B_; "asic.u_ctrl.prescale_cnt_reg_2_" B_; 
+      "asic.u_ctrl.prescale_cnt_reg_3_" B_; "asic.u_ctrl.prescale_cnt_reg_4_" B_; 
+      "asic.u_ctrl.prescale_cnt_reg_5_" B_; "asic.u_ctrl.prescale_cnt_reg_6_" B_; 
+      "asic.u_ctrl.prescale_cnt_reg_7_" B_; "asic.u_ctrl.prescale_cnt_reg_8_" B_; 
+      "asic.u_ctrl.prescale_cnt_reg_9_" B_; "asic.u_ctrl.sel_reg_0_reg_0_" B_; 
+      "asic.u_ctrl.sel_reg_0_reg_1_" B_; "asic.u_ctrl.sel_reg_1_reg_0_" B_; 
+      "asic.u_ctrl.sel_reg_1_reg_1_" B_; "asic.u_ctrl.sel_reg_2_reg_0_" B_; 
+      "asic.u_ctrl.sel_reg_2_reg_1_" B_; "asic.u_ctrl.sel_reg_3_reg_0_" B_; 
+      "asic.u_ctrl.sel_reg_3_reg_1_" B_; "asic.u_sensor.G0_0__U0.cnt_reg_0_" B_; 
+      "asic.u_sensor.G0_0__U0.cnt_reg_1_" B_; "asic.u_sensor.G0_0__U0.sensor_sel_reg_0_"
+      B_; "asic.u_sensor.G0_0__U0.sensor_sel_reg_1_" B_; "asic.u_sensor.G0_0__U0.sensor_sel_reg_2_"
+      B_; "asic.u_sensor.G0_0__U0.sensor_sel_reg_3_" B_; "asic.u_sensor.G0_1__U0.cnt_reg_0_"
+      B_; "asic.u_sensor.G0_1__U0.cnt_reg_1_" B_; "asic.u_sensor.G0_1__U0.sensor_sel_reg_0_"
+      B_; "asic.u_sensor.G0_1__U0.sensor_sel_reg_1_" B_; "asic.u_sensor.G0_1__U0.sensor_sel_reg_2_"
+      B_; "asic.u_sensor.G0_1__U0.sensor_sel_reg_3_" B_; "asic.u_sensor.G0_2__U0.cnt_reg_0_"
+      B_; "asic.u_sensor.G0_2__U0.cnt_reg_1_" B_; "asic.u_sensor.G0_2__U0.sensor_sel_reg_0_"
+      B_; "asic.u_sensor.G0_2__U0.sensor_sel_reg_1_" B_; "asic.u_sensor.G0_2__U0.sensor_sel_reg_2_"
+      B_; "asic.u_sensor.G0_2__U0.sensor_sel_reg_3_" B_; "asic.u_sensor.G0_3__U0.cnt_reg_0_"
+      B_; "asic.u_sensor.G0_3__U0.cnt_reg_1_" B_; "asic.u_sensor.G0_3__U0.sensor_sel_reg_0_"
+      B_; "asic.u_sensor.G0_3__U0.sensor_sel_reg_1_" B_; "asic.u_sensor.G0_3__U0.sensor_sel_reg_2_"
+      B_; "asic.u_sensor.G0_3__U0.sensor_sel_reg_3_" B_; "asic.u_sensor.G1_0__U1.cnt_reg_0_"
+      B_; "asic.u_sensor.G1_0__U1.cnt_reg_1_" B_; "asic.u_sensor.G1_0__U1.cnt_reg_2_"
+      B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_0_" B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_1_"
+      B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_2_" B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_3_"
+      B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_4_" B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_5_"
+      B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_6_" B_; "asic.u_sensor.G1_0__U1.sensor_sel_reg_7_"
+      B_; "asic.u_sensor.G1_1__U1.cnt_reg_0_" B_; "asic.u_sensor.G1_1__U1.cnt_reg_1_"
+      B_; "asic.u_sensor.G1_1__U1.cnt_reg_2_" B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_0_"
+      B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_1_" B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_2_"
+      B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_3_" B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_4_"
+      B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_5_" B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_6_"
+      B_; "asic.u_sensor.G1_1__U1.sensor_sel_reg_7_" B_; }
+      ScanMasterClock "clk" ;
+   }
+}
+PatternBurst "_burst_" {
+   PatList { "_pattern_" {
+   }
+}}
+PatternExec {
+   PatternBurst "_burst_";
+}
+Procedures {
+   "multiclock_capture" {
+      W "_multiclock_capture_WFT_";
+      C { "all_inputs"=N0\r40 N 0NN1; "all_outputs"=\r21 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r46 # ; "_po"=\r21 # ; }
+   }
+   "allclock_capture" {
+      W "_allclock_capture_WFT_";
+      C { "all_inputs"=N0\r40 N 0NN1; "all_outputs"=\r21 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r46 # ; "_po"=\r21 # ; }
+   }
+   "allclock_launch" {
+      W "_allclock_launch_WFT_";
+      C { "all_inputs"=N0\r40 N 0NN1; "all_outputs"=\r21 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r46 # ; "_po"=\r21 # ; }
+   }
+   "allclock_launch_capture" {
+      W "_allclock_launch_capture_WFT_";
+      C { "all_inputs"=N0\r40 N 0NN1; "all_outputs"=\r21 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r46 # ; "_po"=\r21 # ; }
+   }
+   "load_unload" {
+      W "_default_WFT_";
+      C { "all_inputs"=N0\r40 N 0NN1; "all_outputs"=\r21 X ; }
+      "Internal_scan_pre_shift": V { "test_se"=1; }
+      Shift {          W "_default_WFT_";
+         V { "_clk"=P0; "_si"=#; "_so"=#; }
+      }
+   }
+}
+MacroDefs {
+   "test_setup" {
+      W "_default_WFT_";
+      C { "all_inputs"=\r46 N ; "all_outputs"=\r21 X ; }
+      V { "clk"=0; "rst"=0; "test_mode"=1; }
+      V { }
+   }
+}
+Pattern "_pattern_" {
+   W "_multiclock_capture_WFT_";
+   "precondition all Signals": C { "_pi"=\r46 0 ; "_po"=\r21 X ; }
+   Macro "test_setup";
+   Ann {* chain_test *}
+   "pattern 0": Call "load_unload" { 
+      "test_si"=0011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011001100110011; }
+   Call "multiclock_capture" { 
+      "_pi"=1011110010000100110000001110011011010000110101; "_po"=LLLLLHLLHLHHLHLHLHHLH; }
+   "pattern 1": Call "load_unload" { 
+      "test_so"=HHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLLHHLL; 
+      "test_si"=0000000000000000000000001000011000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010; }
+   Call "multiclock_capture" { 
+      "_pi"=101010010000101110000001100111011010000111P001; "_po"=HHHHHLHHLHHHHHHHHHHLH; }
+   "pattern 2": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHL; 
+      "test_si"=1100101010000000100111100001011000111010010000011101110000011000011111101010010111111000000000011000100110100101111010001011010100101000111111111111111111010111010101110011; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11111110011111111100111101111111111010110001; "_po"=LLLLHHHLLHLLHHHHHLHHL; }
+   "pattern 3": Call "load_unload" { 
+      "test_so"=LLLLHLLLHLLLLLLLLLHLLHLLLLLLLLLLLLLLLLLLLLLLLLHLLLHHLLLLLLLLLLLLHLLLHHLHLHLHHLHLLLLLLHHHHHHHHLHHHHHHHHLLLHLHHLHLLLLHLHHLLHLLHLHLHHLHLHHHLHHHHHHHHLLLLLLLHLHLHLLLHLHLHLLHLLHH; 
+      "test_si"=0011010010000111000000011100000001000100100100111101110000000001011100010000000000000011110100011010011101011010100000011100101010000000011111111000000010101000101010000000; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11101110001001111111111011111110111001010011; "_po"=LLLLHLHHHLHHLHHLLHHLH; }
+   "pattern 4": Call "load_unload" { 
+      "test_so"=HHLLHLHHLHHHHLLLHHHHHHLLLLLLLLLLLLLLLLLLLLLLLLLLHHHLLLHHHHHHHHHHLLLLHLHHHHHHHHLHHHLHHLLLLLHLHHHLLHLHHLLLHLHLLHLHHLLLLLLLLLHHLHLHHLLLLLLLLLLLLLLLLHHHHHHHLLLHLHHHLHLHLHHHHHLH; 
+      "test_si"=1110100110100101000100000011001111011111110001000010100000011000000111010101101000000111001011100101100001010110000100000011110111010110000100100111111110100100111001001110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01111111100110010011111111110111000010100001; "_po"=HHLLHLHHLLLHHHLHHLHLL; }
+   "pattern 5": Call "load_unload" { 
+      "test_so"=LLLLLHLLLHHLLLLHLLLHLLLLLLLLLLLLLLLLLLLLLLLLLLHHHHLLLHLLLLLLLLLLHHHLHLHLHLHLLHLHHHHHHLLLHHLHLLLHHLHLLHLHHLHLHLLHHHHLHHHLHHLLLLHLLLHLHLLHHLLHHLHLLLLLLLLLHLLHHLHHLLLHHLHHLHLH; 
+      "test_si"=0000000010110000100011110100100100111101110101010100011000000000110010000000000011010000000000000000001101000111010010110000101001010000001010100010101001011111111111111110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P10000000110100101000000000000001010000100001; "_po"=LHLLLHLLHLLHLLLLLLLHH; }
+   "pattern 6": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLHHLHHLHHLLLLHLLLHLHLHLHLHHLHHLLLLLLLLLLLHHLLLLLLLLLLHLHLHLHHLLLLLLLHLLLLLLLLHLHLHHHLLLHLHHLHHHHHHHLHLHHLHHLLLLLHLHLHLHHHLHLHHLLHHHHHHHHHLLLLLLLHLH; 
+      "test_si"=1010101110000111000000001011011011000010001010010101000000011000100001000000000000000001010010100001110111111111111111101111111111111111110101001110000000111100100000000011; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11111111001011010111110001000010110011100011; "_po"=HLHHHLHHLHHLHHHHHHHLL; }
+   "pattern 7": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHHLHLLHLLHLLHHHHLHHHLHLHLHHLHLHHLLLLLLLLLLLLLLLLHLLHHHHHLHLHLHLLHHHHHHHLHLLLLLHHLHHHHHHHHLLLLLLLHLHHHHHHHHLLLLLLLHHLHLHLHHLLHLLLLLLLLLLLHHLHLLLLLLLLHH; 
+      "test_si"=1101010101100011110000111011101100100111100001101000100000011000110111111111110110101011111001111111111000000001111111111011111111111111100000010000000000000000001111111111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11011100000100111111100011000101001000000011; "_po"=HLLLHHLHLLLHHLLHHLLLL; }
+   "pattern 8": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLHLHHLLLLLLHHLLLLHLLHHLHLHHHHLLLLLLLLLLLLLHLHLHHLLHHHHHHHLHLLLLLHHHLLHLHLLLLLHHLLLLLLLLLLLLLLLHHHLLHLHLHLLLLLLLHLHHHHHHLHLLLLLLLLHLLLLLLLLLLLLLLLHHH; 
+      "test_si"=1100101100011000111101111011011011011001011011001010011000011000010111111111110111101000001100010011010001111101101000011110111111111100000000011111111001001001111101111100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11001010011001001111000101010101001111100001; "_po"=LLLLLHLLLHLLHLLHHLLHL; }
+   "pattern 9": Call "load_unload" { 
+      "test_so"=LLHHLHLLHHHLLHHHLLLLHLLLLLLLLLLLLLLLLLLLLLLLLLHLLHLHHLLHHHHLHLLLHLHLLLLLLLLLLLHLLLLHLHHHHHLLHHHLHHLLHLLHHLLLLLHLLHLHHHHLLLLHLLLLLLLLLLHHLHHHHHHLLLLLLLLHHLHHLHHLLLLLHLLLLLLH; 
+      "test_si"=1011110111000011100110100100101111001101111110000000000000011000111110110111110111110110100110101001100010111100110000010111010001110100101111000111101111110101011110110110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00010100110110011110000011100010110010010011; "_po"=LLLHLHLLHHLLLLLLHHLLL; }
+   "pattern 10": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHLLLLLLLLHLHLHLLHHLLHLHLHHHHLHHHLLLLLLLLLLLLLLHHLLHLLLLLHLLLLLHLLHLHHLLHLHLHHLLHHHLHLLLLHHLHLLLLLLHLLLHLHHHLLLHHLLHHLLLLHHHLLLLHLLHHLLHLHLHLLLLHLLHHLH; 
+      "test_si"=1101111001000001110001111101111010110010110111000111110000011000111111011111111011111111010011010100010100000001000000001100000011111111001001001011000011000010110011111101; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01101001101000111100001111000100011010110011; "_po"=LHHHLLLLLLLHLLHHLLHLL; }
+   "pattern 11": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLHLLHHLLHLHLLLHLHLLLLHLHHHHLLLLLLLLLLLLLLLHLLLHLHLLLLLLLLHLLLLLLLLHLHHLLHLHLHHHLLLHHHHHHHHLLLLLLLHLHLLLLLLLLLLLLLHHHLHHLHHLHLLHHHHHHHHHHLHLLHHLLLLLHHH; 
+      "test_si"=0111111000101110001111110010010001010111111100000001110000011000111111101011100100000011011001110011010011111000111110110111100111110111111101110111011111100101100111111100; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01100001010111001000010100010011101000010011; "_po"=LLLHLLHHHLLLLLLHLHHHH; }
+   "pattern 12": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLHLLHLLHHLLLHLHHLLLLLHHHHHLLLLLLLLLLLLLLLLLHLLHLHLLLHHLHHHHHHLLHLLHHLLLHHLLHLHHLLLLLHHHLLLLLHHHHLLLLHHLLLLLHLLHHLLLHLLLHLLLHLLLHLLHHLHLLHHLLLLLLHLH; 
+      "test_si"=0010111000101001110011010000100010001111011100000011000101111000011000110001100110111101011100000000100010011001111110101101100001110111000011101010011100010110000011010000; }
+   Call "multiclock_capture" { 
+      "_pi"=001011000010101010000010111011110010110101P101; "_po"=LLLLHHHLLLHLHLHLHHLLH; }
+   "pattern 13": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHL; 
+      "test_si"=1001011111110100111100000000100011101011100110111111110000001000101101011000110011011100101110100000010001001111000010001111010011110101110001010011111110111011111111101110; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01100001010011000001011101111001110011100011; "_po"=HLHHLHLHHHHHHLHLHLHHL; }
+   "pattern 14": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHHHHHHLHHHLLLHLHLLLHHLLHLLLLLLLLHHHHHHHLLLLHLLHLHLLHHHLLHHLLHLLLHHLHLLLHLHHHHHHLHHHLHHLLLLHHHHHLLHLLLLHLHHLLLLHLHHLLHHHLHLHHLLLLLLHHLLLHLLLLLLLLLHLHLH; 
+      "test_si"=1101101011110100101001001100111001111011110010000111010000011000001111111000001101010010100111101001000101001011111101010001010101110000011011101110111111010100101111011100; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10110000100010000010111000101000111001100011; "_po"=LHLLLLLLLHLLHHHHLLHHL; }
+   "pattern 15": Call "load_unload" { 
+      "test_so"=LLLLLLLHLLHLHLLLLLLHHHLLLLLLLLLLLLLLLLLLLLLLLLHHHLLLHLLLLLLLLLLLHHLLHHLLLHHHHHLLHLHLHHLLLLLLLHLLHLHLHLLLHLHHLHLLLLLLHLHLHHHLHLHLHLLLHHHHHLLHLLLHLLLHLLLLHHHLHLHHLHLLLLHLLHLH; 
+      "test_si"=0110110101101010010101100000111100111101011100110001110000011000001110010100001110101101010011010100101010100010000000011000000000111111100110100100010000011011010000100001; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11010001000001100101110100010001000001010001; "_po"=LLLLHHHHLLHHLLLLHLLHH; }
+   "pattern 16": Call "load_unload" { 
+      "test_so"=LLLHLLLLHLHLLLLLHLLLHHLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLLLLLLLLLLLLLLHLLHLLLLHHHLHHLLLHLLHHLHLHHLLHLHLHHLHLHLHLHHHLLLLLLLLLLLHHHHHHHHHLLLLLHLHHLLHLHHLHHHLHHHLHLLHLLHLHHHHLHHHHH; 
+      "test_si"=0010011101001011111010011110010010111110000110001101110000011000011111001110010011101000011001010011010000110011000000011010000111000000011101100111011011111000001110000011; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11110000000011111011101111111000111011000011; "_po"=LHLLLHHLHLHLLLLLHHLLH; }
+   "pattern 17": Call "load_unload" { 
+      "test_so"=LLHLLLLLHHLLLHLLLLLHHLLLLLLLLLLLLLLLLLLLLLLLLLHHLLHLLLLLLLLLLLLLHLLLHHHHLLLHHLHHLLLHLHHHHHLLLLLLHHHHHHLHHHLLHHLLHHHHHHHLLHLHHHHLLLHHHHHHHLLLHLLHHLLLHLLHHLLLLHHHHHLLHLLLLLHH; 
+      "test_si"=1000001000011111001010101001100011110111100001000000000111100100000010100011010101001110111100010000100111110111111111111111011111111111001011110100000000101110011111000000; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10010010000011000111010001101011101111100001; "_po"=LLLLLLLLHHLHLLHHHHHLL; }
+   "pattern 18": Call "load_unload" { 
+      "test_so"=LHHHHHLHHHHLLLLLHHLHLHLLLLLLLLLLLLLLLLLLLLLLLLHHHHHHHHHLLLLHHHLLHHHHLHLHHHLLHLHLHLHHLLLHLLLLHHHLHHHHLHLLLLLLHLLLLLLLLLLLLLLLHLLLLLLLLLLLLHLHLLLLHLHHHHHHHLLHLLLHHLLLLLHHHHLH; 
+      "test_si"=0100000110011101100010111000011011011101011000000010000000011000000100010001100010100111011110001000011111111100100000011111110010000000000101111010000001010110101101010010; }
+   Call "multiclock_capture" { 
+      "_pi"=0P11100100000100001110100111010101011110000011; "_po"=LLLLHLLHHHHLHLLHHLHLH; }
+   "pattern 19": Call "load_unload" { 
+      "test_so"=HLHHHHHLLHHLLLHLLHHHLHLLLLLLLLLLLLLLLLLLLLLLLLHHHHLHHHLLLLLLLLLLHHHHLHHLHHHLLHHHLHLHHLLLHLLLLHHHLHHHHLLLLLLLLLHHLHHHHHHLLLLLLLHHLHHHHHHHLHHLHLLLLHLHHHHHHLHLHLLHLHLLHLHLHHLH; 
+      "test_si"=0010000001001110110001110100100001101100000010000011000000011000101111101000110001010001111111000100000000011010000111000000001100000000111111011111111110001110110011110001; }
+   Call "multiclock_capture" { 
+      "_pi"=0P00001000001010011101001011101010111000010011; "_po"=HLHHHHLLHLLHHHLLHLHHH; }
+   "pattern 20": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLHHLHHHHLHLLLLLHHHHLHHHHHLLHHLLLLLLLLLLLHLLHLLHLHHHLLHHHLHLHHHLLLLLLLHHHLHHHHHHHHHLLHLHHHHLLHLLHHHHHHLLLLLLLLLLHHLLLLLLLLLLLLLLHHHHLLLHLLHHLLLHLLHH; 
+      "test_si"=0001000000110111011100000110111010110010011000010100100000011000101110010100011100101010110111000010001111101101111011110011111111101111100001110000011011101111101011111111; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01010000010000111010011110010101010000110001; "_po"=LLLLHLLLHHHLLHHHLLHLH; }
+   "pattern 21": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLHLLLHLHLLLHHLHHLLLLLHLHLHHLHLLLLLLLLLLHHLLHHHLHLHHHLLLHHLHLHLHLLHLLLHHHHLHHHHLLLLHLLHLLLLHLLHHHHLLLLLLLLLHLLLHLHHHHLLLHHHHHLLHHHLHLLLLLHLHLLLLLHHH; 
+      "test_si"=1000100010001011101110000101111101010101100100101000000000011010000000001010001100010111011011100001000101101101011010110001111111111111100000010111100001001011011010101000; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10100000100011110100111000101010000000110011; "_po"=LLLHLHHHLHLLLLHHHHHLL; }
+   "pattern 22": Call "load_unload" { 
+      "test_so"=LHHHLHHHLHHHLHLLLHLLLHLLLLLLLLLLLLLLLLLLLLLLLLLHLHHHHHHHHHHLLHHLHHHHHLLLHHHLLHLLLLLHLLLLHLLHLLLHHHHLHHLLHLLHLLHLHLLHLHHHLLHHHLHLLLLLLLLHLHHHHHHLHLLLLHHHHLHHLHLLHLLHLHLHLHLH; 
+      "test_si"=1101010100001011000000000110011010001110110010111011010000011000011111000001010010110101011101101001101111011101110000011010110010100000011101111111111111001001000010010110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00110011000001011001111011001111110000010001; "_po"=LHLLHHHHHHLHLLLLLLHLL; }
+   "pattern 23": Call "load_unload" { 
+      "test_so"=HLLLLLLLLLLHLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLHLLLHLLLLLLLLLLLLLLHLHHHHHLHLHHLHLLHLHLHLLLHLLHLHHLLHLLLLHLLLHLLLHHHHHLLHLHLLHHLHLHHHHHHHLHLLLHLLLLLLLLHHHHLHHLHHHHLHHLHHLH; 
+      "test_si"=1111101111011011010111001101000010000010100111101010110000011000110011000000110101100110011110101101111111101111110111101111100011111100100110101001110010110111011101111011; }
+   Call "multiclock_capture" { 
+      "_pi"=0P11010100000000000011110100000100110001000011; "_po"=HLHLLHHLLHHHHLHHHHHHL; }
+   "pattern 24": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHHLLHLHHHHLHHHHHLHLLLHLHLHLHLHLLLLLLLLLLLLLLHHHLLLLHHHHLLLLLLLLLLLHLHLHLLHLLLHLHLLLLLHLLLLLLHLLLHHLLLLLHHHLLLLLHLLHHHLLHLHLHHLLLHHHHLLHLLLHLLLHLLLHLHH; 
+      "test_si"=1110110000110011011110100100101101011010111110001000110000011000011110100110001110001011111111001111110001101011101111101111110111111110111001101000011101101101111100000010; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11011010000110110111101111010010010010100001; "_po"=LLHHLHLHLLLHLHHLHLLLL; }
+   "pattern 25": Call "load_unload" { 
+      "test_so"=LHLLLLLLHHHLLLLLLHLLHLLLLLLLLLLLLLLLLLLLLLLLLLHHLHLHLLLLLLLLLLLLHLLLHLHHHLHHHHLHLHHLLLLLLLLLLLHHLLLLLLHHHLLHLHLLLHLLLLHHLLLLLLHLLLLLLLHLLLLHHLLHLHHHHLLLHLLHLLHLLLLLHHHHHHLH; 
+      "test_si"=1111011011011001101111010010111000100111110001111111100000011000100011110011001111000101111111000111011011010010111000111101111011011111111000010111111111111001111110111100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11110100001011101111011011100100001001010001; "_po"=LLLLHLLHHLHHLLLHHLHLL; }
+   "pattern 26": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLHLHLLLLLLLLHLHLLHHHLLLHLLLLHLLLLLLLLLLLHHHHLHHHHLHHHHLHHLHLLLLHLHHLLLHLLHLHHHHLLHLHHLHLLLHHHHHLLHLLLLHLLHLLLLHHHLLLLLLLLLLLLLLHHLLLHHLLLLLLHLLLHLH; 
+      "test_si"=1110101000110010000011001001010010011011111110111111100000010011111110111101110011011100001111011010110001110111101000100010010001010010010010000001010001011011101110001001; }
+   Call "multiclock_capture" { 
+      "_pi"=1010011010010001101110110001010011100111010111; "_po"=LLLLLLHHLHHLLLHLLHHHL; }
+   "pattern 27": Call "load_unload" { 
+      "test_so"=LLLHLHLHHHLLHHLHHHHHLLHHLHHLHLHHLHHLLHLLLLLLLHLLLLLLLHHHHHHLHHLLLLLLLHLLLLHLLLHHLLHLLLHHHHLLLLHLLHLHLLHHHLLLHLLLLHLHHHLHHHLHHLHHHLHLHHLHHLHHLHHHHHHLHLHHHLHLLHLLLHLLLHHHLHHL; 
+      "test_si"=1111010100011001000001101000000101101111110111101101110100011001011111111110111001101110000111101101011000111110101000000001000100110001001001000100001000001101101111100100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00110100100101011101100011100111001011100111; "_po"=HHLLHHLHHLLHHLLLLLHLL; }
+   "pattern 28": Call "load_unload" { 
+      "test_so"=LLLHLHLHHHLLHHLHHHHHLLHLHHHHHHLHLLHLLLLLLHLLLLHLLHLLLHLHHHLLHHLHLLLLLLLLLLHLLLHHLLHLLLHHHHLLLLHLLHLHLLHHHLLLLLHLHLHHHHHHHHLHHHLHHLLHHHLHHLHHLHHHLHHHHLHHHHHLLHLLHLLLLLHHLHHL; 
+      "test_si"=1110101111010010010000111110101110111011111111001000000000011000101001111011000000001111110011111111100100101111001100111010101001111111010100010100001110100111111101111100; }
+   Call "multiclock_capture" { 
+      "_pi"=1P01011011001000001011000000010101101011110011; "_po"=HHLHLHLLLLLLLLHLLLLLL; }
+   "pattern 29": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLHLHLLLHLLLHLLLLLLLLHLLHHHHHLLLLLLLLLLHHHLLLLLLHLLHHHHHHHHLLLLLLHHLLLLLLLLLHHLHHLHLLLLHHLLHHHLLHLHLHLHHLLLLLLHLLHLHHHLHLHHHHLLHHLHHLLLLLLLHLLLLHLH; 
+      "test_si"=0111010101101001001100110111110001111111111101011011100000011000101110011101101000000101111001110111111011111111010000011101011111001100011100100111000001111010101000000001; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10110110010000010110000000101011011111100001; "_po"=LLLLLLLLHLLLLLLLLLHHH; }
+   "pattern 30": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLLLLLHHHLLLLLLLLLLLHLHLLHLLLHLLLLLLLLLLLHLLHHHLLLHLLHLHHHHHHLHLLLLHHLLLHLLLLLLHLLLLLLLLHLHHHHHLLLHLHLLLLLHHLLHHLLLLHHLHHLLLHHHHHLLLLHLHLHLHHHHHHHHH; 
+      "test_si"=1011101010100100100110011101011110111111111110000000110000010000100001101110111100000000111100011011111101011101001100011001111110111111001000001001100010101101101111110100; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10101100100000101100000101010110111010010001; "_po"=HHLLLLHLLLHLLLLLLLLLL; }
+   "pattern 31": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHLLLHLHLLLLHLLLLLLLLLLLHHHHHHHLLHHHHHHLLLLLHHHHLHLLLLLLHHLHLLLLHLLHHLHHLHHLHLHLLLLHLHLLLHLHHLHLLLHLHHLLLLLLHLLLLLHLHLHHHHHLHHLLHHHHHLHLLHLLHLLLLLLHHLH; 
+      "test_si"=1101110101000010010111101110100111111111110111110010000100011000100000110111010110000010011110000101110001111110111111100011001000110001100111001101111110011111011111111010; }
+   Call "multiclock_capture" { 
+      "_pi"=0P00011001000011011000000011101101111000110011; "_po"=HLHHLHLLLHLHLLLLLLLHL; }
+   "pattern 32": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLHLLLHLHHLLLLLLLLLLLHLLLLLHHLHHHHLHHHLHLLLHHHHHHLLHLLLHLHLLHHHHHLHHLLLLHHHHLHLLLHHHLLLLLLHLLLLLLHLHHLLHHLHHHLLHHHHHHHLLLHHLLHLLLLLHHHLLLLLHLLLLLLLHLLH; 
+      "test_si"=1000000100011001011101000111010111111111110110000000100001011000101011101101010010100110101000110100110110001101011111111100101111010010011000011110001110110010101100100101; }
+   Call "multiclock_capture" { 
+      "_pi"=0P00000100010011111000000011110111011010100001; "_po"=HHLHLLHLHHHHLLLLLLLHL; }
+   "pattern 33": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHHHLLLHLHLLLLLLLLLLLHLLHHHHHHHLHHHHLHLHLLLLHLHLLLHLLHLHLHHLHLHHLLHLHLHHHLLHLHHLLLLLHHHLLHLHLLLLLHHLLHHLHLLLLHLHHHLHLLHHHHLLLLHHHLLHLLLHHLHLHLLHHLHHHHH; 
+      "test_si"=0100000010011100101110001011001111111111010111100000000000111000100101111110100001010011010000011000010001111001111001111100011000001101111010101111111111101110111111111110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11001000100101110000001110101110011100010011; "_po"=LLLLLHHHLHHHLHLLLLLLH; }
+   "pattern 34": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHHLHLLHHLLLLLLLLLLHLHLLLLHHHHHHHHHHHLLHLLLLHHLHLLLLLLHLHHHHLHLHHLLHLHHHHHLLHHHHLLHHLLLLHHLLLLHHLLLLLHHHLLHHHHHLLHLLLLHLHLHLLLLLLLLLLLHLLLHLLLLLLLLLLLH; 
+      "test_si"=0101111000101000110001010011000011111111000110110101010010011000110110111101111101110001111101100110001101110101011010001110000011101000010110101111110110101010011001101100; }
+   Call "multiclock_capture" { 
+      "_pi"=0P00010101011100011000011110101011001011010011; "_po"=HHHLLHHHHLHHHHLLLLHHH; }
+   "pattern 35": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHLHHLLHHHHLLLLLLLLHHHLLHLLHLHLHLHHLHHLHLLLLLHLLHLLLLHLLLLLHLLLHHHLLLLLHLLHHLLHHHLLHLLLHLHLHLLHHLLHLLLHHHHHLLLHHLLLHLHLLHLHLLLLLLHLHLLHLHLHHLLHHLLHLHLH; 
+      "test_si"=1101000111110010111010110101100011111111001010100001000000011100101110011100010011100011001001011000001000000010000001101011010110011000000111001001101100011000000011011110; }
+   Call "multiclock_capture" { 
+      "_pi"=0P00101110101001001000111111100001000000000011; "_po"=HHHLHHLLHLLLHHLLLLHHL; }
+   "pattern 36": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLHLLHHHLLLLLLLLHHLHLHLHHHHLHHHHHHHLLHLLLHLLLHHLLLHHHLHHLLLHHHLLHHLHHLHLLHHHHHHHHHHHHHLHHHHHHLHLLHLLHLHLLHHLHLLLLHHLLLHHLHHLLHLHLLHLLHHHHHHHLLHLLHLH; 
+      "test_si"=1001011000001111111111100100110011111101101000110101000000011001110010001100110100101010110011100111000111111001111101111100111010110101000110000001010111101010001010001110; }
+   Call "multiclock_capture" { 
+      "_pi"=0P00011001000101101001111101110101111010100011; "_po"=LHLHHLLLHHLLHLLLLLHHL; }
+   "pattern 37": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLHHLHHLLHHLLLLLLHLLHLHHHLLHLHLHHHHHHHLLHHHLLHHLHHHLLHHLLHLHHLHLHLHLLHHLLLHHLLLHHLLLLLLLHHLLLLLHLHLLLHHLLLHLHLLHLHHLHHLLHHHHHHLHLHLHLLHLHLHHHLHLHHHLHLH; 
+      "test_si"=0100101111010111111011010000011111111100110010001110110000011000011110100110011010000101011001110011101010000101111110101111110111111011001001010001001011001110011111100101; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10110010001111010011110110101011011000010001; "_po"=LLHLLLLLLHHLLHLHHLLLH; }
+   "pattern 38": Call "load_unload" { 
+      "test_so"=LLLLLLHLLHLLLLHLLLLHLHLLLLLLLLLLLLLLLLLLLLLLLLHHLLLHLLLLLLLLLLLLLLLLHLLHLHHHHLLHLLHHLHHLHLLHHLLLHHLLLHHHLHHHHLHLLLLLLHHLLLLLLLHLLLLLLHLHLHLHHLHLHHHLHHLHLLHHLLLHHLLLLLLHHLHH; 
+      "test_si"=0101101100111101011001111110000111110100011100101110111011100101101001000001100000010011111011110010111111011001111111011010100011111101100011010000110110110110011100110011; }
+   Call "multiclock_capture" { 
+      "_pi"=0P01100000001101011111101110100001101010010011; "_po"=HLLLLHHLLLLLLHLHLLLHH; }
+   "pattern 39": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLLLLHHHHLLLLLHLHHHLLLHHLHLLLHLLLHLLLHHLHHLHLHHLHHHHHLLHHHHHHLHHLLLLLHLLLLHHLHLLHLLLHLLHHLLLLLLHLHLHLHLHHHLLLLLLHHHHHHLLHLHHHHLLHLHLLLHLLHHLLLHHLHLLHH; 
+      "test_si"=1010110110011110101100110111001011010110100110111001100011110110110100100000111000001001111101111001010011100110011100000110101101100100000111100001110111111110101111101111; }
+   Call "multiclock_capture" { 
+      "_pi"=1P00000000011110111111011100000011111000100011; "_po"=LHHHLHHLHLLHHLLHLHHLL; }
+   "pattern 40": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLLHLLLHHLHLLHLHLLHLHHLLHLLLHHLHHHHLLLLHLHLLLHLHHLHHHHHLLLHHHHHLHHLLLLLHLLLLHHLHLLHLLLHHLLHHLLHLLLLHLLHLHLLHLLHHHLLLHHLLLLHHHHLLLHLHHLLLLLHLHLLLLLHLHHH; 
+      "test_si"=0010100000101001110100100101000011000111011000010010000000101110111110110010110001011111100001010111100101101001001110111110000111101001101101010111111010011011000110101110; }
+   Call "multiclock_capture" { 
+      "_pi"=1P11000100101000000110110011110000001011110011; "_po"=HLLHHHHLHHLLLHLHHHHHH; }
+   "pattern 41": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLHHLHLHHHHLLHHHLLLHLLHHHHLHHLHHHHHHHLHLLHLHLLLLLHHLHHLHHLLLLLHLHLLHLLLLLLLLHHLLHLLHLLHLHHLHHLLLHHHLLLHHHHLLLLHLHHHHHLLHLHLHLLLLLLHHLHLLHLLHHHLLHLHLHLH; 
+      "test_si"=1001010000000100111110011000001011001001100100000110100110000011101111011001011000101111110100101011110110110010110011011011001010101111010110111111111101001000000000010101; }
+   Call "multiclock_capture" { 
+      "_pi"=1P10001001010000001101101111100000011011100001; "_po"=LHLHLHHHLLHHHLHLHHHLL; }
+   "pattern 42": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLHLLHHHHHLHLLHHLHHLLHHLHHHHHLLHLHHLLHHHHHLHLHLLLLHHHLHHLHHLLLLLHLHLLHLLLLLLLLHHLLLLLHLLHHLHLLHHLHLLLHLLHHLHLHLHLLLHHLHLLHLLLLLLLLLHLLHHLHHHHHHHHHHLHHHH; 
+      "test_si"=0100101010000010011011100100101001101010010010100000101100010101110111101100100100010111111010010101111011010101001001110110100101101010111011001001001100000100000000101010; }
+   Call "multiclock_capture" { 
+      "_pi"=0P10010010100010011011011111000000011011010011; "_po"=HLLLHHLLHHLHLHHLHLHLH; }
+   "end 42 unload": Call "load_unload" { 
+      "test_so"=LLLLLLLLLLLLLLLLLLLLLLLHHLHHLHLHHLLHLHLHHLHHLHLHHHHHLHLLHHHLHLHHLLHLLLHHHHLHHLHHLLLLLHLHLLHLLLLLLLLHHLHHLLHLHLHLHHLHHLHHHLLHLHHLHLLHLHHLLLLHLLHHLHHLHHLHLLHHHLHHHHHHHHLHHLLH; }
+}
+
+// Patterns reference 133 V statements, generating 7657 test cycles

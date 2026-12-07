@@ -1,0 +1,26 @@
+Command: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/05_atpg/work/./simv_atpg +tmax_serial -l /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/05_atpg/logs/atpg_sim.log
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version W-2024.09_Full64; Runtime version W-2024.09_Full64;  Dec  7 14:36 2026
+#############################################################################
+ MAX TB Version W-2024.09-SP1
+ Test Protocol File generated from original file "/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/05_atpg/outputs/asic_patterns.stil"
+ STIL file version: 1.0
+#############################################################################
+
+XTB: Setting runtime option "tmax_serial" to 43.
+XTB: Enabling serial simulation for all patterns.
+XTB: Starting serial simulation of 43 patterns
+XTB: Begin serial scan load for pattern 0 (T=200.00 ns, V=3)
+XTB: Begin serial scan load for pattern 5 (T=87200.00 ns, V=873)
+XTB: Begin serial scan load for pattern 10 (T=174200.00 ns, V=1743)
+XTB: Begin serial scan load for pattern 15 (T=261200.00 ns, V=2613)
+XTB: Begin serial scan load for pattern 20 (T=348200.00 ns, V=3483)
+XTB: Begin serial scan load for pattern 25 (T=435200.00 ns, V=4353)
+XTB: Begin serial scan load for pattern 30 (T=522200.00 ns, V=5223)
+XTB: Begin serial scan load for pattern 35 (T=609200.00 ns, V=6093)
+XTB: Begin serial scan load for pattern 40 (T=696200.00 ns, V=6963)
+XTB: Simulation of 43 patterns completed with 0 mismatches (time: 765700.00 ns, cycles: 7657)
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 765700000 ps

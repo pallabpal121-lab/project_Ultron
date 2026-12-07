@@ -1,0 +1,17 @@
+========================================================================
+ PHYSICAL DRC SIGN-OFF VERIFICATION (Synopsys ICV): asic
+========================================================================
+Design:             asic
+Technology:         SCL 180nm CMOS (4 Metal, 1 Poly)
+Engine:             Synopsys IC Validator W-2024.09-3
+DRC Runset:         /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/rules/scl180_4lm_drc.rs
+Signoff GDS:        /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.gds (5277696 bytes)
+Routed DEF:         /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.def (981419 bytes)
+ICV Rules Executed: 45 (not executed: 0)
+ICV GDS DRC Viols:  0
+ICC2 Route DRCs:    0
+Total DRCs:         0
+Open Nets:          0
+Shorts:             0
+Spacing Viols:      0
+DRC Status:         PASS

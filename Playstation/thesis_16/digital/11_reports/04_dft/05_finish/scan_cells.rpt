@@ -1,0 +1,198 @@
+ 
+****************************************
+Report : Scan path
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:36:14 2026
+****************************************
+
+========================================
+TEST MODE: Internal_scan
+VIEW     : Existing DFT
+========================================
+
+========================================
+AS SPECIFIED BY USER
+========================================
+
+
+========================================
+AS BUILT BY insert_dft
+========================================
+
+Scan_path     Cell_#    Instance_name            Clocks
+---------     ------    -------------            ------
+I 1           0         rst_clk_sync1_reg        clk 
+              1         rst_clk_sync2_reg
+              2         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_0_
+              3         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_1_
+              4         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_2_
+              5         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_3_
+              6         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_4_
+              7         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_5_
+              8         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_6_
+              9         u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_7_
+              10        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_0_
+              11        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_1_
+              12        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_2_
+              13        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_3_
+              14        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_4_
+              15        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_5_
+              16        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_6_
+              17        u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_7_
+              18        u_actuators/PWM_GEN_0__pwm_inst/pwm_out_reg_reg
+              19        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_0_
+              20        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_1_
+              21        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_2_
+              22        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_3_
+              23        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_4_
+              24        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_5_
+              25        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_6_
+              26        u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_7_
+              27        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_0_
+              28        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_1_
+              29        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_2_
+              30        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_3_
+              31        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_4_
+              32        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_
+              33        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_6_
+              34        u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_
+              35        u_actuators/PWM_GEN_1__pwm_inst/pwm_out_reg_reg
+              36        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_0_
+              37        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_1_
+              38        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_2_
+              39        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_3_
+              40        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_4_
+              41        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_5_
+              42        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_6_
+              43        u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_7_
+              44        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_0_
+              45        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_
+              46        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_2_
+              47        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_3_
+              48        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_4_
+              49        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_5_
+              50        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_6_
+              51        u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_7_
+              52        u_actuators/PWM_GEN_2__pwm_inst/pwm_out_reg_reg
+              53        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_0_
+              54        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_1_
+              55        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_2_
+              56        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_3_
+              57        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_4_
+              58        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_5_
+              59        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_6_
+              60        u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_7_
+              61        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_
+              62        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_1_
+              63        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_2_
+              64        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_3_
+              65        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_4_
+              66        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_5_
+              67        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_6_
+              68        u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_7_
+              69        u_actuators/PWM_GEN_3__pwm_inst/pwm_out_reg_reg
+              70        u_actuators/actuator_duty_cycles_reg_0__0_
+              71        u_actuators/actuator_duty_cycles_reg_0__1_
+              72        u_actuators/actuator_duty_cycles_reg_0__2_
+              73        u_actuators/actuator_duty_cycles_reg_0__3_
+              74        u_actuators/actuator_duty_cycles_reg_0__4_
+              75        u_actuators/actuator_duty_cycles_reg_0__5_
+              76        u_actuators/actuator_duty_cycles_reg_0__6_
+              77        u_actuators/actuator_duty_cycles_reg_0__7_
+              78        u_actuators/actuator_duty_cycles_reg_1__0_
+              79        u_actuators/actuator_duty_cycles_reg_1__1_
+              80        u_actuators/actuator_duty_cycles_reg_1__2_
+              81        u_actuators/actuator_duty_cycles_reg_1__3_
+              82        u_actuators/actuator_duty_cycles_reg_1__4_
+              83        u_actuators/actuator_duty_cycles_reg_1__5_
+              84        u_actuators/actuator_duty_cycles_reg_1__6_
+              85        u_actuators/actuator_duty_cycles_reg_1__7_
+              86        u_actuators/actuator_duty_cycles_reg_2__0_
+              87        u_actuators/actuator_duty_cycles_reg_2__1_
+              88        u_actuators/actuator_duty_cycles_reg_2__2_
+              89        u_actuators/actuator_duty_cycles_reg_2__3_
+              90        u_actuators/actuator_duty_cycles_reg_2__4_
+              91        u_actuators/actuator_duty_cycles_reg_2__5_
+              92        u_actuators/actuator_duty_cycles_reg_2__6_
+              93        u_actuators/actuator_duty_cycles_reg_2__7_
+              94        u_actuators/actuator_duty_cycles_reg_3__0_
+              95        u_actuators/actuator_duty_cycles_reg_3__1_
+              96        u_actuators/actuator_duty_cycles_reg_3__2_
+              97        u_actuators/actuator_duty_cycles_reg_3__3_
+              98        u_actuators/actuator_duty_cycles_reg_3__4_
+              99        u_actuators/actuator_duty_cycles_reg_3__5_
+              100       u_actuators/actuator_duty_cycles_reg_3__6_
+              101       u_actuators/actuator_duty_cycles_reg_3__7_
+              102       u_actuators/bank_reg
+              103       u_ctrl/clk_div_cnt_reg_0_
+              104       u_ctrl/clk_div_cnt_reg_1_
+              105       u_ctrl/clk_div_cnt_reg_2_
+              106       u_ctrl/clk_div_cnt_reg_3_
+              107       u_ctrl/mode_out_reg
+              108       u_ctrl/prescale_cnt_reg_0_
+              109       u_ctrl/prescale_cnt_reg_1_
+              110       u_ctrl/prescale_cnt_reg_2_
+              111       u_ctrl/prescale_cnt_reg_3_
+              112       u_ctrl/prescale_cnt_reg_4_
+              113       u_ctrl/prescale_cnt_reg_5_
+              114       u_ctrl/prescale_cnt_reg_6_
+              115       u_ctrl/prescale_cnt_reg_7_
+              116       u_ctrl/prescale_cnt_reg_8_
+              117       u_ctrl/prescale_cnt_reg_9_
+              118       u_ctrl/sel_reg_0_reg_0_
+              119       u_ctrl/sel_reg_0_reg_1_
+              120       u_ctrl/sel_reg_1_reg_0_
+              121       u_ctrl/sel_reg_1_reg_1_
+              122       u_ctrl/sel_reg_2_reg_0_
+              123       u_ctrl/sel_reg_2_reg_1_
+              124       u_ctrl/sel_reg_3_reg_0_
+              125       u_ctrl/sel_reg_3_reg_1_
+              126       u_sensor/G0_0__U0/cnt_reg_0_
+              127       u_sensor/G0_0__U0/cnt_reg_1_
+              128       u_sensor/G0_0__U0/sensor_sel_reg_0_
+              129       u_sensor/G0_0__U0/sensor_sel_reg_1_
+              130       u_sensor/G0_0__U0/sensor_sel_reg_2_
+              131       u_sensor/G0_0__U0/sensor_sel_reg_3_
+              132       u_sensor/G0_1__U0/cnt_reg_0_
+              133       u_sensor/G0_1__U0/cnt_reg_1_
+              134       u_sensor/G0_1__U0/sensor_sel_reg_0_
+              135       u_sensor/G0_1__U0/sensor_sel_reg_1_
+              136       u_sensor/G0_1__U0/sensor_sel_reg_2_
+              137       u_sensor/G0_1__U0/sensor_sel_reg_3_
+              138       u_sensor/G0_2__U0/cnt_reg_0_
+              139       u_sensor/G0_2__U0/cnt_reg_1_
+              140       u_sensor/G0_2__U0/sensor_sel_reg_0_
+              141       u_sensor/G0_2__U0/sensor_sel_reg_1_
+              142       u_sensor/G0_2__U0/sensor_sel_reg_2_
+              143       u_sensor/G0_2__U0/sensor_sel_reg_3_
+              144       u_sensor/G0_3__U0/cnt_reg_0_
+              145       u_sensor/G0_3__U0/cnt_reg_1_
+              146       u_sensor/G0_3__U0/sensor_sel_reg_0_
+              147       u_sensor/G0_3__U0/sensor_sel_reg_1_
+              148       u_sensor/G0_3__U0/sensor_sel_reg_2_
+              149       u_sensor/G0_3__U0/sensor_sel_reg_3_
+              150       u_sensor/G1_0__U1/cnt_reg_0_
+              151       u_sensor/G1_0__U1/cnt_reg_1_
+              152       u_sensor/G1_0__U1/cnt_reg_2_
+              153       u_sensor/G1_0__U1/sensor_sel_reg_0_
+              154       u_sensor/G1_0__U1/sensor_sel_reg_1_
+              155       u_sensor/G1_0__U1/sensor_sel_reg_2_
+              156       u_sensor/G1_0__U1/sensor_sel_reg_3_
+              157       u_sensor/G1_0__U1/sensor_sel_reg_4_
+              158       u_sensor/G1_0__U1/sensor_sel_reg_5_
+              159       u_sensor/G1_0__U1/sensor_sel_reg_6_
+              160       u_sensor/G1_0__U1/sensor_sel_reg_7_
+              161       u_sensor/G1_1__U1/cnt_reg_0_
+              162       u_sensor/G1_1__U1/cnt_reg_1_
+              163       u_sensor/G1_1__U1/cnt_reg_2_
+              164       u_sensor/G1_1__U1/sensor_sel_reg_0_
+              165       u_sensor/G1_1__U1/sensor_sel_reg_1_
+              166       u_sensor/G1_1__U1/sensor_sel_reg_2_
+              167       u_sensor/G1_1__U1/sensor_sel_reg_3_
+              168       u_sensor/G1_1__U1/sensor_sel_reg_4_
+              169       u_sensor/G1_1__U1/sensor_sel_reg_5_
+              170       u_sensor/G1_1__U1/sensor_sel_reg_6_
+              171       u_sensor/G1_1__U1/sensor_sel_reg_7_
+
+1

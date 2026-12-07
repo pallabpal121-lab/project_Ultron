@@ -1,0 +1,55 @@
+# ==============================================================================
+# Thesis 16 - Synopsys EDA, Simulation & Build Artifacts (.gitignore)
+# Keeps git repository clean while preserving scripts, RTL, constraints,
+# testbenches, rules, summary reports, and signoff deliverables.
+# ==============================================================================
+
+# Stage runtime work and log directories
+work/
+logs/
+work_drc/
+oa_view/
+run_details/
+synopsys_custom/
+verdiLog/
+vcst_rtdb/
+
+# Simulator build / binary / waveform outputs
+csrc/
+*.daidir/
+simv*
+ucli.key
+*.vpd
+*.fsdb
+*.wlf
+*.trn
+*.dsn
+coverage/
+*.vdb/
+
+# EDA tool transcripts, setup verification, and temporary dumps
+*.log
+*_command.log
+*_output.txt
+*.svf
+*.ems
+*.sum
+.rce/
+.nodeIdDynamicRanges
+
+# Compiled foundry binary caches (kept locally, excluded from GitHub)
+digital/00_lib/scl180_ss_ff.ndm/
+digital/00_lib/scl180_fill.ndm/
+digital/07_extraction/config/*.nxtgrd
+
+# Python / OS / Editor temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+*.tmp
+*.bak
+*~
+*.swp
+*.swo
+.DS_Store
+.nfs*

@@ -1,0 +1,16 @@
+========================================================================
+ FULL-CHIP MIXED-SIGNAL GDSII INTEGRATION SUMMARY (THESIS 16)
+========================================================================
+Top Cell:         mixed_signal_top
+Technology:       SCL 180nm CMOS (4 Metal, 1 Poly)
+GDS DatabaseUnit: 10000 DBU/um (0.0001 um/DBU)
+Digital Input:    /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/12_outputs/asic.gds (5277696 bytes)
+Digital BBox:     (0.00, 0.00) to (274.72, 270.80) um
+Analog Macro:     analog_afe (170.00 x 130.00 um, 3.3V VDDA/VSSA) [abstract floorplan stub]
+Analog BBox:      (52.36, 300.80) to (222.36, 430.80) um
+Merged Output:    /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/05_chip_gds_integration/mixed_signal_top.gds (5286228 bytes)
+Isolation:        30.0 um channel + N-Well guard ring (0 bounding-box overlap)
+ICV Foundry DRC:  PASS (ICV: 45 rules executed, 0 not executed, 0 DRC violations)
+Scope Note:       asic is full post-PnR foundry GDS; analog_afe uses abstract macro geometry.
+Status:           PASS
+========================================================================

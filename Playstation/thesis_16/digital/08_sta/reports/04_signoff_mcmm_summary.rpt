@@ -1,0 +1,8 @@
+========================================================================
+ MULTI-CORNER OCV + SI SIGNOFF STA SUMMARY (Synopsys PrimeTime)
+========================================================================
+SS Corner (1.62V, 125C, OCV +/-10%, SI): Setup WNS = 43.3542 ns | Hold WNS = 0.4992 ns | Timing Viol = 0/1934 | DRC Viol = 0
+FF Corner (1.98V, -40C, OCV +/-10%, SI): Setup WNS = 44.7736 ns | Hold WNS = 0.0707 ns | Timing Viol = 0/1934 | DRC Viol = 0
+Combined Checks Covered / Violated     : 3520 / 0 timing viol, 0 DRC viol across 3868 total checks
+Overall Status                         : PASS
+========================================================================

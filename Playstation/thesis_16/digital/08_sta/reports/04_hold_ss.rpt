@@ -1,0 +1,562 @@
+Warning: Derate summary report may not match the output of report_timing without timing derates applied. (UITE-447)
+****************************************
+Report : timing
+	-path_type full_clock_expanded
+	-delay_type min
+	-nosplit
+	-input_pins
+	-nets
+	-slack_lesser_than 1000.0000
+	-max_paths 10
+	-transition_time
+	-capacitance
+	-crosstalk_delta
+	-derate
+	-sort_by slack
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:49 2026
+****************************************
+
+
+  Startpoint: rst_clk_sync1_reg (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: rst_clk_sync2_reg (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ctosc_gls_inst_294/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                        Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                           0.0000     0.0000
+  clock source latency                                                            0.0000     0.0000
+  clk (in)                                             0.0000                     0.0000 &   0.0000 r
+  clk (net)                      4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)               0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                        0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)             49   0.2170 
+  rst_clk_sync1_reg/CP (sdprb1)               0.0000   0.3691   0.9000   0.0000   0.0031 &   0.2235 r
+  rst_clk_sync1_reg/Q (sdprb1)                         0.1146   0.9000            0.5631 &   0.7866 r
+  rst_clk_sync1 (net)            1   0.0048 
+  rst_clk_sync2_reg/D (sdprb1)                0.0000   0.1146   0.9000   0.0000   0.0000 &   0.7866 r
+  data arrival time                                                                          0.7866
+
+  clock clk (rise edge)                                                           0.0000     0.0000
+  clock source latency                                                            0.0000     0.0000
+  clk (in)                                             0.0000                     0.0000 &   0.0000 r
+  clk (net)                      4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)               0.0000   0.0046   1.1000   0.0000   0.0018 &   0.0018 r
+  ctosc_gls_inst_294/Z (buffd7)                        0.3679   1.1000            0.2676 &   0.2694 r
+  ctosc_gls_0 (net)             49   0.2170 
+  rst_clk_sync2_reg/CP (sdprb1)               0.0000   0.3690   1.1000   0.0000   0.0033 &   0.2727 r
+  clock reconvergence pessimism                                                  -0.0490     0.2237
+  clock uncertainty                                                               0.1500     0.3737
+  library hold time                                             1.0000           -0.0862     0.2875
+  data required time                                                                         0.2875
+  ----------------------------------------------------------------------------------------------------
+  data required time                                                                         0.2875
+  data arrival time                                                                         -0.7866
+  ----------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                0.4992
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------
+  total derate : required time                                                   -0.0248 
+  total derate : arrival time                                                     0.0874 
+  --------------------------------------------------------------------------------------------
+  total derate : slack                                                            0.1122 
+
+  slack (with derating applied) (MET)                                             0.4992 
+  clock reconvergence pessimism (due to derating)                                -0.0490 
+  --------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                  0.5624 
+
+
+
+  Startpoint: u_actuators/actuator_duty_cycles_reg_1__7_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                                      Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                         0.0000     0.0000
+  clock source latency                                                                                          0.0000     0.0000
+  clk (in)                                                                           0.0000                     0.0000 &   0.0000 r
+  clk (net)                                                    4   0.0536 
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                                   0.0000   0.0045   0.9000   0.0000   0.0012 &   0.0012 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                                            0.3637   0.9000            0.2146 &   0.2159 r
+  u_actuators/ZCTSNET_12 (net)                                42   0.2117 
+  u_actuators/actuator_duty_cycles_reg_1__7_/CP (sdcrq1)                    0.0000   0.3645   0.9000   0.0000   0.0049 &   0.2207 r
+  u_actuators/actuator_duty_cycles_reg_1__7_/Q (sdcrq1)                              0.2123   0.9000            0.5163 &   0.7371 r
+  u_actuators/actuator_duty_cycles[23] (net)                   3   0.0151 
+  u_actuators/PWM_GEN_1__pwm_inst/U20/B1 (aor22d1)                          0.0000   0.2123   0.9000   0.0000   0.0001 &   0.7372 r
+  u_actuators/PWM_GEN_1__pwm_inst/U20/Z (aor22d1)                                    0.1180   0.9000            0.1931 &   0.9303 r
+  u_actuators/PWM_GEN_1__pwm_inst/n63 (net)                    1   0.0046 
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_/D (sdcrq1)               -0.0147   0.1180   0.9000  -0.0013  -0.0014 &   0.9288 r
+  data arrival time                                                                                                        0.9288
+
+  clock clk (rise edge)                                                                                         0.0000     0.0000
+  clock source latency                                                                                          0.0000     0.0000
+  clk (in)                                                                           0.0000                     0.0000 &   0.0000 r
+  clk (net)                                                    4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                               0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                                        0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                            37   0.1684 
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_/CP (sdcrq1)               0.0000   0.3437   1.1000   0.0000   0.0019 &   0.2881 r
+  clock reconvergence pessimism                                                                                -0.0000     0.2881
+  clock uncertainty                                                                                             0.1500     0.4381
+  library hold time                                                                           1.0000           -0.1574     0.2806
+  data required time                                                                                                       0.2806
+  ----------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.2806
+  data arrival time                                                                                                       -0.9288
+  ----------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                              0.6482
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                                 -0.0262 
+  total derate : arrival time                                                                                   0.1035 
+  --------------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                          0.1297 
+
+  slack (with derating applied) (MET)                                                                           0.6482 
+  clock reconvergence pessimism (due to derating)                                                               0.0000 
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                                0.7779 
+
+
+
+  Startpoint: u_actuators/actuator_duty_cycles_reg_3__5_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: rst_clk_sync2_reg (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ctosc_gls_inst_294/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock source latency                                                                                     0.0000     0.0000
+  clk (in)                                                                      0.0000                     0.0000 &   0.0000 r
+  clk (net)                                               4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                        0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                                                 0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)                                      49   0.2170 
+  u_actuators/actuator_duty_cycles_reg_3__5_/CP (sdcrq1)               0.0000   0.3690   0.9000   0.0000   0.0030 &   0.2235 r
+  u_actuators/actuator_duty_cycles_reg_3__5_/Q (sdcrq1)                         0.2386   0.9000            0.5282 &   0.7516 r
+  u_actuators/actuator_duty_cycles[5] (net)               3   0.0177 
+  rst_clk_sync2_reg/SD (sdprb1)                                       -0.0268   0.2386   0.9000  -0.0025  -0.0026 &   0.7490 r
+  data arrival time                                                                                                   0.7490
+
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock source latency                                                                                     0.0000     0.0000
+  clk (in)                                                                      0.0000                     0.0000 &   0.0000 r
+  clk (net)                                               4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                        0.0000   0.0046   1.1000   0.0000   0.0018 &   0.0018 r
+  ctosc_gls_inst_294/Z (buffd7)                                                 0.3679   1.1000            0.2676 &   0.2694 r
+  ctosc_gls_0 (net)                                      49   0.2170 
+  rst_clk_sync2_reg/CP (sdprb1)                                        0.0000   0.3690   1.1000   0.0000   0.0033 &   0.2727 r
+  clock reconvergence pessimism                                                                           -0.0490     0.2237
+  clock uncertainty                                                                                        0.1500     0.3737
+  library hold time                                                                      1.0000           -0.2754     0.0983
+  data required time                                                                                                  0.0983
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                  0.0983
+  data arrival time                                                                                                  -0.7490
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                         0.6507
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                            -0.0248 
+  total derate : arrival time                                                                              0.0838 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1086 
+
+  slack (with derating applied) (MET)                                                                      0.6507 
+  clock reconvergence pessimism (due to derating)                                                         -0.0490 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                           0.7103 
+
+
+
+  Startpoint: rst_clk_sync1_reg (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_3__3_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ctosc_gls_inst_294/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock source latency                                                                                     0.0000     0.0000
+  clk (in)                                                                      0.0000                     0.0000 &   0.0000 r
+  clk (net)                                               4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                        0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                                                 0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)                                      49   0.2170 
+  rst_clk_sync1_reg/CP (sdprb1)                                        0.0000   0.3691   0.9000   0.0000   0.0031 &   0.2235 r
+  rst_clk_sync1_reg/QN (sdprb1)                                                 0.1894   0.9000            0.4755 &   0.6989 r
+  n11 (net)                                               1   0.0090 
+  u_actuators/actuator_duty_cycles_reg_3__3_/SD (sdcrq1)              -0.0317   0.1894   0.9000  -0.0029  -0.0031 &   0.6959 r
+  data arrival time                                                                                                   0.6959
+
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock source latency                                                                                     0.0000     0.0000
+  clk (in)                                                                      0.0000                     0.0000 &   0.0000 r
+  clk (net)                                               4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                        0.0000   0.0046   1.1000   0.0000   0.0018 &   0.0018 r
+  ctosc_gls_inst_294/Z (buffd7)                                                 0.3679   1.1000            0.2676 &   0.2694 r
+  ctosc_gls_0 (net)                                      49   0.2170 
+  u_actuators/actuator_duty_cycles_reg_3__3_/CP (sdcrq1)               0.0000   0.3681   1.1000   0.0000   0.0043 &   0.2737 r
+  clock reconvergence pessimism                                                                           -0.0490     0.2247
+  clock uncertainty                                                                                        0.1500     0.3747
+  library hold time                                                                      1.0000           -0.3334     0.0413
+  data required time                                                                                                  0.0413
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                  0.0413
+  data arrival time                                                                                                  -0.6959
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                         0.6546
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                            -0.0249 
+  total derate : arrival time                                                                              0.0780 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1028 
+
+  slack (with derating applied) (MET)                                                                      0.6546 
+  clock reconvergence pessimism (due to derating)                                                         -0.0490 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                           0.7085 
+
+
+
+  Startpoint: u_ctrl/sel_reg_0_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ctrl/clk_div_cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ctosc_gls_inst_294/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                                Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                   0.0000     0.0000
+  clock source latency                                                                    0.0000     0.0000
+  clk (in)                                                     0.0000                     0.0000 &   0.0000 r
+  clk (net)                              4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                       0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                                0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)                     49   0.2170 
+  u_ctrl/sel_reg_0_reg_0_/CP (sdcrq1)                 0.0000   0.3681   0.9000   0.0000   0.0017 &   0.2221 r
+  u_ctrl/sel_reg_0_reg_0_/Q (sdcrq1)                           0.1332   0.9000            0.4784 &   0.7006 r
+  u_ctrl/sel_reg_0[0] (net)              2   0.0072 
+  u_ctrl/clk_div_cnt_reg_0_/SD (sdcrq1)               0.0000   0.1332   0.9000   0.0000   0.0001 &   0.7006 r
+  data arrival time                                                                                  0.7006
+
+  clock clk (rise edge)                                                                   0.0000     0.0000
+  clock source latency                                                                    0.0000     0.0000
+  clk (in)                                                     0.0000                     0.0000 &   0.0000 r
+  clk (net)                              4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                       0.0000   0.0046   1.1000   0.0000   0.0018 &   0.0018 r
+  ctosc_gls_inst_294/Z (buffd7)                                0.3679   1.1000            0.2676 &   0.2694 r
+  ctosc_gls_0 (net)                     49   0.2170 
+  u_ctrl/clk_div_cnt_reg_0_/CP (sdcrq1)               0.0000   0.3681   1.1000   0.0000   0.0021 &   0.2715 r
+  clock reconvergence pessimism                                                          -0.0490     0.2225
+  clock uncertainty                                                                       0.1500     0.3725
+  library hold time                                                     1.0000           -0.3265     0.0460
+  data required time                                                                                 0.0460
+  ------------------------------------------------------------------------------------------------------------
+  data required time                                                                                 0.0460
+  data arrival time                                                                                 -0.7006
+  ------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                        0.6546
+
+  Derate Summary Report
+  ----------------------------------------------------------------------------------------------------
+  total derate : required time                                                           -0.0247 
+  total derate : arrival time                                                             0.0778 
+  ----------------------------------------------------------------------------------------------------
+  total derate : slack                                                                    0.1025 
+
+  slack (with derating applied) (MET)                                                     0.6546 
+  clock reconvergence pessimism (due to derating)                                        -0.0490 
+  ----------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                          0.7082 
+
+
+
+  Startpoint: u_sensor/G0_0__U0/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: clk
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                 0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                                          0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)                               49   0.2170 
+  u_sensor/G0_0__U0/cnt_reg_1_/CP (sdcrq1)                      0.0000   0.3681   0.9000   0.0000   0.0030 &   0.2234 r
+  u_sensor/G0_0__U0/cnt_reg_1_/Q (sdcrq1)                                0.3259   0.9000            0.5648 &   0.7883 r
+  u_sensor/G0_0__U0/_gOb44_cnt[1] (net)            5   0.0260 
+  u_sensor/G0_0__U0/U21/B2 (oai31d1)                           -0.0436   0.3259   0.9000  -0.0044  -0.0047 &   0.7836 r
+  u_sensor/G0_0__U0/U21/ZN (oai31d1)                                     0.1308   0.9000            0.1196 &   0.9032 f
+  u_sensor/G0_0__U0/n21 (net)                      1   0.0041 
+  u_sensor/G0_0__U0/sensor_sel_reg_0_/D (sdcrq1)               -0.0064   0.1308   0.9000  -0.0004  -0.0004 &   0.9027 f
+  data arrival time                                                                                            0.9027
+
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock source latency                                                                              0.0000     0.0000
+  clk (in)                                                               0.0000                     0.0000 &   0.0000 r
+  clk (net)                                        4   0.0536 
+  ZCTSBUF_7039_101/I (buffd4)                                   0.0000   0.0046   1.1000   0.0000   0.0020 &   0.0020 r
+  ZCTSBUF_7039_101/Z (buffd4)                                            0.4212   1.1000            0.3186 &   0.3205 r
+  ZCTSNET_11 (net)                                44   0.2082 
+  u_sensor/G0_0__U0/sensor_sel_reg_0_/CP (sdcrq1)               0.0000   0.4217   1.1000   0.0000   0.0042 &   0.3248 r
+  clock reconvergence pessimism                                                                    -0.0000     0.3248
+  clock uncertainty                                                                                 0.1500     0.4748
+  library hold time                                                               1.0000           -0.2267     0.2481
+  data required time                                                                                           0.2481
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                           0.2481
+  data arrival time                                                                                           -0.9027
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                  0.6547
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                     -0.0295 
+  total derate : arrival time                                                                       0.1014 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.1309 
+
+  slack (with derating applied) (MET)                                                               0.6547 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                    0.7856 
+
+
+
+  Startpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ctosc_gls_inst_294/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                                                      Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                         0.0000     0.0000
+  clock source latency                                                                                          0.0000     0.0000
+  clk (in)                                                                           0.0000                     0.0000 &   0.0000 r
+  clk (net)                                                    4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                             0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                                                      0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)                                           49   0.2170 
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_/CP (sdcrq1)               0.0000   0.3687   0.9000   0.0000   0.0032 &   0.2236 r
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_/Q (sdcrq1)                         0.1834   0.9000            0.5030 &   0.7266 r
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty[0] (net)            3   0.0122 
+  u_actuators/PWM_GEN_3__pwm_inst/U23/A1 (aor22d1)                          0.0000   0.1834   0.9000   0.0000   0.0001 &   0.7267 r
+  u_actuators/PWM_GEN_3__pwm_inst/U23/Z (aor22d1)                                    0.1035   0.9000            0.1503 &   0.8770 r
+  u_actuators/PWM_GEN_3__pwm_inst/n44 (net)                    1   0.0035 
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_/D (sdcrq1)                0.0000   0.1035   0.9000   0.0000   0.0000 &   0.8770 r
+  data arrival time                                                                                                        0.8770
+
+  clock clk (rise edge)                                                                                         0.0000     0.0000
+  clock source latency                                                                                          0.0000     0.0000
+  clk (in)                                                                           0.0000                     0.0000 &   0.0000 r
+  clk (net)                                                    4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                                             0.0000   0.0046   1.1000   0.0000   0.0018 &   0.0018 r
+  ctosc_gls_inst_294/Z (buffd7)                                                      0.3679   1.1000            0.2676 &   0.2694 r
+  ctosc_gls_0 (net)                                           49   0.2170 
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_/CP (sdcrq1)               0.0000   0.3687   1.1000   0.0000   0.0039 &   0.2733 r
+  clock reconvergence pessimism                                                                                -0.0490     0.2243
+  clock uncertainty                                                                                             0.1500     0.3743
+  library hold time                                                                           1.0000           -0.1528     0.2215
+  data required time                                                                                                       0.2215
+  ----------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.2215
+  data arrival time                                                                                                       -0.8770
+  ----------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                              0.6555
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                                 -0.0248 
+  total derate : arrival time                                                                                   0.0974 
+  --------------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                          0.1223 
+
+  slack (with derating applied) (MET)                                                                           0.6555 
+  clock reconvergence pessimism (due to derating)                                                              -0.0490 
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                                0.7288 
+
+
+
+  Startpoint: u_ctrl/sel_reg_3_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ctrl/sel_reg_2_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ZCTSBUF_2082_103/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                              Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                 0.0000     0.0000
+  clock source latency                                                                  0.0000     0.0000
+  clk (in)                                                   0.0000                     0.0000 &   0.0000 r
+  clk (net)                            4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                       0.0000   0.0045   0.9000   0.0000   0.0012 &   0.0012 r
+  ZCTSBUF_2082_103/Z (buffd4)                                0.3437   0.9000            0.2329 &   0.2342 r
+  ZCTSNET_12 (net)                    37   0.1684 
+  u_ctrl/sel_reg_3_reg_0_/CP (sdcrq1)               0.0000   0.3438   0.9000   0.0000   0.0017 &   0.2359 r
+  u_ctrl/sel_reg_3_reg_0_/Q (sdcrq1)                         0.1377   0.9000            0.4766 &   0.7125 r
+  u_ctrl/sel_reg_3_0_ (net)            2   0.0076 
+  u_ctrl/sel_reg_2_reg_0_/SD (sdcrq1)               0.0000   0.1377   0.9000   0.0000   0.0001 &   0.7126 r
+  data arrival time                                                                                0.7126
+
+  clock clk (rise edge)                                                                 0.0000     0.0000
+  clock source latency                                                                  0.0000     0.0000
+  clk (in)                                                   0.0000                     0.0000 &   0.0000 r
+  clk (net)                            4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                       0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                    37   0.1684 
+  u_ctrl/sel_reg_2_reg_0_/CP (sdcrq1)               0.0000   0.3438   1.1000   0.0000   0.0021 &   0.2882 r
+  clock reconvergence pessimism                                                        -0.0520     0.2362
+  clock uncertainty                                                                     0.1500     0.3862
+  library hold time                                                   1.0000           -0.3294     0.0568
+  data required time                                                                               0.0568
+  ----------------------------------------------------------------------------------------------------------
+  data required time                                                                               0.0568
+  data arrival time                                                                               -0.7126
+  ----------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                      0.6557
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------
+  total derate : required time                                                         -0.0262 
+  total derate : arrival time                                                           0.0792 
+  --------------------------------------------------------------------------------------------------
+  total derate : slack                                                                  0.1054 
+
+  slack (with derating applied) (MET)                                                   0.6557 
+  clock reconvergence pessimism (due to derating)                                      -0.0520 
+  --------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                        0.7091 
+
+
+
+  Startpoint: u_ctrl/clk_div_cnt_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ctrl/clk_div_cnt_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ctosc_gls_inst_294/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                                Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                   0.0000     0.0000
+  clock source latency                                                                    0.0000     0.0000
+  clk (in)                                                     0.0000                     0.0000 &   0.0000 r
+  clk (net)                              4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                       0.0000   0.0046   0.9000   0.0000   0.0015 &   0.0015 r
+  ctosc_gls_inst_294/Z (buffd7)                                0.3679   0.9000            0.2189 &   0.2204 r
+  ctosc_gls_0 (net)                     49   0.2170 
+  u_ctrl/clk_div_cnt_reg_2_/CP (sdcrq1)               0.0000   0.3680   0.9000   0.0000   0.0018 &   0.2222 r
+  u_ctrl/clk_div_cnt_reg_2_/Q (sdcrq1)                         0.1363   0.9000            0.4800 &   0.7022 r
+  u_ctrl/_gOb55_clk_div_cnt[2] (net)     2   0.0075 
+  u_ctrl/clk_div_cnt_reg_3_/SD (sdcrq1)              -0.0077   0.1363   0.9000  -0.0005  -0.0005 &   0.7017 r
+  data arrival time                                                                                  0.7017
+
+  clock clk (rise edge)                                                                   0.0000     0.0000
+  clock source latency                                                                    0.0000     0.0000
+  clk (in)                                                     0.0000                     0.0000 &   0.0000 r
+  clk (net)                              4   0.0536 
+  ctosc_gls_inst_294/I (buffd7)                       0.0000   0.0046   1.1000   0.0000   0.0018 &   0.0018 r
+  ctosc_gls_inst_294/Z (buffd7)                                0.3679   1.1000            0.2676 &   0.2694 r
+  ctosc_gls_0 (net)                     49   0.2170 
+  u_ctrl/clk_div_cnt_reg_3_/CP (sdcrq1)               0.0000   0.3680   1.1000   0.0000   0.0023 &   0.2717 r
+  clock reconvergence pessimism                                                          -0.0490     0.2227
+  clock uncertainty                                                                       0.1500     0.3727
+  library hold time                                                     1.0000           -0.3269     0.0458
+  data required time                                                                                 0.0458
+  ------------------------------------------------------------------------------------------------------------
+  data required time                                                                                 0.0458
+  data arrival time                                                                                 -0.7017
+  ------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                        0.6559
+
+  Derate Summary Report
+  ----------------------------------------------------------------------------------------------------
+  total derate : required time                                                           -0.0247 
+  total derate : arrival time                                                             0.0781 
+  ----------------------------------------------------------------------------------------------------
+  total derate : slack                                                                    0.1028 
+
+  slack (with derating applied) (MET)                                                     0.6559 
+  clock reconvergence pessimism (due to derating)                                        -0.0490 
+  ----------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                          0.7097 
+
+
+
+  Startpoint: u_ctrl/sel_reg_2_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Last common pin: ZCTSBUF_2082_103/Z
+  Path Group: clk
+  Path Type: min
+
+  Point                                                      Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                         0.0000     0.0000
+  clock source latency                                                                                          0.0000     0.0000
+  clk (in)                                                                           0.0000                     0.0000 &   0.0000 r
+  clk (net)                                                    4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                               0.0000   0.0045   0.9000   0.0000   0.0012 &   0.0012 r
+  ZCTSBUF_2082_103/Z (buffd4)                                                        0.3437   0.9000            0.2329 &   0.2342 r
+  ZCTSNET_12 (net)                                            37   0.1684 
+  u_ctrl/sel_reg_2_reg_1_/CP (sdcrq1)                                       0.0000   0.3447   0.9000   0.0000   0.0015 &   0.2357 r
+  u_ctrl/sel_reg_2_reg_1_/Q (sdcrq1)                                                 0.1396   0.9000            0.4777 &   0.7134 r
+  u_ctrl/sel_reg_2[1] (net)                                    2   0.0078 
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_/SD (sdcrq1)              -0.0003   0.1396   0.9000  -0.0000   0.0000 &   0.7135 r
+  data arrival time                                                                                                        0.7135
+
+  clock clk (rise edge)                                                                                         0.0000     0.0000
+  clock source latency                                                                                          0.0000     0.0000
+  clk (in)                                                                           0.0000                     0.0000 &   0.0000 r
+  clk (net)                                                    4   0.0536 
+  ZCTSBUF_2082_103/I (buffd4)                                               0.0000   0.0045   1.1000   0.0000   0.0015 &   0.0015 r
+  ZCTSBUF_2082_103/Z (buffd4)                                                        0.3437   1.1000            0.2847 &   0.2862 r
+  ZCTSNET_12 (net)                                            37   0.1684 
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_/CP (sdcrq1)               0.0000   0.3446   1.1000   0.0000   0.0021 &   0.2883 r
+  clock reconvergence pessimism                                                                                -0.0520     0.2362
+  clock uncertainty                                                                                             0.1500     0.3862
+  library hold time                                                                           1.0000           -0.3295     0.0567
+  data required time                                                                                                       0.0567
+  ----------------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                       0.0567
+  data arrival time                                                                                                       -0.7135
+  ----------------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                              0.6568
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                                 -0.0262 
+  total derate : arrival time                                                                                   0.0793 
+  --------------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                          0.1055 
+
+  slack (with derating applied) (MET)                                                                           0.6568 
+  clock reconvergence pessimism (due to derating)                                                              -0.0520 
+  --------------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                                0.7102 
+
+
+Warning: report_timing has satisfied the max_paths criteria. There are 698 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
+
+1

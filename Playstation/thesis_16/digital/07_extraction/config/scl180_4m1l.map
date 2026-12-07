@@ -1,0 +1,23 @@
+* ==============================================================================
+* StarRC Layer Mapping File: SCL 180nm 4M1L NDM/TF Layers <-> ITF/NXTGRD Stack
+* Left column:  ICC2 NDM / SCL_4LM.tf database layers
+* Right column: scl180_4m1l.itf / scl180_4m1l.nxtgrd conductor/via layers
+* ==============================================================================
+
+conducting_layers
+  GC      poly
+  M1      metal1
+  M2      metal2
+  M3      metal3
+  TOP_M   metal4
+
+via_layers
+  V2      via1
+  V3      via2
+  TOP_V   via3
+
+marker_layers
+
+remove_layers
+  ACTIVE
+  WN

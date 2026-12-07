@@ -1,0 +1,18 @@
+========================================================================
+ PARASITIC RC EXTRACTION SUMMARY (StarRC StarXtract): asic
+========================================================================
+Design:             asic
+Technology Node:    SCL 180nm CMOS (4 Metal, 1 Poly)
+Extractor Engine:   Synopsys StarXtract W-2024.09-SP1
+NXTGRD Model:       /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/07_extraction/config/scl180_4m1l.nxtgrd
+Source Database:    /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/work/asic.nlib (BLOCK: asic/finish)
+Source DEF Ref:     /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.def
+Coupling Mode:      COUPLE_TO_GROUND: NO (Full 3D Coupled RC)
+SPEF (SS 125C):     /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/07_extraction/outputs/asic.spef (875192 bytes)
+SPEF (FF -40C):     /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/07_extraction/outputs/asic_ff_m40c.spef (872879 bytes)
+Extracted Nets:     791
+Coupling Caps (Cc): 10632 (SS) / 10510 (FF)
+Ground Caps (Cg):   6485 (SS) / 6485 (FF)
+Resistors (R):      10365 (SS) / 10365 (FF)
+Shorts / Opens:     0 / 0 (SS), 0 / 0 (FF)
+Status:             PASS

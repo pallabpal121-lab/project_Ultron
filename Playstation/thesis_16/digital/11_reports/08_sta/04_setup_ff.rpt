@@ -1,0 +1,619 @@
+Warning: Derate summary report may not match the output of report_timing without timing derates applied. (UITE-447)
+****************************************
+Report : timing
+	-path_type full_clock_expanded
+	-delay_type max
+	-nosplit
+	-input_pins
+	-nets
+	-slack_lesser_than 1000.0000
+	-max_paths 10
+	-transition_time
+	-capacitance
+	-crosstalk_delta
+	-derate
+	-sort_by slack
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:59 2026
+****************************************
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[0] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock network delay (propagated)                                                                  0.0000     0.0000
+  input external delay                                                                              2.0000     2.0000 f
+  freeze (in)                                                            0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                     9   0.0685 
+  u_actuators/PWM_GEN_0__pwm_inst/U25/A1 (nd12d1)               0.0000   0.1374   1.1000   0.0000   0.0033 &   2.0733 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)                        0.2672   1.1000            0.2057 &   2.2791 f
+  u_actuators/PWM_GEN_0__pwm_inst/n4 (net)        10   0.0656 
+  u_actuators/PWM_GEN_0__pwm_inst/U22/I (inv0d1)                0.0423   0.2673   1.1000   0.0133   0.0170 &   2.2961 f
+  u_actuators/PWM_GEN_0__pwm_inst/U22/ZN (inv0d1)                        0.2999   1.1000            0.1995 &   2.4956 r
+  u_actuators/PWM_GEN_0__pwm_inst/n60 (net)       10   0.0603 
+  u_actuators/PWM_GEN_0__pwm_inst/U3/A2 (nd02d0)                0.0221   0.3002   1.1000   0.0068   0.0083 &   2.5039 r
+  u_actuators/PWM_GEN_0__pwm_inst/U3/ZN (nd02d0)                         0.1284   1.1000            0.0884 &   2.5922 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_out (net)    1   0.0101 
+  HFSINV_6_0/I (inv0d2)                                         0.0000   0.1284   1.1000   0.0000   0.0001 &   2.5923 f
+  HFSINV_6_0/ZN (inv0d2)                                                 0.2069   1.1000            0.1245 &   2.7168 r
+  pwm_out[0] (net)                                 1   0.0830 
+  pwm_out[0] (out)                                              0.0113   0.2076   1.1000   0.0034   0.0096 &   2.7264 r
+  data arrival time                                                                                            2.7264
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock network delay (propagated)                                                                  0.0000    50.0000
+  clock reconvergence pessimism                                                                     0.0000    50.0000
+  clock uncertainty                                                                                -0.5000    49.5000
+  output external delay                                                                            -2.0000    47.5000
+  data required time                                                                                          47.5000
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          47.5000
+  data arrival time                                                                                           -2.7264
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 44.7736
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0000 
+  total derate : arrival time                                                                      -0.0597 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.0597 
+
+  slack (with derating applied) (MET)                                                              44.7736 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   44.8333 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[2] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock network delay (propagated)                                                                  0.0000     0.0000
+  input external delay                                                                              2.0000     2.0000 f
+  freeze (in)                                                            0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                     9   0.0685 
+  u_actuators/PWM_GEN_2__pwm_inst/U25/A1 (nd12d1)               0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)                        0.2814   1.1000            0.2113 &   2.2855 f
+  u_actuators/PWM_GEN_2__pwm_inst/n96 (net)       10   0.0685 
+  u_actuators/PWM_GEN_2__pwm_inst/U22/I (inv0d1)                0.0361   0.2824   1.1000   0.0115   0.0152 &   2.3008 f
+  u_actuators/PWM_GEN_2__pwm_inst/U22/ZN (inv0d1)                        0.3126   1.1000            0.2086 &   2.5093 r
+  u_actuators/PWM_GEN_2__pwm_inst/n60 (net)       10   0.0629 
+  u_actuators/PWM_GEN_2__pwm_inst/U3/A2 (an02d2)                0.0376   0.3132   1.1000   0.0121   0.0145 &   2.5238 r
+  u_actuators/PWM_GEN_2__pwm_inst/U3/Z (an02d2)                          0.1992   1.1000            0.1836 &   2.7074 r
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_out (net)    1   0.0788 
+  pwm_out[2] (out)                                              0.0257   0.1996   1.1000   0.0082   0.0128 &   2.7202 r
+  pwm_out[2] (net)                                 1 
+  data arrival time                                                                                            2.7202
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock network delay (propagated)                                                                  0.0000    50.0000
+  clock reconvergence pessimism                                                                     0.0000    50.0000
+  clock uncertainty                                                                                -0.5000    49.5000
+  output external delay                                                                            -2.0000    47.5000
+  data required time                                                                                          47.5000
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          47.5000
+  data arrival time                                                                                           -2.7202
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 44.7798
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0000 
+  total derate : arrival time                                                                      -0.0591 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.0591 
+
+  slack (with derating applied) (MET)                                                              44.7798 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   44.8389 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[3] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock network delay (propagated)                                                                  0.0000     0.0000
+  input external delay                                                                              2.0000     2.0000 f
+  freeze (in)                                                            0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                     9   0.0685 
+  u_actuators/PWM_GEN_3__pwm_inst/U26/A1 (nd12d1)               0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)                        0.2914   1.1000            0.2170 &   2.2912 f
+  u_actuators/PWM_GEN_3__pwm_inst/n4 (net)        10   0.0714 
+  u_actuators/PWM_GEN_3__pwm_inst/U14/I (inv0d1)                0.0460   0.2915   1.1000   0.0148   0.0189 &   2.3101 f
+  u_actuators/PWM_GEN_3__pwm_inst/U14/ZN (inv0d1)                        0.2969   1.1000            0.2017 &   2.5119 r
+  u_actuators/PWM_GEN_3__pwm_inst/n60 (net)       10   0.0590 
+  u_actuators/PWM_GEN_3__pwm_inst/U3/A2 (an02d1)                0.0000   0.2969   1.1000   0.0000   0.0002 &   2.5121 r
+  u_actuators/PWM_GEN_3__pwm_inst/U3/Z (an02d1)                          0.2569   1.1000            0.1787 &   2.6908 r
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_out (net)    1   0.0521 
+  pwm_out[3] (out)                                              0.0000   0.2569   1.1000   0.0000   0.0004 &   2.6912 r
+  pwm_out[3] (net)                                 1 
+  data arrival time                                                                                            2.6912
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock network delay (propagated)                                                                  0.0000    50.0000
+  clock reconvergence pessimism                                                                     0.0000    50.0000
+  clock uncertainty                                                                                -0.5000    49.5000
+  output external delay                                                                            -2.0000    47.5000
+  data required time                                                                                          47.5000
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          47.5000
+  data arrival time                                                                                           -2.6912
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 44.8088
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0000 
+  total derate : arrival time                                                                      -0.0565 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.0565 
+
+  slack (with derating applied) (MET)                                                              44.8088 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   44.8653 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[1] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                          Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  ----------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                             0.0000     0.0000
+  clock network delay (propagated)                                                                  0.0000     0.0000
+  input external delay                                                                              2.0000     2.0000 f
+  freeze (in)                                                            0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                     9   0.0685 
+  u_actuators/PWM_GEN_1__pwm_inst/U25/A1 (nd12d1)               0.0000   0.1374   1.1000   0.0000   0.0033 &   2.0733 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)                        0.2501   1.1000            0.1984 &   2.2717 f
+  u_actuators/PWM_GEN_1__pwm_inst/n96 (net)       10   0.0615 
+  u_actuators/PWM_GEN_1__pwm_inst/U22/I (inv0d1)                0.0334   0.2505   1.1000   0.0104   0.0122 &   2.2839 f
+  u_actuators/PWM_GEN_1__pwm_inst/U22/ZN (inv0d1)                        0.3116   1.1000            0.2020 &   2.4860 r
+  u_actuators/PWM_GEN_1__pwm_inst/n60 (net)       10   0.0632 
+  u_actuators/PWM_GEN_1__pwm_inst/U3/A2 (an02d2)                0.0519   0.3125   1.1000   0.0163   0.0192 &   2.5051 r
+  u_actuators/PWM_GEN_1__pwm_inst/U3/Z (an02d2)                          0.1776   1.1000            0.1734 &   2.6785 r
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_out (net)    1   0.0691 
+  pwm_out[1] (out)                                              0.0000   0.1778   1.1000   0.0000   0.0025 &   2.6811 r
+  pwm_out[1] (net)                                 1 
+  data arrival time                                                                                            2.6811
+
+  clock clk (rise edge)                                                                            50.0000    50.0000
+  clock network delay (propagated)                                                                  0.0000    50.0000
+  clock reconvergence pessimism                                                                     0.0000    50.0000
+  clock uncertainty                                                                                -0.5000    49.5000
+  output external delay                                                                            -2.0000    47.5000
+  data required time                                                                                          47.5000
+  ----------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                          47.5000
+  data arrival time                                                                                           -2.6811
+  ----------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                 44.8189
+
+  Derate Summary Report
+  --------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                      0.0000 
+  total derate : arrival time                                                                      -0.0555 
+  --------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                              0.0555 
+
+  slack (with derating applied) (MET)                                                              44.8189 
+  clock reconvergence pessimism (due to derating)                                                   0.0000 
+  --------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                   44.8745 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_1__4_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock network delay (propagated)                                                                         0.0000     0.0000
+  input external delay                                                                                     2.0000     2.0000 f
+  freeze (in)                                                                   0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                            9   0.0685 
+  u_actuators/U51/A1 (nd12d0)                                          0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/U51/ZN (nd12d0)                                                   0.1288   1.1000            0.1345 &   2.2088 f
+  u_actuators/n3 (net)                                    3   0.0139 
+  u_actuators/U28/I (inv0d0)                                           0.0000   0.1288   1.1000   0.0000   0.0001 &   2.2089 f
+  u_actuators/U28/ZN (inv0d0)                                                   0.1997   1.1000            0.1274 &   2.3362 r
+  u_actuators/n36 (net)                                   2   0.0111 
+  u_actuators/U26/A1 (nd02d1)                                          0.0000   0.1997   1.1000   0.0000   0.0001 &   2.3363 r
+  u_actuators/U26/ZN (nd02d1)                                                   0.3707   1.1000            0.2234 &   2.5597 f
+  u_actuators/n44 (net)                                   9   0.0741 
+  u_actuators/U16/I (inv0d2)                                           0.0501   0.3709   1.1000   0.0156   0.0210 &   2.5807 f
+  u_actuators/U16/ZN (inv0d2)                                                   0.3160   1.1000            0.2259 &   2.8066 r
+  u_actuators/n17 (net)                                  18   0.1260 
+  u_actuators/U64/A1 (nd02d1)                                          0.0000   0.3162   1.1000   0.0000   0.0039 &   2.8105 r
+  u_actuators/U64/ZN (nd02d1)                                                   0.2793   1.1000            0.1924 &   3.0029 f
+  u_actuators/n34 (net)                                   8   0.0524 
+  u_actuators/U50/B2 (oai222d1)                                        0.0392   0.2795   1.1000   0.0125   0.0146 &   3.0175 f
+  u_actuators/U50/ZN (oai222d1)                                                 0.3279   1.1000            0.1595 &   3.1770 r
+  u_actuators/n101 (net)                                  1   0.0092 
+  u_actuators/actuator_duty_cycles_reg_1__4_/D (sdcrq1)                0.2232   0.3279   1.1000   0.0695   0.0765 &   3.2536 r
+  data arrival time                                                                                                   3.2536
+
+  clock clk (rise edge)                                                                                   50.0000    50.0000
+  clock source latency                                                                                     0.0000    50.0000
+  clk (in)                                                                      0.0000                     0.0000 &  50.0000 r
+  clk (net)                                               4   0.0566 
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                              0.0000   0.0032   0.9000   0.0000   0.0009 &  50.0009 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                                       0.1680   0.9000            0.0976 &  50.0985 r
+  u_actuators/ZCTSNET_12 (net)                           42   0.2231 
+  u_actuators/actuator_duty_cycles_reg_1__4_/CP (sdcrq1)               0.0000   0.1689   0.9000   0.0000   0.0038 &  50.1023 r
+  clock reconvergence pessimism                                                                            0.0000    50.1023
+  clock uncertainty                                                                                       -0.5000    49.6023
+  library setup time                                                                     1.0000           -0.0986    49.5037
+  data required time                                                                                                 49.5037
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                 49.5037
+  data arrival time                                                                                                  -3.2536
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                        46.2502
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                             0.0114 
+  total derate : arrival time                                                                             -0.1076 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1190 
+
+  slack (with derating applied) (MET)                                                                     46.2502 
+  clock reconvergence pessimism (due to derating)                                                          0.0000 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                          46.3691 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_1__7_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock network delay (propagated)                                                                         0.0000     0.0000
+  input external delay                                                                                     2.0000     2.0000 f
+  freeze (in)                                                                   0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                            9   0.0685 
+  u_actuators/U51/A1 (nd12d0)                                          0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/U51/ZN (nd12d0)                                                   0.1288   1.1000            0.1345 &   2.2088 f
+  u_actuators/n3 (net)                                    3   0.0139 
+  u_actuators/U28/I (inv0d0)                                           0.0000   0.1288   1.1000   0.0000   0.0001 &   2.2089 f
+  u_actuators/U28/ZN (inv0d0)                                                   0.1997   1.1000            0.1274 &   2.3362 r
+  u_actuators/n36 (net)                                   2   0.0111 
+  u_actuators/U26/A1 (nd02d1)                                          0.0000   0.1997   1.1000   0.0000   0.0001 &   2.3363 r
+  u_actuators/U26/ZN (nd02d1)                                                   0.3707   1.1000            0.2234 &   2.5597 f
+  u_actuators/n44 (net)                                   9   0.0741 
+  u_actuators/U16/I (inv0d2)                                           0.0501   0.3709   1.1000   0.0156   0.0210 &   2.5807 f
+  u_actuators/U16/ZN (inv0d2)                                                   0.3160   1.1000            0.2259 &   2.8066 r
+  u_actuators/n17 (net)                                  18   0.1260 
+  u_actuators/U64/A1 (nd02d1)                                          0.0000   0.3162   1.1000   0.0000   0.0039 &   2.8105 r
+  u_actuators/U64/ZN (nd02d1)                                                   0.2793   1.1000            0.1924 &   3.0029 f
+  u_actuators/n34 (net)                                   8   0.0524 
+  u_actuators/U62/B2 (oai222d1)                                        0.0392   0.2794   1.1000   0.0125   0.0146 &   3.0175 f
+  u_actuators/U62/ZN (oai222d1)                                                 0.3212   1.1000            0.1561 &   3.1735 r
+  u_actuators/n104 (net)                                  1   0.0085 
+  u_actuators/actuator_duty_cycles_reg_1__7_/D (sdcrq1)                0.2145   0.3212   1.1000   0.0662   0.0729 &   3.2465 r
+  data arrival time                                                                                                   3.2465
+
+  clock clk (rise edge)                                                                                   50.0000    50.0000
+  clock source latency                                                                                     0.0000    50.0000
+  clk (in)                                                                      0.0000                     0.0000 &  50.0000 r
+  clk (net)                                               4   0.0566 
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                              0.0000   0.0032   0.9000   0.0000   0.0009 &  50.0009 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                                       0.1680   0.9000            0.0976 &  50.0985 r
+  u_actuators/ZCTSNET_12 (net)                           42   0.2231 
+  u_actuators/actuator_duty_cycles_reg_1__7_/CP (sdcrq1)               0.0000   0.1689   0.9000   0.0000   0.0037 &  50.1022 r
+  clock reconvergence pessimism                                                                            0.0000    50.1022
+  clock uncertainty                                                                                       -0.5000    49.6022
+  library setup time                                                                     1.0000           -0.0979    49.5043
+  data required time                                                                                                 49.5043
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                 49.5043
+  data arrival time                                                                                                  -3.2465
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                        46.2578
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                             0.0114 
+  total derate : arrival time                                                                             -0.1069 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1183 
+
+  slack (with derating applied) (MET)                                                                     46.2578 
+  clock reconvergence pessimism (due to derating)                                                          0.0000 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                          46.3761 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_1__3_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock network delay (propagated)                                                                         0.0000     0.0000
+  input external delay                                                                                     2.0000     2.0000 f
+  freeze (in)                                                                   0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                            9   0.0685 
+  u_actuators/U51/A1 (nd12d0)                                          0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/U51/ZN (nd12d0)                                                   0.1288   1.1000            0.1345 &   2.2088 f
+  u_actuators/n3 (net)                                    3   0.0139 
+  u_actuators/U28/I (inv0d0)                                           0.0000   0.1288   1.1000   0.0000   0.0001 &   2.2089 f
+  u_actuators/U28/ZN (inv0d0)                                                   0.1997   1.1000            0.1274 &   2.3362 r
+  u_actuators/n36 (net)                                   2   0.0111 
+  u_actuators/U26/A1 (nd02d1)                                          0.0000   0.1997   1.1000   0.0000   0.0001 &   2.3363 r
+  u_actuators/U26/ZN (nd02d1)                                                   0.3707   1.1000            0.2234 &   2.5597 f
+  u_actuators/n44 (net)                                   9   0.0741 
+  u_actuators/U16/I (inv0d2)                                           0.0501   0.3709   1.1000   0.0156   0.0210 &   2.5807 f
+  u_actuators/U16/ZN (inv0d2)                                                   0.3160   1.1000            0.2259 &   2.8066 r
+  u_actuators/n17 (net)                                  18   0.1260 
+  u_actuators/U64/A1 (nd02d1)                                          0.0000   0.3162   1.1000   0.0000   0.0039 &   2.8105 r
+  u_actuators/U64/ZN (nd02d1)                                                   0.2793   1.1000            0.1924 &   3.0029 f
+  u_actuators/n34 (net)                                   8   0.0524 
+  u_actuators/U46/B2 (oai222d1)                                        0.0393   0.2798   1.1000   0.0126   0.0149 &   3.0178 f
+  u_actuators/U46/ZN (oai222d1)                                                 0.3112   1.1000            0.1510 &   3.1688 r
+  u_actuators/n100 (net)                                  1   0.0074 
+  u_actuators/actuator_duty_cycles_reg_1__3_/D (sdcrq1)                0.2042   0.3112   1.1000   0.0619   0.0681 &   3.2369 r
+  data arrival time                                                                                                   3.2369
+
+  clock clk (rise edge)                                                                                   50.0000    50.0000
+  clock source latency                                                                                     0.0000    50.0000
+  clk (in)                                                                      0.0000                     0.0000 &  50.0000 r
+  clk (net)                                               4   0.0566 
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                              0.0000   0.0032   0.9000   0.0000   0.0009 &  50.0009 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                                       0.1680   0.9000            0.0976 &  50.0985 r
+  u_actuators/ZCTSNET_12 (net)                           42   0.2231 
+  u_actuators/actuator_duty_cycles_reg_1__3_/CP (sdcrq1)               0.0000   0.1689   0.9000   0.0000   0.0038 &  50.1023 r
+  clock reconvergence pessimism                                                                            0.0000    50.1023
+  clock uncertainty                                                                                       -0.5000    49.6023
+  library setup time                                                                     1.0000           -0.0970    49.5053
+  data required time                                                                                                 49.5053
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                 49.5053
+  data arrival time                                                                                                  -3.2369
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                        46.2684
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                             0.0114 
+  total derate : arrival time                                                                             -0.1061 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1174 
+
+  slack (with derating applied) (MET)                                                                     46.2684 
+  clock reconvergence pessimism (due to derating)                                                          0.0000 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                          46.3859 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_1__6_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock network delay (propagated)                                                                         0.0000     0.0000
+  input external delay                                                                                     2.0000     2.0000 f
+  freeze (in)                                                                   0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                            9   0.0685 
+  u_actuators/U51/A1 (nd12d0)                                          0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/U51/ZN (nd12d0)                                                   0.1288   1.1000            0.1345 &   2.2088 f
+  u_actuators/n3 (net)                                    3   0.0139 
+  u_actuators/U28/I (inv0d0)                                           0.0000   0.1288   1.1000   0.0000   0.0001 &   2.2089 f
+  u_actuators/U28/ZN (inv0d0)                                                   0.1997   1.1000            0.1274 &   2.3362 r
+  u_actuators/n36 (net)                                   2   0.0111 
+  u_actuators/U26/A1 (nd02d1)                                          0.0000   0.1997   1.1000   0.0000   0.0001 &   2.3363 r
+  u_actuators/U26/ZN (nd02d1)                                                   0.3707   1.1000            0.2234 &   2.5597 f
+  u_actuators/n44 (net)                                   9   0.0741 
+  u_actuators/U16/I (inv0d2)                                           0.0501   0.3709   1.1000   0.0156   0.0210 &   2.5807 f
+  u_actuators/U16/ZN (inv0d2)                                                   0.3160   1.1000            0.2259 &   2.8066 r
+  u_actuators/n17 (net)                                  18   0.1260 
+  u_actuators/U64/A1 (nd02d1)                                          0.0000   0.3162   1.1000   0.0000   0.0039 &   2.8105 r
+  u_actuators/U64/ZN (nd02d1)                                                   0.2793   1.1000            0.1924 &   3.0029 f
+  u_actuators/n34 (net)                                   8   0.0524 
+  u_actuators/U58/B2 (oai222d1)                                        0.0392   0.2798   1.1000   0.0125   0.0145 &   3.0174 f
+  u_actuators/U58/ZN (oai222d1)                                                 0.3289   1.1000            0.1600 &   3.1774 r
+  u_actuators/n103 (net)                                  1   0.0093 
+  u_actuators/actuator_duty_cycles_reg_1__6_/D (sdcrq1)                0.1745   0.3289   1.1000   0.0533   0.0587 &   3.2362 r
+  data arrival time                                                                                                   3.2362
+
+  clock clk (rise edge)                                                                                   50.0000    50.0000
+  clock source latency                                                                                     0.0000    50.0000
+  clk (in)                                                                      0.0000                     0.0000 &  50.0000 r
+  clk (net)                                               4   0.0566 
+  ZCTSBUF_2082_103/I (buffd4)                                          0.0000   0.0032   0.9000   0.0000   0.0009 &  50.0009 r
+  ZCTSBUF_2082_103/Z (buffd4)                                                   0.1593   0.9000            0.1085 &  50.1094 r
+  ZCTSNET_12 (net)                                       37   0.1784 
+  u_actuators/actuator_duty_cycles_reg_1__6_/CP (sdcrq1)               0.0000   0.1595   0.9000   0.0000   0.0013 &  50.1107 r
+  clock reconvergence pessimism                                                                            0.0000    50.1107
+  clock uncertainty                                                                                       -0.5000    49.6107
+  library setup time                                                                     1.0000           -0.0991    49.5116
+  data required time                                                                                                 49.5116
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                 49.5116
+  data arrival time                                                                                                  -3.2362
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                        46.2754
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                             0.0123 
+  total derate : arrival time                                                                             -0.1060 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1183 
+
+  slack (with derating applied) (MET)                                                                     46.2754 
+  clock reconvergence pessimism (due to derating)                                                          0.0000 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                          46.3937 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_1__5_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock network delay (propagated)                                                                         0.0000     0.0000
+  input external delay                                                                                     2.0000     2.0000 f
+  freeze (in)                                                                   0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                            9   0.0685 
+  u_actuators/U51/A1 (nd12d0)                                          0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/U51/ZN (nd12d0)                                                   0.1288   1.1000            0.1345 &   2.2088 f
+  u_actuators/n3 (net)                                    3   0.0139 
+  u_actuators/U28/I (inv0d0)                                           0.0000   0.1288   1.1000   0.0000   0.0001 &   2.2089 f
+  u_actuators/U28/ZN (inv0d0)                                                   0.1997   1.1000            0.1274 &   2.3362 r
+  u_actuators/n36 (net)                                   2   0.0111 
+  u_actuators/U26/A1 (nd02d1)                                          0.0000   0.1997   1.1000   0.0000   0.0001 &   2.3363 r
+  u_actuators/U26/ZN (nd02d1)                                                   0.3707   1.1000            0.2234 &   2.5597 f
+  u_actuators/n44 (net)                                   9   0.0741 
+  u_actuators/U16/I (inv0d2)                                           0.0501   0.3709   1.1000   0.0156   0.0210 &   2.5807 f
+  u_actuators/U16/ZN (inv0d2)                                                   0.3160   1.1000            0.2259 &   2.8066 r
+  u_actuators/n17 (net)                                  18   0.1260 
+  u_actuators/U64/A1 (nd02d1)                                          0.0000   0.3162   1.1000   0.0000   0.0039 &   2.8105 r
+  u_actuators/U64/ZN (nd02d1)                                                   0.2793   1.1000            0.1924 &   3.0029 f
+  u_actuators/n34 (net)                                   8   0.0524 
+  u_actuators/U54/B2 (oai222d1)                                        0.0392   0.2794   1.1000   0.0125   0.0145 &   3.0173 f
+  u_actuators/U54/ZN (oai222d1)                                                 0.3145   1.1000            0.1527 &   3.1700 r
+  u_actuators/n102 (net)                                  1   0.0077 
+  u_actuators/actuator_duty_cycles_reg_1__5_/D (sdcrq1)                0.1624   0.3145   1.1000   0.0496   0.0547 &   3.2247 r
+  data arrival time                                                                                                   3.2247
+
+  clock clk (rise edge)                                                                                   50.0000    50.0000
+  clock source latency                                                                                     0.0000    50.0000
+  clk (in)                                                                      0.0000                     0.0000 &  50.0000 r
+  clk (net)                                               4   0.0566 
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                              0.0000   0.0032   0.9000   0.0000   0.0009 &  50.0009 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                                       0.1680   0.9000            0.0976 &  50.0985 r
+  u_actuators/ZCTSNET_12 (net)                           42   0.2231 
+  u_actuators/actuator_duty_cycles_reg_1__5_/CP (sdcrq1)               0.0000   0.1689   0.9000   0.0000   0.0037 &  50.1022 r
+  clock reconvergence pessimism                                                                            0.0000    50.1022
+  clock uncertainty                                                                                       -0.5000    49.6022
+  library setup time                                                                     1.0000           -0.0973    49.5049
+  data required time                                                                                                 49.5049
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                 49.5049
+  data arrival time                                                                                                  -3.2247
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                        46.2802
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                             0.0114 
+  total derate : arrival time                                                                             -0.1050 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1163 
+
+  slack (with derating applied) (MET)                                                                     46.2802 
+  clock reconvergence pessimism (due to derating)                                                          0.0000 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                          46.3965 
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/actuator_duty_cycles_reg_1__0_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                 Fanout   Cap    DTrans   Trans    Derate   Delta     Incr       Path
+  -----------------------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                                    0.0000     0.0000
+  clock network delay (propagated)                                                                         0.0000     0.0000
+  input external delay                                                                                     2.0000     2.0000 f
+  freeze (in)                                                                   0.1368                     0.0700 &   2.0700 f
+  freeze (net)                                            9   0.0685 
+  u_actuators/U51/A1 (nd12d0)                                          0.0000   0.1373   1.1000   0.0000   0.0042 &   2.0742 f
+  u_actuators/U51/ZN (nd12d0)                                                   0.1288   1.1000            0.1345 &   2.2088 f
+  u_actuators/n3 (net)                                    3   0.0139 
+  u_actuators/U28/I (inv0d0)                                           0.0000   0.1288   1.1000   0.0000   0.0001 &   2.2089 f
+  u_actuators/U28/ZN (inv0d0)                                                   0.1997   1.1000            0.1274 &   2.3362 r
+  u_actuators/n36 (net)                                   2   0.0111 
+  u_actuators/U26/A1 (nd02d1)                                          0.0000   0.1997   1.1000   0.0000   0.0001 &   2.3363 r
+  u_actuators/U26/ZN (nd02d1)                                                   0.3707   1.1000            0.2234 &   2.5597 f
+  u_actuators/n44 (net)                                   9   0.0741 
+  u_actuators/U16/I (inv0d2)                                           0.0501   0.3709   1.1000   0.0156   0.0210 &   2.5807 f
+  u_actuators/U16/ZN (inv0d2)                                                   0.3160   1.1000            0.2259 &   2.8066 r
+  u_actuators/n17 (net)                                  18   0.1260 
+  u_actuators/U64/A1 (nd02d1)                                          0.0000   0.3162   1.1000   0.0000   0.0039 &   2.8105 r
+  u_actuators/U64/ZN (nd02d1)                                                   0.2793   1.1000            0.1924 &   3.0029 f
+  u_actuators/n34 (net)                                   8   0.0524 
+  u_actuators/U34/B2 (oai222d1)                                        0.0392   0.2796   1.1000   0.0125   0.0147 &   3.0176 f
+  u_actuators/U34/ZN (oai222d1)                                                 0.2905   1.1000            0.1402 &   3.1578 r
+  u_actuators/n97 (net)                                   1   0.0050 
+  u_actuators/actuator_duty_cycles_reg_1__0_/D (sdcrq1)                0.1226   0.2905   1.1000   0.0379   0.0418 &   3.1996 r
+  data arrival time                                                                                                   3.1996
+
+  clock clk (rise edge)                                                                                   50.0000    50.0000
+  clock source latency                                                                                     0.0000    50.0000
+  clk (in)                                                                      0.0000                     0.0000 &  50.0000 r
+  clk (net)                                               4   0.0566 
+  u_actuators/ZCTSBUF_3493_102/I (buffd7)                              0.0000   0.0032   0.9000   0.0000   0.0009 &  50.0009 r
+  u_actuators/ZCTSBUF_3493_102/Z (buffd7)                                       0.1680   0.9000            0.0976 &  50.0985 r
+  u_actuators/ZCTSNET_12 (net)                           42   0.2231 
+  u_actuators/actuator_duty_cycles_reg_1__0_/CP (sdcrq1)               0.0000   0.1689   0.9000   0.0000   0.0037 &  50.1022 r
+  clock reconvergence pessimism                                                                            0.0000    50.1022
+  clock uncertainty                                                                                       -0.5000    49.6022
+  library setup time                                                                     1.0000           -0.0951    49.5072
+  data required time                                                                                                 49.5072
+  -----------------------------------------------------------------------------------------------------------------------------
+  data required time                                                                                                 49.5072
+  data arrival time                                                                                                  -3.1996
+  -----------------------------------------------------------------------------------------------------------------------------
+  slack (MET)                                                                                                        46.3076
+
+  Derate Summary Report
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : required time                                                                             0.0114 
+  total derate : arrival time                                                                             -0.1027 
+  ---------------------------------------------------------------------------------------------------------------------
+  total derate : slack                                                                                     0.1140 
+
+  slack (with derating applied) (MET)                                                                     46.3076 
+  clock reconvergence pessimism (due to derating)                                                          0.0000 
+  ---------------------------------------------------------------------------------------------------------------------
+  slack (with no derating) (MET)                                                                          46.4217 
+
+
+Warning: report_timing has satisfied the max_paths criteria. There are 698 further endpoints which have paths of interest with slack less than 1000.0000 that were not considered when generating this report. (UITE-502)
+
+1

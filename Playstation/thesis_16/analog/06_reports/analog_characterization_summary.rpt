@@ -1,0 +1,44 @@
+========================================================================
+      THESIS 16 - ANALOG FRONT-END (AFE) HSPICE SIGN-OFF REPORT
+========================================================================
+Technology:   SCL 180nm High-Voltage CMOS (nhv / phv / res2t, VDDA=3.3V)
+Scope:        Pre-layout SPICE schematic simulation (no analog PEX deck)
+Generated:    2026-12-07 14:40:16
+
+1. Op-Amp Nominal AC Characterization (TT, 3.3 V, 25 C)
+------------------------------------------------------------------------
+  DC Open-Loop Gain:  86.3882 dB
+  Gain-Bandwidth:     3.172e+07 Hz
+  Phase Margin:       65.1580 deg
+  Supply Current:     2.800e-05 A
+
+2. Op-Amp Temperature Sweep (-40 C to +125 C)
+------------------------------------------------------------------------
+  Temp (C)   | DC Gain (dB) | GBW (Hz)     | Phase Margin (deg)
+  -40.0000   | 91.0349      | 3.658e+07    | 69.6537
+  15.0000    | 86.9886      | 3.242e+07    | 65.7904
+  70.0000    | 84.0978      | 2.900e+07    | 62.5015
+  125.0000   | 82.0140      | 2.619e+07    | 59.7176
+
+3. Op-Amp PVT Corners (TT 3.3V/25C, SS 3.0V/125C, FF 3.6V/-40C)
+------------------------------------------------------------------------
+  Corner       | Temp (C) | DC Gain (dB) | GBW (Hz)     | PM (deg)   | I_DD (A)
+  TT_3V3_25C   | 25.0000  | 86.3882      | 3.172e+07    | 65.1580    | 2.800e-05
+  SS_3V0_125C  | 125.0000 | 82.8656      | 2.592e+07    | 60.8747    | 2.166e-05
+  FF_3V6_M40C  | -40.0000 | 90.1519      | 3.801e+07    | 69.7643    | 3.858e-05
+
+4. Pressure AFE Conditioning Stage (2.0x Gain, 12-bit ADC)
+------------------------------------------------------------------------
+  U2 Vout @ 0.8V in:  1.5999 V (Gain = 1.9998x, ADC = 1.986e+03)
+  U1 Vout @ 1.2V in:  2.3998 V (Gain = 1.9998x, ADC = 2.979e+03)
+  U2 Max Output:      2.8997 V
+
+5. Temperature AFE + 8-to-2 Mux + Mode 0/1 U1 Isolation (10.0x Gain)
+------------------------------------------------------------------------
+  Mode 0 (t=15 us):   U2=1.5990 V (ADC=1.985e+03), U1=1.7989 V (ADC=2.233e+03)
+  Mode 1 (t=150 us):  U2=2.1985 V (ADC=2.729e+03), U1=2.301e-02 V (ADC=28.5573)
+  U1 Isolation Settle:4.017e-07 s
+
+========================================================================
+Overall Analog SPICE Status: PASS (0 errors)
+========================================================================

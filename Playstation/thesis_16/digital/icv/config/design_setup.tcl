@@ -1,1 +1,0 @@
-../../config/design_setup.tcl

@@ -1,0 +1,65 @@
+ 
+****************************************
+Report : area
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:36:14 2026
+****************************************
+
+Library(s) Used:
+
+    tsl18fs120_scl_ss (File: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_lib/tsl18fs120_scl_ss.db)
+
+Number of ports:                          371
+Number of nets:                          1118
+Number of cells:                          753
+Number of combinational cells:            562
+Number of sequential cells:               172
+Number of macros/black boxes:               0
+Number of buf/inv:                        172
+Number of references:                       9
+
+Combinational area:              10201.350049
+Buf/Inv area:                     1436.029999
+Noncombinational area:           16759.470207
+Macro/Black Box area:                0.000000
+Net Interconnect area:             827.817510
+
+Total cell area:                 26960.820256
+Total area:                      27788.637766
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  -------------------------------------------------
+asic                              26960.8203    100.0     65.8500    232.0700  0.0000  asic
+u_actuators                       15636.5601     58.0   1389.1400   3208.2600  0.0000  reconfigurable_signal_fixed_actuators_test_1
+u_actuators/PWM_GEN_0__pwm_inst    2759.7900     10.2    862.4200   1652.7400  0.0000  actuator_pwm_gen_test_0
+u_actuators/PWM_GEN_0__pwm_inst/add_367
+                                    244.6300      0.9    244.6300      0.0000  0.0000  actuator_pwm_gen_1_DW01_inc_0_DW01_inc_8
+u_actuators/PWM_GEN_1__pwm_inst    2759.7900     10.2    862.4200   1652.7400  0.0000  actuator_pwm_gen_test_1
+u_actuators/PWM_GEN_1__pwm_inst/add_367
+                                    244.6300      0.9    244.6300      0.0000  0.0000  actuator_pwm_gen_3_DW01_inc_0_DW01_inc_7
+u_actuators/PWM_GEN_2__pwm_inst    2759.7900     10.2    862.4200   1652.7400  0.0000  actuator_pwm_gen_test_2
+u_actuators/PWM_GEN_2__pwm_inst/add_367
+                                    244.6300      0.9    244.6300      0.0000  0.0000  actuator_pwm_gen_2_DW01_inc_0_DW01_inc_6
+u_actuators/PWM_GEN_3__pwm_inst    2759.7900     10.2    862.4200   1652.7400  0.0000  actuator_pwm_gen_test_3
+u_actuators/PWM_GEN_3__pwm_inst/U5
+                                    244.6300      0.9    244.6300      0.0000  0.0000  actuator_pwm_gen_0_DW01_inc_0_DW01_inc_5
+u_ctrl                             3675.5200     13.6   1125.8300   2236.0600  0.0000  controller_PRESCALE_DIV1000_test_1
+u_ctrl/U6                           313.6300      1.2    313.6300      0.0000  0.0000  controller_PRESCALE_DIV1000_DW01_inc_0_DW01_inc_9
+u_sensor                           7350.8201     27.3    457.8800      0.0000  0.0000  reconfigurable_sensor_system_16_test_1
+u_sensor/G0_0__U0                   871.7900      3.2    288.4700    583.3200  0.0000  addr_counter_WIDTH2_MAX_COUNT3_test_0
+u_sensor/G0_1__U0                   871.7900      3.2    288.4700    583.3200  0.0000  addr_counter_WIDTH2_MAX_COUNT3_test_1
+u_sensor/G0_2__U0                   871.7900      3.2    288.4700    583.3200  0.0000  addr_counter_WIDTH2_MAX_COUNT3_test_2
+u_sensor/G0_3__U0                   871.7900      3.2    288.4700    583.3200  0.0000  addr_counter_WIDTH2_MAX_COUNT3_test_3
+u_sensor/G1_0__U1                  1702.8900      6.3    633.4700   1069.4200  0.0000  addr_counter_WIDTH3_MAX_COUNT7_test_0
+u_sensor/G1_1__U1                  1702.8900      6.3    633.4700   1069.4200  0.0000  addr_counter_WIDTH3_MAX_COUNT7_test_1
+--------------------------------  ----------  -------  ----------  ----------  ------  -------------------------------------------------
+Total                                                  10201.3500  16759.4702  0.0000
+
+1

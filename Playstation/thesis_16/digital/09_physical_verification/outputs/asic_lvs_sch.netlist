@@ -1,0 +1,3714 @@
+{netlist /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/lvs_run/asic_sch.netlist
+{version 2 1 0}
+/* ICV_Nettran: RHEL64 W-2024.09-3.10932488 2024/10/28 */
+/* Created:  12/07/2026  14:39   */
+/* Options: -verilog /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic_lvs.v -sp /home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/cdl/scl18fs120_supply_pins.cdl -cell asic -outType ICV -outName /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/lvs_run/asic_sch.netlist -logFile /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/logs/icv_nettran.log -sumFile /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/logs/icv_nettran.sum  */
+
+{net_global VSS VDD }
+{cell buffd4
+{port Z I VDD VSS}
+{inst M1=N {TYPE MOS} 
+{prop L=0.18 W=2.91}
+{pin Z=DRN U39_gate=GATE VSS=SRC VSS=BULK}}
+{inst M2=N {TYPE MOS} 
+{prop L=0.18 W=0.93}
+{pin U39_gate=DRN I=GATE VSS=SRC VSS=BULK}}
+{inst M3=P {TYPE MOS} 
+{prop L=0.1835 W=8.49}
+{pin Z=DRN U39_gate=GATE VDD=SRC VDD=BULK}}
+{inst M4=P {TYPE MOS} 
+{prop L=0.1835 W=2.26}
+{pin U39_gate=DRN I=GATE VDD=SRC VDD=BULK}}
+}
+
+{cell mi02d4
+{port S ZN I0 I1 VDD VSS}
+{inst MM18=P {TYPE MOS} 
+{prop L=0.18 W=0.79}
+{pin VDD=DRN 2=GATE 7=SRC VDD=BULK}}
+{inst MM16=P {TYPE MOS} 
+{prop L=0.188127 W=1.196}
+{pin 12=DRN 4=GATE 2=SRC VDD=BULK}}
+{inst MM13=P {TYPE MOS} 
+{prop L=0.18 W=0.79}
+{pin 13=DRN S=GATE 2=SRC VDD=BULK}}
+{inst MM15=P {TYPE MOS} 
+{prop L=0.18 W=1.11}
+{pin 12=DRN I1=GATE VDD=SRC VDD=BULK}}
+{inst MM14=P {TYPE MOS} 
+{prop L=0.18661 W=1.18}
+{pin 4=DRN S=GATE VDD=SRC VDD=BULK}}
+{inst MM17=P {TYPE MOS} 
+{prop L=0.18 W=0.79}
+{pin 13=DRN I0=GATE VDD=SRC VDD=BULK}}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.183786 W=2.06}
+{pin ZN=DRN 7=GATE VDD=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18 W=1.99}
+{pin ZN=DRN 7=GATE VDD=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=1.99}
+{pin ZN=DRN 7=GATE VDD=SRC VDD=BULK}}
+{inst MM9=N {TYPE MOS} 
+{prop L=0.18 W=0.42}
+{pin 7=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM8=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin VSS=DRN I0=GATE 10=SRC VSS=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 2=DRN 4=GATE 10=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18661 W=1.18}
+{pin 4=DRN S=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=1.11}
+{pin 2=DRN S=GATE 11=SRC VSS=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=1.11}
+{pin 11=DRN I1=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.184643 W=1.68}
+{pin ZN=DRN 7=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.61}
+{pin ZN=DRN 7=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1.61}
+{pin VSS=DRN 7=GATE ZN=SRC VSS=BULK}}
+}
+
+{cell bufbd3
+{port Z I VDD VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.184395 W=1.884}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.81}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.184395 W=1.884}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.186115 W=1.354}
+{pin 2=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=1.28}
+{pin 2=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.29}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18607 W=1.364}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1}
+{pin 2=DRN I=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell invbd2
+{port ZN I VDD VSS}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.189901 W=1.624}
+{pin VDD=DRN I=GATE ZN=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.185032 W=1.55}
+{pin ZN=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.185032 W=1.55}
+{pin ZN=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin ZN=DRN I=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin ZN=DRN I=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell sdprb1
+{port Q QN CP D SC SD
+ SDN VDD VSS}
+{inst MM44=P {TYPE MOS} 
+{prop L=0.18 W=0.51}
+{pin 23=DRN 2=GATE IPM=SRC VDD=BULK}}
+{inst MM43=P {TYPE MOS} 
+{prop L=0.18 W=0.51}
+{pin IPM=DRN 3=GATE 18=SRC VDD=BULK}}
+{inst MM42=P {TYPE MOS} 
+{prop L=0.18 W=0.51}
+{pin VDD=DRN 4=GATE 18=SRC VDD=BULK}}
+{inst MM41=P {TYPE MOS} 
+{prop L=0.18 W=0.81}
+{pin VDD=DRN 3=GATE 2=SRC VDD=BULK}}
+{inst MM40=P {TYPE MOS} 
+{prop L=0.186618 W=1.106}
+{pin VDD=DRN CP=GATE 3=SRC VDD=BULK}}
+{inst MM39=P {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin 11=DRN SC=GATE VDD=SRC VDD=BULK}}
+{inst MM38=P {TYPE MOS} 
+{prop L=0.18 W=0.51}
+{pin 8=DRN 7=GATE VDD=SRC VDD=BULK}}
+{inst MM37=P {TYPE MOS} 
+{prop L=0.18 W=0.51}
+{pin 22=DRN 8=GATE VDD=SRC VDD=BULK}}
+{inst MM34=P {TYPE MOS} 
+{prop L=0.18 W=0.59}
+{pin 22=DRN 11=GATE 23=SRC VDD=BULK}}
+{inst MM36=P {TYPE MOS} 
+{prop L=0.18 W=0.59}
+{pin VDD=DRN D=GATE 24=SRC VDD=BULK}}
+{inst MM35=P {TYPE MOS} 
+{prop L=0.18 W=0.59}
+{pin 23=DRN 10=GATE 24=SRC VDD=BULK}}
+{inst MM33=P {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VDD=DRN 11=GATE 10=SRC VDD=BULK}}
+{inst MM32=P {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin 7=DRN SD=GATE VDD=SRC VDD=BULK}}
+{inst MM31=P {TYPE MOS} 
+{prop L=0.18 W=1.5}
+{pin VDD=DRN 13=GATE Q=SRC VDD=BULK}}
+{inst MM30=P {TYPE MOS} 
+{prop L=0.185971 W=1.226}
+{pin 13=DRN IPS=GATE VDD=SRC VDD=BULK}}
+{inst MM29=P {TYPE MOS} 
+{prop L=0.18 W=1.5}
+{pin QN=DRN IPS=GATE VDD=SRC VDD=BULK}}
+{inst MM28=P {TYPE MOS} 
+{prop L=0.18 W=0.78}
+{pin 21=DRN 2=GATE IPS=SRC VDD=BULK}}
+{inst MM25=P {TYPE MOS} 
+{prop L=0.186042 W=1.132}
+{pin 21=DRN SDN=GATE VDD=SRC VDD=BULK}}
+{inst MM27=P {TYPE MOS} 
+{prop L=0.186502 W=1.052}
+{pin 4=DRN IPM=GATE VDD=SRC VDD=BULK}}
+{inst MM26=P {TYPE MOS} 
+{prop L=0.186042 W=1.132}
+{pin 21=DRN 13=GATE VDD=SRC VDD=BULK}}
+{inst MM24=P {TYPE MOS} 
+{prop L=0.186502 W=1.052}
+{pin 4=DRN SDN=GATE VDD=SRC VDD=BULK}}
+{inst MM23=P {TYPE MOS} 
+{prop L=0.18 W=0.78}
+{pin 4=DRN 3=GATE IPS=SRC VDD=BULK}}
+{inst MM20=N {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin 23=DRN 3=GATE IPM=SRC VSS=BULK}}
+{inst MM22=N {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin 18=DRN 2=GATE IPM=SRC VSS=BULK}}
+{inst MM21=N {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin 4=DRN 2=GATE IPS=SRC VSS=BULK}}
+{inst MM19=N {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin 21=DRN 3=GATE IPS=SRC VSS=BULK}}
+{inst MM18=N {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin VSS=DRN 4=GATE 18=SRC VSS=BULK}}
+{inst MM15=N {TYPE MOS} 
+{prop L=0.18 W=0.95}
+{pin 21=DRN SDN=GATE 25=SRC VSS=BULK}}
+{inst MM16=N {TYPE MOS} 
+{prop L=0.18 W=0.95}
+{pin VSS=DRN 13=GATE 25=SRC VSS=BULK}}
+{inst MM14=N {TYPE MOS} 
+{prop L=0.18 W=0.95}
+{pin 26=DRN SDN=GATE 4=SRC VSS=BULK}}
+{inst MM17=N {TYPE MOS} 
+{prop L=0.18 W=0.95}
+{pin 26=DRN IPM=GATE VSS=SRC VSS=BULK}}
+{inst MM13=N {TYPE MOS} 
+{prop L=0.18 W=0.95}
+{pin VSS=DRN IPS=GATE 13=SRC VSS=BULK}}
+{inst MM12=N {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin VSS=DRN 13=GATE Q=SRC VSS=BULK}}
+{inst MM11=N {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin VSS=DRN IPS=GATE QN=SRC VSS=BULK}}
+{inst MM10=N {TYPE MOS} 
+{prop L=0.18 W=0.42}
+{pin VSS=DRN SD=GATE 7=SRC VSS=BULK}}
+{inst MM9=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 8=DRN 7=GATE VSS=SRC VSS=BULK}}
+{inst MM8=N {TYPE MOS} 
+{prop L=0.18 W=0.84}
+{pin 22=DRN 8=GATE VSS=SRC VSS=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.84}
+{pin 22=DRN 10=GATE 23=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 10=DRN 11=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.84}
+{pin 24=DRN 11=GATE 23=SRC VSS=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.18 W=0.84}
+{pin 24=DRN D=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin 2=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VSS=DRN CP=GATE 3=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 11=DRN SC=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell aoi31d2
+{port ZN A B1 B2 B3 VDD
+ VSS}
+{inst MM13=P {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin VDD=DRN 3=GATE 4=SRC VDD=BULK}}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.185414 W=1.618}
+{pin VDD=DRN 4=GATE ZN=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18 W=1.54}
+{pin VDD=DRN 4=GATE ZN=SRC VDD=BULK}}
+{inst MM14=P {TYPE MOS} 
+{prop L=0.18 W=1.15}
+{pin 10=DRN B3=GATE VDD=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.185644 W=1.212}
+{pin 10=DRN B2=GATE VDD=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.185644 W=1.212}
+{pin 10=DRN B1=GATE VDD=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.15}
+{pin 3=DRN A=GATE 10=SRC VDD=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.91}
+{pin VSS=DRN 3=GATE 4=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18602 W=1.216}
+{pin ZN=DRN 4=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.187424 W=0.986}
+{pin ZN=DRN 4=GATE VSS=SRC VSS=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.18 W=1.11}
+{pin VSS=DRN B3=GATE 11=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.11}
+{pin 11=DRN B2=GATE 12=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.11}
+{pin 3=DRN B1=GATE 12=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.187752 W=1.192}
+{pin 3=DRN A=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell nd04d7
+{port ZN A1 A2 A3 A4 VDD
+ VSS}
+{inst M1=P {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin U7_drain=DRN A4=GATE VDD=SRC VDD=BULK}}
+{inst M2=P {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin U7_drain=DRN A3=GATE VDD=SRC VDD=BULK}}
+{inst M3=P {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin U7_drain=DRN A1=GATE VDD=SRC VDD=BULK}}
+{inst M4=P {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin U7_drain=DRN A2=GATE VDD=SRC VDD=BULK}}
+{inst M5=N {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin U6_drain=DRN A1=GATE U6_source=SRC VSS=BULK}}
+{inst M6=N {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin U6_source=DRN A4=GATE VSS=SRC VSS=BULK}}
+{inst M7=N {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin U7_drain=DRN A2=GATE U4_source=SRC VSS=BULK}}
+{inst M8=N {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin U4_source=DRN A3=GATE U6_drain=SRC VSS=BULK}}
+{inst M9=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin U33_out=DRN U7_drain=GATE VSS=SRC VSS=BULK}}
+{inst M10=P {TYPE MOS} 
+{prop L=0.18 W=2.26}
+{pin U33_out=DRN U7_drain=GATE VDD=SRC VDD=BULK}}
+{inst M11=N {TYPE MOS} 
+{prop L=0.18 W=5.05}
+{pin ZN=DRN U33_out=GATE VSS=SRC VSS=BULK}}
+{inst M12=P {TYPE MOS} 
+{prop L=0.183 W=14.44}
+{pin ZN=DRN U33_out=GATE VDD=SRC VDD=BULK}}
+}
+
+{cell aoi311d2
+{port ZN A B C1 C2 C3
+ VDD VSS}
+{inst MM15=P {TYPE MOS} 
+{prop L=0.18 W=1.43}
+{pin 11=DRN B=GATE 14=SRC VDD=BULK}}
+{inst MM14=P {TYPE MOS} 
+{prop L=0.1852 W=1.5}
+{pin 7=DRN A=GATE 14=SRC VDD=BULK}}
+{inst MM16=P {TYPE MOS} 
+{prop L=0.18 W=1.63}
+{pin VDD=DRN C3=GATE 11=SRC VDD=BULK}}
+{inst MM13=P {TYPE MOS} 
+{prop L=0.184859 W=1.704}
+{pin VDD=DRN C2=GATE 11=SRC VDD=BULK}}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.18 W=1.63}
+{pin VDD=DRN C1=GATE 11=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.186096 W=1.122}
+{pin VDD=DRN 7=GATE 8=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.184216 W=1.85}
+{pin ZN=DRN 8=GATE VDD=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=1.78}
+{pin VDD=DRN 8=GATE ZN=SRC VDD=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin VSS=DRN A=GATE 7=SRC VSS=BULK}}
+{inst MM8=N {TYPE MOS} 
+{prop L=0.18 W=1.04}
+{pin VSS=DRN C3=GATE 12=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=1.04}
+{pin 13=DRN C2=GATE 12=SRC VSS=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.187027 W=1.11}
+{pin VSS=DRN B=GATE 7=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=1.04}
+{pin 7=DRN C1=GATE 13=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.186446 W=1.21}
+{pin 8=DRN 7=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.1852 W=1.5}
+{pin VSS=DRN 8=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1.33}
+{pin ZN=DRN 8=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell nr02d4
+{port ZN A1 A2 VDD VSS}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.185022 W=1.362}
+{pin VDD=DRN 2=GATE 3=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.184682 W=2.076}
+{pin VDD=DRN 3=GATE ZN=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=1.99}
+{pin VDD=DRN 3=GATE ZN=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=1.99}
+{pin ZN=DRN 3=GATE VDD=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.75}
+{pin VDD=DRN A1=GATE 8=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=0.75}
+{pin 8=DRN A2=GATE 2=SRC VDD=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.86}
+{pin 3=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.185294 W=1.564}
+{pin ZN=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.186168 W=1.576}
+{pin ZN=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.49}
+{pin ZN=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VSS=DRN A1=GATE 2=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VSS=DRN A2=GATE 2=SRC VSS=BULK}}
+}
+
+{cell an03d0
+{port Z A1 A2 A3 VDD VSS}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=0.7}
+{pin VDD=DRN 3=GATE Z=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.78}
+{pin 3=DRN A3=GATE VDD=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.78}
+{pin 3=DRN A2=GATE VDD=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=0.78}
+{pin 3=DRN A1=GATE VDD=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.62}
+{pin VSS=DRN 3=GATE Z=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin VSS=DRN A3=GATE 8=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin 8=DRN A2=GATE 9=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin 3=DRN A1=GATE 9=SRC VSS=BULK}}
+}
+
+{cell oai22d1
+{port ZN A1 A2 B1 B2 VDD
+ VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.38}
+{pin VDD=DRN A2=GATE 9=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.38}
+{pin ZN=DRN A1=GATE 9=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=1.38}
+{pin 10=DRN B1=GATE ZN=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=1.38}
+{pin VDD=DRN B2=GATE 10=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.185787 W=1.182}
+{pin 8=DRN A2=GATE ZN=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.185787 W=1.182}
+{pin 8=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.12}
+{pin 8=DRN B1=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.186555 W=1.19}
+{pin 8=DRN B2=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell xr02d1
+{port Z A1 A2 VDD VSS}
+{inst MM13=P {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VDD=DRN A1=GATE 2=SRC VDD=BULK}}
+{inst MM14=P {TYPE MOS} 
+{prop L=0.18 W=0.96}
+{pin 5=DRN 2=GATE 11=SRC VDD=BULK}}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.18 W=0.96}
+{pin 12=DRN A1=GATE 5=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18 W=0.96}
+{pin 11=DRN 4=GATE VDD=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.186152 W=1.502}
+{pin Z=DRN 5=GATE VDD=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VDD=DRN A2=GATE 4=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.96}
+{pin VDD=DRN A2=GATE 12=SRC VDD=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.18 W=0.59}
+{pin 9=DRN 2=GATE 5=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VSS=DRN A2=GATE 9=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.67}
+{pin 10=DRN A1=GATE 5=SRC VSS=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A1=GATE 2=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.67}
+{pin VSS=DRN 4=GATE 10=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.187349 W=0.996}
+{pin VSS=DRN 5=GATE Z=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A2=GATE 4=SRC VSS=BULK}}
+}
+
+{cell mx02d0
+{port S Z I0 I1 VDD VSS}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.18 W=0.77}
+{pin 12=DRN 2=GATE 5=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=0.68}
+{pin 11=DRN S=GATE 5=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 2=DRN S=GATE VDD=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=0.68}
+{pin VDD=DRN I0=GATE 11=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.93}
+{pin VDD=DRN 5=GATE Z=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=0.77}
+{pin 12=DRN I1=GATE VDD=SRC VDD=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN S=GATE 2=SRC VSS=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 9=DRN 2=GATE 5=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 10=DRN S=GATE 5=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 9=DRN I0=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin Z=DRN 5=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 10=DRN I1=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell an04d0
+{port Z A1 A2 A3 A4 VDD
+ VSS}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=0.63}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin VDD=DRN A4=GATE 2=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin VDD=DRN A3=GATE 2=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin VDD=DRN A2=GATE 2=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin VDD=DRN A1=GATE 2=SRC VDD=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin 9=DRN A4=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin 9=DRN A3=GATE 10=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin 11=DRN A2=GATE 10=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin 2=DRN A1=GATE 11=SRC VSS=BULK}}
+}
+
+{cell nr03d1
+{port ZN A1 A2 A3 VDD VSS}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=1.32}
+{pin 8=DRN A2=GATE 7=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.188679 W=1.431}
+{pin 7=DRN A1=GATE VDD=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=1.32}
+{pin 8=DRN A3=GATE ZN=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.14}
+{pin VSS=DRN A2=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.85}
+{pin VSS=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18814 W=1.231}
+{pin VSS=DRN A3=GATE ZN=SRC VSS=BULK}}
+}
+
+{cell aor31d1
+{port Z A B1 B2 B3 VDD
+ VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.185732 W=1.612}
+{pin Z=DRN 4=GATE VDD=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.186877 W=1.204}
+{pin VDD=DRN B2=GATE 7=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=1.13}
+{pin VDD=DRN B3=GATE 7=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.13}
+{pin 7=DRN B1=GATE VDD=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.1865 W=1.2}
+{pin 4=DRN A=GATE 7=SRC VDD=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=1.03}
+{pin 10=DRN B2=GATE 11=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.186264 W=1.092}
+{pin 10=DRN B3=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.96}
+{pin VSS=DRN 4=GATE Z=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.1875 W=1.104}
+{pin 11=DRN B1=GATE 4=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.186322 W=1.082}
+{pin VSS=DRN A=GATE 4=SRC VSS=BULK}}
+}
+
+{cell aor21d1
+{port Z A B1 B2 VDD VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18624 W=1.25}
+{pin VDD=DRN B2=GATE 6=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.18}
+{pin 6=DRN B1=GATE VDD=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.185875 W=1.246}
+{pin 6=DRN A=GATE 5=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.185235 W=1.49}
+{pin VDD=DRN 5=GATE Z=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.97}
+{pin Z=DRN 5=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=1.04}
+{pin 9=DRN B2=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.04}
+{pin 9=DRN B1=GATE 5=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.186207 W=1.102}
+{pin VSS=DRN A=GATE 5=SRC VSS=BULK}}
+}
+
+{cell oai31d1
+{port ZN A B1 B2 B3 VDD
+ VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.71}
+{pin 10=DRN B2=GATE 9=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.71}
+{pin VDD=DRN B3=GATE 9=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.97}
+{pin ZN=DRN A=GATE VDD=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=1.71}
+{pin ZN=DRN B1=GATE 10=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.187066 W=1.036}
+{pin VSS=DRN B2=GATE 7=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.1878 W=1}
+{pin VSS=DRN B3=GATE 7=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin 7=DRN A=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin VSS=DRN B1=GATE 7=SRC VSS=BULK}}
+}
+
+{cell an02d0
+{port Z A1 A2 VDD VSS}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=0.74}
+{pin VDD=DRN 3=GATE Z=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin VDD=DRN A2=GATE 3=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin VDD=DRN A1=GATE 3=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VSS=DRN 3=GATE Z=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 7=DRN A2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 7=DRN A1=GATE 3=SRC VSS=BULK}}
+}
+
+{cell nd03d1
+{port ZN A1 A2 A3 VDD VSS}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.185059 W=1.352}
+{pin VDD=DRN A2=GATE ZN=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18607 W=1.364}
+{pin VDD=DRN A1=GATE ZN=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.185692 W=1.286}
+{pin VDD=DRN A3=GATE ZN=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin 7=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin 8=DRN A2=GATE 7=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.185937 W=1.152}
+{pin 8=DRN A3=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell oaim21d1
+{port ZN A B1 B2 VDD VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.185989 W=1.142}
+{pin VDD=DRN A=GATE ZN=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.185989 W=1.142}
+{pin VDD=DRN 3=GATE ZN=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.186387 W=1.146}
+{pin VDD=DRN B2=GATE 3=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin VDD=DRN B1=GATE 3=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 8=DRN A=GATE ZN=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 8=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 9=DRN B2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 3=DRN B1=GATE 9=SRC VSS=BULK}}
+}
+
+{cell nd03d0
+{port ZN A1 A2 A3 VDD VSS}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VDD=DRN A2=GATE ZN=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin ZN=DRN A1=GATE VDD=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VDD=DRN A3=GATE ZN=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 7=DRN A2=GATE 8=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A1=GATE 7=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A3=GATE 8=SRC VSS=BULK}}
+}
+
+{cell buffd7
+{port Z I VDD VSS}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.18335 W=2.042}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18335 W=2.042}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18335 W=2.042}
+{pin Z=DRN 2=GATE VDD=SRC VDD=BULK}}
+{inst MM13=P {TYPE MOS} 
+{prop L=0.18335 W=2.042}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18335 W=2.042}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.186 W=1.3}
+{pin 2=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.23}
+{pin 2=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=1.61}
+{pin Z=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=1.61}
+{pin Z=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=1.61}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.61}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin VSS=DRN I=GATE 2=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 2=DRN I=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell buffd1
+{port Z I VDD VSS}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.184615 W=1.482}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.18 W=0.57}
+{pin VDD=DRN I=GATE 2=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.186444 W=1.136}
+{pin Z=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.51}
+{pin 2=DRN I=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell nr02d0
+{port ZN A1 A2 VDD VSS}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin VDD=DRN A2=GATE 6=SRC VDD=BULK}}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin ZN=DRN A1=GATE 6=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A2=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A1=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell inv0d2
+{port ZN I VDD VSS}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.184436 W=1.542}
+{pin ZN=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.18 W=1.48}
+{pin ZN=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.185937 W=1.152}
+{pin VSS=DRN I=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin VSS=DRN I=GATE ZN=SRC VSS=BULK}}
+}
+
+{cell buffd3
+{port Z I VDD VSS}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.184012 W=2.064}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=1.99}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=1}
+{pin VDD=DRN I=GATE 2=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18558 W=1.484}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.41}
+{pin VSS=DRN 2=GATE Z=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.8}
+{pin 2=DRN I=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell buffd2
+{port Z I VDD VSS}
+{inst M1=N {TYPE MOS} 
+{prop L=0.18 W=1.45}
+{pin Z=DRN U39_gate=GATE VSS=SRC VSS=BULK}}
+{inst M2=N {TYPE MOS} 
+{prop L=0.18 W=0.62}
+{pin U39_gate=DRN I=GATE VSS=SRC VSS=BULK}}
+{inst M3=P {TYPE MOS} 
+{prop L=0.186 W=4.16}
+{pin Z=DRN U39_gate=GATE VDD=SRC VDD=BULK}}
+{inst M4=P {TYPE MOS} 
+{prop L=0.184 W=1.76}
+{pin U39_gate=DRN I=GATE VDD=SRC VDD=BULK}}
+}
+
+{cell oai222d1
+{port ZN A1 A2 B1 B2 C1
+ C2 VDD VSS}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.18 W=1.41}
+{pin VDD=DRN B2=GATE 12=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18 W=1.41}
+{pin ZN=DRN B1=GATE 12=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.184647 W=1.472}
+{pin ZN=DRN C1=GATE 13=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18527 W=1.48}
+{pin VDD=DRN C2=GATE 13=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.188486 W=1.407}
+{pin ZN=DRN A1=GATE 14=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.188486 W=1.407}
+{pin VDD=DRN A2=GATE 14=SRC VDD=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.1865 W=1.2}
+{pin 10=DRN B2=GATE 11=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=1.13}
+{pin ZN=DRN A2=GATE 11=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.1865 W=1.2}
+{pin ZN=DRN A1=GATE 11=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.13}
+{pin 10=DRN B1=GATE 11=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.13}
+{pin VSS=DRN C1=GATE 10=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.1865 W=1.2}
+{pin VSS=DRN C2=GATE 10=SRC VSS=BULK}}
+}
+
+{cell nr02d1
+{port ZN A1 A2 VDD VSS}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.186659 W=1.649}
+{pin 6=DRN A2=GATE ZN=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.186659 W=1.649}
+{pin 6=DRN A1=GATE VDD=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin VSS=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.89}
+{pin VSS=DRN A2=GATE ZN=SRC VSS=BULK}}
+}
+
+{cell an02d2
+{port Z A1 A2 VDD VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.184937 W=1.58}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.51}
+{pin VDD=DRN 2=GATE Z=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.7}
+{pin VDD=DRN A2=GATE 2=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=0.7}
+{pin VDD=DRN A1=GATE 2=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.187864 W=1.236}
+{pin Z=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.15}
+{pin Z=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.7}
+{pin VSS=DRN A2=GATE 7=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.7}
+{pin 7=DRN A1=GATE 2=SRC VSS=BULK}}
+}
+
+{cell nr02d2
+{port ZN A1 A2 VDD VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.187294 W=1.637}
+{pin 6=DRN A1=GATE ZN=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.53}
+{pin ZN=DRN A1=GATE 7=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.188 W=1.65}
+{pin 6=DRN A2=GATE VDD=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.186015 W=1.616}
+{pin VDD=DRN A2=GATE 7=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.188861 W=1.185}
+{pin VSS=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin VSS=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.186724 W=1.16}
+{pin ZN=DRN A2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin ZN=DRN A2=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell oan211d1
+{port ZN A B C1 C2 VDD
+ VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.33}
+{pin ZN=DRN A=GATE 6=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.184914 W=1.392}
+{pin VDD=DRN B=GATE 6=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=1.33}
+{pin 10=DRN C2=GATE VDD=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=1.33}
+{pin 10=DRN C1=GATE 6=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.187638 W=1.084}
+{pin ZN=DRN A=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.01}
+{pin 8=DRN B=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.186381 W=1.072}
+{pin 8=DRN C2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.186502 W=1.052}
+{pin 8=DRN C1=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell aon211d1
+{port ZN A B C1 C2 VDD
+ VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.184968 W=1.57}
+{pin VDD=DRN A=GATE ZN=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.5}
+{pin ZN=DRN B=GATE 6=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18526 W=1.574}
+{pin VDD=DRN C2=GATE 6=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.184968 W=1.57}
+{pin VDD=DRN C1=GATE 6=SRC VDD=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.188868 W=1.042}
+{pin 8=DRN C1=GATE 10=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.186264 W=1.092}
+{pin ZN=DRN A=GATE 8=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.186264 W=1.092}
+{pin VSS=DRN B=GATE 8=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.96}
+{pin VSS=DRN C2=GATE 10=SRC VSS=BULK}}
+}
+
+{cell nd02d0
+{port ZN A1 A2 VDD VSS}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=0.94}
+{pin VDD=DRN A1=GATE ZN=SRC VDD=BULK}}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.18 W=0.94}
+{pin VDD=DRN A2=GATE ZN=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A1=GATE 6=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A2=GATE 6=SRC VSS=BULK}}
+}
+
+{cell aoi221d1
+{port ZN A B1 B2 C1 C2
+ VDD VSS}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.38}
+{pin 8=DRN B1=GATE 9=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.184815 W=1.62}
+{pin VDD=DRN C2=GATE 8=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=1.55}
+{pin 8=DRN C1=GATE VDD=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.185132 W=1.52}
+{pin 8=DRN B2=GATE 9=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.186541 W=1.486}
+{pin ZN=DRN A=GATE 9=SRC VDD=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin ZN=DRN C2=GATE 11=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 11=DRN C1=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin 12=DRN B2=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1}
+{pin 12=DRN B1=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1}
+{pin ZN=DRN A=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell aoim21d1
+{port ZN A B1 B2 VDD VSS}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.54}
+{pin ZN=DRN A=GATE 8=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.54}
+{pin 8=DRN 2=GATE VDD=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=1.3}
+{pin 9=DRN B2=GATE VDD=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.185359 W=1.366}
+{pin 9=DRN B1=GATE 2=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.187222 W=1.08}
+{pin VSS=DRN 2=GATE ZN=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.01}
+{pin VSS=DRN A=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.09}
+{pin VSS=DRN B2=GATE 2=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.186724 W=1.16}
+{pin VSS=DRN B1=GATE 2=SRC VSS=BULK}}
+}
+
+{cell nd12d0
+{port ZN A1 A2 VDD VSS}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.62}
+{pin VDD=DRN 2=GATE ZN=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=0.62}
+{pin VDD=DRN A2=GATE ZN=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=0.62}
+{pin VDD=DRN A1=GATE 2=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A2=GATE 7=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN 2=GATE 7=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A1=GATE 2=SRC VSS=BULK}}
+}
+
+{cell nd12d1
+{port ZN A1 A2 VDD VSS}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.184554 W=1.502}
+{pin VDD=DRN 2=GATE ZN=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.184554 W=1.502}
+{pin VDD=DRN A2=GATE ZN=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.186618 W=1.106}
+{pin VDD=DRN A1=GATE 2=SRC VDD=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.189184 W=1.091}
+{pin 7=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1}
+{pin 7=DRN A2=GATE ZN=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.57}
+{pin VSS=DRN A1=GATE 2=SRC VSS=BULK}}
+}
+
+{cell inv0d1
+{port ZN I VDD VSS}
+{inst MM2=P {TYPE MOS} 
+{prop L=0.18 W=1.48}
+{pin ZN=DRN I=GATE VDD=SRC VDD=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=1.01}
+{pin VSS=DRN I=GATE ZN=SRC VSS=BULK}}
+}
+
+{cell sdcrq1
+{port Q CDN CP D SC SD
+ VDD VSS}
+{inst MM42=P {TYPE MOS} 
+{prop L=0.18 W=0.55}
+{pin VDD=DRN 2=GATE 19=SRC VDD=BULK}}
+{inst MM36=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 19=DRN CDN=GATE VDD=SRC VDD=BULK}}
+{inst MM41=P {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin VDD=DRN 3=GATE 20=SRC VDD=BULK}}
+{inst MM40=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin IPS=DRN 4=GATE 20=SRC VDD=BULK}}
+{inst MM37=P {TYPE MOS} 
+{prop L=0.184379 W=1.562}
+{pin VDD=DRN 3=GATE Q=SRC VDD=BULK}}
+{inst MM38=P {TYPE MOS} 
+{prop L=0.186387 W=1.146}
+{pin VDD=DRN IPS=GATE 3=SRC VDD=BULK}}
+{inst MM35=P {TYPE MOS} 
+{prop L=0.18 W=1.08}
+{pin VDD=DRN CDN=GATE 3=SRC VDD=BULK}}
+{inst MM34=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 2=DRN 8=GATE IPS=SRC VDD=BULK}}
+{inst MM39=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 2=DRN IPM=GATE VDD=SRC VDD=BULK}}
+{inst MM33=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VDD=DRN 9=GATE 10=SRC VDD=BULK}}
+{inst MM32=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 22=DRN 10=GATE VDD=SRC VDD=BULK}}
+{inst MM29=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 22=DRN 13=GATE 17=SRC VDD=BULK}}
+{inst MM31=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 23=DRN 11=GATE 17=SRC VDD=BULK}}
+{inst MM30=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VDD=DRN D=GATE 23=SRC VDD=BULK}}
+{inst MM28=P {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin VDD=DRN 13=GATE 11=SRC VDD=BULK}}
+{inst MM27=P {TYPE MOS} 
+{prop L=0.18 W=0.6}
+{pin IPM=DRN 8=GATE 19=SRC VDD=BULK}}
+{inst MM26=P {TYPE MOS} 
+{prop L=0.18 W=0.6}
+{pin IPM=DRN 4=GATE 17=SRC VDD=BULK}}
+{inst MM25=P {TYPE MOS} 
+{prop L=0.18 W=0.76}
+{pin 4=DRN 8=GATE VDD=SRC VDD=BULK}}
+{inst MM24=P {TYPE MOS} 
+{prop L=0.18 W=0.97}
+{pin 8=DRN CP=GATE VDD=SRC VDD=BULK}}
+{inst MM23=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VDD=DRN SD=GATE 9=SRC VDD=BULK}}
+{inst MM22=P {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 13=DRN SC=GATE VDD=SRC VDD=BULK}}
+{inst MM21=N {TYPE MOS} 
+{prop L=0.18 W=0.98}
+{pin VSS=DRN 3=GATE Q=SRC VSS=BULK}}
+{inst MM20=N {TYPE MOS} 
+{prop L=0.18 W=0.44}
+{pin 17=DRN 8=GATE IPM=SRC VSS=BULK}}
+{inst MM19=N {TYPE MOS} 
+{prop L=0.18 W=0.6}
+{pin 20=DRN 8=GATE IPS=SRC VSS=BULK}}
+{inst MM17=N {TYPE MOS} 
+{prop L=0.18 W=0.6}
+{pin 20=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM16=N {TYPE MOS} 
+{prop L=0.18 W=0.44}
+{pin IPM=DRN 4=GATE 19=SRC VSS=BULK}}
+{inst MM15=N {TYPE MOS} 
+{prop L=0.18 W=0.6}
+{pin 2=DRN 4=GATE IPS=SRC VSS=BULK}}
+{inst MM14=N {TYPE MOS} 
+{prop L=0.18 W=0.75}
+{pin 2=DRN IPM=GATE VSS=SRC VSS=BULK}}
+{inst MM12=N {TYPE MOS} 
+{prop L=0.18 W=0.75}
+{pin 24=DRN CDN=GATE 19=SRC VSS=BULK}}
+{inst MM18=N {TYPE MOS} 
+{prop L=0.18 W=0.75}
+{pin VSS=DRN 2=GATE 24=SRC VSS=BULK}}
+{inst MM11=N {TYPE MOS} 
+{prop L=0.18 W=1.21}
+{pin 3=DRN CDN=GATE 25=SRC VSS=BULK}}
+{inst MM13=N {TYPE MOS} 
+{prop L=0.18 W=1.21}
+{pin VSS=DRN IPS=GATE 25=SRC VSS=BULK}}
+{inst MM10=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 10=DRN 9=GATE VSS=SRC VSS=BULK}}
+{inst MM9=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 22=DRN 10=GATE VSS=SRC VSS=BULK}}
+{inst MM8=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 22=DRN 11=GATE 17=SRC VSS=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.43}
+{pin VSS=DRN 13=GATE 11=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 17=DRN 13=GATE 23=SRC VSS=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN D=GATE 23=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.43}
+{pin VSS=DRN SD=GATE 9=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin 4=DRN 8=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.52}
+{pin VSS=DRN CP=GATE 8=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 13=DRN SC=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell nr04d0
+{port ZN A1 A2 A3 A4 VDD
+ VSS}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin VDD=DRN A1=GATE 8=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin 9=DRN A2=GATE 8=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin 9=DRN A3=GATE 10=SRC VDD=BULK}}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=0.87}
+{pin ZN=DRN A4=GATE 10=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A1=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN A2=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A3=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin ZN=DRN A4=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell an02d1
+{port Z A1 A2 VDD VSS}
+{inst MM5=P {TYPE MOS} 
+{prop L=0.18 W=1.48}
+{pin VDD=DRN 3=GATE Z=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin VDD=DRN A2=GATE 3=SRC VDD=BULK}}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin VDD=DRN A1=GATE 3=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1}
+{pin Z=DRN 3=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 7=DRN A2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.88}
+{pin 7=DRN A1=GATE 3=SRC VSS=BULK}}
+}
+
+{cell aor22d1
+{port Z A1 A2 B1 B2 VDD
+ VSS}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=1.35}
+{pin 7=DRN A2=GATE 6=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.185815 W=1.424}
+{pin 7=DRN A1=GATE 6=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.35}
+{pin VDD=DRN B1=GATE 7=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.185493 W=1.42}
+{pin VDD=DRN B2=GATE 7=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.186094 W=1.28}
+{pin VDD=DRN 6=GATE Z=SRC VDD=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.188166 W=1.014}
+{pin Z=DRN 6=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=1.01}
+{pin 6=DRN A1=GATE 10=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=1.01}
+{pin 6=DRN B1=GATE 11=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=1.01}
+{pin 10=DRN A2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.189101 W=1.101}
+{pin VSS=DRN B2=GATE 11=SRC VSS=BULK}}
+}
+
+{cell oaim22d1
+{port ZN A1 A2 B1 B2 VDD
+ VSS}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=1.18}
+{pin VDD=DRN 2=GATE ZN=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=1.51}
+{pin 11=DRN A1=GATE ZN=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=1.51}
+{pin 11=DRN A2=GATE VDD=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.185507 W=1.242}
+{pin VDD=DRN B2=GATE 2=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.185507 W=1.242}
+{pin VDD=DRN B1=GATE 2=SRC VDD=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=1.15}
+{pin VSS=DRN 2=GATE 9=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.186501 W=1.126}
+{pin 9=DRN A1=GATE ZN=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18729 W=1.07}
+{pin 9=DRN A2=GATE ZN=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin VSS=DRN B2=GATE 10=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.9}
+{pin 10=DRN B1=GATE 2=SRC VSS=BULK}}
+}
+
+{cell nd02d1
+{port ZN A1 A2 VDD VSS}
+{inst MM4=P {TYPE MOS} 
+{prop L=0.18 W=1.34}
+{pin ZN=DRN A1=GATE VDD=SRC VDD=BULK}}
+{inst MM3=P {TYPE MOS} 
+{prop L=0.18 W=1.34}
+{pin ZN=DRN A2=GATE VDD=SRC VDD=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.82}
+{pin ZN=DRN A1=GATE 6=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.82}
+{pin VSS=DRN A2=GATE 6=SRC VSS=BULK}}
+}
+
+{cell aoim22d1
+{port Z A1 A2 B1 B2 VDD
+ VSS}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.184 W=1.95}
+{pin Z=DRN A2=GATE 9=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.183522 W=1.942}
+{pin Z=DRN A1=GATE 9=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.184709 W=1.962}
+{pin VDD=DRN 2=GATE 9=SRC VDD=BULK}}
+{inst MM7=P {TYPE MOS} 
+{prop L=0.18 W=1.45}
+{pin 11=DRN B2=GATE VDD=SRC VDD=BULK}}
+{inst MM6=P {TYPE MOS} 
+{prop L=0.18 W=1.45}
+{pin 11=DRN B1=GATE 2=SRC VDD=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=1.13}
+{pin Z=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.186168 W=1.576}
+{pin 10=DRN A1=GATE Z=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.185294 W=1.564}
+{pin 10=DRN A2=GATE VSS=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin VSS=DRN B2=GATE 2=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.48}
+{pin 2=DRN B1=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell inv0d0
+{port ZN I VDD VSS}
+{inst MM2=P {TYPE MOS} 
+{prop L=0.18 W=0.36}
+{pin VDD=DRN I=GATE ZN=SRC VDD=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.24}
+{pin ZN=DRN I=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell ah01d0
+{port CO S A B VDD VSS}
+{inst MM14=P {TYPE MOS} 
+{prop L=0.18 W=0.57}
+{pin VDD=DRN 2=GATE 5=SRC VDD=BULK}}
+{inst MM13=P {TYPE MOS} 
+{prop L=0.18 W=1.14}
+{pin 5=DRN A=GATE 11=SRC VDD=BULK}}
+{inst MM12=P {TYPE MOS} 
+{prop L=0.18 W=1.14}
+{pin VDD=DRN B=GATE 11=SRC VDD=BULK}}
+{inst MM11=P {TYPE MOS} 
+{prop L=0.18 W=0.72}
+{pin VDD=DRN 2=GATE CO=SRC VDD=BULK}}
+{inst MM10=P {TYPE MOS} 
+{prop L=0.18 W=0.72}
+{pin VDD=DRN 5=GATE S=SRC VDD=BULK}}
+{inst MM9=P {TYPE MOS} 
+{prop L=0.18 W=0.57}
+{pin VDD=DRN A=GATE 2=SRC VDD=BULK}}
+{inst MM8=P {TYPE MOS} 
+{prop L=0.18 W=0.57}
+{pin VDD=DRN B=GATE 2=SRC VDD=BULK}}
+{inst MM7=N {TYPE MOS} 
+{prop L=0.18 W=0.82}
+{pin 2=DRN A=GATE 10=SRC VSS=BULK}}
+{inst MM6=N {TYPE MOS} 
+{prop L=0.18 W=0.57}
+{pin 9=DRN A=GATE VSS=SRC VSS=BULK}}
+{inst MM5=N {TYPE MOS} 
+{prop L=0.18 W=0.72}
+{pin 5=DRN 2=GATE 9=SRC VSS=BULK}}
+{inst MM3=N {TYPE MOS} 
+{prop L=0.18 W=0.82}
+{pin 9=DRN B=GATE VSS=SRC VSS=BULK}}
+{inst MM4=N {TYPE MOS} 
+{prop L=0.18 W=0.82}
+{pin VSS=DRN B=GATE 10=SRC VSS=BULK}}
+{inst MM2=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin CO=DRN 2=GATE VSS=SRC VSS=BULK}}
+{inst MM1=N {TYPE MOS} 
+{prop L=0.18 W=0.5}
+{pin S=DRN 5=GATE VSS=SRC VSS=BULK}}
+}
+
+{cell addr_counter_WIDTH2_MAX_COUNT3_test_3
+{port clk rst mode_en tick_en sensor_sel[3] sensor_sel[2]
+ sensor_sel[1] sensor_sel[0] test_si test_se VDD VSS dftopt17
+ HFSNET_0 dftopt1 dftopt42 dftopt0}
+{inst U21=oai31d1 {TYPE CELL} 
+{pin n21=ZN n14=A n13=B1 cnt[1]=B2 cnt[0]=B3 VDD=VDD
+ VSS=VSS}}
+{inst U22=aor21d1 {TYPE CELL} 
+{pin n22=Z n16=A sensor_sel[1]=B1 n15=B2 VDD=VDD VSS=VSS}}
+{inst U23=oai31d1 {TYPE CELL} 
+{pin n23=ZN n17=A n10=B1 cnt[0]=B2 n13=B3 VDD=VDD
+ VSS=VSS}}
+{inst U24=oai31d1 {TYPE CELL} 
+{pin n24=ZN n18=A n10=B1 n13=B2 n8=B3 VDD=VDD
+ VSS=VSS}}
+{inst U25=aor31d1 {TYPE CELL} 
+{pin n25=Z n16=A n19=B1 mode_en=B2 cnt[1]=B3 VDD=VDD
+ VSS=VSS}}
+{inst cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin cnt[1]=Q rst=CDN clk=CP n25=D test_se=SC sensor_sel[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin cnt[0]=Q rst=CDN clk=CP n26=D test_se=SC cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[1]=Q rst=CDN clk=CP n22=D test_se=SC sensor_sel[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_3_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[3]=Q rst=CDN clk=CP n24=D test_se=SC dftopt17=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_2_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[2]=Q rst=CDN clk=CP n23=D test_se=SC cnt[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[0]=Q rst=CDN clk=CP n21=D test_se=SC sensor_sel[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_66=aoim22d1 {TYPE CELL} 
+{pin n20=Z n8=A1 tick_en=A2 n8=B1 tick_en=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=nd02d0 {TYPE CELL} 
+{pin n13=ZN tick_en=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U12=nr02d0 {TYPE CELL} 
+{pin n26=ZN HFSNET_0=A1 n20=A2 VDD=VDD VSS=VSS}}
+{inst U13=nr02d0 {TYPE CELL} 
+{pin n15=ZN HFSNET_0=A1 tick_en=A2 VDD=VDD VSS=VSS}}
+{inst U14=nd02d0 {TYPE CELL} 
+{pin n19=ZN tick_en=A1 cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U15=nr03d1 {TYPE CELL} 
+{pin n16=ZN HFSNET_0=A1 cnt[1]=A2 n19=A3 VDD=VDD VSS=VSS}}
+{inst U16=nd02d1 {TYPE CELL} 
+{pin n17=ZN sensor_sel[2]=A1 n15=A2 VDD=VDD VSS=VSS}}
+{inst U17=nd02d1 {TYPE CELL} 
+{pin n18=ZN sensor_sel[3]=A1 n15=A2 VDD=VDD VSS=VSS}}
+{inst U18=nd02d1 {TYPE CELL} 
+{pin n14=ZN sensor_sel[0]=A1 n15=A2 VDD=VDD VSS=VSS}}
+{inst U19=inv0d0 {TYPE CELL} 
+{pin n8=ZN cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U20=inv0d0 {TYPE CELL} 
+{pin n10=ZN cnt[1]=I VDD=VDD VSS=VSS}}
+}
+
+{cell addr_counter_WIDTH2_MAX_COUNT3_test_0
+{port clk rst mode_en tick_en sensor_sel[3] sensor_sel[2]
+ sensor_sel[1] sensor_sel[0] test_si test_se VDD VSS dftopt19
+ cnt[0] dftopt24 dftopt27 HFSNET_0 HFSNET_1 HFSNET_2 HFSNET_3
+ dftopt41 dftopt44 cnt[1] dftopt3 ZCTSNET_4 dftopt5 dftopt30
+ dftopt32}
+{inst U21=oai31d1 {TYPE CELL} 
+{pin n21=ZN n14=A n13=B1 _gOb44_cnt[1]=B2 cnt[0]=B3 VDD=VDD
+ VSS=VSS}}
+{inst U22=aor21d1 {TYPE CELL} 
+{pin n22=Z n16=A sensor_sel[1]=B1 n15=B2 VDD=VDD VSS=VSS}}
+{inst U23=oai31d1 {TYPE CELL} 
+{pin n23=ZN n17=A n10=B1 cnt[0]=B2 n13=B3 VDD=VDD
+ VSS=VSS}}
+{inst U24=oai31d1 {TYPE CELL} 
+{pin n24=ZN n18=A n10=B1 n13=B2 n8=B3 VDD=VDD
+ VSS=VSS}}
+{inst U25=aor31d1 {TYPE CELL} 
+{pin n25=Z n16=A n19=B1 mode_en=B2 _gOb44_cnt[1]=B3 VDD=VDD
+ VSS=VSS}}
+{inst cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb44_cnt[1]=Q rst=CDN ZCTSNET_4=CP n25=D HFSNET_3=SC dftopt5=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin cnt[0]=Q rst=CDN ZCTSNET_4=CP n26=D HFSNET_3=SC _gOb44_cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[1]=Q HFSNET_2=CDN clk=CP n22=D HFSNET_3=SC dftopt30=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_3_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[3]=Q HFSNET_1=CDN ZCTSNET_4=CP n24=D test_se=SC sensor_sel[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_2_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[2]=Q HFSNET_1=CDN ZCTSNET_4=CP n23=D HFSNET_3=SC dftopt24=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[0]=Q rst=CDN clk=CP n21=D HFSNET_3=SC dftopt32=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_63=aoim22d1 {TYPE CELL} 
+{pin n20=Z n8=A1 tick_en=A2 n8=B1 tick_en=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=nr02d0 {TYPE CELL} 
+{pin n26=ZN HFSNET_0=A1 n20=A2 VDD=VDD VSS=VSS}}
+{inst U12=nd02d0 {TYPE CELL} 
+{pin n13=ZN tick_en=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U13=nr02d0 {TYPE CELL} 
+{pin n15=ZN HFSNET_0=A1 tick_en=A2 VDD=VDD VSS=VSS}}
+{inst U14=nd02d1 {TYPE CELL} 
+{pin n19=ZN cnt[0]=A1 tick_en=A2 VDD=VDD VSS=VSS}}
+{inst U15=nr03d1 {TYPE CELL} 
+{pin n16=ZN HFSNET_0=A1 _gOb44_cnt[1]=A2 n19=A3 VDD=VDD VSS=VSS}}
+{inst U16=nd02d0 {TYPE CELL} 
+{pin n17=ZN sensor_sel[2]=A1 n15=A2 VDD=VDD VSS=VSS}}
+{inst U17=nd02d0 {TYPE CELL} 
+{pin n18=ZN sensor_sel[3]=A1 n15=A2 VDD=VDD VSS=VSS}}
+{inst U18=nd02d1 {TYPE CELL} 
+{pin n14=ZN sensor_sel[0]=A1 n15=A2 VDD=VDD VSS=VSS}}
+{inst U19=inv0d0 {TYPE CELL} 
+{pin n8=ZN cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U20=inv0d0 {TYPE CELL} 
+{pin n10=ZN _gOb44_cnt[1]=I VDD=VDD VSS=VSS}}
+}
+
+{cell addr_counter_WIDTH2_MAX_COUNT3_test_1
+{port clk rst mode_en tick_en sensor_sel[3] sensor_sel[2]
+ sensor_sel[1] sensor_sel[0] test_si test_se VDD VSS dftopt24
+ dftopt25 dftopt26 cnt[1] dftopt27 cnt[0] HFSNET_0 dftopt42
+ dftopt0 dftopt3 ZCTSNET_1 dftopt29 dftopt32}
+{inst U21=oai31d1 {TYPE CELL} 
+{pin n30=ZN n37=A n38=B1 _gOb49_cnt[1]=B2 cnt[0]=B3 VDD=VDD
+ VSS=VSS}}
+{inst U22=aor21d1 {TYPE CELL} 
+{pin n29=Z n35=A sensor_sel[1]=B1 n36=B2 VDD=VDD VSS=VSS}}
+{inst U23=oai31d1 {TYPE CELL} 
+{pin n28=ZN n34=A n10=B1 cnt[0]=B2 n38=B3 VDD=VDD
+ VSS=VSS}}
+{inst U24=oai31d1 {TYPE CELL} 
+{pin n27=ZN n33=A n10=B1 n38=B2 n8=B3 VDD=VDD
+ VSS=VSS}}
+{inst U25=aor31d1 {TYPE CELL} 
+{pin n26=Z n35=A n32=B1 mode_en=B2 _gOb49_cnt[1]=B3 VDD=VDD
+ VSS=VSS}}
+{inst cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb49_cnt[1]=Q rst=CDN ZCTSNET_1=CP n26=D test_se=SC dftopt29=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin cnt[0]=Q rst=CDN ZCTSNET_1=CP n12=D test_se=SC _gOb49_cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[1]=Q rst=CDN clk=CP n29=D test_se=SC dftopt32=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_3_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[3]=Q rst=CDN clk=CP n27=D test_se=SC sensor_sel[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_2_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[2]=Q rst=CDN clk=CP n28=D test_se=SC sensor_sel[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[0]=Q rst=CDN clk=CP n30=D test_se=SC sensor_sel[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_64=aoim22d1 {TYPE CELL} 
+{pin n31=Z n8=A1 tick_en=A2 n8=B1 tick_en=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=nr02d0 {TYPE CELL} 
+{pin n12=ZN HFSNET_0=A1 n31=A2 VDD=VDD VSS=VSS}}
+{inst U12=nd02d0 {TYPE CELL} 
+{pin n38=ZN tick_en=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U13=nr02d0 {TYPE CELL} 
+{pin n36=ZN HFSNET_0=A1 tick_en=A2 VDD=VDD VSS=VSS}}
+{inst U14=nd02d1 {TYPE CELL} 
+{pin n32=ZN cnt[0]=A1 tick_en=A2 VDD=VDD VSS=VSS}}
+{inst U15=nr03d1 {TYPE CELL} 
+{pin n35=ZN HFSNET_0=A1 _gOb49_cnt[1]=A2 n32=A3 VDD=VDD VSS=VSS}}
+{inst U16=nd02d0 {TYPE CELL} 
+{pin n34=ZN sensor_sel[2]=A1 n36=A2 VDD=VDD VSS=VSS}}
+{inst U17=nd02d0 {TYPE CELL} 
+{pin n33=ZN sensor_sel[3]=A1 n36=A2 VDD=VDD VSS=VSS}}
+{inst U18=nd02d0 {TYPE CELL} 
+{pin n37=ZN sensor_sel[0]=A1 n36=A2 VDD=VDD VSS=VSS}}
+{inst U19=inv0d0 {TYPE CELL} 
+{pin n8=ZN cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U20=inv0d0 {TYPE CELL} 
+{pin n10=ZN _gOb49_cnt[1]=I VDD=VDD VSS=VSS}}
+}
+
+{cell addr_counter_WIDTH2_MAX_COUNT3_test_2
+{port clk rst mode_en tick_en sensor_sel[3] sensor_sel[2]
+ sensor_sel[1] sensor_sel[0] test_si test_se VDD VSS dftopt15
+ dftopt17 cnt[1] dftopt18 dftopt19 HFSNET_0 HFSNET_1 HFSNET_2
+ dftopt42 dftopt0 dftopt3 dftopt32}
+{inst U21=oai31d1 {TYPE CELL} 
+{pin n30=ZN n37=A n38=B1 cnt[0]=B2 cnt[1]=B3 VDD=VDD
+ VSS=VSS}}
+{inst U22=aor21d1 {TYPE CELL} 
+{pin n29=Z n35=A sensor_sel[1]=B1 n36=B2 VDD=VDD VSS=VSS}}
+{inst U23=oai31d1 {TYPE CELL} 
+{pin n28=ZN n34=A n10=B1 cnt[0]=B2 n38=B3 VDD=VDD
+ VSS=VSS}}
+{inst U24=oai31d1 {TYPE CELL} 
+{pin n27=ZN n33=A n10=B1 n38=B2 n8=B3 VDD=VDD
+ VSS=VSS}}
+{inst U25=aor31d1 {TYPE CELL} 
+{pin n26=Z n35=A n32=B1 mode_en=B2 cnt[1]=B3 VDD=VDD
+ VSS=VSS}}
+{inst cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin cnt[1]=Q HFSNET_1=CDN clk=CP n26=D test_se=SC cnt[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin cnt[0]=Q HFSNET_1=CDN clk=CP n12=D test_se=SC sensor_sel[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[1]=Q HFSNET_1=CDN clk=CP n29=D test_se=SC dftopt32=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_3_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[3]=Q HFSNET_1=CDN clk=CP n27=D test_se=SC sensor_sel[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_2_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[2]=Q HFSNET_1=CDN clk=CP n28=D test_se=SC sensor_sel[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[0]=Q rst=CDN clk=CP n30=D HFSNET_2=SC dftopt15=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_65=aoim22d1 {TYPE CELL} 
+{pin n31=Z n8=A1 tick_en=A2 n8=B1 tick_en=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=nd02d0 {TYPE CELL} 
+{pin n38=ZN tick_en=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U12=nr02d0 {TYPE CELL} 
+{pin n12=ZN HFSNET_0=A1 n31=A2 VDD=VDD VSS=VSS}}
+{inst U13=nr02d1 {TYPE CELL} 
+{pin n36=ZN HFSNET_0=A1 tick_en=A2 VDD=VDD VSS=VSS}}
+{inst U14=nd02d0 {TYPE CELL} 
+{pin n32=ZN tick_en=A1 cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U15=nr03d1 {TYPE CELL} 
+{pin n35=ZN HFSNET_0=A1 cnt[1]=A2 n32=A3 VDD=VDD VSS=VSS}}
+{inst U16=nd02d1 {TYPE CELL} 
+{pin n34=ZN sensor_sel[2]=A1 n36=A2 VDD=VDD VSS=VSS}}
+{inst U17=nd02d1 {TYPE CELL} 
+{pin n33=ZN sensor_sel[3]=A1 n36=A2 VDD=VDD VSS=VSS}}
+{inst U18=nd02d0 {TYPE CELL} 
+{pin n37=ZN sensor_sel[0]=A1 n36=A2 VDD=VDD VSS=VSS}}
+{inst U19=inv0d0 {TYPE CELL} 
+{pin n8=ZN cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U20=inv0d0 {TYPE CELL} 
+{pin n10=ZN cnt[1]=I VDD=VDD VSS=VSS}}
+}
+
+{cell addr_counter_WIDTH3_MAX_COUNT7_test_0
+{port clk rst mode_en tick_en sensor_sel[7] sensor_sel[6]
+ sensor_sel[5] sensor_sel[4] sensor_sel[3] sensor_sel[2] sensor_sel[1] sensor_sel[0] test_si
+ test_se VDD VSS dftopt18 dftopt19 dftopt24 dftopt25
+ dftopt26 cnt[0] dftopt27 cnt[1] HFSNET_0 HFSNET_1 HFSNET_2
+ dftopt1 dftopt3 cnt[2] ZCTSNET_3 dftopt29 dftopt30}
+{inst U16=nr02d1 {TYPE CELL} 
+{pin n16=ZN mode_en=A1 n17=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_55=nd03d0 {TYPE CELL} 
+{pin tmp_net16=ZN n17=A1 sll_264_ML_int_2__1_=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_67=aoim22d1 {TYPE CELL} 
+{pin n18=Z n19=A1 cnt[2]=A2 n19=B1 cnt[2]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_1_68=aoim22d1 {TYPE CELL} 
+{pin n20=Z n21=A1 _gOb50_cnt[1]=A2 n21=B1 _gOb50_cnt[1]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_56=oaim21d1 {TYPE CELL} 
+{pin n24=ZN tmp_net16=A n16=B1 sensor_sel[1]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_57=nd03d1 {TYPE CELL} 
+{pin tmp_net17=ZN n17=A1 n34=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_69=oaim22d1 {TYPE CELL} 
+{pin n22=ZN _gOb28_cnt[0]=A1 tick_en=A2 _gOb28_cnt[0]=B1 tick_en=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_58=oaim21d1 {TYPE CELL} 
+{pin n25=ZN tmp_net17=A n16=B1 sensor_sel[2]=B2 VDD=VDD VSS=VSS}}
+{inst cnt_reg_2_=sdcrq1 {TYPE CELL} 
+{pin cnt[2]=Q rst=CDN ZCTSNET_3=CP n31=D test_se=SC dftopt29=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb50_cnt[1]=Q rst=CDN clk=CP n32=D test_se=SC dftopt30=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin _gOb28_cnt[0]=Q rst=CDN clk=CP n33=D test_se=SC _gOb50_cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_7_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[7]=Q HFSNET_1=CDN clk=CP n30=D HFSNET_2=SC dftopt19=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_6_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[6]=Q rst=CDN clk=CP n29=D test_se=SC sensor_sel[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_5_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[5]=Q HFSNET_1=CDN clk=CP n28=D HFSNET_2=SC sensor_sel[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_4_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[4]=Q rst=CDN clk=CP n27=D test_se=SC _gOb28_cnt[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_3_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[3]=Q HFSNET_1=CDN clk=CP n26=D HFSNET_2=SC sensor_sel[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_2_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[2]=Q HFSNET_1=CDN clk=CP n25=D HFSNET_2=SC sensor_sel[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[1]=Q HFSNET_1=CDN clk=CP n24=D HFSNET_2=SC sensor_sel[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[0]=Q HFSNET_1=CDN clk=CP n23=D HFSNET_2=SC dftopt26=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_47=nd03d1 {TYPE CELL} 
+{pin tmp_net12=ZN n17=A1 sll_264_ML_int_2__0_=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_48=oaim21d1 {TYPE CELL} 
+{pin n23=ZN tmp_net12=A n16=B1 sensor_sel[0]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_49=nd03d0 {TYPE CELL} 
+{pin tmp_net13=ZN n17=A1 n35=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst U18=an02d2 {TYPE CELL} 
+{pin n17=Z tick_en=A1 HFSNET_0=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_59=nd03d0 {TYPE CELL} 
+{pin tmp_net18=ZN n17=A1 sll_264_ML_int_2__1_=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_60=oaim21d1 {TYPE CELL} 
+{pin n28=ZN tmp_net18=A n16=B1 sensor_sel[5]=B2 VDD=VDD VSS=VSS}}
+{inst U23=nr02d0 {TYPE CELL} 
+{pin n31=ZN n18=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U35=nd03d1 {TYPE CELL} 
+{pin n19=ZN tick_en=A1 _gOb28_cnt[0]=A2 _gOb50_cnt[1]=A3 VDD=VDD VSS=VSS}}
+{inst U36=nr02d0 {TYPE CELL} 
+{pin n33=ZN mode_en=A1 n22=A2 VDD=VDD VSS=VSS}}
+{inst U37=nr02d0 {TYPE CELL} 
+{pin n32=ZN n20=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U38=nd02d1 {TYPE CELL} 
+{pin n21=ZN tick_en=A1 _gOb28_cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U39=inv0d0 {TYPE CELL} 
+{pin n39=ZN _gOb28_cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U40=an02d0 {TYPE CELL} 
+{pin n34=Z _gOb50_cnt[1]=A1 n39=A2 VDD=VDD VSS=VSS}}
+{inst U41=nr02d0 {TYPE CELL} 
+{pin sll_264_ML_int_2__1_=ZN _gOb50_cnt[1]=A1 n39=A2 VDD=VDD VSS=VSS}}
+{inst U42=an02d0 {TYPE CELL} 
+{pin n35=Z _gOb50_cnt[1]=A1 _gOb28_cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U43=nr02d0 {TYPE CELL} 
+{pin sll_264_ML_int_2__0_=ZN _gOb28_cnt[0]=A1 _gOb50_cnt[1]=A2 VDD=VDD VSS=VSS}}
+{inst U44=inv0d1 {TYPE CELL} 
+{pin n40=ZN cnt[2]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_50=oaim21d1 {TYPE CELL} 
+{pin n26=ZN tmp_net13=A n16=B1 sensor_sel[3]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_61=nd03d0 {TYPE CELL} 
+{pin tmp_net19=ZN n17=A1 n34=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_62=oaim21d1 {TYPE CELL} 
+{pin n29=ZN tmp_net19=A n16=B1 sensor_sel[6]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_51=nd03d1 {TYPE CELL} 
+{pin tmp_net14=ZN n17=A1 sll_264_ML_int_2__0_=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_52=oaim21d1 {TYPE CELL} 
+{pin n27=ZN tmp_net14=A n16=B1 sensor_sel[4]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_53=nd03d0 {TYPE CELL} 
+{pin tmp_net15=ZN n17=A1 n35=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_54=oaim21d1 {TYPE CELL} 
+{pin n30=ZN tmp_net15=A n16=B1 sensor_sel[7]=B2 VDD=VDD VSS=VSS}}
+}
+
+{cell addr_counter_WIDTH3_MAX_COUNT7_test_1
+{port clk rst mode_en tick_en sensor_sel[7] sensor_sel[6]
+ sensor_sel[5] sensor_sel[4] sensor_sel[3] sensor_sel[2] sensor_sel[1] sensor_sel[0] test_si
+ test_se VDD VSS dftopt24 HFSNET_0 HFSNET_1 HFSNET_2
+ dftopt1 dftopt42 dftopt3 dftopt32}
+{inst U17=nr02d1 {TYPE CELL} 
+{pin n16=ZN mode_en=A1 n17=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_70=aoim22d1 {TYPE CELL} 
+{pin n18=Z n19=A1 cnt[2]=A2 n19=B1 cnt[2]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_1_71=aoim22d1 {TYPE CELL} 
+{pin n20=Z n21=A1 cnt[1]=A2 n21=B1 cnt[1]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_1_72=oaim22d1 {TYPE CELL} 
+{pin n22=ZN cnt[0]=A1 tick_en=A2 cnt[0]=B1 tick_en=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_1_93=nd03d0 {TYPE CELL} 
+{pin tmp_net34=ZN n17=A1 n40=A2 U6_ML_int_2__0_=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_94=oaim21d1 {TYPE CELL} 
+{pin n23=ZN tmp_net34=A n16=B1 sensor_sel[0]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_95=nd03d1 {TYPE CELL} 
+{pin tmp_net35=ZN n17=A1 n35=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_96=oaim21d1 {TYPE CELL} 
+{pin n26=ZN tmp_net35=A n16=B1 sensor_sel[3]=B2 VDD=VDD VSS=VSS}}
+{inst cnt_reg_2_=sdcrq1 {TYPE CELL} 
+{pin cnt[2]=Q rst=CDN clk=CP n31=D test_se=SC cnt[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin cnt[1]=Q rst=CDN clk=CP n32=D test_se=SC sensor_sel[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin cnt[0]=Q rst=CDN clk=CP n33=D test_se=SC cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_7_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[7]=Q HFSNET_1=CDN clk=CP n30=D HFSNET_2=SC sensor_sel[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_6_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[6]=Q HFSNET_1=CDN clk=CP n29=D HFSNET_2=SC dftopt32=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_5_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[5]=Q HFSNET_1=CDN clk=CP n28=D HFSNET_2=SC sensor_sel[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_4_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[4]=Q rst=CDN clk=CP n27=D test_se=SC cnt[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_3_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[3]=Q HFSNET_1=CDN clk=CP n26=D HFSNET_2=SC sensor_sel[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_2_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[2]=Q rst=CDN clk=CP n25=D test_se=SC sensor_sel[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[1]=Q HFSNET_1=CDN clk=CP n24=D HFSNET_2=SC sensor_sel[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst sensor_sel_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sensor_sel[0]=Q rst=CDN clk=CP n23=D test_se=SC sensor_sel[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_30=nd03d0 {TYPE CELL} 
+{pin tmp_net4=ZN n17=A1 U6_ML_int_2__1_=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_31=oaim21d1 {TYPE CELL} 
+{pin n24=ZN tmp_net4=A n16=B1 sensor_sel[1]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_32=nd03d1 {TYPE CELL} 
+{pin tmp_net5=ZN n17=A1 n34=A2 n40=A3 VDD=VDD VSS=VSS}}
+{inst U18=an02d2 {TYPE CELL} 
+{pin n17=Z tick_en=A1 HFSNET_0=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_97=nd03d0 {TYPE CELL} 
+{pin tmp_net36=ZN n17=A1 U6_ML_int_2__0_=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_98=oaim21d1 {TYPE CELL} 
+{pin n27=ZN tmp_net36=A n16=B1 sensor_sel[4]=B2 VDD=VDD VSS=VSS}}
+{inst U23=nr02d0 {TYPE CELL} 
+{pin n31=ZN n18=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U24=nd03d1 {TYPE CELL} 
+{pin n19=ZN tick_en=A1 cnt[0]=A2 cnt[1]=A3 VDD=VDD VSS=VSS}}
+{inst U36=nr02d0 {TYPE CELL} 
+{pin n33=ZN mode_en=A1 n22=A2 VDD=VDD VSS=VSS}}
+{inst U37=nr02d0 {TYPE CELL} 
+{pin n32=ZN n20=A1 mode_en=A2 VDD=VDD VSS=VSS}}
+{inst U38=nd02d1 {TYPE CELL} 
+{pin n21=ZN tick_en=A1 cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U39=inv0d0 {TYPE CELL} 
+{pin n39=ZN cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U40=an02d0 {TYPE CELL} 
+{pin n34=Z cnt[1]=A1 n39=A2 VDD=VDD VSS=VSS}}
+{inst U41=nr02d0 {TYPE CELL} 
+{pin U6_ML_int_2__1_=ZN cnt[1]=A1 n39=A2 VDD=VDD VSS=VSS}}
+{inst U42=an02d0 {TYPE CELL} 
+{pin n35=Z cnt[1]=A1 cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U43=nr02d0 {TYPE CELL} 
+{pin U6_ML_int_2__0_=ZN cnt[1]=A1 cnt[0]=A2 VDD=VDD VSS=VSS}}
+{inst U44=inv0d1 {TYPE CELL} 
+{pin n40=ZN cnt[2]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_33=oaim21d1 {TYPE CELL} 
+{pin n25=ZN tmp_net5=A n16=B1 sensor_sel[2]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_99=nd03d1 {TYPE CELL} 
+{pin tmp_net37=ZN n17=A1 n35=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_100=oaim21d1 {TYPE CELL} 
+{pin n30=ZN tmp_net37=A n16=B1 sensor_sel[7]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_34=nd03d1 {TYPE CELL} 
+{pin tmp_net6=ZN n17=A1 U6_ML_int_2__1_=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_35=oaim21d1 {TYPE CELL} 
+{pin n28=ZN tmp_net6=A n16=B1 sensor_sel[5]=B2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_36=nd03d1 {TYPE CELL} 
+{pin tmp_net7=ZN n17=A1 n34=A2 cnt[2]=A3 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_37=oaim21d1 {TYPE CELL} 
+{pin n29=ZN tmp_net7=A n16=B1 sensor_sel[6]=B2 VDD=VDD VSS=VSS}}
+}
+
+{cell controller_PRESCALE_DIV1000_DW01_inc_0_DW01_inc_9
+{port A[9] A[8] A[7] A[6] A[5] A[4]
+ A[3] A[2] A[1] A[0] SUM[9] SUM[8] SUM[7]
+ SUM[6] SUM[5] SUM[4] SUM[3] SUM[2] SUM[1] SUM[0]
+ VDD VSS}
+{inst U1_1_7=ah01d0 {TYPE CELL} 
+{pin carry[8]=CO SUM[7]=S A[7]=A carry[7]=B VDD=VDD VSS=VSS}}
+{inst U1_1_6=ah01d0 {TYPE CELL} 
+{pin carry[7]=CO SUM[6]=S A[6]=A carry[6]=B VDD=VDD VSS=VSS}}
+{inst U1_1_5=ah01d0 {TYPE CELL} 
+{pin carry[6]=CO SUM[5]=S A[5]=A carry[5]=B VDD=VDD VSS=VSS}}
+{inst U1_1_4=ah01d0 {TYPE CELL} 
+{pin carry[5]=CO SUM[4]=S A[4]=A carry[4]=B VDD=VDD VSS=VSS}}
+{inst U1_1_3=ah01d0 {TYPE CELL} 
+{pin carry[4]=CO SUM[3]=S A[3]=A carry[3]=B VDD=VDD VSS=VSS}}
+{inst U1_1_2=ah01d0 {TYPE CELL} 
+{pin carry[3]=CO SUM[2]=S A[2]=A carry[2]=B VDD=VDD VSS=VSS}}
+{inst U1_1_1=ah01d0 {TYPE CELL} 
+{pin carry[2]=CO SUM[1]=S A[1]=A A[0]=B VDD=VDD VSS=VSS}}
+{inst U1=inv0d0 {TYPE CELL} 
+{pin SUM[0]=ZN A[0]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_44=aoim22d1 {TYPE CELL} 
+{pin SUM[8]=Z A[8]=A1 carry[8]=A2 A[8]=B1 carry[8]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_45=nd02d1 {TYPE CELL} 
+{pin tmp_net11=ZN carry[8]=A1 A[8]=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_3_46=oaim22d1 {TYPE CELL} 
+{pin SUM[9]=ZN A[9]=A1 tmp_net11=A2 A[9]=B1 tmp_net11=B2 VDD=VDD
+ VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_0_DW01_inc_0_DW01_inc_5
+{port A[7] A[6] A[5] A[4] A[3] A[2]
+ A[1] A[0] SUM[7] SUM[6] SUM[5] SUM[4] SUM[3]
+ SUM[2] SUM[1] SUM[0] VDD VSS}
+{inst U1_1_5=ah01d0 {TYPE CELL} 
+{pin carry[6]=CO SUM[5]=S A[5]=A carry[5]=B VDD=VDD VSS=VSS}}
+{inst U1_1_4=ah01d0 {TYPE CELL} 
+{pin carry[5]=CO SUM[4]=S A[4]=A carry[4]=B VDD=VDD VSS=VSS}}
+{inst U1_1_3=ah01d0 {TYPE CELL} 
+{pin carry[4]=CO SUM[3]=S A[3]=A carry[3]=B VDD=VDD VSS=VSS}}
+{inst U1_1_2=ah01d0 {TYPE CELL} 
+{pin carry[3]=CO SUM[2]=S A[2]=A carry[2]=B VDD=VDD VSS=VSS}}
+{inst U1_1_1=ah01d0 {TYPE CELL} 
+{pin carry[2]=CO SUM[1]=S A[1]=A A[0]=B VDD=VDD VSS=VSS}}
+{inst U1=inv0d0 {TYPE CELL} 
+{pin SUM[0]=ZN A[0]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_27=aoim22d1 {TYPE CELL} 
+{pin SUM[6]=Z A[6]=A1 carry[6]=A2 A[6]=B1 carry[6]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_28=nd02d1 {TYPE CELL} 
+{pin tmp_net3=ZN carry[6]=A1 A[6]=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_3_29=oaim22d1 {TYPE CELL} 
+{pin SUM[7]=ZN A[7]=A1 tmp_net3=A2 A[7]=B1 tmp_net3=B2 VDD=VDD
+ VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_2_DW01_inc_0_DW01_inc_6
+{port A[7] A[6] A[5] A[4] A[3] A[2]
+ A[1] A[0] SUM[7] SUM[6] SUM[5] SUM[4] SUM[3]
+ SUM[2] SUM[1] SUM[0] VDD VSS}
+{inst U1_1_5=ah01d0 {TYPE CELL} 
+{pin carry[6]=CO SUM[5]=S A[5]=A carry[5]=B VDD=VDD VSS=VSS}}
+{inst U1_1_4=ah01d0 {TYPE CELL} 
+{pin carry[5]=CO SUM[4]=S A[4]=A carry[4]=B VDD=VDD VSS=VSS}}
+{inst U1_1_3=ah01d0 {TYPE CELL} 
+{pin carry[4]=CO SUM[3]=S A[3]=A carry[3]=B VDD=VDD VSS=VSS}}
+{inst U1_1_2=ah01d0 {TYPE CELL} 
+{pin carry[3]=CO SUM[2]=S A[2]=A carry[2]=B VDD=VDD VSS=VSS}}
+{inst U1_1_1=ah01d0 {TYPE CELL} 
+{pin carry[2]=CO SUM[1]=S A[1]=A A[0]=B VDD=VDD VSS=VSS}}
+{inst U1=inv0d0 {TYPE CELL} 
+{pin SUM[0]=ZN A[0]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_24=aoim22d1 {TYPE CELL} 
+{pin SUM[6]=Z A[6]=A1 carry[6]=A2 A[6]=B1 carry[6]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_25=nd02d1 {TYPE CELL} 
+{pin tmp_net2=ZN carry[6]=A1 A[6]=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_3_26=oaim22d1 {TYPE CELL} 
+{pin SUM[7]=ZN A[7]=A1 tmp_net2=A2 A[7]=B1 tmp_net2=B2 VDD=VDD
+ VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_3_DW01_inc_0_DW01_inc_7
+{port A[7] A[6] A[5] A[4] A[3] A[2]
+ A[1] A[0] SUM[7] SUM[6] SUM[5] SUM[4] SUM[3]
+ SUM[2] SUM[1] SUM[0] VDD VSS}
+{inst U1_1_5=ah01d0 {TYPE CELL} 
+{pin carry[6]=CO SUM[5]=S A[5]=A carry[5]=B VDD=VDD VSS=VSS}}
+{inst U1_1_4=ah01d0 {TYPE CELL} 
+{pin carry[5]=CO SUM[4]=S A[4]=A carry[4]=B VDD=VDD VSS=VSS}}
+{inst U1_1_3=ah01d0 {TYPE CELL} 
+{pin carry[4]=CO SUM[3]=S A[3]=A carry[3]=B VDD=VDD VSS=VSS}}
+{inst U1_1_2=ah01d0 {TYPE CELL} 
+{pin carry[3]=CO SUM[2]=S A[2]=A carry[2]=B VDD=VDD VSS=VSS}}
+{inst U1_1_1=ah01d0 {TYPE CELL} 
+{pin carry[2]=CO SUM[1]=S A[1]=A A[0]=B VDD=VDD VSS=VSS}}
+{inst U1=inv0d0 {TYPE CELL} 
+{pin SUM[0]=ZN A[0]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_21=aoim22d1 {TYPE CELL} 
+{pin SUM[6]=Z A[6]=A1 carry[6]=A2 A[6]=B1 carry[6]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_22=nd02d1 {TYPE CELL} 
+{pin tmp_net1=ZN carry[6]=A1 A[6]=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_3_23=oaim22d1 {TYPE CELL} 
+{pin SUM[7]=ZN A[7]=A1 tmp_net1=A2 A[7]=B1 tmp_net1=B2 VDD=VDD
+ VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_1_DW01_inc_0_DW01_inc_8
+{port A[7] A[6] A[5] A[4] A[3] A[2]
+ A[1] A[0] SUM[7] SUM[6] SUM[5] SUM[4] SUM[3]
+ SUM[2] SUM[1] SUM[0] VDD VSS}
+{inst U1_1_5=ah01d0 {TYPE CELL} 
+{pin carry[6]=CO SUM[5]=S A[5]=A carry[5]=B VDD=VDD VSS=VSS}}
+{inst U1_1_4=ah01d0 {TYPE CELL} 
+{pin carry[5]=CO SUM[4]=S A[4]=A carry[4]=B VDD=VDD VSS=VSS}}
+{inst U1_1_3=ah01d0 {TYPE CELL} 
+{pin carry[4]=CO SUM[3]=S A[3]=A carry[3]=B VDD=VDD VSS=VSS}}
+{inst U1_1_2=ah01d0 {TYPE CELL} 
+{pin carry[3]=CO SUM[2]=S A[2]=A carry[2]=B VDD=VDD VSS=VSS}}
+{inst U1_1_1=ah01d0 {TYPE CELL} 
+{pin carry[2]=CO SUM[1]=S A[1]=A A[0]=B VDD=VDD VSS=VSS}}
+{inst U1=inv0d0 {TYPE CELL} 
+{pin SUM[0]=ZN A[0]=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_18=aoim22d1 {TYPE CELL} 
+{pin SUM[6]=Z A[6]=A1 carry[6]=A2 A[6]=B1 carry[6]=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_19=nd02d1 {TYPE CELL} 
+{pin tmp_net0=ZN carry[6]=A1 A[6]=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_3_20=oaim22d1 {TYPE CELL} 
+{pin SUM[7]=ZN A[7]=A1 tmp_net0=A2 A[7]=B1 tmp_net0=B2 VDD=VDD
+ VSS=VSS}}
+}
+
+{cell controller_PRESCALE_DIV1000_test_1
+{port clk rst cfg_wr lane_sel[1] lane_sel[0] f_sel[1]
+ f_sel[0] mode_wr mode_in mode_out freeze lane_tick_en[3] lane_tick_en[2]
+ lane_tick_en[1] lane_tick_en[0] test_si test_so test_se VDD VSS
+ dftopt0 prescale_cnt[9] dftopt3 dftopt11 sel_reg_2[1] dftopt13 clk_div_cnt[3]
+ dftopt19 clk_div_cnt[2] dftopt21 clk_div_cnt[1] dftopt23 prescale_cnt[0] HFSNET_1
+ HFSNET_2 HFSNET_3 HFSNET_4 HFSNET_5 dftopt1 dftopt28 dftopt36
+ prescale_cnt[8] dftopt37 dftopt40 dftopt41 prescale_cnt[3] dftopt2 ZCTSNET_6
+ dftopt38 dftopt39}
+{inst ctmTdsLR_1_401=an04d0 {TYPE CELL} 
+{pin tmp_net39=Z _gOb48_prescale_cnt[0]=A1 prescale_cnt[2]=A2 prescale_cnt[1]=A3 _gOb8_prescale_cnt[9]=A4 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_1_73=mx02d0 {TYPE CELL} 
+{pin mode_wr=S n53=Z HFSNET_1=I0 mode_in=I1 VDD=VDD VSS=VSS}}
+{inst U8=xr02d1 {TYPE CELL} 
+{pin n57=Z n6=A1 n3=A2 VDD=VDD VSS=VSS}}
+{inst U10=xr02d1 {TYPE CELL} 
+{pin n59=Z _gOb26_clk_div_cnt[1]=A1 n5=A2 VDD=VDD VSS=VSS}}
+{inst U13=oaim21d1 {TYPE CELL} 
+{pin n61=ZN n1=A n7=B1 clk_div_cnt[0]=B2 VDD=VDD VSS=VSS}}
+{inst U15=oai22d1 {TYPE CELL} 
+{pin n73=ZN n17=A1 n16=A2 n11=B1 n26=B2 VDD=VDD
+ VSS=VSS}}
+{inst U16=oai22d1 {TYPE CELL} 
+{pin n74=ZN n17=A1 n15=A2 n11=B1 n25=B2 VDD=VDD
+ VSS=VSS}}
+{inst U19=oai22d1 {TYPE CELL} 
+{pin n75=ZN n18=A1 n14=A2 n19=B1 n26=B2 VDD=VDD
+ VSS=VSS}}
+{inst U20=oai22d1 {TYPE CELL} 
+{pin n76=ZN n18=A1 n13=A2 n19=B1 n25=B2 VDD=VDD
+ VSS=VSS}}
+{inst U24=oai22d1 {TYPE CELL} 
+{pin n77=ZN n20=A1 n12=A2 n23=B1 n26=B2 VDD=VDD
+ VSS=VSS}}
+{inst U25=oai22d1 {TYPE CELL} 
+{pin n78=ZN n20=A1 n10=A2 n23=B1 n25=B2 VDD=VDD
+ VSS=VSS}}
+{inst U29=oai22d1 {TYPE CELL} 
+{pin n79=ZN n21=A1 n9=A2 n27=B1 n26=B2 VDD=VDD
+ VSS=VSS}}
+{inst U31=oai22d1 {TYPE CELL} 
+{pin n80=ZN n21=A1 n8=A2 n27=B1 n25=B2 VDD=VDD
+ VSS=VSS}}
+{inst U37=aon211d1 {TYPE CELL} 
+{pin n29=ZN n8=A n34=B n33=C1 n9=C2 VDD=VDD
+ VSS=VSS}}
+{inst U42=aon211d1 {TYPE CELL} 
+{pin n35=ZN n10=A n34=B n33=C1 n12=C2 VDD=VDD
+ VSS=VSS}}
+{inst U47=aon211d1 {TYPE CELL} 
+{pin n37=ZN n13=A n34=B n33=C1 n14=C2 VDD=VDD
+ VSS=VSS}}
+{inst U55=aon211d1 {TYPE CELL} 
+{pin n39=ZN n15=A n34=B n33=C1 n16=C2 VDD=VDD
+ VSS=VSS}}
+{inst U53=an02d0 {TYPE CELL} 
+{pin n32=Z n34=A1 n6=A2 VDD=VDD VSS=VSS}}
+{inst U61=an02d0 {TYPE CELL} 
+{pin N43=Z N33=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U62=an02d0 {TYPE CELL} 
+{pin N42=Z N32=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U63=an02d0 {TYPE CELL} 
+{pin N41=Z N31=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U64=an02d0 {TYPE CELL} 
+{pin N40=Z N30=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U65=an02d0 {TYPE CELL} 
+{pin N39=Z N29=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U66=an02d0 {TYPE CELL} 
+{pin N38=Z N28=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U67=an02d0 {TYPE CELL} 
+{pin N37=Z N27=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U68=an02d0 {TYPE CELL} 
+{pin N36=Z N26=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U69=an02d0 {TYPE CELL} 
+{pin N35=Z N25=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U70=an02d0 {TYPE CELL} 
+{pin N34=Z N24=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U74=an03d0 {TYPE CELL} 
+{pin n41_CDR1=Z prescale_cnt[5]=A1 prescale_cnt[6]=A2 prescale_cnt[7]=A3 VDD=VDD VSS=VSS}}
+{inst U6=controller_PRESCALE_DIV1000_DW01_inc_0_DW01_inc_9 {TYPE CELL} 
+{pin _gOb8_prescale_cnt[9]=A[9] dftopt39=A[8] prescale_cnt[7]=A[7] prescale_cnt[6]=A[6] prescale_cnt[5]=A[5] prescale_cnt[4]=A[4]
+ _gOb36_prescale_cnt[3]=A[3] prescale_cnt[2]=A[2] prescale_cnt[1]=A[1] _gOb48_prescale_cnt[0]=A[0] N33=SUM[9] N32=SUM[8] N31=SUM[7]
+ N30=SUM[6] N29=SUM[5] N28=SUM[4] N27=SUM[3] N26=SUM[2] N25=SUM[1] N24=SUM[0]
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_1_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_1[1]=Q HFSNET_2=CDN clk=CP n76=D HFSNET_4=SC _gOb8_prescale_cnt[9]=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_0_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_0[1]=Q HFSNET_2=CDN clk=CP n74=D HFSNET_4=SC sel_reg_1[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_3_reg_1_=sdcrq1 {TYPE CELL} 
+{pin test_so=Q HFSNET_2=CDN clk=CP n80=D HFSNET_4=SC dftopt41=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_2_reg_1_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_2[1]=Q HFSNET_2=CDN clk=CP n78=D HFSNET_4=SC sel_reg_2[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_1_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_1[0]=Q rst=CDN ZCTSNET_6=CP n75=D test_se=SC HFSNET_1=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_0_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_0[0]=Q rst=CDN ZCTSNET_6=CP n73=D test_se=SC sel_reg_1[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_3_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_3_0_=Q rst=CDN clk=CP n79=D HFSNET_4=SC dftopt38=SD
+ VDD=VDD VSS=VSS}}
+{inst sel_reg_2_reg_0_=sdcrq1 {TYPE CELL} 
+{pin sel_reg_2[0]=Q HFSNET_2=CDN clk=CP n77=D HFSNET_4=SC sel_reg_3_0_=SD
+ VDD=VDD VSS=VSS}}
+{inst clk_div_cnt_reg_3_=sdcrq1 {TYPE CELL} 
+{pin clk_div_cnt[3]=Q rst=CDN ZCTSNET_6=CP n55=D test_se=SC _gOb55_clk_div_cnt[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst clk_div_cnt_reg_2_=sdcrq1 {TYPE CELL} 
+{pin _gOb55_clk_div_cnt[2]=Q rst=CDN ZCTSNET_6=CP n57=D test_se=SC _gOb26_clk_div_cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst clk_div_cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb26_clk_div_cnt[1]=Q rst=CDN ZCTSNET_6=CP n59=D test_se=SC clk_div_cnt[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst clk_div_cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin clk_div_cnt[0]=Q rst=CDN ZCTSNET_6=CP n61=D test_se=SC sel_reg_0[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_8_=sdcrq1 {TYPE CELL} 
+{pin dftopt39=Q HFSNET_2=CDN clk=CP N42=D HFSNET_4=SC prescale_cnt[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_9_=sdcrq1 {TYPE CELL} 
+{pin _gOb8_prescale_cnt[9]=Q HFSNET_2=CDN clk=CP N43=D HFSNET_4=SC dftopt37=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_6_=sdcrq1 {TYPE CELL} 
+{pin prescale_cnt[6]=Q rst=CDN ZCTSNET_6=CP N40=D HFSNET_5=SC prescale_cnt[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_5_=sdcrq1 {TYPE CELL} 
+{pin prescale_cnt[5]=Q rst=CDN ZCTSNET_6=CP N39=D HFSNET_5=SC prescale_cnt[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_7_=sdcrq1 {TYPE CELL} 
+{pin prescale_cnt[7]=Q HFSNET_2=CDN clk=CP N41=D HFSNET_4=SC sel_reg_0[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_2_=sdcrq1 {TYPE CELL} 
+{pin prescale_cnt[2]=Q HFSNET_3=CDN ZCTSNET_6=CP N36=D HFSNET_5=SC dftopt1=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_1_=sdcrq1 {TYPE CELL} 
+{pin prescale_cnt[1]=Q HFSNET_3=CDN ZCTSNET_6=CP N35=D HFSNET_5=SC prescale_cnt[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_0_=sdcrq1 {TYPE CELL} 
+{pin _gOb48_prescale_cnt[0]=Q HFSNET_3=CDN ZCTSNET_6=CP N34=D HFSNET_5=SC prescale_cnt[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_4_=sdcrq1 {TYPE CELL} 
+{pin prescale_cnt[4]=Q rst=CDN ZCTSNET_6=CP N38=D HFSNET_5=SC _gOb36_prescale_cnt[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst prescale_cnt_reg_3_=sdcrq1 {TYPE CELL} 
+{pin _gOb36_prescale_cnt[3]=Q HFSNET_3=CDN ZCTSNET_6=CP N37=D HFSNET_5=SC _gOb48_prescale_cnt[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst mode_out_reg=sdcrq1 {TYPE CELL} 
+{pin HFSNET_1=Q rst=CDN ZCTSNET_6=CP n53=D HFSNET_5=SC prescale_cnt[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst U4=nr02d4 {TYPE CELL} 
+{pin n33=ZN clk_div_cnt[0]=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U7=aoi311d2 {TYPE CELL} 
+{pin lane_tick_en[3]=ZN mode_out=A freeze=B n29=C1 n30=C2 n31=C3
+ VDD=VDD VSS=VSS}}
+{inst U9=aoi311d2 {TYPE CELL} 
+{pin lane_tick_en[2]=ZN mode_out=A freeze=B n35=C1 n30=C2 n36=C3
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_17=aoim22d1 {TYPE CELL} 
+{pin n55=Z clk_div_cnt[3]=A1 n2=A2 clk_div_cnt[3]=B1 n2=B2 VDD=VDD
+ VSS=VSS}}
+{inst U12=inv0d0 {TYPE CELL} 
+{pin n22=ZN lane_sel[1]=I VDD=VDD VSS=VSS}}
+{inst U14=inv0d0 {TYPE CELL} 
+{pin n24=ZN lane_sel[0]=I VDD=VDD VSS=VSS}}
+{inst U17=inv0d0 {TYPE CELL} 
+{pin n1=ZN n33=I VDD=VDD VSS=VSS}}
+{inst U18=inv0d0 {TYPE CELL} 
+{pin n17=ZN n11=I VDD=VDD VSS=VSS}}
+{inst U21=inv0d0 {TYPE CELL} 
+{pin n20=ZN n23=I VDD=VDD VSS=VSS}}
+{inst U22=inv0d0 {TYPE CELL} 
+{pin n18=ZN n19=I VDD=VDD VSS=VSS}}
+{inst U23=inv0d0 {TYPE CELL} 
+{pin n21=ZN n27=I VDD=VDD VSS=VSS}}
+{inst U26=nd02d1 {TYPE CELL} 
+{pin n36=ZN n32=A1 n12=A2 VDD=VDD VSS=VSS}}
+{inst U27=nd02d1 {TYPE CELL} 
+{pin n31=ZN n32=A1 n9=A2 VDD=VDD VSS=VSS}}
+{inst U28=nr02d4 {TYPE CELL} 
+{pin n34=ZN _gOb26_clk_div_cnt[1]=A1 n1=A2 VDD=VDD VSS=VSS}}
+{inst U30=nd04d7 {TYPE CELL} 
+{pin n7=ZN dftopt39=A1 n43=A2 tmp_net39=A3 n41_CDR1=A4 VDD=VDD
+ VSS=VSS}}
+{inst U32=nr02d0 {TYPE CELL} 
+{pin n43=ZN prescale_cnt[4]=A1 _gOb36_prescale_cnt[3]=A2 VDD=VDD VSS=VSS}}
+{inst U33=nd12d0 {TYPE CELL} 
+{pin n30=ZN clk_div_cnt[3]=A1 n32=A2 VDD=VDD VSS=VSS}}
+{inst U34=aoi31d2 {TYPE CELL} 
+{pin lane_tick_en[1]=ZN freeze=A n37=B1 n30=B2 n38=B3 VDD=VDD
+ VSS=VSS}}
+{inst U35=nd02d1 {TYPE CELL} 
+{pin n38=ZN n32=A1 n14=A2 VDD=VDD VSS=VSS}}
+{inst U36=aoi31d2 {TYPE CELL} 
+{pin lane_tick_en[0]=ZN freeze=A n39=B1 n30=B2 n40=B3 VDD=VDD
+ VSS=VSS}}
+{inst U38=nd02d1 {TYPE CELL} 
+{pin n40=ZN n32=A1 n16=A2 VDD=VDD VSS=VSS}}
+{inst U39=inv0d0 {TYPE CELL} 
+{pin n6=ZN _gOb55_clk_div_cnt[2]=I VDD=VDD VSS=VSS}}
+{inst U40=nd03d0 {TYPE CELL} 
+{pin n23=ZN cfg_wr=A1 n24=A2 lane_sel[1]=A3 VDD=VDD VSS=VSS}}
+{inst U41=nd03d0 {TYPE CELL} 
+{pin n19=ZN cfg_wr=A1 n22=A2 lane_sel[0]=A3 VDD=VDD VSS=VSS}}
+{inst U43=nd03d0 {TYPE CELL} 
+{pin n11=ZN n24=A1 n22=A2 cfg_wr=A3 VDD=VDD VSS=VSS}}
+{inst U44=nd03d0 {TYPE CELL} 
+{pin n27=ZN lane_sel[0]=A1 cfg_wr=A2 lane_sel[1]=A3 VDD=VDD VSS=VSS}}
+{inst U45=inv0d0 {TYPE CELL} 
+{pin n12=ZN sel_reg_2[0]=I VDD=VDD VSS=VSS}}
+{inst U46=inv0d0 {TYPE CELL} 
+{pin n9=ZN sel_reg_3_0_=I VDD=VDD VSS=VSS}}
+{inst U48=inv0d0 {TYPE CELL} 
+{pin n14=ZN sel_reg_1[0]=I VDD=VDD VSS=VSS}}
+{inst U49=inv0d0 {TYPE CELL} 
+{pin n16=ZN sel_reg_0[0]=I VDD=VDD VSS=VSS}}
+{inst U50=inv0d0 {TYPE CELL} 
+{pin n10=ZN sel_reg_2[1]=I VDD=VDD VSS=VSS}}
+{inst U51=inv0d0 {TYPE CELL} 
+{pin n8=ZN test_so=I VDD=VDD VSS=VSS}}
+{inst U52=inv0d1 {TYPE CELL} 
+{pin n26=ZN f_sel[0]=I VDD=VDD VSS=VSS}}
+{inst U54=inv0d1 {TYPE CELL} 
+{pin n25=ZN f_sel[1]=I VDD=VDD VSS=VSS}}
+{inst U56=nr02d0 {TYPE CELL} 
+{pin n5=ZN n4=A1 n7=A2 VDD=VDD VSS=VSS}}
+{inst U57=inv0d0 {TYPE CELL} 
+{pin n4=ZN clk_div_cnt[0]=I VDD=VDD VSS=VSS}}
+{inst U58=nd02d1 {TYPE CELL} 
+{pin n3=ZN n5=A1 _gOb26_clk_div_cnt[1]=A2 VDD=VDD VSS=VSS}}
+{inst U59=nr02d0 {TYPE CELL} 
+{pin n2=ZN n6=A1 n3=A2 VDD=VDD VSS=VSS}}
+{inst U60=inv0d0 {TYPE CELL} 
+{pin n13=ZN sel_reg_1[1]=I VDD=VDD VSS=VSS}}
+{inst U71=inv0d0 {TYPE CELL} 
+{pin n15=ZN sel_reg_0[1]=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_4130_3=buffd3 {TYPE CELL} 
+{pin mode_out=Z HFSNET_1=I VDD=VDD VSS=VSS}}
+}
+
+{cell reconfigurable_sensor_system_16_test_1
+{port clk rst mode lane_tick_en[3] lane_tick_en[2] lane_tick_en[1]
+ lane_tick_en[0] sensor_sel[15] sensor_sel[14] sensor_sel[13] sensor_sel[12] sensor_sel[11] sensor_sel[10]
+ sensor_sel[9] sensor_sel[8] sensor_sel[7] sensor_sel[6] sensor_sel[5] sensor_sel[4] sensor_sel[3]
+ sensor_sel[2] sensor_sel[1] sensor_sel[0] test_si test_so test_se VDD
+ VSS dftopt15 G0_2__sel_local[0] dftopt17 dftopt19 dftopt24 G0_0__sel_local[3]
+ HFSNET_0 HFSNET_1 HFSNET_2 HFSNET_3 HFSNET_5 HFSNET_6 HFSNET_8
+ G0_0__sel_local[0] dftopt41 G0_0__sel_local[2] dftopt42 G0_3__sel_local[3] dftopt44 dftopt46
+ dftopt3 dftopt29 ZCTSNET_9 dftopt5 G0_0__sel_local[1] _gOb32_G0_0__sel_local[0]}
+{inst U2=aor22d1 {TYPE CELL} 
+{pin sensor_sel[9]=Z G1_0__sel_local[3]=A1 HFSNET_0=A2 G0_2__sel_local[1]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U3=aor22d1 {TYPE CELL} 
+{pin sensor_sel[8]=Z G1_0__sel_local[1]=A1 HFSNET_0=A2 _gOb47_G0_2__sel_local[0]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U4=aor22d1 {TYPE CELL} 
+{pin sensor_sel[7]=Z G1_1__sel_local_6_=A1 HFSNET_0=A2 G0_1__sel_local[3]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U5=aor22d1 {TYPE CELL} 
+{pin sensor_sel[6]=Z G1_1__sel_local_4_=A1 HFSNET_0=A2 G0_1__sel_local[2]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U6=aor22d1 {TYPE CELL} 
+{pin sensor_sel[5]=Z G1_1__sel_local_2_=A1 HFSNET_0=A2 G0_1__sel_local[1]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U7=aor22d1 {TYPE CELL} 
+{pin sensor_sel[4]=Z G1_1__sel_local_0_=A1 HFSNET_0=A2 G0_1__sel_local[0]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U8=aor22d1 {TYPE CELL} 
+{pin sensor_sel[3]=Z G1_0__sel_local[6]=A1 HFSNET_0=A2 _gOb29_G0_0__sel_local[3]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U9=aor22d1 {TYPE CELL} 
+{pin sensor_sel[2]=Z G1_0__sel_local[4]=A1 HFSNET_0=A2 _gOb37_G0_0__sel_local[2]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U10=aor22d1 {TYPE CELL} 
+{pin sensor_sel[1]=Z G1_0__sel_local[2]=A1 HFSNET_0=A2 G0_0__sel_local[1]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=aor22d1 {TYPE CELL} 
+{pin sensor_sel[15]=Z test_so_gOb1=A1 HFSNET_0=A2 _gOb40_G0_3__sel_local[3]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U12=aor22d1 {TYPE CELL} 
+{pin sensor_sel[14]=Z G1_1__sel_local_5_=A1 HFSNET_0=A2 G0_3__sel_local[2]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U13=aor22d1 {TYPE CELL} 
+{pin sensor_sel[13]=Z G1_1__sel_local_3_=A1 HFSNET_0=A2 G0_3__sel_local[1]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U14=aor22d1 {TYPE CELL} 
+{pin sensor_sel[12]=Z G1_1__sel_local_1_=A1 HFSNET_0=A2 G0_3__sel_local[0]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U15=aor22d1 {TYPE CELL} 
+{pin sensor_sel[11]=Z G1_0__sel_local[7]=A1 HFSNET_0=A2 G0_2__sel_local[3]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U16=aor22d1 {TYPE CELL} 
+{pin sensor_sel[10]=Z G1_0__sel_local[5]=A1 HFSNET_0=A2 G0_2__sel_local[2]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst U17=aor22d1 {TYPE CELL} 
+{pin sensor_sel[0]=Z G1_0__sel_local[0]=A1 HFSNET_0=A2 _gOb32_G0_0__sel_local[0]=B1 mode=B2 VDD=VDD
+ VSS=VSS}}
+{inst G0_0__U0=addr_counter_WIDTH2_MAX_COUNT3_test_0 {TYPE CELL} 
+{pin clk=clk rst=rst mode=mode_en lane_tick_en[0]=tick_en _gOb29_G0_0__sel_local[3]=sensor_sel[3] _gOb37_G0_0__sel_local[2]=sensor_sel[2]
+ G0_0__sel_local[1]=sensor_sel[1] _gOb32_G0_0__sel_local[0]=sensor_sel[0] SYNOPSYS_UNCONNECTED_1=test_si test_se=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_2=dftopt19
+ dftopt19=cnt[0] dftopt24=dftopt24 SYNOPSYS_UNCONNECTED_3=dftopt27 HFSNET_0=HFSNET_0 HFSNET_1=HFSNET_1 HFSNET_4=HFSNET_2 HFSNET_5=HFSNET_3
+ SYNOPSYS_UNCONNECTED_4=dftopt41 SYNOPSYS_UNCONNECTED_5=dftopt44 SYNOPSYS_UNCONNECTED_6=cnt[1] SYNOPSYS_UNCONNECTED_7=dftopt3 ZCTSNET_9=ZCTSNET_4 dftopt5=dftopt5 G1_0__sel_local[4]=dftopt30
+ G1_0__sel_local[2]=dftopt32}}
+{inst G0_1__U0=addr_counter_WIDTH2_MAX_COUNT3_test_1 {TYPE CELL} 
+{pin clk=clk HFSNET_1=rst mode=mode_en lane_tick_en[1]=tick_en G0_1__sel_local[3]=sensor_sel[3] G0_1__sel_local[2]=sensor_sel[2]
+ G0_1__sel_local[1]=sensor_sel[1] G0_1__sel_local[0]=sensor_sel[0] SYNOPSYS_UNCONNECTED_8=test_si test_se=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_9=dftopt24
+ SYNOPSYS_UNCONNECTED_10=dftopt25 SYNOPSYS_UNCONNECTED_11=dftopt26 SYNOPSYS_UNCONNECTED_12=cnt[1] SYNOPSYS_UNCONNECTED_13=dftopt27 dftopt29_gOb57=cnt[0] HFSNET_0=HFSNET_0 SYNOPSYS_UNCONNECTED_14=dftopt42
+ SYNOPSYS_UNCONNECTED_15=dftopt0 SYNOPSYS_UNCONNECTED_16=dftopt3 ZCTSNET_9=ZCTSNET_1 dftopt48=dftopt29 G1_1__sel_local_0_=dftopt32}}
+{inst G0_2__U0=addr_counter_WIDTH2_MAX_COUNT3_test_2 {TYPE CELL} 
+{pin clk=clk HFSNET_2=rst mode=mode_en lane_tick_en[2]=tick_en G0_2__sel_local[3]=sensor_sel[3] G0_2__sel_local[2]=sensor_sel[2]
+ G0_2__sel_local[1]=sensor_sel[1] _gOb47_G0_2__sel_local[0]=sensor_sel[0] SYNOPSYS_UNCONNECTED_17=test_si HFSNET_7=test_se VDD=VDD VSS=VSS dftopt15=dftopt15
+ SYNOPSYS_UNCONNECTED_18=dftopt17 dftopt18=cnt[1] SYNOPSYS_UNCONNECTED_19=dftopt18 SYNOPSYS_UNCONNECTED_20=dftopt19 HFSNET_0=HFSNET_0 HFSNET_4=HFSNET_1 HFSNET_6=HFSNET_2
+ SYNOPSYS_UNCONNECTED_21=dftopt42 SYNOPSYS_UNCONNECTED_22=dftopt0 SYNOPSYS_UNCONNECTED_23=dftopt3 G0_3__sel_local[1]=dftopt32}}
+{inst G0_3__U0=addr_counter_WIDTH2_MAX_COUNT3_test_3 {TYPE CELL} 
+{pin clk=clk HFSNET_4=rst mode=mode_en lane_tick_en[3]=tick_en _gOb40_G0_3__sel_local[3]=sensor_sel[3] G0_3__sel_local[2]=sensor_sel[2]
+ G0_3__sel_local[1]=sensor_sel[1] G0_3__sel_local[0]=sensor_sel[0] SYNOPSYS_UNCONNECTED_24=test_si HFSNET_7=test_se VDD=VDD VSS=VSS dftopt18=dftopt17
+ HFSNET_0=HFSNET_0 SYNOPSYS_UNCONNECTED_25=dftopt1 SYNOPSYS_UNCONNECTED_26=dftopt42 SYNOPSYS_UNCONNECTED_27=dftopt0}}
+{inst G1_0__U1=addr_counter_WIDTH3_MAX_COUNT7_test_0 {TYPE CELL} 
+{pin clk=clk HFSNET_1=rst mode=mode_en lane_tick_en[0]=tick_en G1_0__sel_local[7]=sensor_sel[7] G1_0__sel_local[6]=sensor_sel[6]
+ G1_0__sel_local[5]=sensor_sel[5] G1_0__sel_local[4]=sensor_sel[4] G1_0__sel_local[3]=sensor_sel[3] G1_0__sel_local[2]=sensor_sel[2] G1_0__sel_local[1]=sensor_sel[1] G1_0__sel_local[0]=sensor_sel[0] SYNOPSYS_UNCONNECTED_28=test_si
+ test_se=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_29=dftopt18 G0_2__sel_local[3]=dftopt19 SYNOPSYS_UNCONNECTED_30=dftopt24 SYNOPSYS_UNCONNECTED_31=dftopt25
+ G0_1__sel_local[0]=dftopt26 SYNOPSYS_UNCONNECTED_32=cnt[0] SYNOPSYS_UNCONNECTED_33=dftopt27 SYNOPSYS_UNCONNECTED_34=cnt[1] HFSNET_0=HFSNET_0 HFSNET_4=HFSNET_1 HFSNET_7=HFSNET_2
+ SYNOPSYS_UNCONNECTED_35=dftopt1 SYNOPSYS_UNCONNECTED_36=dftopt3 dftopt48=cnt[2] ZCTSNET_9=ZCTSNET_3 _gOb29_G0_0__sel_local[3]=dftopt29 dftopt29_gOb57=dftopt30}}
+{inst G1_1__U1=addr_counter_WIDTH3_MAX_COUNT7_test_1 {TYPE CELL} 
+{pin clk=clk HFSNET_1=rst mode=mode_en lane_tick_en[1]=tick_en test_so_gOb1=sensor_sel[7] G1_1__sel_local_6_=sensor_sel[6]
+ G1_1__sel_local_5_=sensor_sel[5] G1_1__sel_local_4_=sensor_sel[4] G1_1__sel_local_3_=sensor_sel[3] G1_1__sel_local_2_=sensor_sel[2] G1_1__sel_local_1_=sensor_sel[1] G1_1__sel_local_0_=sensor_sel[0] SYNOPSYS_UNCONNECTED_37=test_si
+ test_se=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_38=dftopt24 HFSNET_0=HFSNET_0 HFSNET_4=HFSNET_1 HFSNET_7=HFSNET_2
+ SYNOPSYS_UNCONNECTED_39=dftopt1 SYNOPSYS_UNCONNECTED_40=dftopt42 SYNOPSYS_UNCONNECTED_41=dftopt3 G1_0__sel_local[3]=dftopt32}}
+{inst HFSBUF_6862_9=buffd2 {TYPE CELL} 
+{pin HFSNET_4=Z HFSNET_3=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_222_14=buffd1 {TYPE CELL} 
+{pin HFSNET_7=Z HFSNET_8=I VDD=VDD VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_test_0
+{port clk rst duty_cycle_in[7] duty_cycle_in[6] duty_cycle_in[5] duty_cycle_in[4]
+ duty_cycle_in[3] duty_cycle_in[2] duty_cycle_in[1] duty_cycle_in[0] freeze active pwm_out
+ test_si test_so test_se VDD VSS dftopt1 pwm_duty[7]
+ pwm_duty[3] pwm_counter[1] dftopt2 pwm_counter[2] dftopt3 HFSNET_0 HFSNET_1
+ dftopt28 pwm_counter[7] dftopt29 pwm_duty[2] pwm_counter[0] dftopt36 dftopt37
+ dftopt38 pwm_duty[1]}
+{inst U4=aor22d1 {TYPE CELL} 
+{pin n21=Z n4=A1 _gOb52_pwm_counter[7]=A2 N13=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U6=aor22d1 {TYPE CELL} 
+{pin n23=Z n4=A1 pwm_counter[6]=A2 N12=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U7=aor22d1 {TYPE CELL} 
+{pin n25=Z n4=A1 pwm_counter[5]=A2 N11=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U8=aor22d1 {TYPE CELL} 
+{pin n27=Z n4=A1 pwm_counter[4]=A2 N10=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U9=aor22d1 {TYPE CELL} 
+{pin n29=Z n4=A1 pwm_counter[3]=A2 N9=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U10=aor22d1 {TYPE CELL} 
+{pin n31=Z n4=A1 _gOb12_pwm_counter[2]=A2 N8=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=aor22d1 {TYPE CELL} 
+{pin n33=Z n4=A1 _gOb10_pwm_counter[1]=A2 N7=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U13=aor22d1 {TYPE CELL} 
+{pin n36=Z n4=A1 pwm_counter[0]=A2 N6=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U14=aor22d1 {TYPE CELL} 
+{pin n37=Z pwm_duty[1]=A1 n59=A2 duty_cycle_in[1]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U15=aor22d1 {TYPE CELL} 
+{pin n38=Z _gOb53_pwm_duty[2]=A1 n59=A2 duty_cycle_in[2]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U16=aor22d1 {TYPE CELL} 
+{pin n39=Z _gOb9_pwm_duty[3]=A1 n59=A2 duty_cycle_in[3]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U17=aor22d1 {TYPE CELL} 
+{pin n40=Z pwm_duty[4]=A1 n59=A2 duty_cycle_in[4]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U18=aor22d1 {TYPE CELL} 
+{pin n41=Z pwm_duty[5]=A1 n59=A2 duty_cycle_in[5]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U19=aor22d1 {TYPE CELL} 
+{pin n42=Z pwm_duty[6]=A1 n59=A2 duty_cycle_in[6]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U20=aor22d1 {TYPE CELL} 
+{pin n43=Z pwm_duty[7]=A1 n59=A2 duty_cycle_in[7]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U21=aor22d1 {TYPE CELL} 
+{pin n44=Z pwm_duty[0]=A1 n59=A2 duty_cycle_in[0]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_1_38=inv0d0 {TYPE CELL} 
+{pin tmp_net8=ZN n60=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_77=nr04d0 {TYPE CELL} 
+{pin tmp_net22=ZN pwm_counter[3]=A1 _gOb10_pwm_counter[1]=A2 _gOb52_pwm_counter[7]=A3 pwm_counter[6]=A4 VDD=VDD
+ VSS=VSS}}
+{inst add_367=actuator_pwm_gen_1_DW01_inc_0_DW01_inc_8 {TYPE CELL} 
+{pin _gOb52_pwm_counter[7]=A[7] pwm_counter[6]=A[6] pwm_counter[5]=A[5] pwm_counter[4]=A[4] pwm_counter[3]=A[3] _gOb12_pwm_counter[2]=A[2]
+ _gOb10_pwm_counter[1]=A[1] pwm_counter[0]=A[0] N13=SUM[7] N12=SUM[6] N11=SUM[5] N10=SUM[4] N9=SUM[3]
+ N8=SUM[2] N7=SUM[1] N6=SUM[0] VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_7_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[7]=Q HFSNET_0=CDN clk=CP n43=D HFSNET_1=SC pwm_duty[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_6_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[6]=Q HFSNET_0=CDN clk=CP n42=D HFSNET_1=SC pwm_duty[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[5]=Q HFSNET_0=CDN clk=CP n41=D HFSNET_1=SC pwm_counter[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_4_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[4]=Q HFSNET_0=CDN clk=CP n40=D HFSNET_1=SC pwm_duty[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_3_=sdcrq1 {TYPE CELL} 
+{pin _gOb9_pwm_duty[3]=Q HFSNET_0=CDN clk=CP n39=D HFSNET_1=SC duty_cycle_in[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_1_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[1]=Q rst=CDN clk=CP n37=D test_se=SC _gOb53_pwm_duty[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_2_=sdcrq1 {TYPE CELL} 
+{pin _gOb53_pwm_duty[2]=Q HFSNET_0=CDN clk=CP n38=D HFSNET_1=SC _gOb9_pwm_duty[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[5]=Q HFSNET_0=CDN clk=CP n25=D HFSNET_1=SC pwm_counter[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_7_=sdcrq1 {TYPE CELL} 
+{pin _gOb52_pwm_counter[7]=Q HFSNET_0=CDN clk=CP n21=D HFSNET_1=SC dftopt36=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_6_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[6]=Q HFSNET_0=CDN clk=CP n23=D HFSNET_1=SC _gOb52_pwm_counter[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_4_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[4]=Q HFSNET_0=CDN clk=CP n27=D HFSNET_1=SC _gOb12_pwm_counter[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_0_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[0]=Q rst=CDN clk=CP n44=D test_se=SC duty_cycle_in[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_out_reg_reg=sdcrq1 {TYPE CELL} 
+{pin dftopt37=Q HFSNET_0=CDN clk=CP N15=D HFSNET_1=SC pwm_counter[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_3_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[3]=Q HFSNET_0=CDN clk=CP n29=D HFSNET_1=SC pwm_counter[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_2_=sdcrq1 {TYPE CELL} 
+{pin _gOb12_pwm_counter[2]=Q rst=CDN clk=CP n31=D test_se=SC dftopt38=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb10_pwm_counter[1]=Q rst=CDN clk=CP n33=D test_se=SC pwm_duty[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_0_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[0]=Q rst=CDN clk=CP n36=D test_se=SC _gOb10_pwm_counter[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst U22=inv0d1 {TYPE CELL} 
+{pin n60=ZN n4=I VDD=VDD VSS=VSS}}
+{inst U23=inv0d1 {TYPE CELL} 
+{pin n59=ZN n6=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_2_39=oan211d1 {TYPE CELL} 
+{pin N15=ZN tmp_net8=A n47=B n53=C1 _gOb52_pwm_counter[7]=C2 VDD=VDD
+ VSS=VSS}}
+{inst U25=nd12d1 {TYPE CELL} 
+{pin n4=ZN freeze=A1 active=A2 VDD=VDD VSS=VSS}}
+{inst U27=inv0d0 {TYPE CELL} 
+{pin n54=ZN pwm_counter[6]=I VDD=VDD VSS=VSS}}
+{inst U29=inv0d0 {TYPE CELL} 
+{pin n48=ZN _gOb53_pwm_duty[2]=I VDD=VDD VSS=VSS}}
+{inst U30=inv0d0 {TYPE CELL} 
+{pin n50=ZN pwm_duty[4]=I VDD=VDD VSS=VSS}}
+{inst U48=inv0d0 {TYPE CELL} 
+{pin n49=ZN _gOb9_pwm_duty[3]=I VDD=VDD VSS=VSS}}
+{inst U49=inv0d0 {TYPE CELL} 
+{pin n52=ZN pwm_duty[6]=I VDD=VDD VSS=VSS}}
+{inst U50=inv0d0 {TYPE CELL} 
+{pin n51=ZN pwm_duty[5]=I VDD=VDD VSS=VSS}}
+{inst U51=inv0d0 {TYPE CELL} 
+{pin n58=ZN _gOb12_pwm_counter[2]=I VDD=VDD VSS=VSS}}
+{inst U52=inv0d0 {TYPE CELL} 
+{pin n57=ZN pwm_counter[3]=I VDD=VDD VSS=VSS}}
+{inst U53=inv0d0 {TYPE CELL} 
+{pin n56=ZN pwm_counter[4]=I VDD=VDD VSS=VSS}}
+{inst U54=inv0d0 {TYPE CELL} 
+{pin n55=ZN pwm_counter[5]=I VDD=VDD VSS=VSS}}
+{inst U55=inv0d0 {TYPE CELL} 
+{pin n53=ZN pwm_duty[7]=I VDD=VDD VSS=VSS}}
+{inst U56=nd12d0 {TYPE CELL} 
+{pin n7=ZN pwm_counter[0]=A1 pwm_duty[0]=A2 VDD=VDD VSS=VSS}}
+{inst U57=aoim21d1 {TYPE CELL} 
+{pin n5=ZN pwm_duty[1]=A n7=B1 _gOb10_pwm_counter[1]=B2 VDD=VDD VSS=VSS}}
+{inst U58=aoi221d1 {TYPE CELL} 
+{pin n8=ZN n5=A n48=B1 _gOb12_pwm_counter[2]=B2 _gOb10_pwm_counter[1]=C1 n7=C2
+ VDD=VDD VSS=VSS}}
+{inst U59=aoi221d1 {TYPE CELL} 
+{pin n9=ZN n8=A _gOb9_pwm_duty[3]=B1 n57=B2 _gOb53_pwm_duty[2]=C1 n58=C2
+ VDD=VDD VSS=VSS}}
+{inst U60=aoi221d1 {TYPE CELL} 
+{pin n10=ZN n9=A n50=B1 pwm_counter[4]=B2 pwm_counter[3]=C1 n49=C2
+ VDD=VDD VSS=VSS}}
+{inst U61=aoi221d1 {TYPE CELL} 
+{pin n34=ZN n10=A n56=B1 pwm_duty[4]=B2 pwm_duty[5]=C1 n55=C2
+ VDD=VDD VSS=VSS}}
+{inst U62=aoi221d1 {TYPE CELL} 
+{pin n46=ZN n34=A n52=B1 pwm_counter[6]=B2 pwm_counter[5]=C1 n51=C2
+ VDD=VDD VSS=VSS}}
+{inst U63=nd02d0 {TYPE CELL} 
+{pin n45=ZN _gOb52_pwm_counter[7]=A1 n53=A2 VDD=VDD VSS=VSS}}
+{inst U64=aon211d1 {TYPE CELL} 
+{pin n47=ZN n45=A n46=B pwm_duty[6]=C1 n54=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_78=nr04d0 {TYPE CELL} 
+{pin tmp_net23=ZN pwm_counter[0]=A1 pwm_counter[4]=A2 _gOb12_pwm_counter[2]=A3 pwm_counter[5]=A4 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_3_79=nd02d1 {TYPE CELL} 
+{pin tmp_net24=ZN tmp_net22=A1 tmp_net23=A2 VDD=VDD VSS=VSS}}
+{inst U3=nd02d0 {TYPE CELL} 
+{pin pwm_out=ZN dftopt37=A1 n60=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_4_80=nr02d1 {TYPE CELL} 
+{pin n6=ZN tmp_net24=A1 n4=A2 VDD=VDD VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_test_1
+{port clk rst duty_cycle_in[7] duty_cycle_in[6] duty_cycle_in[5] duty_cycle_in[4]
+ duty_cycle_in[3] duty_cycle_in[2] duty_cycle_in[1] duty_cycle_in[0] freeze active pwm_out
+ test_si test_so test_se VDD VSS dftopt1 pwm_counter[1]
+ dftopt2 pwm_duty[3] pwm_duty[5] pwm_counter[7] dftopt15 pwm_counter[2] dftopt17
+ pwm_duty[0] HFSNET_0 HFSNET_1 HFSNET_2 HFSNET_3 dftopt28 pwm_duty[6]
+ pwm_duty[2] dftopt29 dftopt30 dftopt44 pwm_counter[4] pwm_duty[4] dftopt3
+ ZCTSNET_4 ZCTSNET_5 ZCTSNET_6 dftopt0 dftopt32 dftopt35 dftopt36
+ dftopt37 dftopt38 pwm_duty[7]}
+{inst U4=aor22d1 {TYPE CELL} 
+{pin n84=Z n96=A1 _gOb19_pwm_counter[7]=A2 N13=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U6=aor22d1 {TYPE CELL} 
+{pin n82=Z n96=A1 pwm_counter[6]=A2 N12=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U7=aor22d1 {TYPE CELL} 
+{pin n80=Z n96=A1 pwm_counter[5]=A2 N11=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U8=aor22d1 {TYPE CELL} 
+{pin n78=Z n96=A1 _gOb42_pwm_counter[4]=A2 N10=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U9=aor22d1 {TYPE CELL} 
+{pin n76=Z n96=A1 pwm_counter[3]=A2 N9=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U10=aor22d1 {TYPE CELL} 
+{pin n74=Z n96=A1 pwm_counter[2]=A2 N8=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=aor22d1 {TYPE CELL} 
+{pin n72=Z n96=A1 _gOb11_pwm_counter[1]=A2 N7=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U13=aor22d1 {TYPE CELL} 
+{pin n70=Z n96=A1 pwm_counter[0]=A2 N6=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U14=aor22d1 {TYPE CELL} 
+{pin n69=Z pwm_duty[1]=A1 n59=A2 duty_cycle_in[1]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U15=aor22d1 {TYPE CELL} 
+{pin n68=Z dftopt37=A1 n59=A2 duty_cycle_in[2]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U16=aor22d1 {TYPE CELL} 
+{pin n67=Z _gOb46_pwm_duty[3]=A1 n59=A2 duty_cycle_in[3]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U17=aor22d1 {TYPE CELL} 
+{pin n66=Z _gOb54_pwm_duty[4]=A1 n59=A2 duty_cycle_in[4]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U18=aor22d1 {TYPE CELL} 
+{pin n65=Z dftopt36=A1 n59=A2 duty_cycle_in[5]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U19=aor22d1 {TYPE CELL} 
+{pin n64=Z pwm_duty[6]=A1 n59=A2 duty_cycle_in[6]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U20=aor22d1 {TYPE CELL} 
+{pin n63=Z pwm_duty[7]=A1 n59=A2 duty_cycle_in[7]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U21=aor22d1 {TYPE CELL} 
+{pin n62=Z _gOb21_pwm_duty[0]=A1 n59=A2 duty_cycle_in[0]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U3=an02d2 {TYPE CELL} 
+{pin pwm_out=Z dftopt0=A1 n60=A2 VDD=VDD VSS=VSS}}
+{inst add_367=actuator_pwm_gen_3_DW01_inc_0_DW01_inc_7 {TYPE CELL} 
+{pin _gOb19_pwm_counter[7]=A[7] pwm_counter[6]=A[6] pwm_counter[5]=A[5] _gOb42_pwm_counter[4]=A[4] pwm_counter[3]=A[3] pwm_counter[2]=A[2]
+ _gOb11_pwm_counter[1]=A[1] pwm_counter[0]=A[0] N13=SUM[7] N12=SUM[6] N11=SUM[5] N10=SUM[4] N9=SUM[3]
+ N8=SUM[2] N7=SUM[1] N6=SUM[0] VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_7_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[7]=Q HFSNET_1=CDN ZCTSNET_5=CP n63=D HFSNET_2=SC duty_cycle_in[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_6_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[6]=Q HFSNET_0=CDN ZCTSNET_5=CP n64=D HFSNET_3=SC pwm_counter[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_5_=sdcrq1 {TYPE CELL} 
+{pin dftopt36=Q HFSNET_0=CDN ZCTSNET_4=CP n65=D HFSNET_3=SC pwm_duty[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_4_=sdcrq1 {TYPE CELL} 
+{pin _gOb54_pwm_duty[4]=Q HFSNET_0=CDN ZCTSNET_4=CP n66=D HFSNET_3=SC duty_cycle_in[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_3_=sdcrq1 {TYPE CELL} 
+{pin _gOb46_pwm_duty[3]=Q HFSNET_0=CDN ZCTSNET_4=CP n67=D HFSNET_3=SC _gOb54_pwm_duty[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_1_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[1]=Q HFSNET_0=CDN ZCTSNET_4=CP n69=D HFSNET_3=SC _gOb19_pwm_counter[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_2_=sdcrq1 {TYPE CELL} 
+{pin dftopt37=Q HFSNET_0=CDN ZCTSNET_4=CP n68=D HFSNET_3=SC _gOb46_pwm_duty[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[5]=Q HFSNET_0=CDN ZCTSNET_4=CP n80=D HFSNET_3=SC _gOb21_pwm_duty[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_7_=sdcrq1 {TYPE CELL} 
+{pin _gOb19_pwm_counter[7]=Q rst=CDN clk=CP n84=D test_se=SC pwm_counter[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_6_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[6]=Q rst=CDN clk=CP n82=D test_se=SC dftopt35=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_4_=sdcrq1 {TYPE CELL} 
+{pin _gOb42_pwm_counter[4]=Q rst=CDN clk=CP n78=D test_se=SC dftopt32=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_0_=sdcrq1 {TYPE CELL} 
+{pin _gOb21_pwm_duty[0]=Q HFSNET_0=CDN ZCTSNET_4=CP n62=D HFSNET_3=SC pwm_counter[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_out_reg_reg=sdcrq1 {TYPE CELL} 
+{pin dftopt0=Q rst=CDN ZCTSNET_6=CP N15=D test_se=SC dftopt15=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_3_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[3]=Q HFSNET_0=CDN clk=CP n76=D HFSNET_3=SC _gOb42_pwm_counter[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_2_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[2]=Q HFSNET_0=CDN clk=CP n74=D HFSNET_3=SC pwm_counter[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb11_pwm_counter[1]=Q HFSNET_0=CDN ZCTSNET_4=CP n72=D HFSNET_3=SC dftopt38=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_0_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[0]=Q HFSNET_0=CDN ZCTSNET_4=CP n70=D HFSNET_3=SC _gOb11_pwm_counter[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_397=oan211d1 {TYPE CELL} 
+{pin N15=ZN tmp_net38=A n47=B n53=C1 _gOb19_pwm_counter[7]=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_398=inv0d0 {TYPE CELL} 
+{pin tmp_net38=ZN n60=I VDD=VDD VSS=VSS}}
+{inst U22=inv0d1 {TYPE CELL} 
+{pin n60=ZN n96=I VDD=VDD VSS=VSS}}
+{inst U23=inv0d1 {TYPE CELL} 
+{pin n59=ZN n95=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_81=nr04d0 {TYPE CELL} 
+{pin tmp_net25=ZN pwm_counter[3]=A1 _gOb11_pwm_counter[1]=A2 pwm_counter[6]=A3 _gOb19_pwm_counter[7]=A4 VDD=VDD
+ VSS=VSS}}
+{inst U25=nd12d1 {TYPE CELL} 
+{pin n96=ZN freeze=A1 active=A2 VDD=VDD VSS=VSS}}
+{inst U27=inv0d0 {TYPE CELL} 
+{pin n54=ZN pwm_counter[6]=I VDD=VDD VSS=VSS}}
+{inst U29=inv0d0 {TYPE CELL} 
+{pin n48=ZN dftopt37=I VDD=VDD VSS=VSS}}
+{inst U30=inv0d0 {TYPE CELL} 
+{pin n50=ZN _gOb54_pwm_duty[4]=I VDD=VDD VSS=VSS}}
+{inst U48=inv0d0 {TYPE CELL} 
+{pin n49=ZN _gOb46_pwm_duty[3]=I VDD=VDD VSS=VSS}}
+{inst U49=inv0d0 {TYPE CELL} 
+{pin n52=ZN pwm_duty[6]=I VDD=VDD VSS=VSS}}
+{inst U50=inv0d0 {TYPE CELL} 
+{pin n51=ZN dftopt36=I VDD=VDD VSS=VSS}}
+{inst U51=inv0d0 {TYPE CELL} 
+{pin n58=ZN pwm_counter[2]=I VDD=VDD VSS=VSS}}
+{inst U52=inv0d0 {TYPE CELL} 
+{pin n57=ZN pwm_counter[3]=I VDD=VDD VSS=VSS}}
+{inst U53=inv0d0 {TYPE CELL} 
+{pin n56=ZN _gOb42_pwm_counter[4]=I VDD=VDD VSS=VSS}}
+{inst U54=inv0d0 {TYPE CELL} 
+{pin n55=ZN pwm_counter[5]=I VDD=VDD VSS=VSS}}
+{inst U55=inv0d0 {TYPE CELL} 
+{pin n53=ZN pwm_duty[7]=I VDD=VDD VSS=VSS}}
+{inst U56=nd12d0 {TYPE CELL} 
+{pin n7=ZN pwm_counter[0]=A1 _gOb21_pwm_duty[0]=A2 VDD=VDD VSS=VSS}}
+{inst U57=aoim21d1 {TYPE CELL} 
+{pin n5=ZN pwm_duty[1]=A n7=B1 _gOb11_pwm_counter[1]=B2 VDD=VDD VSS=VSS}}
+{inst U58=aoi221d1 {TYPE CELL} 
+{pin n8=ZN n5=A n48=B1 pwm_counter[2]=B2 _gOb11_pwm_counter[1]=C1 n7=C2
+ VDD=VDD VSS=VSS}}
+{inst U59=aoi221d1 {TYPE CELL} 
+{pin n9=ZN n8=A n58=B1 dftopt37=B2 _gOb46_pwm_duty[3]=C1 n57=C2
+ VDD=VDD VSS=VSS}}
+{inst U60=aoi221d1 {TYPE CELL} 
+{pin n10=ZN n9=A n49=B1 pwm_counter[3]=B2 _gOb42_pwm_counter[4]=C1 n50=C2
+ VDD=VDD VSS=VSS}}
+{inst U61=aoi221d1 {TYPE CELL} 
+{pin n34=ZN n10=A dftopt36=B1 n55=B2 _gOb54_pwm_duty[4]=C1 n56=C2
+ VDD=VDD VSS=VSS}}
+{inst U62=aoi221d1 {TYPE CELL} 
+{pin n46=ZN n34=A n51=B1 pwm_counter[5]=B2 pwm_counter[6]=C1 n52=C2
+ VDD=VDD VSS=VSS}}
+{inst U63=nd02d0 {TYPE CELL} 
+{pin n45=ZN _gOb19_pwm_counter[7]=A1 n53=A2 VDD=VDD VSS=VSS}}
+{inst U64=aon211d1 {TYPE CELL} 
+{pin n47=ZN n45=A n46=B pwm_duty[6]=C1 n54=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_82=nr04d0 {TYPE CELL} 
+{pin tmp_net26=ZN pwm_counter[0]=A1 pwm_counter[2]=A2 pwm_counter[5]=A3 _gOb42_pwm_counter[4]=A4 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_3_83=nd02d0 {TYPE CELL} 
+{pin tmp_net27=ZN tmp_net25=A1 tmp_net26=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_4_84=nr02d2 {TYPE CELL} 
+{pin n95=ZN tmp_net27=A1 n96=A2 VDD=VDD VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_test_2
+{port clk rst duty_cycle_in[7] duty_cycle_in[6] duty_cycle_in[5] duty_cycle_in[4]
+ duty_cycle_in[3] duty_cycle_in[2] duty_cycle_in[1] duty_cycle_in[0] freeze active pwm_out
+ test_si test_so test_se VDD VSS dftopt1 pwm_duty[7]
+ pwm_duty[6] dftopt11 pwm_counter[0] dftopt37 pwm_counter[7] dftopt38 dftopt40
+ pwm_duty[1] pwm_duty[3] pwm_duty[0]}
+{inst U4=aor22d1 {TYPE CELL} 
+{pin n84=Z n96=A1 pwm_counter[7]=A2 N13=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U6=aor22d1 {TYPE CELL} 
+{pin n82=Z n96=A1 pwm_counter[6]=A2 N12=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U7=aor22d1 {TYPE CELL} 
+{pin n80=Z n96=A1 pwm_counter[5]=A2 N11=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U8=aor22d1 {TYPE CELL} 
+{pin n78=Z n96=A1 pwm_counter[4]=A2 N10=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U9=aor22d1 {TYPE CELL} 
+{pin n76=Z n96=A1 pwm_counter[3]=A2 N9=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U10=aor22d1 {TYPE CELL} 
+{pin n74=Z n96=A1 pwm_counter[2]=A2 N8=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=aor22d1 {TYPE CELL} 
+{pin n72=Z n96=A1 pwm_counter[1]=A2 N7=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U13=aor22d1 {TYPE CELL} 
+{pin n70=Z n96=A1 _gOb17_pwm_counter[0]=A2 N6=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U14=aor22d1 {TYPE CELL} 
+{pin n69=Z _gOb35_pwm_duty[1]=A1 n59=A2 duty_cycle_in[1]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U15=aor22d1 {TYPE CELL} 
+{pin n68=Z pwm_duty[2]=A1 n59=A2 duty_cycle_in[2]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U16=aor22d1 {TYPE CELL} 
+{pin n67=Z pwm_duty[3]=A1 n59=A2 duty_cycle_in[3]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U17=aor22d1 {TYPE CELL} 
+{pin n66=Z pwm_duty[4]=A1 n59=A2 duty_cycle_in[4]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U18=aor22d1 {TYPE CELL} 
+{pin n65=Z pwm_duty[5]=A1 n59=A2 duty_cycle_in[5]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U19=aor22d1 {TYPE CELL} 
+{pin n64=Z _gOb15_pwm_duty[6]=A1 n59=A2 duty_cycle_in[6]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U20=aor22d1 {TYPE CELL} 
+{pin n63=Z _gOb45_pwm_duty[7]=A1 n59=A2 duty_cycle_in[7]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U21=aor22d1 {TYPE CELL} 
+{pin n62=Z pwm_duty[0]=A1 n59=A2 duty_cycle_in[0]=B1 n95=B2 VDD=VDD
+ VSS=VSS}}
+{inst U3=an02d2 {TYPE CELL} 
+{pin pwm_out=Z test_so_gOb3=A1 n60=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_85=nr04d0 {TYPE CELL} 
+{pin tmp_net28=ZN pwm_counter[1]=A1 _gOb17_pwm_counter[0]=A2 pwm_counter[7]=A3 pwm_counter[6]=A4 VDD=VDD
+ VSS=VSS}}
+{inst add_367=actuator_pwm_gen_2_DW01_inc_0_DW01_inc_6 {TYPE CELL} 
+{pin pwm_counter[7]=A[7] pwm_counter[6]=A[6] pwm_counter[5]=A[5] pwm_counter[4]=A[4] pwm_counter[3]=A[3] pwm_counter[2]=A[2]
+ pwm_counter[1]=A[1] _gOb17_pwm_counter[0]=A[0] N13=SUM[7] N12=SUM[6] N11=SUM[5] N10=SUM[4] N9=SUM[3]
+ N8=SUM[2] N7=SUM[1] N6=SUM[0] VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_7_=sdcrq1 {TYPE CELL} 
+{pin _gOb45_pwm_duty[7]=Q rst=CDN clk=CP n63=D test_se=SC duty_cycle_in[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_6_=sdcrq1 {TYPE CELL} 
+{pin _gOb15_pwm_duty[6]=Q rst=CDN clk=CP n64=D test_se=SC pwm_duty[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[5]=Q rst=CDN clk=CP n65=D test_se=SC _gOb45_pwm_duty[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_4_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[4]=Q rst=CDN clk=CP n66=D test_se=SC pwm_duty[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_3_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[3]=Q rst=CDN clk=CP n67=D test_se=SC pwm_duty[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb35_pwm_duty[1]=Q rst=CDN clk=CP n69=D test_se=SC dftopt40=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_2_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[2]=Q rst=CDN clk=CP n68=D test_se=SC _gOb15_pwm_duty[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[5]=Q rst=CDN clk=CP n80=D test_se=SC pwm_counter[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_7_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[7]=Q rst=CDN clk=CP n84=D test_se=SC pwm_counter[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_6_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[6]=Q rst=CDN clk=CP n82=D test_se=SC pwm_counter[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_4_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[4]=Q rst=CDN clk=CP n78=D test_se=SC pwm_counter[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_0_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[0]=Q rst=CDN clk=CP n62=D test_se=SC dftopt11=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_out_reg_reg=sdcrq1 {TYPE CELL} 
+{pin test_so_gOb3=Q rst=CDN clk=CP N15=D test_se=SC _gOb35_pwm_duty[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_3_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[3]=Q rst=CDN clk=CP n76=D test_se=SC _gOb17_pwm_counter[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_2_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[2]=Q rst=CDN clk=CP n74=D test_se=SC pwm_counter[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_1_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[1]=Q rst=CDN clk=CP n72=D test_se=SC test_so_gOb3=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_0_=sdcrq1 {TYPE CELL} 
+{pin _gOb17_pwm_counter[0]=Q rst=CDN clk=CP n70=D test_se=SC pwm_counter[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst U22=inv0d1 {TYPE CELL} 
+{pin n60=ZN n96=I VDD=VDD VSS=VSS}}
+{inst U23=inv0d1 {TYPE CELL} 
+{pin n59=ZN n95=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_40=inv0d0 {TYPE CELL} 
+{pin tmp_net9=ZN n60=I VDD=VDD VSS=VSS}}
+{inst U25=nd12d1 {TYPE CELL} 
+{pin n96=ZN freeze=A1 active=A2 VDD=VDD VSS=VSS}}
+{inst U27=inv0d0 {TYPE CELL} 
+{pin n54=ZN pwm_counter[6]=I VDD=VDD VSS=VSS}}
+{inst U29=inv0d0 {TYPE CELL} 
+{pin n48=ZN pwm_duty[2]=I VDD=VDD VSS=VSS}}
+{inst U30=inv0d0 {TYPE CELL} 
+{pin n50=ZN pwm_duty[4]=I VDD=VDD VSS=VSS}}
+{inst U48=inv0d0 {TYPE CELL} 
+{pin n49=ZN pwm_duty[3]=I VDD=VDD VSS=VSS}}
+{inst U49=inv0d0 {TYPE CELL} 
+{pin n52=ZN _gOb15_pwm_duty[6]=I VDD=VDD VSS=VSS}}
+{inst U50=inv0d0 {TYPE CELL} 
+{pin n51=ZN pwm_duty[5]=I VDD=VDD VSS=VSS}}
+{inst U51=inv0d0 {TYPE CELL} 
+{pin n58=ZN pwm_counter[2]=I VDD=VDD VSS=VSS}}
+{inst U52=inv0d0 {TYPE CELL} 
+{pin n57=ZN pwm_counter[3]=I VDD=VDD VSS=VSS}}
+{inst U53=inv0d0 {TYPE CELL} 
+{pin n56=ZN pwm_counter[4]=I VDD=VDD VSS=VSS}}
+{inst U54=inv0d0 {TYPE CELL} 
+{pin n55=ZN pwm_counter[5]=I VDD=VDD VSS=VSS}}
+{inst U55=inv0d0 {TYPE CELL} 
+{pin n53=ZN _gOb45_pwm_duty[7]=I VDD=VDD VSS=VSS}}
+{inst U56=nd12d0 {TYPE CELL} 
+{pin n7=ZN _gOb17_pwm_counter[0]=A1 pwm_duty[0]=A2 VDD=VDD VSS=VSS}}
+{inst U57=aoim21d1 {TYPE CELL} 
+{pin n5=ZN _gOb35_pwm_duty[1]=A n7=B1 pwm_counter[1]=B2 VDD=VDD VSS=VSS}}
+{inst U58=aoi221d1 {TYPE CELL} 
+{pin n8=ZN n5=A n48=B1 pwm_counter[2]=B2 pwm_counter[1]=C1 n7=C2
+ VDD=VDD VSS=VSS}}
+{inst U59=aoi221d1 {TYPE CELL} 
+{pin n9=ZN n8=A pwm_duty[3]=B1 n57=B2 pwm_duty[2]=C1 n58=C2
+ VDD=VDD VSS=VSS}}
+{inst U60=aoi221d1 {TYPE CELL} 
+{pin n10=ZN n9=A n50=B1 pwm_counter[4]=B2 pwm_counter[3]=C1 n49=C2
+ VDD=VDD VSS=VSS}}
+{inst U61=aoi221d1 {TYPE CELL} 
+{pin n34=ZN n10=A n56=B1 pwm_duty[4]=B2 pwm_duty[5]=C1 n55=C2
+ VDD=VDD VSS=VSS}}
+{inst U62=aoi221d1 {TYPE CELL} 
+{pin n46=ZN n34=A n51=B1 pwm_counter[5]=B2 pwm_counter[6]=C1 n52=C2
+ VDD=VDD VSS=VSS}}
+{inst U63=nd02d0 {TYPE CELL} 
+{pin n45=ZN pwm_counter[7]=A1 n53=A2 VDD=VDD VSS=VSS}}
+{inst U64=aon211d1 {TYPE CELL} 
+{pin n47=ZN n45=A n46=B _gOb15_pwm_duty[6]=C1 n54=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_86=nr04d0 {TYPE CELL} 
+{pin tmp_net29=ZN pwm_counter[4]=A1 pwm_counter[2]=A2 pwm_counter[3]=A3 pwm_counter[5]=A4 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_41=oan211d1 {TYPE CELL} 
+{pin N15=ZN tmp_net9=A n47=B n53=C1 pwm_counter[7]=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_3_87=nd02d0 {TYPE CELL} 
+{pin tmp_net30=ZN tmp_net28=A1 tmp_net29=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_4_88=nr02d2 {TYPE CELL} 
+{pin n95=ZN tmp_net30=A1 n96=A2 VDD=VDD VSS=VSS}}
+}
+
+{cell actuator_pwm_gen_test_3
+{port clk rst duty_cycle_in[7] duty_cycle_in[6] duty_cycle_in[5] duty_cycle_in[4]
+ duty_cycle_in[3] duty_cycle_in[2] duty_cycle_in[1] duty_cycle_in[0] freeze active pwm_out
+ test_si test_so test_se VDD VSS dftopt19 pwm_counter[1]
+ dftopt21 pwm_counter[0] pwm_counter[2] dftopt27 pwm_duty[4] HFSNET_0 HFSNET_1
+ HFSNET_2 HFSNET_3 pwm_duty[2] dftopt1 dftopt42 pwm_counter[6] dftopt46
+ pwm_duty[7] dftopt49 pwm_duty[6] dftopt6 dftopt7}
+{inst U4=aor22d1 {TYPE CELL} 
+{pin n21=Z n4=A1 pwm_counter[7]=A2 N13=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U8=aor22d1 {TYPE CELL} 
+{pin n23=Z n4=A1 _gOb39_pwm_counter[6]=A2 N12=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U9=aor22d1 {TYPE CELL} 
+{pin n25=Z n4=A1 pwm_counter[5]=A2 N11=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U10=aor22d1 {TYPE CELL} 
+{pin n27=Z n4=A1 pwm_counter[4]=A2 N10=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=aor22d1 {TYPE CELL} 
+{pin n29=Z n4=A1 pwm_counter[3]=A2 N9=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U12=aor22d1 {TYPE CELL} 
+{pin n31=Z n4=A1 pwm_counter[2]=A2 N8=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U13=aor22d1 {TYPE CELL} 
+{pin n33=Z n4=A1 _gOb23_pwm_counter[1]=A2 N7=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U15=aor22d1 {TYPE CELL} 
+{pin n36=Z n4=A1 dftopt7=A2 N6=B1 n60=B2 VDD=VDD
+ VSS=VSS}}
+{inst U16=aor22d1 {TYPE CELL} 
+{pin n37=Z pwm_duty[1]=A1 n59=A2 duty_cycle_in[1]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U17=aor22d1 {TYPE CELL} 
+{pin n38=Z pwm_duty[2]=A1 n59=A2 duty_cycle_in[2]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U18=aor22d1 {TYPE CELL} 
+{pin n39=Z pwm_duty[3]=A1 n59=A2 duty_cycle_in[3]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U19=aor22d1 {TYPE CELL} 
+{pin n40=Z _gOb30_pwm_duty[4]=A1 n59=A2 duty_cycle_in[4]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U20=aor22d1 {TYPE CELL} 
+{pin n41=Z pwm_duty[5]=A1 n59=A2 duty_cycle_in[5]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U21=aor22d1 {TYPE CELL} 
+{pin n42=Z _gOb59_pwm_duty[6]=A1 n59=A2 duty_cycle_in[6]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U22=aor22d1 {TYPE CELL} 
+{pin n43=Z pwm_duty[7]=A1 n59=A2 duty_cycle_in[7]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U23=aor22d1 {TYPE CELL} 
+{pin n44=Z pwm_duty[0]=A1 n59=A2 duty_cycle_in[0]=B1 n6=B2 VDD=VDD
+ VSS=VSS}}
+{inst U3=an02d1 {TYPE CELL} 
+{pin pwm_out=Z test_so_gOb4=A1 n60=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_89=nr04d0 {TYPE CELL} 
+{pin tmp_net31=ZN pwm_counter[5]=A1 _gOb23_pwm_counter[1]=A2 pwm_counter[7]=A3 _gOb39_pwm_counter[6]=A4 VDD=VDD
+ VSS=VSS}}
+{inst U5=actuator_pwm_gen_0_DW01_inc_0_DW01_inc_5 {TYPE CELL} 
+{pin pwm_counter[7]=A[7] _gOb39_pwm_counter[6]=A[6] pwm_counter[5]=A[5] pwm_counter[4]=A[4] pwm_counter[3]=A[3] pwm_counter[2]=A[2]
+ _gOb23_pwm_counter[1]=A[1] dftopt7=A[0] N13=SUM[7] N12=SUM[6] N11=SUM[5] N10=SUM[4] N9=SUM[3]
+ N8=SUM[2] N7=SUM[1] N6=SUM[0] VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_7_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[7]=Q HFSNET_1=CDN clk=CP n43=D HFSNET_3=SC pwm_duty[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_6_=sdcrq1 {TYPE CELL} 
+{pin _gOb59_pwm_duty[6]=Q HFSNET_1=CDN clk=CP n42=D HFSNET_3=SC pwm_duty[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[5]=Q HFSNET_1=CDN clk=CP n41=D HFSNET_3=SC duty_cycle_in[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_4_=sdcrq1 {TYPE CELL} 
+{pin _gOb30_pwm_duty[4]=Q HFSNET_1=CDN clk=CP n40=D HFSNET_3=SC pwm_duty[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_3_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[3]=Q HFSNET_1=CDN clk=CP n39=D HFSNET_3=SC _gOb30_pwm_duty[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_1_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[1]=Q HFSNET_1=CDN clk=CP n37=D HFSNET_3=SC pwm_duty[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_2_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[2]=Q HFSNET_1=CDN clk=CP n38=D HFSNET_3=SC duty_cycle_in[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_5_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[5]=Q HFSNET_1=CDN clk=CP n25=D HFSNET_3=SC _gOb59_pwm_duty[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_7_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[7]=Q HFSNET_0=CDN clk=CP n21=D test_se=SC test_so_gOb4=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_6_=sdcrq1 {TYPE CELL} 
+{pin _gOb39_pwm_counter[6]=Q HFSNET_1=CDN clk=CP n23=D test_se=SC pwm_counter[7]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_4_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[4]=Q HFSNET_1=CDN clk=CP n27=D HFSNET_3=SC pwm_counter[5]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_duty_reg_0_=sdcrq1 {TYPE CELL} 
+{pin pwm_duty[0]=Q HFSNET_1=CDN clk=CP n44=D HFSNET_3=SC duty_cycle_in[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_out_reg_reg=sdcrq1 {TYPE CELL} 
+{pin test_so_gOb4=Q HFSNET_0=CDN clk=CP N15=D test_se=SC pwm_counter[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_3_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[3]=Q HFSNET_0=CDN clk=CP n29=D test_se=SC _gOb39_pwm_counter[6]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_2_=sdcrq1 {TYPE CELL} 
+{pin pwm_counter[2]=Q rst=CDN clk=CP n31=D HFSNET_2=SC pwm_counter[3]=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_1_=sdcrq1 {TYPE CELL} 
+{pin _gOb23_pwm_counter[1]=Q rst=CDN clk=CP n33=D HFSNET_2=SC dftopt6=SD
+ VDD=VDD VSS=VSS}}
+{inst pwm_counter_reg_0_=sdcrq1 {TYPE CELL} 
+{pin dftopt7=Q rst=CDN clk=CP n36=D HFSNET_2=SC _gOb23_pwm_counter[1]=SD
+ VDD=VDD VSS=VSS}}
+{inst U14=inv0d1 {TYPE CELL} 
+{pin n60=ZN n4=I VDD=VDD VSS=VSS}}
+{inst U24=inv0d1 {TYPE CELL} 
+{pin n59=ZN n6=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_42=inv0d0 {TYPE CELL} 
+{pin tmp_net10=ZN n60=I VDD=VDD VSS=VSS}}
+{inst U26=nd12d1 {TYPE CELL} 
+{pin n4=ZN freeze=A1 active=A2 VDD=VDD VSS=VSS}}
+{inst U28=inv0d0 {TYPE CELL} 
+{pin n54=ZN _gOb39_pwm_counter[6]=I VDD=VDD VSS=VSS}}
+{inst U29=inv0d0 {TYPE CELL} 
+{pin n48=ZN pwm_duty[2]=I VDD=VDD VSS=VSS}}
+{inst U31=inv0d0 {TYPE CELL} 
+{pin n50=ZN _gOb30_pwm_duty[4]=I VDD=VDD VSS=VSS}}
+{inst U32=inv0d0 {TYPE CELL} 
+{pin n49=ZN pwm_duty[3]=I VDD=VDD VSS=VSS}}
+{inst U50=inv0d0 {TYPE CELL} 
+{pin n52=ZN _gOb59_pwm_duty[6]=I VDD=VDD VSS=VSS}}
+{inst U51=inv0d0 {TYPE CELL} 
+{pin n51=ZN pwm_duty[5]=I VDD=VDD VSS=VSS}}
+{inst U52=inv0d0 {TYPE CELL} 
+{pin n58=ZN pwm_counter[2]=I VDD=VDD VSS=VSS}}
+{inst U53=inv0d0 {TYPE CELL} 
+{pin n57=ZN pwm_counter[3]=I VDD=VDD VSS=VSS}}
+{inst U54=inv0d0 {TYPE CELL} 
+{pin n56=ZN pwm_counter[4]=I VDD=VDD VSS=VSS}}
+{inst U55=inv0d0 {TYPE CELL} 
+{pin n55=ZN pwm_counter[5]=I VDD=VDD VSS=VSS}}
+{inst U56=inv0d0 {TYPE CELL} 
+{pin n53=ZN pwm_duty[7]=I VDD=VDD VSS=VSS}}
+{inst U57=nd12d0 {TYPE CELL} 
+{pin n7=ZN dftopt7=A1 pwm_duty[0]=A2 VDD=VDD VSS=VSS}}
+{inst U58=aoim21d1 {TYPE CELL} 
+{pin n5=ZN pwm_duty[1]=A n7=B1 _gOb23_pwm_counter[1]=B2 VDD=VDD VSS=VSS}}
+{inst U59=aoi221d1 {TYPE CELL} 
+{pin n8=ZN n5=A n48=B1 pwm_counter[2]=B2 _gOb23_pwm_counter[1]=C1 n7=C2
+ VDD=VDD VSS=VSS}}
+{inst U60=aoi221d1 {TYPE CELL} 
+{pin n9=ZN n8=A pwm_duty[3]=B1 n57=B2 pwm_duty[2]=C1 n58=C2
+ VDD=VDD VSS=VSS}}
+{inst U61=aoi221d1 {TYPE CELL} 
+{pin n10=ZN n9=A n49=B1 pwm_counter[3]=B2 pwm_counter[4]=C1 n50=C2
+ VDD=VDD VSS=VSS}}
+{inst U62=aoi221d1 {TYPE CELL} 
+{pin n34=ZN n10=A pwm_duty[5]=B1 n55=B2 _gOb30_pwm_duty[4]=C1 n56=C2
+ VDD=VDD VSS=VSS}}
+{inst U63=aoi221d1 {TYPE CELL} 
+{pin n46=ZN n34=A n51=B1 pwm_counter[5]=B2 _gOb39_pwm_counter[6]=C1 n52=C2
+ VDD=VDD VSS=VSS}}
+{inst U64=nd02d0 {TYPE CELL} 
+{pin n45=ZN pwm_counter[7]=A1 n53=A2 VDD=VDD VSS=VSS}}
+{inst U65=aon211d1 {TYPE CELL} 
+{pin n47=ZN n45=A n46=B _gOb59_pwm_duty[6]=C1 n54=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_90=nr04d0 {TYPE CELL} 
+{pin tmp_net32=ZN dftopt7=A1 pwm_counter[2]=A2 pwm_counter[4]=A3 pwm_counter[3]=A4 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_2_43=oan211d1 {TYPE CELL} 
+{pin N15=ZN tmp_net10=A n47=B n53=C1 pwm_counter[7]=C2 VDD=VDD
+ VSS=VSS}}
+{inst ctmTdsLR_3_91=nd02d0 {TYPE CELL} 
+{pin tmp_net33=ZN tmp_net31=A1 tmp_net32=A2 VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_4_92=nr02d2 {TYPE CELL} 
+{pin n6=ZN tmp_net33=A1 n4=A2 VDD=VDD VSS=VSS}}
+}
+
+{cell reconfigurable_signal_fixed_actuators_test_1
+{port clk rst mode data_valid digital_data[31] digital_data[30]
+ digital_data[29] digital_data[28] digital_data[27] digital_data[26] digital_data[25] digital_data[24] digital_data[23]
+ digital_data[22] digital_data[21] digital_data[20] digital_data[19] digital_data[18] digital_data[17] digital_data[16]
+ digital_data[15] digital_data[14] digital_data[13] digital_data[12] digital_data[11] digital_data[10] digital_data[9]
+ digital_data[8] digital_data[7] digital_data[6] digital_data[5] digital_data[4] digital_data[3] digital_data[2]
+ digital_data[1] digital_data[0] freeze pwm_out[3] pwm_out[2] pwm_out[1] pwm_out[0]
+ test_si test_so test_se VDD VSS dftopt0 actuator_duty_cycles[6]
+ actuator_duty_cycles[7] dftopt1 dftopt10 dftopt11 dftopt12 dftopt13 dftopt14
+ dftopt15 dftopt16 dftopt17 dftopt18 dftopt19 dftopt20 dftopt21
+ dftopt22 dftopt23 actuator_duty_cycles[0] dftopt24 dftopt25 dftopt27 actuator_duty_cycles[4]
+ HFSNET_0 HFSNET_1 HFSNET_2 HFSNET_3 HFSNET_5 HFSNET_6 HFSNET_7
+ HFSNET_8 HFSNET_9 actuator_duty_cycles[5] dftopt28 actuator_duty_cycles[8] dftopt36 dftopt37
+ dftopt38 dftopt40 actuator_duty_cycles[9] dftopt42 dftopt43 dftopt44 dftopt45
+ dftopt46 dftopt34 dftopt49 dftopt50 ZCTSNET_11 ZCTSNET_13 ctosc_gls_0
+ dftopt5 dftopt6 dftopt9 dftopt29 dftopt32 dftopt35 dftopt55}
+{inst U4=aor22d1 {TYPE CELL} 
+{pin n79=Z n1=A1 n36=A2 n3=B1 test_so_gOb0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U6=aor22d1 {TYPE CELL} 
+{pin n81=Z _gOb27_actuator_duty_cycles[0]=A1 n16=A2 digital_data[24]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U7=aor22d1 {TYPE CELL} 
+{pin n82=Z actuator_duty_cycles[1]=A1 n16=A2 digital_data[25]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U8=aor22d1 {TYPE CELL} 
+{pin n83=Z actuator_duty_cycles[2]=A1 n16=A2 digital_data[26]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U9=aor22d1 {TYPE CELL} 
+{pin n84=Z actuator_duty_cycles[3]=A1 n16=A2 digital_data[27]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U10=aor22d1 {TYPE CELL} 
+{pin n85=Z _gOb31_actuator_duty_cycles[4]=A1 n16=A2 digital_data[28]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U11=aor22d1 {TYPE CELL} 
+{pin n86=Z actuator_duty_cycles[5]=A1 n16=A2 digital_data[29]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U12=aor22d1 {TYPE CELL} 
+{pin n87=Z dftopt9=A1 n16=A2 digital_data[30]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U13=aor22d1 {TYPE CELL} 
+{pin n88=Z _gOb7_actuator_duty_cycles[7]=A1 n16=A2 digital_data[31]=B1 ZBUF_516_0=B2 VDD=VDD
+ VSS=VSS}}
+{inst U15=oai222d1 {TYPE CELL} 
+{pin n89=ZN n6=A1 n77=A2 n8=B1 n119=B2 ZBUF_224_0=C1
+ n35=C2 VDD=VDD VSS=VSS}}
+{inst U17=oai222d1 {TYPE CELL} 
+{pin n90=ZN n6=A1 n43=A2 n8=B1 n118=B2 ZBUF_224_0=C1
+ n32=C2 VDD=VDD VSS=VSS}}
+{inst U19=oai222d1 {TYPE CELL} 
+{pin n91=ZN n6=A1 n42=A2 n8=B1 n117=B2 ZBUF_224_0=C1
+ n31=C2 VDD=VDD VSS=VSS}}
+{inst U21=oai222d1 {TYPE CELL} 
+{pin n92=ZN n6=A1 n41=A2 n8=B1 n116=B2 ZBUF_224_0=C1
+ n30=C2 VDD=VDD VSS=VSS}}
+{inst U23=oai222d1 {TYPE CELL} 
+{pin n93=ZN n6=A1 n40=A2 n8=B1 n115=B2 ZBUF_224_0=C1
+ n29=C2 VDD=VDD VSS=VSS}}
+{inst U25=oai222d1 {TYPE CELL} 
+{pin n94=ZN n6=A1 n39=A2 n8=B1 n114=B2 ZBUF_224_0=C1
+ n28=C2 VDD=VDD VSS=VSS}}
+{inst U27=oai222d1 {TYPE CELL} 
+{pin n95=ZN n6=A1 n38=A2 n8=B1 n113=B2 ZBUF_224_0=C1
+ n27=C2 VDD=VDD VSS=VSS}}
+{inst U29=oai222d1 {TYPE CELL} 
+{pin n96=ZN n6=A1 n37=A2 n8=B1 n80=B2 ZBUF_224_0=C1
+ n26=C2 VDD=VDD VSS=VSS}}
+{inst U34=oai222d1 {TYPE CELL} 
+{pin n97=ZN n119=A1 n33=A2 n77=B1 n34=B2 n17=C1
+ n25=C2 VDD=VDD VSS=VSS}}
+{inst U38=oai222d1 {TYPE CELL} 
+{pin n98=ZN n118=A1 n33=A2 n43=B1 n34=B2 n17=C1
+ n24=C2 VDD=VDD VSS=VSS}}
+{inst U42=oai222d1 {TYPE CELL} 
+{pin n99=ZN n117=A1 n33=A2 n42=B1 n34=B2 n17=C1
+ n23=C2 VDD=VDD VSS=VSS}}
+{inst U46=oai222d1 {TYPE CELL} 
+{pin n100=ZN n116=A1 n33=A2 n41=B1 n34=B2 n17=C1
+ n22=C2 VDD=VDD VSS=VSS}}
+{inst U50=oai222d1 {TYPE CELL} 
+{pin n101=ZN n115=A1 n33=A2 n40=B1 n34=B2 n17=C1
+ n21=C2 VDD=VDD VSS=VSS}}
+{inst U54=oai222d1 {TYPE CELL} 
+{pin n102=ZN n114=A1 n33=A2 n39=B1 n34=B2 n17=C1
+ n20=C2 VDD=VDD VSS=VSS}}
+{inst U58=oai222d1 {TYPE CELL} 
+{pin n103=ZN n113=A1 n33=A2 n38=B1 n34=B2 n17=C1
+ n19=C2 VDD=VDD VSS=VSS}}
+{inst U62=oai222d1 {TYPE CELL} 
+{pin n104=ZN n80=A1 n33=A2 n37=B1 n34=B2 n17=C1
+ n18=C2 VDD=VDD VSS=VSS}}
+{inst U70=aor22d1 {TYPE CELL} 
+{pin n105=Z actuator_duty_cycles[24]=A1 n44=A2 digital_data[0]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U71=aor22d1 {TYPE CELL} 
+{pin n106=Z actuator_duty_cycles[25]=A1 n44=A2 digital_data[1]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U72=aor22d1 {TYPE CELL} 
+{pin n107=Z actuator_duty_cycles[26]=A1 n44=A2 digital_data[2]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U73=aor22d1 {TYPE CELL} 
+{pin n108=Z actuator_duty_cycles[27]=A1 n44=A2 digital_data[3]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U74=aor22d1 {TYPE CELL} 
+{pin n109=Z actuator_duty_cycles[28]=A1 n44=A2 digital_data[4]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U75=aor22d1 {TYPE CELL} 
+{pin n110=Z actuator_duty_cycles[29]=A1 n44=A2 digital_data[5]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U76=aor22d1 {TYPE CELL} 
+{pin n111=Z actuator_duty_cycles[30]=A1 n44=A2 digital_data[6]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U77=aor22d1 {TYPE CELL} 
+{pin n112=Z actuator_duty_cycles[31]=A1 n44=A2 digital_data[7]=B1 n17=B2 VDD=VDD
+ VSS=VSS}}
+{inst U31=nd12d1 {TYPE CELL} 
+{pin n8=ZN actuator_active_mask_1_=A1 n4=A2 VDD=VDD VSS=VSS}}
+{inst U32=nd02d0 {TYPE CELL} 
+{pin n6=ZN n4=A1 mode=A2 VDD=VDD VSS=VSS}}
+{inst U64=nd02d1 {TYPE CELL} 
+{pin n34=ZN n17=A1 n1=A2 VDD=VDD VSS=VSS}}
+{inst U67=nd02d1 {TYPE CELL} 
+{pin n33=ZN n17=A1 mode=A2 VDD=VDD VSS=VSS}}
+{inst PWM_GEN_0__pwm_inst=actuator_pwm_gen_test_0 {TYPE CELL} 
+{pin ZCTSNET_12=clk HFSNET_2=rst actuator_duty_cycles[31]=duty_cycle_in[7] actuator_duty_cycles[30]=duty_cycle_in[6] actuator_duty_cycles[29]=duty_cycle_in[5] actuator_duty_cycles[28]=duty_cycle_in[4]
+ actuator_duty_cycles[27]=duty_cycle_in[3] actuator_duty_cycles[26]=duty_cycle_in[2] actuator_duty_cycles[25]=duty_cycle_in[1] actuator_duty_cycles[24]=duty_cycle_in[0] freeze=freeze actuator_active_mask_1_=active pwm_out[0]=pwm_out
+ SYNOPSYS_UNCONNECTED_1=test_si SYNOPSYS_UNCONNECTED_2=test_so HFSNET_8=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_3=dftopt1 dftopt3=pwm_duty[7]
+ SYNOPSYS_UNCONNECTED_4=pwm_duty[3] SYNOPSYS_UNCONNECTED_5=pwm_counter[1] SYNOPSYS_UNCONNECTED_6=dftopt2 SYNOPSYS_UNCONNECTED_7=pwm_counter[2] SYNOPSYS_UNCONNECTED_8=dftopt3 HFSNET_4=HFSNET_0 HFSNET_10=HFSNET_1
+ SYNOPSYS_UNCONNECTED_9=dftopt28 SYNOPSYS_UNCONNECTED_10=pwm_counter[7] SYNOPSYS_UNCONNECTED_11=dftopt29 SYNOPSYS_UNCONNECTED_12=pwm_duty[2] dftopt34_gOb56=pwm_counter[0] actuator_duty_cycles[18]=dftopt36 dftopt41=dftopt37
+ dftopt51=dftopt38 dftopt52=pwm_duty[1]}}
+{inst PWM_GEN_1__pwm_inst=actuator_pwm_gen_test_1 {TYPE CELL} 
+{pin clk=clk rst=rst actuator_duty_cycles[23]=duty_cycle_in[7] actuator_duty_cycles[22]=duty_cycle_in[6] actuator_duty_cycles[21]=duty_cycle_in[5] actuator_duty_cycles[20]=duty_cycle_in[4]
+ actuator_duty_cycles[19]=duty_cycle_in[3] actuator_duty_cycles[18]=duty_cycle_in[2] actuator_duty_cycles[17]=duty_cycle_in[1] actuator_duty_cycles[16]=duty_cycle_in[0] freeze=freeze actuator_active_mask_1_=active pwm_out[1]=pwm_out
+ SYNOPSYS_UNCONNECTED_13=test_si SYNOPSYS_UNCONNECTED_14=test_so HFSNET_6=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_15=dftopt1 SYNOPSYS_UNCONNECTED_16=pwm_counter[1]
+ SYNOPSYS_UNCONNECTED_17=dftopt2 SYNOPSYS_UNCONNECTED_18=pwm_duty[3] SYNOPSYS_UNCONNECTED_19=pwm_duty[5] SYNOPSYS_UNCONNECTED_20=pwm_counter[7] dftopt15=dftopt15 dftopt16=pwm_counter[2] SYNOPSYS_UNCONNECTED_21=dftopt17
+ SYNOPSYS_UNCONNECTED_22=pwm_duty[0] HFSNET_2=HFSNET_0 HFSNET_3=HFSNET_1 HFSNET_7=HFSNET_2 HFSNET_8=HFSNET_3 SYNOPSYS_UNCONNECTED_23=dftopt28 dftopt30=pwm_duty[6]
+ SYNOPSYS_UNCONNECTED_24=pwm_duty[2] SYNOPSYS_UNCONNECTED_25=dftopt29 SYNOPSYS_UNCONNECTED_26=dftopt30 SYNOPSYS_UNCONNECTED_27=dftopt44 SYNOPSYS_UNCONNECTED_28=pwm_counter[4] SYNOPSYS_UNCONNECTED_29=pwm_duty[4] SYNOPSYS_UNCONNECTED_30=dftopt3
+ ZCTSNET_12=ZCTSNET_4 ZCTSNET_11=ZCTSNET_5 ctosc_gls_0=ZCTSNET_6 dftopt5=dftopt0 dftopt32=dftopt32 dftopt35=dftopt35 dftopt39=dftopt36
+ dftopt51=dftopt37 dftopt34_gOb56=dftopt38 dftopt53=pwm_duty[7]}}
+{inst PWM_GEN_2__pwm_inst=actuator_pwm_gen_test_2 {TYPE CELL} 
+{pin ZCTSNET_11=clk HFSNET_3=rst actuator_duty_cycles[15]=duty_cycle_in[7] actuator_duty_cycles[14]=duty_cycle_in[6] actuator_duty_cycles[13]=duty_cycle_in[5] actuator_duty_cycles[12]=duty_cycle_in[4]
+ actuator_duty_cycles[11]=duty_cycle_in[3] actuator_duty_cycles[10]=duty_cycle_in[2] actuator_duty_cycles[9]=duty_cycle_in[1] _gOb51_actuator_duty_cycles[8]=duty_cycle_in[0] freeze=freeze n15=active pwm_out[2]=pwm_out
+ SYNOPSYS_UNCONNECTED_31=test_si SYNOPSYS_UNCONNECTED_32=test_so HFSNET_7=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_33=dftopt1 SYNOPSYS_UNCONNECTED_34=pwm_duty[7]
+ SYNOPSYS_UNCONNECTED_35=pwm_duty[6] dftopt11=dftopt11 SYNOPSYS_UNCONNECTED_36=pwm_counter[0] SYNOPSYS_UNCONNECTED_37=dftopt37 dftopt38=pwm_counter[7] SYNOPSYS_UNCONNECTED_38=dftopt38 dftopt13=dftopt40
+ SYNOPSYS_UNCONNECTED_39=pwm_duty[1] dftopt54=pwm_duty[3] dftopt55=pwm_duty[0]}}
+{inst PWM_GEN_3__pwm_inst=actuator_pwm_gen_test_3 {TYPE CELL} 
+{pin ctosc_gls_0=clk rst=rst _gOb7_actuator_duty_cycles[7]=duty_cycle_in[7] dftopt9=duty_cycle_in[6] actuator_duty_cycles[5]=duty_cycle_in[5] _gOb31_actuator_duty_cycles[4]=duty_cycle_in[4]
+ actuator_duty_cycles[3]=duty_cycle_in[3] actuator_duty_cycles[2]=duty_cycle_in[2] actuator_duty_cycles[1]=duty_cycle_in[1] _gOb27_actuator_duty_cycles[0]=duty_cycle_in[0] freeze=freeze n15=active pwm_out[3]=pwm_out
+ SYNOPSYS_UNCONNECTED_40=test_si SYNOPSYS_UNCONNECTED_41=test_so test_se=test_se VDD=VDD VSS=VSS SYNOPSYS_UNCONNECTED_42=dftopt19 SYNOPSYS_UNCONNECTED_43=pwm_counter[1]
+ SYNOPSYS_UNCONNECTED_44=dftopt21 SYNOPSYS_UNCONNECTED_45=pwm_counter[0] dftopt25=pwm_counter[2] SYNOPSYS_UNCONNECTED_46=dftopt27 SYNOPSYS_UNCONNECTED_47=pwm_duty[4] HFSNET_1=HFSNET_0 HFSNET_5=HFSNET_1
+ HFSNET_6=HFSNET_2 HFSNET_9=HFSNET_3 dftopt26=pwm_duty[2] SYNOPSYS_UNCONNECTED_48=dftopt1 SYNOPSYS_UNCONNECTED_49=dftopt42 SYNOPSYS_UNCONNECTED_50=pwm_counter[6] SYNOPSYS_UNCONNECTED_51=dftopt46
+ dftopt47=pwm_duty[7] SYNOPSYS_UNCONNECTED_52=dftopt49 SYNOPSYS_UNCONNECTED_53=pwm_duty[6] dftopt6=dftopt6 dftopt7=dftopt7}}
+{inst actuator_duty_cycles_reg_0__7_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[31]=Q HFSNET_4=CDN ZCTSNET_12=CP n112=D HFSNET_10=SC dftopt3=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__6_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[30]=Q HFSNET_4=CDN ZCTSNET_12=CP n111=D HFSNET_10=SC actuator_duty_cycles[29]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__5_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[29]=Q HFSNET_4=CDN ZCTSNET_12=CP n110=D HFSNET_10=SC actuator_duty_cycles[31]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__4_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[28]=Q HFSNET_4=CDN ZCTSNET_12=CP n109=D HFSNET_10=SC actuator_duty_cycles[30]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__3_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[27]=Q HFSNET_4=CDN ZCTSNET_12=CP n108=D HFSNET_10=SC actuator_duty_cycles[28]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__2_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[26]=Q HFSNET_4=CDN ZCTSNET_12=CP n107=D HFSNET_10=SC actuator_duty_cycles[25]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__1_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[25]=Q HFSNET_2=CDN ZCTSNET_12=CP n106=D HFSNET_8=SC dftopt52=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_0__0_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[24]=Q HFSNET_2=CDN ZCTSNET_12=CP n105=D HFSNET_8=SC actuator_duty_cycles[26]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__7_=sdcrq1 {TYPE CELL} 
+{pin _gOb7_actuator_duty_cycles[7]=Q HFSNET_5=CDN ctosc_gls_0=CP n88=D HFSNET_9=SC dftopt47=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__6_=sdcrq1 {TYPE CELL} 
+{pin dftopt9=Q HFSNET_5=CDN ctosc_gls_0=CP n87=D HFSNET_9=SC dftopt26=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__5_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[5]=Q HFSNET_5=CDN ctosc_gls_0=CP n86=D HFSNET_9=SC _gOb31_actuator_duty_cycles[4]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__4_=sdcrq1 {TYPE CELL} 
+{pin _gOb31_actuator_duty_cycles[4]=Q HFSNET_5=CDN ctosc_gls_0=CP n85=D HFSNET_9=SC actuator_duty_cycles[2]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__3_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[3]=Q HFSNET_5=CDN ctosc_gls_0=CP n84=D HFSNET_9=SC dftopt29=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__2_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[2]=Q HFSNET_5=CDN ctosc_gls_0=CP n83=D HFSNET_9=SC dftopt0=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__1_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[1]=Q rst=CDN ctosc_gls_0=CP n82=D HFSNET_9=SC _gOb27_actuator_duty_cycles[0]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_3__0_=sdcrq1 {TYPE CELL} 
+{pin _gOb27_actuator_duty_cycles[0]=Q rst=CDN ctosc_gls_0=CP n81=D HFSNET_6=SC dftopt7=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__7_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[23]=Q HFSNET_4=CDN ZCTSNET_12=CP n104=D HFSNET_10=SC actuator_duty_cycles[16]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__6_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[22]=Q HFSNET_3=CDN ZCTSNET_11=CP n103=D HFSNET_7=SC _gOb51_actuator_duty_cycles[8]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__5_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[21]=Q HFSNET_4=CDN ZCTSNET_12=CP n102=D HFSNET_10=SC dftopt39=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__4_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[20]=Q HFSNET_4=CDN ZCTSNET_12=CP n101=D HFSNET_10=SC dftopt41=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__3_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[19]=Q HFSNET_4=CDN ZCTSNET_12=CP n100=D HFSNET_10=SC actuator_duty_cycles[20]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__2_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[18]=Q HFSNET_4=CDN ZCTSNET_12=CP n99=D HFSNET_10=SC actuator_duty_cycles[15]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__1_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[17]=Q HFSNET_3=CDN ZCTSNET_11=CP n98=D HFSNET_7=SC dftopt53=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_1__0_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[16]=Q HFSNET_4=CDN ZCTSNET_12=CP n97=D HFSNET_10=SC actuator_duty_cycles[19]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__7_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[15]=Q HFSNET_4=CDN ZCTSNET_12=CP n96=D HFSNET_10=SC actuator_duty_cycles[12]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__6_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[14]=Q HFSNET_3=CDN ZCTSNET_11=CP n95=D HFSNET_7=SC actuator_duty_cycles[11]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__5_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[13]=Q HFSNET_3=CDN ZCTSNET_11=CP n94=D HFSNET_7=SC actuator_duty_cycles[17]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__4_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[12]=Q HFSNET_4=CDN ZCTSNET_12=CP n93=D HFSNET_10=SC actuator_duty_cycles[21]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__3_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[11]=Q HFSNET_3=CDN ZCTSNET_11=CP n92=D HFSNET_7=SC dftopt54=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__2_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[10]=Q HFSNET_3=CDN ZCTSNET_11=CP n91=D HFSNET_7=SC actuator_duty_cycles[13]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__1_=sdcrq1 {TYPE CELL} 
+{pin actuator_duty_cycles[9]=Q HFSNET_3=CDN ZCTSNET_11=CP n90=D HFSNET_7=SC actuator_duty_cycles[14]=SD
+ VDD=VDD VSS=VSS}}
+{inst actuator_duty_cycles_reg_2__0_=sdcrq1 {TYPE CELL} 
+{pin _gOb51_actuator_duty_cycles[8]=Q HFSNET_3=CDN ZCTSNET_11=CP n89=D HFSNET_7=SC test_so_gOb0=SD
+ VDD=VDD VSS=VSS}}
+{inst bank_reg=sdcrq1 {TYPE CELL} 
+{pin test_so_gOb0=Q HFSNET_3=CDN ZCTSNET_11=CP n79=D HFSNET_7=SC dftopt30=SD
+ VDD=VDD VSS=VSS}}
+{inst U3=nr02d1 {TYPE CELL} 
+{pin n1=ZN test_so_gOb0=A1 mode=A2 VDD=VDD VSS=VSS}}
+{inst HFSBUF_5222_7=buffd2 {TYPE CELL} 
+{pin HFSNET_4=Z HFSNET_5=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_386_16=buffd3 {TYPE CELL} 
+{pin HFSNET_10=Z HFSNET_9=I VDD=VDD VSS=VSS}}
+{inst U16=inv0d2 {TYPE CELL} 
+{pin n17=ZN n44=I VDD=VDD VSS=VSS}}
+{inst U18=inv0d1 {TYPE CELL} 
+{pin n16=ZN ZBUF_516_0=I VDD=VDD VSS=VSS}}
+{inst U20=inv0d0 {TYPE CELL} 
+{pin n15=ZN n1=I VDD=VDD VSS=VSS}}
+{inst ctmTdsLR_1_400=nr02d0 {TYPE CELL} 
+{pin n4=ZN n1=A1 n3=A2 VDD=VDD VSS=VSS}}
+{inst ZBUF_224_inst_402=buffd1 {TYPE CELL} 
+{pin ZBUF_224_0=Z n4=I VDD=VDD VSS=VSS}}
+{inst U26=nd02d1 {TYPE CELL} 
+{pin n44=ZN n36=A1 actuator_active_mask_1_=A2 VDD=VDD VSS=VSS}}
+{inst U28=inv0d0 {TYPE CELL} 
+{pin n36=ZN n3=I VDD=VDD VSS=VSS}}
+{inst ZCTSBUF_3493_102=buffd7 {TYPE CELL} 
+{pin ZCTSNET_12=Z ZCTSNET_13=I VDD=VDD VSS=VSS}}
+{inst ZBUF_516_inst_404=buffd1 {TYPE CELL} 
+{pin ZBUF_516_0=Z n4=I VDD=VDD VSS=VSS}}
+{inst U40=inv0d0 {TYPE CELL} 
+{pin n25=ZN actuator_duty_cycles[16]=I VDD=VDD VSS=VSS}}
+{inst U41=inv0d0 {TYPE CELL} 
+{pin n24=ZN actuator_duty_cycles[17]=I VDD=VDD VSS=VSS}}
+{inst U43=inv0d0 {TYPE CELL} 
+{pin n23=ZN actuator_duty_cycles[18]=I VDD=VDD VSS=VSS}}
+{inst U44=inv0d0 {TYPE CELL} 
+{pin n22=ZN actuator_duty_cycles[19]=I VDD=VDD VSS=VSS}}
+{inst U45=inv0d0 {TYPE CELL} 
+{pin n21=ZN actuator_duty_cycles[20]=I VDD=VDD VSS=VSS}}
+{inst U47=inv0d0 {TYPE CELL} 
+{pin n20=ZN actuator_duty_cycles[21]=I VDD=VDD VSS=VSS}}
+{inst U48=inv0d0 {TYPE CELL} 
+{pin n19=ZN actuator_duty_cycles[22]=I VDD=VDD VSS=VSS}}
+{inst U49=inv0d0 {TYPE CELL} 
+{pin n18=ZN actuator_duty_cycles[23]=I VDD=VDD VSS=VSS}}
+{inst U51=nd12d0 {TYPE CELL} 
+{pin n3=ZN freeze=A1 data_valid=A2 VDD=VDD VSS=VSS}}
+{inst U52=nd02d1 {TYPE CELL} 
+{pin actuator_active_mask_1_=ZN test_so_gOb0=A1 HFSNET_0=A2 VDD=VDD VSS=VSS}}
+{inst U53=inv0d0 {TYPE CELL} 
+{pin n35=ZN _gOb51_actuator_duty_cycles[8]=I VDD=VDD VSS=VSS}}
+{inst U55=inv0d0 {TYPE CELL} 
+{pin n32=ZN actuator_duty_cycles[9]=I VDD=VDD VSS=VSS}}
+{inst U56=inv0d0 {TYPE CELL} 
+{pin n31=ZN actuator_duty_cycles[10]=I VDD=VDD VSS=VSS}}
+{inst U57=inv0d0 {TYPE CELL} 
+{pin n30=ZN actuator_duty_cycles[11]=I VDD=VDD VSS=VSS}}
+{inst U59=inv0d0 {TYPE CELL} 
+{pin n29=ZN actuator_duty_cycles[12]=I VDD=VDD VSS=VSS}}
+{inst U60=inv0d0 {TYPE CELL} 
+{pin n28=ZN actuator_duty_cycles[13]=I VDD=VDD VSS=VSS}}
+{inst U61=inv0d0 {TYPE CELL} 
+{pin n27=ZN actuator_duty_cycles[14]=I VDD=VDD VSS=VSS}}
+{inst U63=inv0d0 {TYPE CELL} 
+{pin n26=ZN actuator_duty_cycles[15]=I VDD=VDD VSS=VSS}}
+{inst U65=inv0d1 {TYPE CELL} 
+{pin n119=ZN digital_data[8]=I VDD=VDD VSS=VSS}}
+{inst U66=inv0d0 {TYPE CELL} 
+{pin n118=ZN digital_data[9]=I VDD=VDD VSS=VSS}}
+{inst U68=inv0d0 {TYPE CELL} 
+{pin n117=ZN digital_data[10]=I VDD=VDD VSS=VSS}}
+{inst U69=inv0d0 {TYPE CELL} 
+{pin n116=ZN digital_data[11]=I VDD=VDD VSS=VSS}}
+{inst U78=inv0d0 {TYPE CELL} 
+{pin n115=ZN digital_data[12]=I VDD=VDD VSS=VSS}}
+{inst U79=inv0d0 {TYPE CELL} 
+{pin n114=ZN digital_data[13]=I VDD=VDD VSS=VSS}}
+{inst U80=inv0d0 {TYPE CELL} 
+{pin n113=ZN digital_data[14]=I VDD=VDD VSS=VSS}}
+{inst U81=inv0d0 {TYPE CELL} 
+{pin n80=ZN digital_data[15]=I VDD=VDD VSS=VSS}}
+{inst U82=inv0d0 {TYPE CELL} 
+{pin n77=ZN digital_data[16]=I VDD=VDD VSS=VSS}}
+{inst U116=inv0d0 {TYPE CELL} 
+{pin n43=ZN digital_data[17]=I VDD=VDD VSS=VSS}}
+{inst U117=inv0d0 {TYPE CELL} 
+{pin n42=ZN digital_data[18]=I VDD=VDD VSS=VSS}}
+{inst U118=inv0d0 {TYPE CELL} 
+{pin n41=ZN digital_data[19]=I VDD=VDD VSS=VSS}}
+{inst U119=inv0d0 {TYPE CELL} 
+{pin n40=ZN digital_data[20]=I VDD=VDD VSS=VSS}}
+{inst U120=inv0d0 {TYPE CELL} 
+{pin n39=ZN digital_data[21]=I VDD=VDD VSS=VSS}}
+{inst U121=inv0d0 {TYPE CELL} 
+{pin n38=ZN digital_data[22]=I VDD=VDD VSS=VSS}}
+{inst U122=inv0d0 {TYPE CELL} 
+{pin n37=ZN digital_data[23]=I VDD=VDD VSS=VSS}}
+}
+
+{cell asic
+{port clk rst cfg_wr lane_sel[1] lane_sel[0] f_sel[1]
+ f_sel[0] mode_wr mode_in data_valid digital_data[31] digital_data[30] digital_data[29]
+ digital_data[28] digital_data[27] digital_data[26] digital_data[25] digital_data[24] digital_data[23] digital_data[22]
+ digital_data[21] digital_data[20] digital_data[19] digital_data[18] digital_data[17] digital_data[16] digital_data[15]
+ digital_data[14] digital_data[13] digital_data[12] digital_data[11] digital_data[10] digital_data[9] digital_data[8]
+ digital_data[7] digital_data[6] digital_data[5] digital_data[4] digital_data[3] digital_data[2] digital_data[1]
+ digital_data[0] freeze sensor_sel[15] sensor_sel[14] sensor_sel[13] sensor_sel[12] sensor_sel[11]
+ sensor_sel[10] sensor_sel[9] sensor_sel[8] sensor_sel[7] sensor_sel[6] sensor_sel[5] sensor_sel[4]
+ sensor_sel[3] sensor_sel[2] sensor_sel[1] sensor_sel[0] pwm_out[3] pwm_out[2] pwm_out[1]
+ pwm_out[0] test_se test_si test_so test_mode VDD VSS}
+{inst rst_clk_sync1_reg=sdprb1 {TYPE CELL} 
+{pin rst_clk_sync1=Q n11=QN ctosc_gls_0=CP VSS=D test_se=SC dftopt7=SD
+ n6=SDN VDD=VDD VSS=VSS}}
+{inst u_ctrl=controller_PRESCALE_DIV1000_test_1 {TYPE CELL} 
+{pin ZCTSNET_12=clk HFSNET_3=rst cfg_wr=cfg_wr lane_sel[1]=lane_sel[1] lane_sel[0]=lane_sel[0] f_sel[1]=f_sel[1]
+ f_sel[0]=f_sel[0] mode_wr=mode_wr mode_in=mode_in mode_out_w=mode_out freeze=freeze lane_tick_en_w[3]=lane_tick_en[3] lane_tick_en_w[2]=lane_tick_en[2]
+ lane_tick_en_w[1]=lane_tick_en[1] lane_tick_en_w[0]=lane_tick_en[0] SYNOPSYS_UNCONNECTED_1=test_si n9=test_so HFSNET_8=test_se VDD=VDD VSS=VSS
+ SYNOPSYS_UNCONNECTED_2=dftopt0 SYNOPSYS_UNCONNECTED_3=prescale_cnt[9] SYNOPSYS_UNCONNECTED_4=dftopt3 SYNOPSYS_UNCONNECTED_5=dftopt11 dftopt13=sel_reg_2[1] SYNOPSYS_UNCONNECTED_6=dftopt13 dftopt15=clk_div_cnt[3]
+ SYNOPSYS_UNCONNECTED_7=dftopt19 SYNOPSYS_UNCONNECTED_8=clk_div_cnt[2] SYNOPSYS_UNCONNECTED_9=dftopt21 SYNOPSYS_UNCONNECTED_10=clk_div_cnt[1] SYNOPSYS_UNCONNECTED_11=dftopt23 SYNOPSYS_UNCONNECTED_12=prescale_cnt[0] HFSNET_2=HFSNET_1
+ HFSNET_6=HFSNET_2 n14=HFSNET_3 HFSNET_9=HFSNET_4 test_se=HFSNET_5 n15=dftopt1 SYNOPSYS_UNCONNECTED_13=dftopt28 SYNOPSYS_UNCONNECTED_14=dftopt36
+ SYNOPSYS_UNCONNECTED_15=prescale_cnt[8] dftopt38=dftopt37 SYNOPSYS_UNCONNECTED_16=dftopt40 dftopt41=dftopt41 SYNOPSYS_UNCONNECTED_17=prescale_cnt[3] SYNOPSYS_UNCONNECTED_18=dftopt2 ctosc_gls_0=ZCTSNET_6
+ dftopt55=dftopt38 test_so=dftopt39}}
+{inst u_sensor=reconfigurable_sensor_system_16_test_1 {TYPE CELL} 
+{pin ZCTSNET_11=clk HFSNET_3=rst HFSNET_1=mode lane_tick_en_w[3]=lane_tick_en[3] lane_tick_en_w[2]=lane_tick_en[2] lane_tick_en_w[1]=lane_tick_en[1]
+ lane_tick_en_w[0]=lane_tick_en[0] sensor_sel[15]=sensor_sel[15] sensor_sel[14]=sensor_sel[14] sensor_sel[13]=sensor_sel[13] sensor_sel[12]=sensor_sel[12] sensor_sel[11]=sensor_sel[11] sensor_sel[10]=sensor_sel[10]
+ sensor_sel[9]=sensor_sel[9] sensor_sel[8]=sensor_sel[8] sensor_sel[7]=sensor_sel[7] sensor_sel[6]=sensor_sel[6] sensor_sel[5]=sensor_sel[5] sensor_sel[4]=sensor_sel[4] sensor_sel[3]=sensor_sel[3]
+ sensor_sel[2]=sensor_sel[2] sensor_sel[1]=sensor_sel[1] sensor_sel[0]=sensor_sel[0] SYNOPSYS_UNCONNECTED_19=test_si SYNOPSYS_UNCONNECTED_20=test_so HFSNET_7=test_se VDD=VDD
+ VSS=VSS dftopt16=dftopt15 SYNOPSYS_UNCONNECTED_21=G0_2__sel_local[0] SYNOPSYS_UNCONNECTED_22=dftopt17 dftopt19=dftopt19 dftopt26=dftopt24 SYNOPSYS_UNCONNECTED_23=G0_0__sel_local[3]
+ mode_out_w=HFSNET_0 HFSNET_4=HFSNET_1 HFSNET_5=HFSNET_2 n14=HFSNET_3 HFSNET_8=HFSNET_5 HFSNET_10=HFSNET_6 test_se=HFSNET_8
+ SYNOPSYS_UNCONNECTED_24=G0_0__sel_local[0] SYNOPSYS_UNCONNECTED_25=dftopt41 SYNOPSYS_UNCONNECTED_26=G0_0__sel_local[2] SYNOPSYS_UNCONNECTED_27=dftopt42 SYNOPSYS_UNCONNECTED_28=G0_3__sel_local[3] SYNOPSYS_UNCONNECTED_29=dftopt44 SYNOPSYS_UNCONNECTED_30=dftopt46
+ SYNOPSYS_UNCONNECTED_31=dftopt3 SYNOPSYS_UNCONNECTED_32=dftopt29 ctosc_gls_0=ZCTSNET_9 dftopt4=dftopt5 dftopt8=G0_0__sel_local[1] dftopt9=_gOb32_G0_0__sel_local[0]}}
+{inst u_actuators=reconfigurable_signal_fixed_actuators_test_1 {TYPE CELL} 
+{pin ZCTSNET_11=clk HFSNET_3=rst HFSNET_1=mode data_valid=data_valid digital_data[31]=digital_data[31] digital_data[30]=digital_data[30]
+ digital_data[29]=digital_data[29] digital_data[28]=digital_data[28] digital_data[27]=digital_data[27] digital_data[26]=digital_data[26] digital_data[25]=digital_data[25] digital_data[24]=digital_data[24] digital_data[23]=digital_data[23]
+ digital_data[22]=digital_data[22] digital_data[21]=digital_data[21] digital_data[20]=digital_data[20] digital_data[19]=digital_data[19] digital_data[18]=digital_data[18] digital_data[17]=digital_data[17] digital_data[16]=digital_data[16]
+ digital_data[15]=digital_data[15] digital_data[14]=digital_data[14] digital_data[13]=digital_data[13] digital_data[12]=digital_data[12] digital_data[11]=digital_data[11] digital_data[10]=digital_data[10] digital_data[9]=digital_data[9]
+ digital_data[8]=digital_data[8] digital_data[7]=digital_data[7] digital_data[6]=digital_data[6] digital_data[5]=digital_data[5] digital_data[4]=digital_data[4] digital_data[3]=digital_data[3] digital_data[2]=digital_data[2]
+ digital_data[1]=digital_data[1] digital_data[0]=digital_data[0] freeze=freeze pwm_out[3]=pwm_out[3] pwm_out[2]=pwm_out[2] pwm_out[1]=pwm_out[1] aps_rename_2_=pwm_out[0]
+ SYNOPSYS_UNCONNECTED_33=test_si SYNOPSYS_UNCONNECTED_34=test_so HFSNET_7=test_se VDD=VDD VSS=VSS test_si=dftopt0 SYNOPSYS_UNCONNECTED_35=actuator_duty_cycles[6]
+ SYNOPSYS_UNCONNECTED_36=actuator_duty_cycles[7] SYNOPSYS_UNCONNECTED_37=dftopt1 SYNOPSYS_UNCONNECTED_38=dftopt10 n9=dftopt11 SYNOPSYS_UNCONNECTED_39=dftopt12 dftopt13=dftopt13 SYNOPSYS_UNCONNECTED_40=dftopt14
+ dftopt15=dftopt15 dftopt16=dftopt16 SYNOPSYS_UNCONNECTED_41=dftopt17 SYNOPSYS_UNCONNECTED_42=dftopt18 SYNOPSYS_UNCONNECTED_43=dftopt19 SYNOPSYS_UNCONNECTED_44=dftopt20 SYNOPSYS_UNCONNECTED_45=dftopt21
+ SYNOPSYS_UNCONNECTED_46=dftopt22 SYNOPSYS_UNCONNECTED_47=dftopt23 SYNOPSYS_UNCONNECTED_48=actuator_duty_cycles[0] SYNOPSYS_UNCONNECTED_49=dftopt24 dftopt26=dftopt25 SYNOPSYS_UNCONNECTED_50=dftopt27 SYNOPSYS_UNCONNECTED_51=actuator_duty_cycles[4]
+ mode_out_w=HFSNET_0 HFSNET_4=HFSNET_1 HFSNET_5=HFSNET_2 HFSNET_6=HFSNET_3 n14=HFSNET_5 HFSNET_8=HFSNET_6 HFSNET_9=HFSNET_7
+ HFSNET_10=HFSNET_8 test_se=HFSNET_9 dftopt27=actuator_duty_cycles[5] SYNOPSYS_UNCONNECTED_52=dftopt28 SYNOPSYS_UNCONNECTED_53=actuator_duty_cycles[8] SYNOPSYS_UNCONNECTED_54=dftopt36 SYNOPSYS_UNCONNECTED_55=dftopt37
+ dftopt38=dftopt38 SYNOPSYS_UNCONNECTED_56=dftopt40 dftopt41=actuator_duty_cycles[9] SYNOPSYS_UNCONNECTED_57=dftopt42 SYNOPSYS_UNCONNECTED_58=dftopt43 SYNOPSYS_UNCONNECTED_59=dftopt44 SYNOPSYS_UNCONNECTED_60=dftopt45
+ SYNOPSYS_UNCONNECTED_61=dftopt46 SYNOPSYS_UNCONNECTED_62=dftopt34 SYNOPSYS_UNCONNECTED_63=dftopt49 SYNOPSYS_UNCONNECTED_64=dftopt50 ZCTSNET_12=ZCTSNET_11 clk=ZCTSNET_13 ctosc_gls_0=ctosc_gls_0
+ dftopt4=dftopt5 dftopt19=dftopt6 dftopt7=dftopt9 n11=dftopt29 dftopt8=dftopt32 dftopt9=dftopt35 dftopt55=dftopt55}}
+{inst rst_clk_sync2_reg=sdprb1 {TYPE CELL} 
+{pin n15=Q SYNOPSYS_UNCONNECTED_65=QN ctosc_gls_0=CP rst_clk_sync1=D test_se=SC dftopt27=SD
+ n6=SDN VDD=VDD VSS=VSS}}
+{inst HFSINV_4172_2=invbd2 {TYPE CELL} 
+{pin HFSNET_1=ZN HFSNET_2=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_844_4=buffd2 {TYPE CELL} 
+{pin HFSNET_3=Z n14=I VDD=VDD VSS=VSS}}
+{inst U8=inv0d0 {TYPE CELL} 
+{pin n6=ZN rst=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_1420_11=buffd1 {TYPE CELL} 
+{pin HFSNET_7=Z test_se=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_8510_5=buffd2 {TYPE CELL} 
+{pin HFSNET_4=Z n14=I VDD=VDD VSS=VSS}}
+{inst HFSINV_6_0=inv0d2 {TYPE CELL} 
+{pin pwm_out[0]=ZN aps_rename_2_=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_4082_6=buffd2 {TYPE CELL} 
+{pin HFSNET_5=Z n14=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_2952_8=bufbd3 {TYPE CELL} 
+{pin HFSNET_6=Z n14=I VDD=VDD VSS=VSS}}
+{inst U9=mi02d4 {TYPE CELL} 
+{pin test_mode=S n14=ZN n15=I0 rst=I1 VDD=VDD VSS=VSS}}
+{inst HFSBUF_81_12=buffd1 {TYPE CELL} 
+{pin HFSNET_8=Z test_se=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_913_13=buffd3 {TYPE CELL} 
+{pin HFSNET_9=Z test_se=I VDD=VDD VSS=VSS}}
+{inst HFSBUF_511_15=buffd1 {TYPE CELL} 
+{pin HFSNET_10=Z test_se=I VDD=VDD VSS=VSS}}
+{inst ZCTSBUF_7039_101=buffd4 {TYPE CELL} 
+{pin ZCTSNET_11=Z clk=I VDD=VDD VSS=VSS}}
+{inst ZCTSBUF_2082_103=buffd4 {TYPE CELL} 
+{pin ZCTSNET_12=Z clk=I VDD=VDD VSS=VSS}}
+{inst ctosc_gls_inst_294=buffd7 {TYPE CELL} 
+{pin ctosc_gls_0=Z clk=I VDD=VDD VSS=VSS}}
+}
+
+}

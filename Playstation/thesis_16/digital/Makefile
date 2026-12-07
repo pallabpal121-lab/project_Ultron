@@ -1,84 +1,189 @@
-# ========================================================================
-# Root Wrapper Makefile for 16-Sensor Project (delegates to rtl/Makefile)
-# ========================================================================
+# ==============================================================================
+# Master Digital ASIC Flow Orchestrator Makefile (Synopsys SCL 180nm)
+# ==============================================================================
 
 SHELL := /bin/bash
 
-# Intercept targets starting with lint, synth, sta, layout, view, see, wave to allow optional files
-ifeq ($(filter lint% synth% sta% layout% view% see% wave%,$(firstword $(MAKECMDGOALS))),$(firstword $(MAKECMDGOALS)))
-  FILE_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-  $(eval .PHONY: $(FILE_ARGS))
-  $(eval $(FILE_ARGS):;@:)
-endif
+DIGITAL_DIR := $(shell pwd)
+CONFIG      := $(DIGITAL_DIR)/00_config/design_setup.tcl
 
-RTL_FILES ?= $(FILE_ARGS)
+SUBDIRS := 01_simulation 02_lint_cdc 03_synthesis 04_dft 05_atpg 06_pnr 07_extraction 08_sta 09_physical_verification 10_gls
 
-.DEFAULT_GOAL := help
+.PHONY: all flow help check preflight sim sim-mode uvm verdi lint-cdc \
+        synth dc dc-gui dft atpg pnr icc2 icc2-init icc2-place icc2-cts icc2-route icc2-finish icc2-gui \
+        starrc sta sta-prelayout pt pt-gui icv gls summary clean clean-all
 
-.PHONY: help all flow rtl-check implementation physical lint sim cdc synth sta power-compare power-vcd-compare layout gls summary clean clean-all uvm-lint uvm-sim view wave
+# Complete sequential signoff flow
+all flow:
+	@bash "$(DIGITAL_DIR)/00_run_entire_flow.sh"
 
-help:
-	@$(MAKE) -C rtl help
+# Tool binaries check
+check:
+	@echo "=== Checking Synopsys EDA Tool Binaries ==="
+	@for tool in vcs urg vc_static_shell dc_shell pt_shell tmax stil2verilog icc2_shell StarXtract grdgenxo icv icv_nettran; do \
+		if ! command -v $$tool >/dev/null 2>&1; then \
+			echo "ERROR: Missing tool '$$tool' in PATH. Run 'source ../../source_eda.sh' first." >&2; \
+			exit 1; \
+		fi; \
+	done
+	@echo "All required Synopsys EDA tools found."
 
-all:
-	@$(MAKE) -C rtl all $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(CLOCK_PERIOD),CLOCK_PERIOD="$(CLOCK_PERIOD)")
+preflight: check
+	@bash "$(DIGITAL_DIR)/00_preflight_check.sh"
 
-flow:
-	@$(MAKE) -C rtl flow $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(CLOCK_PERIOD),CLOCK_PERIOD="$(CLOCK_PERIOD)")
+# Stage 01: VCS RTL & UVM Simulation
+sim: check
+	@$(MAKE) -C 01_simulation sim
+	@mkdir -p 11_reports/01_simulation
+	@cp -f 01_simulation/reports/* 11_reports/01_simulation/ 2>/dev/null || true
+	@cp -f 01_simulation/logs/vcs_sim.log 11_reports/01_simulation/ 2>/dev/null || true
 
-rtl-check:
-	@$(MAKE) -C rtl rtl-check $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+sim-mode: check
+	@$(MAKE) -C 01_simulation sim-mode
 
-implementation:
-	@$(MAKE) -C rtl implementation $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(CLOCK_PERIOD),CLOCK_PERIOD="$(CLOCK_PERIOD)")
+uvm: check
+	@$(MAKE) -C 01_simulation uvm
+	@mkdir -p 11_reports/01_simulation
+	@cp -rf 01_simulation/reports/* 11_reports/01_simulation/ 2>/dev/null || true
+	@cp -f 01_simulation/logs/uvm_run.log 11_reports/01_simulation/ 2>/dev/null || true
 
-physical:
-	@$(MAKE) -C rtl physical $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(CLOCK_PERIOD),CLOCK_PERIOD="$(CLOCK_PERIOD)")
+verdi: check
+	@$(MAKE) -C 01_simulation verdi
 
-lint:
-	@$(MAKE) -C rtl lint $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+# Stage 02: VC SpyGlass RTL Lint & CDC
+lint-cdc: check
+	@$(MAKE) -C 02_lint_cdc all
+	@mkdir -p 11_reports/02_lint_cdc
+	@cp -f 02_lint_cdc/reports/* 11_reports/02_lint_cdc/ 2>/dev/null || true
 
-sim:
-	@$(MAKE) -C rtl sim $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+# Stage 03: Design Compiler Logic Synthesis
+synth dc: check preflight
+	@$(MAKE) -C 03_synthesis synth
+	@mkdir -p 12_outputs/03_synthesis 11_reports/03_synthesis
+	@cp -f 03_synthesis/outputs/* 12_outputs/ 2>/dev/null || true
+	@cp -f 03_synthesis/outputs/* 12_outputs/03_synthesis/ 2>/dev/null || true
+	@cp -f 03_synthesis/reports/* 11_reports/03_synthesis/ 2>/dev/null || true
 
-cdc:
-	@$(MAKE) -C rtl cdc $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+dc-gui: check
+	@$(MAKE) -C 03_synthesis gui
 
-synth:
-	@$(MAKE) -C rtl synth $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+# Stage 04: TestMAX DFT Scan Chain Insertion
+dft: check preflight
+	@$(MAKE) -C 04_dft dft
+	@mkdir -p 12_outputs/04_dft 11_reports/04_dft
+	@cp -f 04_dft/outputs/* 12_outputs/ 2>/dev/null || true
+	@cp -f 04_dft/outputs/* 12_outputs/04_dft/ 2>/dev/null || true
+	@cp -rf 04_dft/reports/* 11_reports/04_dft/ 2>/dev/null || true
 
-sta:
-	@$(MAKE) -C rtl sta $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(CLOCK_PERIOD),CLOCK_PERIOD="$(CLOCK_PERIOD)")
+# Stage 05: TestMAX ATPG Pattern Generation
+atpg: check preflight
+	@$(MAKE) -C 05_atpg atpg
+	@mkdir -p 12_outputs/05_atpg 11_reports/05_atpg
+	@cp -f 05_atpg/outputs/* 12_outputs/ 2>/dev/null || true
+	@cp -f 05_atpg/outputs/* 12_outputs/05_atpg/ 2>/dev/null || true
+	@cp -rf 05_atpg/reports/* 11_reports/05_atpg/ 2>/dev/null || true
 
-power-compare:
-	@$(MAKE) -C rtl power-compare $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+# Stage 06: IC Compiler II Place & Route
+pnr icc2: check preflight
+	@$(MAKE) -C 06_pnr pnr
+	@mkdir -p 12_outputs/06_pnr 11_reports/06_pnr
+	@cp -f 06_pnr/outputs/* 12_outputs/ 2>/dev/null || true
+	@cp -f 06_pnr/outputs/* 12_outputs/06_pnr/ 2>/dev/null || true
+	@cp -rf 06_pnr/reports/* 11_reports/06_pnr/ 2>/dev/null || true
 
-power-vcd-compare:
-	@$(MAKE) -C rtl power-vcd-compare $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+icc2-init: check preflight
+	@$(MAKE) -C 06_pnr init
 
-layout:
-	@$(MAKE) -C rtl layout $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(CLOCK_PERIOD),CLOCK_PERIOD="$(CLOCK_PERIOD)")
+icc2-place: check preflight
+	@$(MAKE) -C 06_pnr place
 
-gls:
-	@$(MAKE) -C rtl gls $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
+icc2-cts: check preflight
+	@$(MAKE) -C 06_pnr cts
 
+icc2-route: check preflight
+	@$(MAKE) -C 06_pnr route
+
+icc2-finish: check preflight
+	@$(MAKE) -C 06_pnr finish
+	@mkdir -p 12_outputs/06_pnr 11_reports/06_pnr
+	@cp -f 06_pnr/outputs/* 12_outputs/ 2>/dev/null || true
+	@cp -f 06_pnr/outputs/* 12_outputs/06_pnr/ 2>/dev/null || true
+	@cp -rf 06_pnr/reports/* 11_reports/06_pnr/ 2>/dev/null || true
+
+icc2-gui: check
+	@$(MAKE) -C 06_pnr gui
+
+# Stage 07: Parasitic RC Extraction (SPEF)
+starrc: check preflight
+	@$(MAKE) -C 07_extraction starrc
+	@mkdir -p 12_outputs/07_extraction 11_reports/07_extraction
+	@cp -f 07_extraction/outputs/* 12_outputs/ 2>/dev/null || true
+	@cp -f 07_extraction/outputs/* 12_outputs/07_extraction/ 2>/dev/null || true
+	@cp -f 07_extraction/reports/* 11_reports/07_extraction/ 2>/dev/null || true
+
+# Stage 08: PrimeTime Static Timing Analysis (Signoff with SPEF by default)
+sta pt: check preflight
+	@$(MAKE) -C 08_sta sta STA_MODE=signoff
+	@mkdir -p 12_outputs/08_sta 11_reports/08_sta
+	@cp -f 08_sta/outputs/* 12_outputs/08_sta/ 2>/dev/null || true
+	@cp -f 08_sta/reports/* 11_reports/08_sta/ 2>/dev/null || true
+
+sta-prelayout: check preflight
+	@$(MAKE) -C 08_sta sta STA_MODE=prelayout
+	@mkdir -p 12_outputs/08_sta 11_reports/08_sta
+	@cp -f 08_sta/outputs/* 12_outputs/08_sta/ 2>/dev/null || true
+	@cp -f 08_sta/reports/* 11_reports/08_sta/ 2>/dev/null || true
+
+pt-gui: check
+	@$(MAKE) -C 08_sta gui
+
+# Stage 09: Physical Verification (DRC & PG/LVS Signoff)
+icv: check preflight
+	@$(MAKE) -C 09_physical_verification icv
+	@mkdir -p 11_reports/09_physical_verification
+	@cp -f 09_physical_verification/reports/* 11_reports/09_physical_verification/ 2>/dev/null || true
+
+# Stage 10: Post-Layout Gate-Level Simulation
+gls: check
+	@$(MAKE) -C 10_gls gls
+	@mkdir -p 11_reports/10_gls
+	@cp -f 10_gls/reports/* 11_reports/10_gls/ 2>/dev/null || true
+	@cp -f 10_gls/logs/gls_sim.log 11_reports/10_gls/ 2>/dev/null || true
+
+# Stage 11: Final Signoff Summary
 summary:
-	@$(MAKE) -C rtl summary
+	@bash "$(DIGITAL_DIR)/11_generate_final_summary.sh"
 
 clean:
-	@$(MAKE) -C rtl clean
+	@for d in $(SUBDIRS); do \
+		if [ -f "$$d/Makefile" ]; then \
+			$(MAKE) -C $$d clean; \
+		fi; \
+	done
+	@echo "[INFO] All stage workspaces cleaned."
 
-clean-all:
-	@$(MAKE) -C rtl clean-all
+clean-all: clean
+	@rm -rf 12_outputs/* 11_reports/*
+	@echo "[INFO] Cleaned consolidated signoff outputs and reports."
 
-uvm-lint:
-	@$(MAKE) -C rtl uvm-lint $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)")
-
-uvm-sim:
-	@$(MAKE) -C rtl uvm-sim $(if $(RTL_FILES),RTL_FILES="$(RTL_FILES)") $(if $(SIM),SIM="$(SIM)") $(if $(UVM_TESTNAME),UVM_TESTNAME="$(UVM_TESTNAME)")
-
-view:
-	@$(MAKE) -C rtl view
-
-wave:
-	@$(MAKE) -C rtl wave
+help:
+	@echo "========================================================================"
+	@echo "Thesis 16 Digital ASIC Flow (Synopsys SCL 180nm)"
+	@echo "========================================================================"
+	@echo "  Master Targets:"
+	@echo "    make preflight      - Validate tools, licenses, PDK libraries, RTL & SDC"
+	@echo "    make sim            - Step 01a: VCS directed self-checking RTL testbench"
+	@echo "    make uvm            - Step 01b: VCS UVM-1.2 testbench + coverage report"
+	@echo "    make lint-cdc       - Step 02:  VC SpyGlass RTL Lint & CDC checks"
+	@echo "    make synth          - Step 03:  Design Compiler logic synthesis"
+	@echo "    make dft            - Step 04:  TestMAX DFT scan chain insertion"
+	@echo "    make atpg           - Step 05:  TestMAX ATPG fault pattern generation"
+	@echo "    make pnr            - Step 06:  IC Compiler II Place & Route + GDSII"
+	@echo "    make starrc         - Step 07:  Parasitic RC extraction (SPEF)"
+	@echo "    make sta            - Step 08:  PrimeTime post-layout signoff STA (SPEF)"
+	@echo "    make icv            - Step 09:  Physical DRC & PG/LVS signoff verification"
+	@echo "    make gls            - Step 10:  VCS post-layout gate-level simulation"
+	@echo "    make summary        - Step 11:  Generate master signoff summary dashboard"
+	@echo "    make all            - Run complete RTL-to-GDSII flow (Steps 00-11)"
+	@echo "    make clean          - Clean intermediate logs, work DBs, and stage outputs"
+	@echo "========================================================================"

@@ -1,0 +1,15 @@
+========================================================================
+ PHYSICAL LVS VERIFICATION (Synopsys ICV + icv_nettran): asic
+========================================================================
+Design:          asic
+Engine:          Synopsys IC Validator W-2024.09-3 (+/-2% W/L Property Check)
+LVS Runset:      /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/rules/scl180_4lm_lvs.rs
+Netlist:         /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic_lvs.v + /home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/cdl/scl18fs120_supply_pins.cdl
+Signoff GDS:     /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic.gds
+Standard Cells:  3005
+Matched NMOS:    5435 (unmatched sch/lay: 0/0)
+Matched PMOS:    5441 (unmatched sch/lay: 0/0)
+Matched Devices: 10876 (unmatched sch/lay: 0/0)
+Matched Nets:    4974 (unmatched sch/lay: 0/0)
+Matched Ports:   69 (unmatched sch/lay: 0/0)
+LVS/PG Status:   PASS

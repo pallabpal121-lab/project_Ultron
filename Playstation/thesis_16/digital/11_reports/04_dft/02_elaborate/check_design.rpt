@@ -1,0 +1,21 @@
+ 
+****************************************
+check_design summary:
+Version:     W-2024.09-SP1
+Date:        Mon Dec  7 14:35:45 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               7
+    Cells do not drive (LINT-1)                                     7
+--------------------------------------------------------------------------------
+
+Warning: In design 'controller_PRESCALE_DIV1000', cell 'C287' does not drive any nets. (LINT-1)
+Warning: In design 'controller_PRESCALE_DIV1000', cell 'C291' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH2_MAX_COUNT3', cell 'C82' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH2_MAX_COUNT3', cell 'C86' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH3_MAX_COUNT7', cell 'C106' does not drive any nets. (LINT-1)
+Warning: In design 'addr_counter_WIDTH3_MAX_COUNT7', cell 'C110' does not drive any nets. (LINT-1)
+Warning: In design 'actuator_pwm_gen', cell 'C131' does not drive any nets. (LINT-1)
+1

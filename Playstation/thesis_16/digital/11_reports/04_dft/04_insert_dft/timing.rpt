@@ -1,0 +1,525 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:36:13 2026
+****************************************
+
+Operating Conditions: tsl18fs120_scl_ss   Library: tsl18fs120_scl_ss
+Wire Load Model Mode: top
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U31/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[7]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[7]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[6]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U30/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[6]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[6]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[5]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U29/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[5]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[5]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U28/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[4]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[4]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U27/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[3]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[3]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U26/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[2]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[2]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U25/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[1]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[1]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[0].U1/sensor_sel_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U36/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[0] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[0] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_0)
+                                                          0.00       4.70 r
+  u_sensor/G1[0].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[0].U1/U16/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[0].U1/U24/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[0].U1/sensor_sel_reg[0]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[0].U1/sensor_sel_reg[0]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[1].U1/sensor_sel_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U34/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[1] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[1] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[1].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[1].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[1].U1/U17/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[1].U1/U26/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[1].U1/sensor_sel_reg[1]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[1].U1/sensor_sel_reg[1]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg[4]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1[1].U1/sensor_sel_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  asic               35000                 tsl18fs120_scl_ss
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_ctrl/prescale_cnt_reg[4]/CP (sdcrq1)                  0.00       0.00 r
+  u_ctrl/prescale_cnt_reg[4]/Q (sdcrq1)                   0.62       0.62 f
+  u_ctrl/U32/ZN (nr02d1)                                  0.18       0.81 r
+  u_ctrl/U72/Z (an04d1)                                   0.32       1.13 r
+  u_ctrl/U30/ZN (nd04d2)                                  0.58       1.71 f
+  u_ctrl/U4/ZN (nr02d1)                                   0.59       2.29 r
+  u_ctrl/U17/ZN (inv0d0)                                  0.32       2.61 f
+  u_ctrl/U28/ZN (nr02d1)                                  0.60       3.21 r
+  u_ctrl/U53/Z (an02d1)                                   0.46       3.67 r
+  u_ctrl/U33/ZN (nd12d1)                                  0.32       3.98 f
+  u_ctrl/U34/ZN (aoi31d2)                                 0.72       4.70 r
+  u_ctrl/lane_tick_en[1] (controller_PRESCALE_DIV1000_test_1)
+                                                          0.00       4.70 r
+  u_sensor/lane_tick_en[1] (reconfigurable_sensor_system_16_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[1].U1/tick_en (addr_counter_WIDTH3_MAX_COUNT7_test_1)
+                                                          0.00       4.70 r
+  u_sensor/G1[1].U1/U18/Z (an02d2)                        0.52       5.22 r
+  u_sensor/G1[1].U1/U17/ZN (nr02d2)                       0.26       5.48 f
+  u_sensor/G1[1].U1/U25/Z (aor22d1)                       0.28       5.76 f
+  u_sensor/G1[1].U1/sensor_sel_reg[0]/D (sdcrq1)          0.00       5.76 f
+  data arrival time                                                  5.76
+
+  clock clk (rise edge)                                  50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.50      49.50
+  u_sensor/G1[1].U1/sensor_sel_reg[0]/CP (sdcrq1)         0.00      49.50 r
+  library setup time                                     -0.44      49.06
+  data required time                                                49.06
+  --------------------------------------------------------------------------
+  data required time                                                49.06
+  data arrival time                                                 -5.76
+  --------------------------------------------------------------------------
+  slack (MET)                                                       43.30
+
+
+1

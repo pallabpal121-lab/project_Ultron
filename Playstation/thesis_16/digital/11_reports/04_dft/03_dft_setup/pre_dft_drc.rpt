@@ -1,0 +1,236 @@
+In mode: all_dft...
+  Pre-DFT DRC enabled
+
+Information: Starting test design rule checking. (TEST-222)
+Module: DW01_MUX, Ports: 4, Input: 3, Output: 1, Inout: 0
+Module: DW01_MUX, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_MUX'
+Information: Changed wire load model for 'DW01_MUX' from '(none)' to 'ForQA'. (OPT-170)
+Module: DW01_mmux_width2, Ports: 7, Input: 5, Output: 2, Inout: 0
+Module: DW01_mmux_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_mmux_width2'
+Information: Changed wire load model for 'DW01_mmux_width2' from '(none)' to '4000'. (OPT-170)
+Module: DW01_mmux_width3, Ports: 10, Input: 7, Output: 3, Inout: 0
+Module: DW01_mmux_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_mmux_width3'
+Information: Changed wire load model for 'DW01_mmux_width3' from '(none)' to '4000'. (OPT-170)
+Module: DW01_mmux_width4, Ports: 13, Input: 9, Output: 4, Inout: 0
+Module: DW01_mmux_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_mmux_width4'
+Information: Changed wire load model for 'DW01_mmux_width4' from '(none)' to '4000'. (OPT-170)
+Module: DW01_mmux_width5, Ports: 16, Input: 11, Output: 5, Inout: 0
+Module: DW01_mmux_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Building model 'DW01_mmux_width5'
+Information: Changed wire load model for 'DW01_mmux_width5' from '(none)' to '4000'. (OPT-170)
+Module: DW01_incdec_width4, Ports: 9, Input: 5, Output: 4, Inout: 0
+Module: DW01_incdec_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_incdec_width10, Ports: 21, Input: 11, Output: 10, Inout: 0
+Module: DW01_incdec_width10, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_ash_A_width4_SH_width2, Ports: 12, Input: 8, Output: 4, Inout: 0
+Module: DW01_ash_A_width4_SH_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_incdec_width2, Ports: 5, Input: 3, Output: 2, Inout: 0
+Module: DW01_incdec_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_ash_A_width8_SH_width3, Ports: 21, Input: 13, Output: 8, Inout: 0
+Module: DW01_ash_A_width8_SH_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_incdec_width3, Ports: 7, Input: 4, Output: 3, Inout: 0
+Module: DW01_incdec_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp2_width8, Ports: 20, Input: 18, Output: 2, Inout: 0
+Module: DW01_cmp2_width8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_incdec_width8, Ports: 17, Input: 9, Output: 8, Inout: 0
+Module: DW01_incdec_width8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+  Loading test protocol
+  ...checking vector rules...
+  ...checking pre-dft rules...
+
+-----------------------------------------------------------------
+Begin Pre-DFT violations...
+
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[9] was not controlled. (D3-1)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[8] was not controlled. (D3-2)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[7] was not controlled. (D3-3)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[6] was not controlled. (D3-4)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[5] was not controlled. (D3-5)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[4] was not controlled. (D3-6)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[3] was not controlled. (D3-7)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[2] was not controlled. (D3-8)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[1] was not controlled. (D3-9)
+ Warning: Reset input clear of DFF u_ctrl/prescale_cnt_reg[0] was not controlled. (D3-10)
+ Warning: Reset input clear of DFF u_ctrl/clk_div_cnt_reg[3] was not controlled. (D3-11)
+ Warning: Reset input clear of DFF u_ctrl/clk_div_cnt_reg[2] was not controlled. (D3-12)
+ Warning: Reset input clear of DFF u_ctrl/clk_div_cnt_reg[1] was not controlled. (D3-13)
+ Warning: Reset input clear of DFF u_ctrl/clk_div_cnt_reg[0] was not controlled. (D3-14)
+ Warning: Reset input clear of DFF u_ctrl/mode_out_reg was not controlled. (D3-15)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_3_reg[1] was not controlled. (D3-16)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_3_reg[0] was not controlled. (D3-17)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_2_reg[1] was not controlled. (D3-18)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_2_reg[0] was not controlled. (D3-19)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_1_reg[1] was not controlled. (D3-20)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_1_reg[0] was not controlled. (D3-21)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_0_reg[1] was not controlled. (D3-22)
+ Warning: Reset input clear of DFF u_ctrl/sel_reg_0_reg[0] was not controlled. (D3-23)
+ Warning: Reset input clear of DFF u_actuators/bank_reg was not controlled. (D3-24)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][7] was not controlled. (D3-25)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][6] was not controlled. (D3-26)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][5] was not controlled. (D3-27)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][4] was not controlled. (D3-28)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][3] was not controlled. (D3-29)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][2] was not controlled. (D3-30)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][1] was not controlled. (D3-31)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[0][0] was not controlled. (D3-32)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][7] was not controlled. (D3-33)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][6] was not controlled. (D3-34)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][5] was not controlled. (D3-35)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][4] was not controlled. (D3-36)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][3] was not controlled. (D3-37)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][2] was not controlled. (D3-38)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][1] was not controlled. (D3-39)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[1][0] was not controlled. (D3-40)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][7] was not controlled. (D3-41)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][6] was not controlled. (D3-42)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][5] was not controlled. (D3-43)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][4] was not controlled. (D3-44)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][3] was not controlled. (D3-45)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][2] was not controlled. (D3-46)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][1] was not controlled. (D3-47)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[2][0] was not controlled. (D3-48)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][7] was not controlled. (D3-49)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][6] was not controlled. (D3-50)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][5] was not controlled. (D3-51)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][4] was not controlled. (D3-52)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][3] was not controlled. (D3-53)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][2] was not controlled. (D3-54)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][1] was not controlled. (D3-55)
+ Warning: Reset input clear of DFF u_actuators/actuator_duty_cycles_reg[3][0] was not controlled. (D3-56)
+ Warning: Reset input clear of DFF u_sensor/G0[0].U0/cnt_reg[1] was not controlled. (D3-57)
+ Warning: Reset input clear of DFF u_sensor/G0[0].U0/cnt_reg[0] was not controlled. (D3-58)
+ Warning: Reset input clear of DFF u_sensor/G0[0].U0/sensor_sel_reg[3] was not controlled. (D3-59)
+ Warning: Reset input clear of DFF u_sensor/G0[0].U0/sensor_sel_reg[2] was not controlled. (D3-60)
+ Warning: Reset input clear of DFF u_sensor/G0[0].U0/sensor_sel_reg[1] was not controlled. (D3-61)
+ Warning: Reset input clear of DFF u_sensor/G0[0].U0/sensor_sel_reg[0] was not controlled. (D3-62)
+ Warning: Reset input clear of DFF u_sensor/G0[1].U0/cnt_reg[1] was not controlled. (D3-63)
+ Warning: Reset input clear of DFF u_sensor/G0[1].U0/cnt_reg[0] was not controlled. (D3-64)
+ Warning: Reset input clear of DFF u_sensor/G0[1].U0/sensor_sel_reg[3] was not controlled. (D3-65)
+ Warning: Reset input clear of DFF u_sensor/G0[1].U0/sensor_sel_reg[2] was not controlled. (D3-66)
+ Warning: Reset input clear of DFF u_sensor/G0[1].U0/sensor_sel_reg[1] was not controlled. (D3-67)
+ Warning: Reset input clear of DFF u_sensor/G0[1].U0/sensor_sel_reg[0] was not controlled. (D3-68)
+ Warning: Reset input clear of DFF u_sensor/G0[2].U0/cnt_reg[1] was not controlled. (D3-69)
+ Warning: Reset input clear of DFF u_sensor/G0[2].U0/cnt_reg[0] was not controlled. (D3-70)
+ Warning: Reset input clear of DFF u_sensor/G0[2].U0/sensor_sel_reg[3] was not controlled. (D3-71)
+ Warning: Reset input clear of DFF u_sensor/G0[2].U0/sensor_sel_reg[2] was not controlled. (D3-72)
+ Warning: Reset input clear of DFF u_sensor/G0[2].U0/sensor_sel_reg[1] was not controlled. (D3-73)
+ Warning: Reset input clear of DFF u_sensor/G0[2].U0/sensor_sel_reg[0] was not controlled. (D3-74)
+ Warning: Reset input clear of DFF u_sensor/G0[3].U0/cnt_reg[1] was not controlled. (D3-75)
+ Warning: Reset input clear of DFF u_sensor/G0[3].U0/cnt_reg[0] was not controlled. (D3-76)
+ Warning: Reset input clear of DFF u_sensor/G0[3].U0/sensor_sel_reg[3] was not controlled. (D3-77)
+ Warning: Reset input clear of DFF u_sensor/G0[3].U0/sensor_sel_reg[2] was not controlled. (D3-78)
+ Warning: Reset input clear of DFF u_sensor/G0[3].U0/sensor_sel_reg[1] was not controlled. (D3-79)
+ Warning: Reset input clear of DFF u_sensor/G0[3].U0/sensor_sel_reg[0] was not controlled. (D3-80)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/cnt_reg[2] was not controlled. (D3-81)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/cnt_reg[1] was not controlled. (D3-82)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/cnt_reg[0] was not controlled. (D3-83)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[7] was not controlled. (D3-84)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[6] was not controlled. (D3-85)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[5] was not controlled. (D3-86)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[4] was not controlled. (D3-87)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[3] was not controlled. (D3-88)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[2] was not controlled. (D3-89)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[1] was not controlled. (D3-90)
+ Warning: Reset input clear of DFF u_sensor/G1[0].U1/sensor_sel_reg[0] was not controlled. (D3-91)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/cnt_reg[2] was not controlled. (D3-92)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/cnt_reg[1] was not controlled. (D3-93)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/cnt_reg[0] was not controlled. (D3-94)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[7] was not controlled. (D3-95)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[6] was not controlled. (D3-96)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[5] was not controlled. (D3-97)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[4] was not controlled. (D3-98)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[3] was not controlled. (D3-99)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[2] was not controlled. (D3-100)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[1] was not controlled. (D3-101)
+ Warning: Reset input clear of DFF u_sensor/G1[1].U1/sensor_sel_reg[0] was not controlled. (D3-102)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[7] was not controlled. (D3-103)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[6] was not controlled. (D3-104)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[5] was not controlled. (D3-105)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[4] was not controlled. (D3-106)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[3] was not controlled. (D3-107)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[2] was not controlled. (D3-108)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[1] was not controlled. (D3-109)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_duty_reg[0] was not controlled. (D3-110)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_out_reg_reg was not controlled. (D3-111)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[7] was not controlled. (D3-112)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[6] was not controlled. (D3-113)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[5] was not controlled. (D3-114)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[4] was not controlled. (D3-115)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[3] was not controlled. (D3-116)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[2] was not controlled. (D3-117)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[1] was not controlled. (D3-118)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[0].pwm_inst/pwm_counter_reg[0] was not controlled. (D3-119)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[7] was not controlled. (D3-120)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[6] was not controlled. (D3-121)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[5] was not controlled. (D3-122)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[4] was not controlled. (D3-123)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[3] was not controlled. (D3-124)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[2] was not controlled. (D3-125)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[1] was not controlled. (D3-126)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_duty_reg[0] was not controlled. (D3-127)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_out_reg_reg was not controlled. (D3-128)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[7] was not controlled. (D3-129)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[6] was not controlled. (D3-130)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[5] was not controlled. (D3-131)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[4] was not controlled. (D3-132)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[3] was not controlled. (D3-133)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[2] was not controlled. (D3-134)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[1] was not controlled. (D3-135)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[1].pwm_inst/pwm_counter_reg[0] was not controlled. (D3-136)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[7] was not controlled. (D3-137)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[6] was not controlled. (D3-138)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[5] was not controlled. (D3-139)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[4] was not controlled. (D3-140)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[3] was not controlled. (D3-141)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[2] was not controlled. (D3-142)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[1] was not controlled. (D3-143)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_duty_reg[0] was not controlled. (D3-144)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_out_reg_reg was not controlled. (D3-145)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[7] was not controlled. (D3-146)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[6] was not controlled. (D3-147)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[5] was not controlled. (D3-148)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[4] was not controlled. (D3-149)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[3] was not controlled. (D3-150)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[2] was not controlled. (D3-151)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[1] was not controlled. (D3-152)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[2].pwm_inst/pwm_counter_reg[0] was not controlled. (D3-153)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[7] was not controlled. (D3-154)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[6] was not controlled. (D3-155)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[5] was not controlled. (D3-156)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[4] was not controlled. (D3-157)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[3] was not controlled. (D3-158)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[2] was not controlled. (D3-159)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[1] was not controlled. (D3-160)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_duty_reg[0] was not controlled. (D3-161)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_out_reg_reg was not controlled. (D3-162)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[7] was not controlled. (D3-163)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[6] was not controlled. (D3-164)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[5] was not controlled. (D3-165)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[4] was not controlled. (D3-166)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[3] was not controlled. (D3-167)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[2] was not controlled. (D3-168)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[1] was not controlled. (D3-169)
+ Warning: Reset input clear of DFF u_actuators/PWM_GEN[3].pwm_inst/pwm_counter_reg[0] was not controlled. (D3-170)
+
+Pre-DFT violations completed...
+-----------------------------------------------------------------
+
+-----------------------------------------------------------------
+  DRC Report
+
+  Total violations: 170
+
+-----------------------------------------------------------------
+
+170 PRE-DFT VIOLATIONS
+   170 DFF set/reset line not controlled violations (D3)
+
+
+Warning: Violations occurred during test design rule checking. (TEST-124)
+Information: Test design rule checking completed. (TEST-123)
+Warning: The current design contains unmapped components. The output netlist might not be read back into the system. (TEST-268)
+1

@@ -1,0 +1,17 @@
+****************************************
+Report : si_bottleneck
+	-cost_type delta_delay
+	-slack_lesser_than 0
+	-all_nets
+	-significant_digits 2
+	-nosplit
+	-minimum_active_aggressors 1
+	-min
+	-max
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:38:49 2026
+****************************************
+
+Information: report_si_bottleneck found zero net to report. (XTALK-019)
+0

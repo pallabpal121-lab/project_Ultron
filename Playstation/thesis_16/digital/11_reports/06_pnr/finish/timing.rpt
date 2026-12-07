@@ -1,0 +1,2152 @@
+Warning: Scenario func_ff is not configured for setup analysis: skipping. (UIC-058)
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 50
+        -report_by design
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:37:28 2026
+****************************************
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_31/ZN (oaim21d1)    0.29      6.02 f
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/D (sdcrq1)   0.00      6.02 f
+  data arrival time                                          6.02
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -6.02
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.33
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_98/ZN (oaim21d1)    0.29      6.02 f
+  u_sensor/G1_1__U1/sensor_sel_reg_4_/D (sdcrq1)   0.00      6.02 f
+  data arrival time                                          6.02
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_4_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -6.02
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.33
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_100/ZN (oaim21d1)   0.30      6.02 f
+  u_sensor/G1_1__U1/sensor_sel_reg_7_/D (sdcrq1)   0.00      6.02 f
+  data arrival time                                          6.02
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_7_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.36
+  data required time                                        49.36
+  ------------------------------------------------------------------------
+  data required time                                        49.36
+  data arrival time                                         -6.02
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.34
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_96/ZN (oaim21d1)    0.29      6.02 f
+  u_sensor/G1_1__U1/sensor_sel_reg_3_/D (sdcrq1)   0.00      6.02 f
+  data arrival time                                          6.02
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.36
+  data required time                                        49.36
+  ------------------------------------------------------------------------
+  data required time                                        49.36
+  data arrival time                                         -6.02
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.34
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_94/ZN (oaim21d1)    0.28      6.01 f
+  u_sensor/G1_1__U1/sensor_sel_reg_0_/D (sdcrq1)   0.00      6.01 f
+  data arrival time                                          6.01
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -6.01
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.34
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_37/ZN (oaim21d1)    0.28      6.01 f
+  u_sensor/G1_1__U1/sensor_sel_reg_6_/D (sdcrq1)   0.00      6.01 f
+  data arrival time                                          6.01
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_6_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.37
+  data required time                                        49.37
+  ------------------------------------------------------------------------
+  data required time                                        49.37
+  data arrival time                                         -6.01
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.36
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_33/ZN (oaim21d1)    0.28      6.01 f
+  u_sensor/G1_1__U1/sensor_sel_reg_2_/D (sdcrq1)   0.00      6.01 f
+  data arrival time                                          6.01
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.37
+  data required time                                        49.37
+  ------------------------------------------------------------------------
+  data required time                                        49.37
+  data arrival time                                         -6.01
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.36
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.40      5.50 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d1)                0.22      5.73 f
+  u_sensor/G1_1__U1/ctmTdsLR_2_35/ZN (oaim21d1)    0.28      6.01 f
+  u_sensor/G1_1__U1/sensor_sel_reg_5_/D (sdcrq1)   0.00      6.01 f
+  data arrival time                                          6.01
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/sensor_sel_reg_5_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.37
+  data required time                                        49.37
+  ------------------------------------------------------------------------
+  data required time                                        49.37
+  data arrival time                                         -6.01
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.36
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_50/ZN (oaim21d1)    0.30      5.92 f
+  u_sensor/G1_0__U1/sensor_sel_reg_3_/D (sdcrq1)   0.00      5.92 f
+  data arrival time                                          5.92
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.92
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.43
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_56/ZN (oaim21d1)    0.29      5.91 f
+  u_sensor/G1_0__U1/sensor_sel_reg_1_/D (sdcrq1)   0.00      5.91 f
+  data arrival time                                          5.91
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.91
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.44
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_60/ZN (oaim21d1)    0.29      5.91 f
+  u_sensor/G1_0__U1/sensor_sel_reg_5_/D (sdcrq1)   0.00      5.91 f
+  data arrival time                                          5.91
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_5_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.91
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.44
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_62/ZN (oaim21d1)    0.28      5.90 f
+  u_sensor/G1_0__U1/sensor_sel_reg_6_/D (sdcrq1)   0.00      5.90 f
+  data arrival time                                          5.90
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_6_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.90
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.45
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_58/ZN (oaim21d1)    0.29      5.91 f
+  u_sensor/G1_0__U1/sensor_sel_reg_2_/D (sdcrq1)   0.00      5.91 f
+  data arrival time                                          5.91
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.36
+  data required time                                        49.36
+  ------------------------------------------------------------------------
+  data required time                                        49.36
+  data arrival time                                         -5.91
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.46
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_54/ZN (oaim21d1)    0.28      5.90 f
+  u_sensor/G1_0__U1/sensor_sel_reg_7_/D (sdcrq1)   0.00      5.90 f
+  data arrival time                                          5.90
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_7_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.36
+  data required time                                        49.36
+  ------------------------------------------------------------------------
+  data required time                                        49.36
+  data arrival time                                         -5.90
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.46
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_52/ZN (oaim21d1)    0.28      5.90 f
+  u_sensor/G1_0__U1/sensor_sel_reg_4_/D (sdcrq1)   0.00      5.90 f
+  data arrival time                                          5.90
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_4_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.36
+  data required time                                        49.36
+  ------------------------------------------------------------------------
+  data required time                                        49.36
+  data arrival time                                         -5.90
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.46
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.36      5.42 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d1)                0.20      5.62 f
+  u_sensor/G1_0__U1/ctmTdsLR_2_48/ZN (oaim21d1)    0.28      5.90 f
+  u_sensor/G1_0__U1/sensor_sel_reg_0_/D (sdcrq1)   0.00      5.90 f
+  data arrival time                                          5.90
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.40     49.37
+  data required time                                        49.37
+  ------------------------------------------------------------------------
+  data required time                                        49.37
+  data arrival time                                         -5.90
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.47
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_1__U0/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G0_1__U0/U14/ZN (nd02d1)                0.18      5.28 f
+  u_sensor/G0_1__U0/U15/ZN (nr03d1)                0.47      5.75 r
+  u_sensor/G0_1__U0/U25/Z (aor31d1)                0.20      5.95 r
+  u_sensor/G0_1__U0/cnt_reg_1_/D (sdcrq1)          0.00      5.95 r
+  data arrival time                                          5.95
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G0_1__U0/cnt_reg_1_/CP (sdcrq1)         0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.22     49.51
+  data required time                                        49.51
+  ------------------------------------------------------------------------
+  data required time                                        49.51
+  data arrival time                                         -5.95
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.56
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[0] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.26      0.41
+  input external delay                             2.00      2.41 f
+  freeze (in)                                      0.15      2.41 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.54      2.95 f
+  u_actuators/PWM_GEN_0__pwm_inst/U22/ZN (inv0d1)
+                                                   0.58      3.53 r
+  u_actuators/PWM_GEN_0__pwm_inst/U3/ZN (nd02d0)   0.25      3.78 f
+  HFSINV_6_0/ZN (inv0d2)                           0.36      4.13 r
+  pwm_out[0] (out)                                 0.01      4.14 r
+  data arrival time                                          4.14
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.20     50.20
+  clock uncertainty                               -0.50     49.70
+  output external delay                           -2.00     47.70
+  data required time                                        47.70
+  ------------------------------------------------------------------------
+  data required time                                        47.70
+  data arrival time                                         -4.14
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.56
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[3] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.26      0.41
+  input external delay                             2.00      2.41 f
+  freeze (in)                                      0.15      2.41 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.57      2.98 f
+  u_actuators/PWM_GEN_3__pwm_inst/U14/ZN (inv0d1)
+                                                   0.58      3.56 r
+  u_actuators/PWM_GEN_3__pwm_inst/U3/Z (an02d1)    0.54      4.10 r
+  pwm_out[3] (out)                                 0.00      4.10 r
+  data arrival time                                          4.10
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.20     50.20
+  clock uncertainty                               -0.50     49.70
+  output external delay                           -2.00     47.70
+  data required time                                        47.70
+  ------------------------------------------------------------------------
+  data required time                                        47.70
+  data arrival time                                         -4.10
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.60
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[2] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.26      0.41
+  input external delay                             2.00      2.41 f
+  freeze (in)                                      0.15      2.41 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.55      2.96 f
+  u_actuators/PWM_GEN_2__pwm_inst/U22/ZN (inv0d1)
+                                                   0.60      3.56 r
+  u_actuators/PWM_GEN_2__pwm_inst/U3/Z (an02d2)    0.53      4.09 r
+  pwm_out[2] (out)                                 0.01      4.09 r
+  data arrival time                                          4.09
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.20     50.20
+  clock uncertainty                               -0.50     49.70
+  output external delay                           -2.00     47.70
+  data required time                                        47.70
+  ------------------------------------------------------------------------
+  data required time                                        47.70
+  data arrival time                                         -4.09
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.61
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_1__U0/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G0_1__U0/U13/ZN (nr02d0)                0.24      5.34 f
+  u_sensor/G0_1__U0/U18/ZN (nd02d0)                0.25      5.59 r
+  u_sensor/G0_1__U0/U21/ZN (oai31d1)               0.15      5.74 f
+  u_sensor/G0_1__U0/sensor_sel_reg_0_/D (sdcrq1)   0.00      5.74 f
+  data arrival time                                          5.74
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_1__U0/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.74
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.61
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_1__U0/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G0_1__U0/U13/ZN (nr02d0)                0.24      5.34 f
+  u_sensor/G0_1__U0/U17/ZN (nd02d0)                0.23      5.57 r
+  u_sensor/G0_1__U0/U24/ZN (oai31d1)               0.15      5.71 f
+  u_sensor/G0_1__U0/sensor_sel_reg_3_/D (sdcrq1)   0.00      5.71 f
+  data arrival time                                          5.71
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_1__U0/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.45     49.32
+  data required time                                        49.32
+  ------------------------------------------------------------------------
+  data required time                                        49.32
+  data arrival time                                         -5.71
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.61
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_1__U0/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G0_1__U0/U13/ZN (nr02d0)                0.24      5.34 f
+  u_sensor/G0_1__U0/U22/Z (aor21d1)                0.40      5.73 f
+  u_sensor/G0_1__U0/sensor_sel_reg_1_/D (sdcrq1)   0.00      5.73 f
+  data arrival time                                          5.73
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_1__U0/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.41     49.36
+  data required time                                        49.36
+  ------------------------------------------------------------------------
+  data required time                                        49.36
+  data arrival time                                         -5.73
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.63
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G0_0__U0/U14/ZN (nd02d1)                0.17      5.22 f
+  u_sensor/G0_0__U0/U15/ZN (nr03d1)                0.48      5.70 r
+  u_sensor/G0_0__U0/U25/Z (aor31d1)                0.18      5.88 r
+  u_sensor/G0_0__U0/cnt_reg_1_/D (sdcrq1)          0.00      5.88 r
+  data arrival time                                          5.88
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G0_0__U0/cnt_reg_1_/CP (sdcrq1)         0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.21     49.51
+  data required time                                        49.51
+  ------------------------------------------------------------------------
+  data required time                                        49.51
+  data arrival time                                         -5.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.63
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G0_0__U0/U13/ZN (nr02d0)                0.23      5.28 f
+  u_sensor/G0_0__U0/U17/ZN (nd02d0)                0.22      5.50 r
+  u_sensor/G0_0__U0/U24/ZN (oai31d1)               0.14      5.63 f
+  u_sensor/G0_0__U0/sensor_sel_reg_3_/D (sdcrq1)   0.00      5.63 f
+  data arrival time                                          5.63
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G0_0__U0/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.45     49.28
+  data required time                                        49.28
+  ------------------------------------------------------------------------
+  data required time                                        49.28
+  data arrival time                                         -5.63
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.64
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G0_0__U0/U13/ZN (nr02d0)                0.23      5.28 f
+  u_sensor/G0_0__U0/U16/ZN (nd02d0)                0.23      5.51 r
+  u_sensor/G0_0__U0/U23/ZN (oai31d1)               0.14      5.65 f
+  u_sensor/G0_0__U0/sensor_sel_reg_2_/D (sdcrq1)   0.00      5.65 f
+  data arrival time                                          5.65
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G0_0__U0/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.44     49.29
+  data required time                                        49.29
+  ------------------------------------------------------------------------
+  data required time                                        49.29
+  data arrival time                                         -5.65
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.64
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_1__U0/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G0_1__U0/U12/ZN (nd02d0)                0.33      5.43 f
+  u_sensor/G0_1__U0/U23/ZN (oai31d1)               0.44      5.86 r
+  u_sensor/G0_1__U0/sensor_sel_reg_2_/D (sdcrq1)   0.00      5.86 r
+  data arrival time                                          5.86
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_1__U0/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.27     49.51
+  data required time                                        49.51
+  ------------------------------------------------------------------------
+  data required time                                        49.51
+  data arrival time                                         -5.86
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.64
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/cnt_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U24/ZN (nd03d1)                0.21      5.31 f
+  u_sensor/G1_1__U1/ctmTdsLR_1_70/Z (aoim22d1)     0.31      5.62 f
+  u_sensor/G1_1__U1/U23/ZN (nr02d0)                0.24      5.86 r
+  u_sensor/G1_1__U1/cnt_reg_2_/D (sdcrq1)          0.00      5.86 r
+  data arrival time                                          5.86
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/cnt_reg_2_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.25     49.52
+  data required time                                        49.52
+  ------------------------------------------------------------------------
+  data required time                                        49.52
+  data arrival time                                         -5.86
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.66
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_3__U0/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U7/ZN (aoi311d2)                          0.71      5.03 r
+  u_sensor/G0_3__U0/U14/ZN (nd02d0)                0.20      5.23 f
+  u_sensor/G0_3__U0/U15/ZN (nr03d1)                0.47      5.71 r
+  u_sensor/G0_3__U0/U22/Z (aor21d1)                0.19      5.90 r
+  u_sensor/G0_3__U0/sensor_sel_reg_1_/D (sdcrq1)   0.00      5.90 r
+  data arrival time                                          5.90
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_3__U0/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.21     49.56
+  data required time                                        49.56
+  ------------------------------------------------------------------------
+  data required time                                        49.56
+  data arrival time                                         -5.90
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.67
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_2__U0/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U9/ZN (aoi311d2)                          0.69      5.02 r
+  u_sensor/G0_2__U0/U14/ZN (nd02d0)                0.21      5.23 f
+  u_sensor/G0_2__U0/U15/ZN (nr03d1)                0.47      5.70 r
+  u_sensor/G0_2__U0/U22/Z (aor21d1)                0.19      5.90 r
+  u_sensor/G0_2__U0/sensor_sel_reg_1_/D (sdcrq1)   0.00      5.90 r
+  data arrival time                                          5.90
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_2__U0/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.21     49.57
+  data required time                                        49.57
+  ------------------------------------------------------------------------
+  data required time                                        49.57
+  data arrival time                                         -5.90
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.67
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_3__U0/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U7/ZN (aoi311d2)                          0.71      5.03 r
+  u_sensor/G0_3__U0/U14/ZN (nd02d0)                0.20      5.23 f
+  u_sensor/G0_3__U0/U15/ZN (nr03d1)                0.47      5.71 r
+  u_sensor/G0_3__U0/U25/Z (aor31d1)                0.18      5.88 r
+  u_sensor/G0_3__U0/cnt_reg_1_/D (sdcrq1)          0.00      5.88 r
+  data arrival time                                          5.88
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_3__U0/cnt_reg_1_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.20     49.57
+  data required time                                        49.57
+  ------------------------------------------------------------------------
+  data required time                                        49.57
+  data arrival time                                         -5.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.68
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_2__U0/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U9/ZN (aoi311d2)                          0.69      5.02 r
+  u_sensor/G0_2__U0/U14/ZN (nd02d0)                0.21      5.23 f
+  u_sensor/G0_2__U0/U15/ZN (nr03d1)                0.47      5.70 r
+  u_sensor/G0_2__U0/U25/Z (aor31d1)                0.18      5.88 r
+  u_sensor/G0_2__U0/cnt_reg_1_/D (sdcrq1)          0.00      5.88 r
+  data arrival time                                          5.88
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_2__U0/cnt_reg_1_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.20     49.57
+  data required time                                        49.57
+  ------------------------------------------------------------------------
+  data required time                                        49.57
+  data arrival time                                         -5.88
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.68
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[1] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.26      0.41
+  input external delay                             2.00      2.41 f
+  freeze (in)                                      0.15      2.41 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.52      2.93 f
+  u_actuators/PWM_GEN_1__pwm_inst/U22/ZN (inv0d1)
+                                                   0.58      3.50 r
+  u_actuators/PWM_GEN_1__pwm_inst/U3/Z (an02d2)    0.50      4.01 r
+  pwm_out[1] (out)                                 0.00      4.01 r
+  data arrival time                                          4.01
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.20     50.20
+  clock uncertainty                               -0.50     49.70
+  output external delay                           -2.00     47.70
+  data required time                                        47.70
+  ------------------------------------------------------------------------
+  data required time                                        47.70
+  data arrival time                                         -4.01
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.69
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G0_0__U0/U14/ZN (nd02d1)                0.17      5.22 f
+  u_sensor/G0_0__U0/U15/ZN (nr03d1)                0.48      5.70 r
+  u_sensor/G0_0__U0/U22/Z (aor21d1)                0.18      5.87 r
+  u_sensor/G0_0__U0/sensor_sel_reg_1_/D (sdcrq1)   0.00      5.87 r
+  data arrival time                                          5.87
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_0__U0/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.20     49.57
+  data required time                                        49.57
+  ------------------------------------------------------------------------
+  data required time                                        49.57
+  data arrival time                                         -5.87
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.69
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/cnt_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U35/ZN (nd03d1)                0.19      5.24 f
+  u_sensor/G1_0__U1/ctmTdsLR_1_67/Z (aoim22d1)     0.30      5.54 f
+  u_sensor/G1_0__U1/U23/ZN (nr02d0)                0.23      5.77 r
+  u_sensor/G1_0__U1/cnt_reg_2_/D (sdcrq1)          0.00      5.77 r
+  data arrival time                                          5.77
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G1_0__U1/cnt_reg_2_/CP (sdcrq1)         0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.26     49.47
+  data required time                                        49.47
+  ------------------------------------------------------------------------
+  data required time                                        49.47
+  data arrival time                                         -5.77
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.70
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/U38/ZN (nd02d1)                0.20      5.30 f
+  u_sensor/G1_1__U1/ctmTdsLR_1_71/Z (aoim22d1)     0.30      5.59 f
+  u_sensor/G1_1__U1/U37/ZN (nr02d0)                0.22      5.81 r
+  u_sensor/G1_1__U1/cnt_reg_1_/D (sdcrq1)          0.00      5.81 r
+  data arrival time                                          5.81
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/cnt_reg_1_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.25     49.52
+  data required time                                        49.52
+  ------------------------------------------------------------------------
+  data required time                                        49.52
+  data arrival time                                         -5.81
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.71
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_1__U0/cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G0_1__U0/ctmTdsLR_1_64/Z (aoim22d1)     0.34      5.44 r
+  u_sensor/G0_1__U0/U11/ZN (nr02d0)                0.12      5.56 f
+  u_sensor/G0_1__U0/cnt_reg_0_/D (sdcrq1)          0.00      5.56 f
+  data arrival time                                          5.56
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G0_1__U0/cnt_reg_0_/CP (sdcrq1)         0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.45     49.28
+  data required time                                        49.28
+  ------------------------------------------------------------------------
+  data required time                                        49.28
+  data arrival time                                         -5.56
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.72
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/cnt_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/U38/ZN (nd02d1)                0.19      5.24 f
+  u_sensor/G1_0__U1/ctmTdsLR_1_68/Z (aoim22d1)     0.30      5.54 f
+  u_sensor/G1_0__U1/U37/ZN (nr02d0)                0.23      5.76 r
+  u_sensor/G1_0__U1/cnt_reg_1_/D (sdcrq1)          0.00      5.76 r
+  data arrival time                                          5.76
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/cnt_reg_1_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.25     49.52
+  data required time                                        49.52
+  ------------------------------------------------------------------------
+  data required time                                        49.52
+  data arrival time                                         -5.76
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.75
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_3__U0/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U7/ZN (aoi311d2)                          0.71      5.03 r
+  u_sensor/G0_3__U0/U13/ZN (nr02d0)                0.21      5.24 f
+  u_sensor/G0_3__U0/U17/ZN (nd02d1)                0.21      5.44 r
+  u_sensor/G0_3__U0/U24/ZN (oai31d1)               0.13      5.58 f
+  u_sensor/G0_3__U0/sensor_sel_reg_3_/D (sdcrq1)   0.00      5.58 f
+  data arrival time                                          5.58
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_3__U0/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.44     49.33
+  data required time                                        49.33
+  ------------------------------------------------------------------------
+  data required time                                        49.33
+  data arrival time                                         -5.58
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.75
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G0_0__U0/U13/ZN (nr02d0)                0.23      5.28 f
+  u_sensor/G0_0__U0/U18/ZN (nd02d1)                0.19      5.47 r
+  u_sensor/G0_0__U0/U21/ZN (oai31d1)               0.12      5.59 f
+  u_sensor/G0_0__U0/sensor_sel_reg_0_/D (sdcrq1)   0.00      5.59 f
+  data arrival time                                          5.59
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_0__U0/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.59
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.76
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_3__U0/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U7/ZN (aoi311d2)                          0.71      5.03 r
+  u_sensor/G0_3__U0/U11/ZN (nd02d0)                0.30      5.33 f
+  u_sensor/G0_3__U0/U23/ZN (oai31d1)               0.42      5.75 r
+  u_sensor/G0_3__U0/sensor_sel_reg_2_/D (sdcrq1)   0.00      5.75 r
+  data arrival time                                          5.75
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_3__U0/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.26     49.51
+  data required time                                        49.51
+  ------------------------------------------------------------------------
+  data required time                                        49.51
+  data arrival time                                         -5.75
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.76
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_3__U0/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U7/ZN (aoi311d2)                          0.71      5.03 r
+  u_sensor/G0_3__U0/U13/ZN (nr02d0)                0.21      5.24 f
+  u_sensor/G0_3__U0/U18/ZN (nd02d1)                0.19      5.43 r
+  u_sensor/G0_3__U0/U21/ZN (oai31d1)               0.14      5.56 f
+  u_sensor/G0_3__U0/sensor_sel_reg_0_/D (sdcrq1)   0.00      5.56 f
+  data arrival time                                          5.56
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_3__U0/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.43     49.34
+  data required time                                        49.34
+  ------------------------------------------------------------------------
+  data required time                                        49.34
+  data arrival time                                         -5.56
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.78
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_2__U0/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U9/ZN (aoi311d2)                          0.69      5.02 r
+  u_sensor/G0_2__U0/U11/ZN (nd02d0)                0.28      5.30 f
+  u_sensor/G0_2__U0/U23/ZN (oai31d1)               0.42      5.72 r
+  u_sensor/G0_2__U0/sensor_sel_reg_2_/D (sdcrq1)   0.00      5.72 r
+  data arrival time                                          5.72
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_2__U0/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.26     49.51
+  data required time                                        49.51
+  ------------------------------------------------------------------------
+  data required time                                        49.51
+  data arrival time                                         -5.72
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.79
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_0__U0/cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G0_0__U0/ctmTdsLR_1_63/Z (aoim22d1)     0.32      5.37 r
+  u_sensor/G0_0__U0/U11/ZN (nr02d0)                0.11      5.48 f
+  u_sensor/G0_0__U0/cnt_reg_0_/D (sdcrq1)          0.00      5.48 f
+  data arrival time                                          5.48
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.23     50.23
+  u_sensor/G0_0__U0/cnt_reg_0_/CP (sdcrq1)         0.00     50.23 r
+  clock uncertainty                               -0.50     49.73
+  library setup time                              -0.44     49.28
+  data required time                                        49.28
+  ------------------------------------------------------------------------
+  data required time                                        49.28
+  data arrival time                                         -5.48
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.80
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.78      5.10 r
+  u_sensor/G1_1__U1/ctmTdsLR_1_72/ZN (oaim22d1)    0.31      5.41 r
+  u_sensor/G1_1__U1/U36/ZN (nr02d0)                0.12      5.53 f
+  u_sensor/G1_1__U1/cnt_reg_0_/D (sdcrq1)          0.00      5.53 f
+  data arrival time                                          5.53
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_1__U1/cnt_reg_0_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.44     49.33
+  data required time                                        49.33
+  ------------------------------------------------------------------------
+  data required time                                        49.33
+  data arrival time                                         -5.53
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.80
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_2__U0/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U9/ZN (aoi311d2)                          0.69      5.02 r
+  u_sensor/G0_2__U0/U13/ZN (nr02d1)                0.15      5.17 f
+  u_sensor/G0_2__U0/U18/ZN (nd02d0)                0.23      5.39 r
+  u_sensor/G0_2__U0/U21/ZN (oai31d1)               0.14      5.53 f
+  u_sensor/G0_2__U0/sensor_sel_reg_0_/D (sdcrq1)   0.00      5.53 f
+  data arrival time                                          5.53
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_2__U0/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.42     49.35
+  data required time                                        49.35
+  ------------------------------------------------------------------------
+  data required time                                        49.35
+  data arrival time                                         -5.53
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.81
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_2__U0/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U9/ZN (aoi311d2)                          0.69      5.02 r
+  u_sensor/G0_2__U0/U11/ZN (nd02d0)                0.28      5.30 f
+  u_sensor/G0_2__U0/U24/ZN (oai31d1)               0.39      5.69 r
+  u_sensor/G0_2__U0/sensor_sel_reg_3_/D (sdcrq1)   0.00      5.69 r
+  data arrival time                                          5.69
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_2__U0/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.26     49.51
+  data required time                                        49.51
+  ------------------------------------------------------------------------
+  data required time                                        49.51
+  data arrival time                                         -5.69
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.82
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.73      5.05 r
+  u_sensor/G1_0__U1/ctmTdsLR_1_69/ZN (oaim22d1)    0.33      5.38 r
+  u_sensor/G1_0__U1/U36/ZN (nr02d0)                0.13      5.51 f
+  u_sensor/G1_0__U1/cnt_reg_0_/D (sdcrq1)          0.00      5.51 f
+  data arrival time                                          5.51
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G1_0__U1/cnt_reg_0_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.44     49.34
+  data required time                                        49.34
+  ------------------------------------------------------------------------
+  data required time                                        49.34
+  data arrival time                                         -5.51
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.83
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_3__U0/cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U7/ZN (aoi311d2)                          0.71      5.03 r
+  u_sensor/G0_3__U0/ctmTdsLR_1_66/Z (aoim22d1)     0.29      5.32 r
+  u_sensor/G0_3__U0/U12/ZN (nr02d0)                0.12      5.44 f
+  u_sensor/G0_3__U0/cnt_reg_0_/D (sdcrq1)          0.00      5.44 f
+  data arrival time                                          5.44
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_3__U0/cnt_reg_0_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.44     49.33
+  data required time                                        49.33
+  ------------------------------------------------------------------------
+  data required time                                        49.33
+  data arrival time                                         -5.44
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G0_2__U0/cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (propagated)                 0.31      0.31
+
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00      0.31 r
+  u_ctrl/prescale_cnt_reg_9_/Q (sdcrq1)            0.71      1.02 r
+  u_ctrl/ctmTdsLR_1_401/Z (an04d0)                 0.56      1.58 r
+  u_ctrl/U30/ZN (nd04d7)                           0.67      2.25 f
+  u_ctrl/U4/ZN (nr02d4)                            0.53      2.77 r
+  u_ctrl/U17/ZN (inv0d0)                           0.14      2.91 f
+  u_ctrl/U28/ZN (nr02d4)                           0.53      3.44 r
+  u_ctrl/U53/Z (an02d0)                            0.48      3.92 r
+  u_ctrl/U33/ZN (nd12d0)                           0.40      4.32 f
+  u_ctrl/U9/ZN (aoi311d2)                          0.69      5.02 r
+  u_sensor/G0_2__U0/ctmTdsLR_1_65/Z (aoim22d1)     0.28      5.29 r
+  u_sensor/G0_2__U0/U12/ZN (nr02d0)                0.12      5.41 f
+  u_sensor/G0_2__U0/cnt_reg_0_/D (sdcrq1)          0.00      5.41 f
+  data arrival time                                          5.41
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (propagated)                 0.27     50.27
+  u_sensor/G0_2__U0/cnt_reg_0_/CP (sdcrq1)         0.00     50.27 r
+  clock uncertainty                               -0.50     49.77
+  library setup time                              -0.44     49.33
+  data required time                                        49.33
+  ------------------------------------------------------------------------
+  data required time                                        49.33
+  data arrival time                                         -5.41
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.92
+
+
+1

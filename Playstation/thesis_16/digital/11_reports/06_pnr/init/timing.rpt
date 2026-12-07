@@ -1,0 +1,2159 @@
+Warning: Scenario func_ff is not configured for setup analysis: skipping. (UIC-058)
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 50
+        -report_by design
+Design : asic
+Version: W-2024.09-SP1
+Date   : Mon Dec  7 14:36:47 2026
+****************************************
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[3] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U14/ZN (inv0d2)
+                                                   0.18      2.99 r
+  u_actuators/PWM_GEN_3__pwm_inst/U3/Z (an02d1)    0.60      3.59 r
+  pwm_out[3] (out)                                 0.00      3.59 r
+  data arrival time                                          3.59
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  clock uncertainty                               -0.50     49.50
+  output external delay                           -2.00     47.50
+  data required time                                        47.50
+  ------------------------------------------------------------------------
+  data required time                                        47.50
+  data arrival time                                         -3.59
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.91
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[2] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U22/ZN (inv0d2)
+                                                   0.18      2.99 r
+  u_actuators/PWM_GEN_2__pwm_inst/U3/Z (an02d1)    0.58      3.57 r
+  pwm_out[2] (out)                                 0.00      3.57 r
+  data arrival time                                          3.57
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  clock uncertainty                               -0.50     49.50
+  output external delay                           -2.00     47.50
+  data required time                                        47.50
+  ------------------------------------------------------------------------
+  data required time                                        47.50
+  data arrival time                                         -3.57
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.93
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[1] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U22/ZN (inv0d2)
+                                                   0.18      2.98 r
+  u_actuators/PWM_GEN_1__pwm_inst/U3/Z (an02d1)    0.57      3.55 r
+  pwm_out[1] (out)                                 0.00      3.55 r
+  data arrival time                                          3.55
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  clock uncertainty                               -0.50     49.50
+  output external delay                           -2.00     47.50
+  data required time                                        47.50
+  ------------------------------------------------------------------------
+  data required time                                        47.50
+  data arrival time                                         -3.55
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.95
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: pwm_out[0] (output port clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2out_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U22/ZN (inv0d2)
+                                                   0.18      2.98 r
+  u_actuators/PWM_GEN_0__pwm_inst/U3/Z (an02d1)    0.55      3.53 r
+  pwm_out[0] (out)                                 0.00      3.54 r
+  data arrival time                                          3.54
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  clock uncertainty                               -0.50     49.50
+  output external delay                           -2.00     47.50
+  data required time                                        47.50
+  ------------------------------------------------------------------------
+  data required time                                        47.50
+  data arrival time                                         -3.54
+  ------------------------------------------------------------------------
+  slack (MET)                                               43.96
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U23/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U17/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_2_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_2_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U16/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_1_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_1_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U18/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_3_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_3_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U19/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_4_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_4_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U20/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_5_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_5_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U21/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_6_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_6_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_3__pwm_inst/U26/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/U25/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_3__pwm_inst/U6/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_3__pwm_inst/U27/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_3__pwm_inst/U24/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_3__pwm_inst/U22/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_7_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_7_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U21/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_0_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_0_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U15/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_2_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_2_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U14/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U16/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_3_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_3_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U17/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_4_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_4_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U18/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_5_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_5_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U19/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_6_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_6_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_2__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/U24/Z (buffd3)   0.31      2.81 f
+  u_actuators/PWM_GEN_2__pwm_inst/U5/Z (or04d1)    0.55      3.37 f
+  u_actuators/PWM_GEN_2__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_2__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.26 f
+  u_actuators/PWM_GEN_2__pwm_inst/U20/Z (aor22d1)
+                                                   0.23      4.50 f
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_7_/D (sdcrq1)
+                                                   0.00      4.50 f
+  data arrival time                                          4.50
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_7_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.50
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.57
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U21/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_0_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_0_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U15/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_2_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_2_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U14/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_1_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_1_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U16/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_3_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_3_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U17/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_4_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_4_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U18/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U19/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_6_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_6_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_1__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_1__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_1__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_1__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_1__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_1__pwm_inst/U20/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U21/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_0_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_0_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U15/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_2_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_2_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U14/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_1_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_1_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U16/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_3_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_3_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U17/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_4_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_4_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U18/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_5_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_5_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U19/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_6_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_6_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: freeze (input port clocked by clk)
+  Endpoint: u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: **in2reg_default**
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.23
+  input external delay                             2.00      2.23 f
+  freeze (in)                                      0.23      2.23 f
+  u_actuators/PWM_GEN_0__pwm_inst/U25/ZN (nd12d1)
+                                                   0.27      2.50 f
+  u_actuators/PWM_GEN_0__pwm_inst/U24/Z (buffd3)   0.30      2.81 f
+  u_actuators/PWM_GEN_0__pwm_inst/U5/Z (or04d1)    0.55      3.36 f
+  u_actuators/PWM_GEN_0__pwm_inst/U26/ZN (nr04d2)
+                                                   0.79      4.15 r
+  u_actuators/PWM_GEN_0__pwm_inst/U23/ZN (inv0d2)
+                                                   0.11      4.25 f
+  u_actuators/PWM_GEN_0__pwm_inst/U20/Z (aor22d1)
+                                                   0.23      4.49 f
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_7_/D (sdcrq1)
+                                                   0.00      4.49 f
+  data arrival time                                          4.49
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_7_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.49
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.58
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ctrl/prescale_cnt_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_0_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_0_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U6/U1_1_1/CO (ah01d1)                     0.38      1.03 f
+  u_ctrl/U6/U1_1_2/CO (ah01d1)                     0.38      1.41 f
+  u_ctrl/U6/U1_1_3/CO (ah01d1)                     0.38      1.79 f
+  u_ctrl/U6/U1_1_4/CO (ah01d1)                     0.38      2.17 f
+  u_ctrl/U6/U1_1_5/CO (ah01d1)                     0.38      2.55 f
+  u_ctrl/U6/U1_1_6/CO (ah01d1)                     0.38      2.93 f
+  u_ctrl/U6/U1_1_7/CO (ah01d1)                     0.38      3.31 f
+  u_ctrl/U6/U1_1_8/CO (ah01d1)                     0.37      3.68 f
+  u_ctrl/U6/U2/Z (xr02d1)                          0.32      4.00 f
+  u_ctrl/U61/Z (an02d1)                            0.20      4.20 f
+  u_ctrl/prescale_cnt_reg_9_/D (sdcrq1)            0.00      4.20 f
+  data arrival time                                          4.20
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_ctrl/prescale_cnt_reg_9_/CP (sdcrq1)           0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.20
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.87
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U25/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_0_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U26/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U27/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_2_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U28/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_3_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U29/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_4_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_4_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U30/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_5_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_5_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U31/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_6_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_6_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_1__U1/sensor_sel_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U35/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U34/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_1__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_1__U1/U17/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_1__U1/U32/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_1__U1/sensor_sel_reg_7_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_1__U1/sensor_sel_reg_7_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U38/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_0__U1/U24/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_0__U1/sensor_sel_reg_0_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_0__U1/sensor_sel_reg_0_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U38/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_0__U1/U25/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_0__U1/sensor_sel_reg_1_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_0__U1/sensor_sel_reg_1_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U38/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_0__U1/U26/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_0__U1/sensor_sel_reg_2_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_0__U1/sensor_sel_reg_2_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U38/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_0__U1/U27/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_0__U1/sensor_sel_reg_3_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_0__U1/sensor_sel_reg_3_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+
+  Startpoint: u_ctrl/prescale_cnt_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_sensor/G1_0__U1/sensor_sel_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: func_ss_m
+  Corner: ss_125c
+  Scenario: func_ss
+  Path Group: clk
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock clk (rise edge)                            0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  u_ctrl/prescale_cnt_reg_4_/CP (sdcrq1)           0.00      0.00 r
+  u_ctrl/prescale_cnt_reg_4_/Q (sdcrq1)            0.65      0.65 f
+  u_ctrl/U32/ZN (nr02d1)                           0.15      0.80 r
+  u_ctrl/U72/Z (an04d1)                            0.31      1.11 r
+  u_ctrl/U30/ZN (nd04d2)                           0.46      1.57 f
+  u_ctrl/U4/ZN (nr02d1)                            0.31      1.88 r
+  u_ctrl/U17/ZN (inv0d0)                           0.18      2.06 f
+  u_ctrl/U28/ZN (nr02d1)                           0.33      2.39 r
+  u_ctrl/U53/Z (an02d1)                            0.30      2.69 r
+  u_ctrl/U38/ZN (nd02d1)                           0.11      2.80 f
+  u_ctrl/U36/ZN (aoi31d2)                          0.67      3.47 r
+  u_sensor/G1_0__U1/U18/Z (an02d2)                 0.34      3.82 r
+  u_sensor/G1_0__U1/U16/ZN (nr02d2)                0.13      3.94 f
+  u_sensor/G1_0__U1/U28/Z (aor22d1)                0.24      4.18 f
+  u_sensor/G1_0__U1/sensor_sel_reg_4_/D (sdcrq1)   0.00      4.18 f
+  data arrival time                                          4.18
+
+  clock clk (rise edge)                           50.00     50.00
+  clock network delay (ideal)                      0.00     50.00
+  u_sensor/G1_0__U1/sensor_sel_reg_4_/CP (sdcrq1)
+                                                   0.00     50.00 r
+  clock uncertainty                               -0.50     49.50
+  library setup time                              -0.43     49.07
+  data required time                                        49.07
+  ------------------------------------------------------------------------
+  data required time                                        49.07
+  data arrival time                                         -4.18
+  ------------------------------------------------------------------------
+  slack (MET)                                               44.89
+
+
+1
