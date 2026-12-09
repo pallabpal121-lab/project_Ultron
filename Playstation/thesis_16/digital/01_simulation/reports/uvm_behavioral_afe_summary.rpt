@@ -1,0 +1,8 @@
+UVM_INFO /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/tests/asic_behavioral_afe_test.sv(109) @ 300525000: uvm_test_top [AFE_MODE0_PASS] Mode 0: U1/U2 active on 100 samples; PWM active on 56 samples
+UVM_INFO /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/tests/asic_behavioral_afe_test.sv(116) @ 600525000: uvm_test_top [AFE_MODE1_PASS] Mode 1: U1 isolated and U2 active on 100 samples
+UVM_INFO /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/tests/asic_behavioral_afe_test.sv(138) @ 600525000: uvm_test_top [AFE_UVM_PASS] Behavioral AFE/ADC plus ASIC UVM integration test passed.
+UVM_ERROR :    0
+UVM_FATAL :    0
+[AFE_MODE0_PASS]     1
+[AFE_MODE1_PASS]     1
+[AFE_UVM_PASS]     1

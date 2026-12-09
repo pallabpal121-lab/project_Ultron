@@ -1,0 +1,4059 @@
+===============================================================================
+Module : afe_adc_behavioral_model
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 64.65  91.67  66.67  25.27 --      75.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/01_simulation/../../mixed_signal/00_testbenches/afe_adc_behavioral_model.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME              
+ 64.65  91.67  66.67  25.27 --      75.00 top_afe.afe_model 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : afe_adc_behavioral_model
+
+             Line No.   Total   Covered  Percent
+TOTAL                       36       33    91.67
+ROUTINE            46       17       15    88.24
+ALWAYS             73       11       11   100.00
+INITIAL           102        2        1    50.00
+ALWAYS            107        6        6   100.00
+
+45                              begin
+46         1/1                      selected_count = 0;
+47         1/1                      selected_voltage_sum = 0;
+48         1/1                      for (i = 0; i < 8; i = i + 1) begin
+49         1/1                          if (selection[i]) begin
+50         1/1                              selected_count = selected_count + 1;
+51         1/1                              selected_voltage_sum =
+52                                              selected_voltage_sum +
+53                                              sensor_values_mv[(sensor_offset + i) * 12 +: 12];
+54                                      end
+                        MISSING_ELSE
+55                                  end
+56                      
+57         1/1                      reference_mv = VDDA_MV - VSSA_MV;
+58         1/1                      adc_code = 0;
+59         1/1                      if ((selected_count > 0) && (reference_mv > 0) && (gain_den > 0)) begin
+60         1/1                          input_mv = selected_voltage_sum / selected_count;
+61         1/1                          output_mv = ((input_mv * gain_num) + (gain_den / 2)) / gain_den;
+62         1/1                          if (output_mv > reference_mv)
+63         0/1     ==>                      output_mv = reference_mv;
+                        MISSING_ELSE
+64         1/1                          adc_code = ((output_mv * ADC_SCALE) + (reference_mv / 2)) / reference_mv;
+65         1/1                          if (adc_code > ADC_MAX_CODE)
+66         0/1     ==>                      adc_code = ADC_MAX_CODE;
+                        MISSING_ELSE
+67                                  end
+                        MISSING_ELSE
+68         1/1                      adc_code_for_selection = adc_code >> ADC_OUTPUT_SHIFT;
+69                              end
+70                          endfunction
+71                      
+72                          always_comb begin
+73         1/1                  pressure_u2 = 8'd0;
+74         1/1                  pressure_u1 = 8'd0;
+75         1/1                  temperature_u2 = 8'd0;
+76         1/1                  temperature_u1 = 8'd0;
+77                      
+78         1/1                  if (mode == 1'b0) begin
+79         1/1                      pressure_u2 = adc_code_for_selection(
+80                                      {4'b0, sensor_sel[3:0]}, pressure_sensor_mv, 0, PRESSURE_GAIN_NUM, PRESSURE_GAIN_DEN
+81                                  );
+82         1/1                      pressure_u1 = adc_code_for_selection(
+83                                      {4'b0, sensor_sel[7:4]}, pressure_sensor_mv, 4, PRESSURE_GAIN_NUM, PRESSURE_GAIN_DEN
+84                                  );
+85         1/1                      temperature_u2 = adc_code_for_selection(
+86                                      {4'b0, sensor_sel[11:8]}, temperature_sensor_mv, 0, TEMP_GAIN_NUM, TEMP_GAIN_DEN
+87                                  );
+88         1/1                      temperature_u1 = adc_code_for_selection(
+89                                      {4'b0, sensor_sel[15:12]}, temperature_sensor_mv, 4, TEMP_GAIN_NUM, TEMP_GAIN_DEN
+90                                  );
+91                              end else begin
+92         1/1                      pressure_u2 = adc_code_for_selection(
+93                                      sensor_sel[7:0], pressure_sensor_mv, 0, PRESSURE_GAIN_NUM, PRESSURE_GAIN_DEN
+94                                  );
+95         1/1                      temperature_u2 = adc_code_for_selection(
+96                                      sensor_sel[15:8], temperature_sensor_mv, 0, TEMP_GAIN_NUM, TEMP_GAIN_DEN
+97                                  );
+98                              end
+99                          end
+100                     
+101                         initial begin
+102        1/1                  if ((VDD_DIGITAL_MV <= 0) || (VDDA_MV <= VSSA_MV))
+103        0/1     ==>              $fatal(1, "Behavioral AFE requires valid, separately powered digital and analog rails");
+                        MISSING_ELSE
+104                         end
+105                     
+106                         always_ff @(posedge clk or posedge rst) begin
+107        1/1                  if (rst) begin
+108        1/1                      data_valid  <= 1'b0;
+109        1/1                      digital_data <= 32'd0;
+110                             end else begin
+111        1/1                      data_valid <= sample_strobe;
+112        1/1                      if (sample_strobe)
+113        1/1                          digital_data <= {temperature_u1, temperature_u2, pressure_u1, pressure_u2};
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : afe_adc_behavioral_model
+
+               Total   Covered  Percent
+Conditions          6        4    66.67
+Logical             6        4    66.67
+Non-Logical         0        0
+Event               0        0
+
+ LINE       59
+ EXPRESSION ((selected_count > 0) && (reference_mv > 0) && (gain_den > 0))
+             ----------1---------    ---------2--------    -------3------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Not Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       78
+ EXPRESSION (mode == 1'b0)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : afe_adc_behavioral_model
+                Total Covered Percent 
+Totals          13    4       30.77   
+Total Bits      554   140     25.27   
+Total Bits 0->1 277   70      25.27   
+Total Bits 1->0 277   70      25.27   
+
+                             
+Ports          9   3  33.33  
+Port Bits      490 86 17.55  
+Port Bits 0->1 245 43 17.55  
+Port Bits 1->0 245 43 17.55  
+
+                              
+Signals          4  1  25.00  
+Signal Bits      64 54 84.38  
+Signal Bits 0->1 32 27 84.38  
+Signal Bits 1->0 32 27 84.38  
+
+Port Details
+                            Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                         Yes    Yes         Yes         INPUT     
+rst                         No     Yes         No          INPUT     
+mode                        No     No          Yes         INPUT     
+sensor_sel[2:0]             Yes    Yes         Yes         INPUT     
+sensor_sel[3]               No     No          No          INPUT     
+sensor_sel[6:4]             Yes    Yes         Yes         INPUT     
+sensor_sel[7]               No     No          No          INPUT     
+sensor_sel[10:8]            Yes    Yes         Yes         INPUT     
+sensor_sel[11]              No     No          No          INPUT     
+sensor_sel[14:12]           Yes    Yes         Yes         INPUT     
+sensor_sel[15]              No     No          No          INPUT     
+sample_strobe               Yes    Yes         Yes         INPUT     
+pressure_sensor_mv[95:0]    No     No          No          INPUT     
+temperature_sensor_mv[95:0] No     No          No          INPUT     
+data_valid                  Yes    Yes         Yes         OUTPUT    
+digital_data[6:0]           Yes    Yes         Yes         OUTPUT    
+digital_data[7]             No     No          No          OUTPUT    
+digital_data[11:8]          Yes    Yes         Yes         OUTPUT    
+digital_data[12]            No     No          No          OUTPUT    
+digital_data[23:13]         Yes    Yes         Yes         OUTPUT    
+digital_data[24]            No     No          No          OUTPUT    
+digital_data[25]            Yes    Yes         Yes         OUTPUT    
+digital_data[26]            No     No          No          OUTPUT    
+digital_data[27]            Yes    Yes         Yes         OUTPUT    
+digital_data[28]            No     No          No          OUTPUT    
+digital_data[31:29]         Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                    Toggle Toggle 1->0 Toggle 0->1 
+pressure_u2[6:0]    Yes    Yes         Yes         
+pressure_u2[7]      No     No          No          
+pressure_u1[3:0]    Yes    Yes         Yes         
+pressure_u1[4]      No     No          No          
+pressure_u1[7:5]    Yes    Yes         Yes         
+temperature_u2[7:0] Yes    Yes         Yes         
+temperature_u1[0]   No     No          No          
+temperature_u1[1]   Yes    Yes         Yes         
+temperature_u1[2]   No     No          No          
+temperature_u1[3]   Yes    Yes         Yes         
+temperature_u1[4]   No     No          No          
+temperature_u1[7:5] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : afe_adc_behavioral_model
+         Line No. Total Covered Percent 
+Branches          12    9       75.00   
+IF       78       2     2       100.00  
+IF       102      2     1       50.00   
+IF       107      3     3       100.00  
+IF       59       5     3       60.00   
+
+
+78                 if (mode == 1'b0) begin
+                   -1-  
+79                     pressure_u2 = adc_code_for_selection(
+                       ==>
+80                         {4'b0, sensor_sel[3:0]}, pressure_sensor_mv, 0, PRESSURE_GAIN_NUM, PRESSURE_GAIN_DEN
+81                     );
+82                     pressure_u1 = adc_code_for_selection(
+83                         {4'b0, sensor_sel[7:4]}, pressure_sensor_mv, 4, PRESSURE_GAIN_NUM, PRESSURE_GAIN_DEN
+84                     );
+85                     temperature_u2 = adc_code_for_selection(
+86                         {4'b0, sensor_sel[11:8]}, temperature_sensor_mv, 0, TEMP_GAIN_NUM, TEMP_GAIN_DEN
+87                     );
+88                     temperature_u1 = adc_code_for_selection(
+89                         {4'b0, sensor_sel[15:12]}, temperature_sensor_mv, 4, TEMP_GAIN_NUM, TEMP_GAIN_DEN
+90                     );
+91                 end else begin
+92                     pressure_u2 = adc_code_for_selection(
+                       ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+102                if ((VDD_DIGITAL_MV <= 0) || (VDDA_MV <= VSSA_MV))
+                   -1-  
+103                    $fatal(1, "Behavioral AFE requires valid, separately powered digital and analog rails");
+                       ==>
+                       MISSING_ELSE
+                       ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+107                if (rst) begin
+                   -1-  
+108                    data_valid  <= 1'b0;
+                       ==>
+109                    digital_data <= 32'd0;
+110                end else begin
+111                    data_valid <= sample_strobe;
+112                    if (sample_strobe)
+                       -2-  
+113                        digital_data <= {temperature_u1, temperature_u2, pressure_u1, pressure_u2};
+                           ==>
+                           MISSING_ELSE
+                           ==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+59                     if ((selected_count > 0) && (reference_mv > 0) && (gain_den > 0)) begin
+                       -1-  
+60                         input_mv = selected_voltage_sum / selected_count;
+61                         output_mv = ((input_mv * gain_num) + (gain_den / 2)) / gain_den;
+62                         if (output_mv > reference_mv)
+                           -2-  
+63                             output_mv = reference_mv;
+                               ==>
+                               MISSING_ELSE
+                               ==>
+64                         adc_code = ((output_mv * ADC_SCALE) + (reference_mv / 2)) / reference_mv;
+65                         if (adc_code > ADC_MAX_CODE)
+                           -3-  
+66                             adc_code = ADC_MAX_CODE;
+                               ==>
+                               MISSING_ELSE
+                               ==>
+67                     end
+                       MISSING_ELSE
+                       ==>
+
+Branches:
+
+-1- -2- -3- Status      
+1   1   -   Not Covered 
+1   0   -   Covered     
+1   -   1   Not Covered 
+1   -   0   Covered     
+0   -   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.afe_model
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 64.65  91.67  66.67  25.27 --      75.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 64.65  91.67  66.67  25.27 --      75.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                     
+ 64.65  91.67  66.67  25.27 --      75.00 afe_adc_behavioral_model 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 75.94 100.00 100.00   3.75 --     100.00 top_afe 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : controller
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 68.37 100.00  53.33  62.07 --      58.06 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME               
+ 68.37 100.00  53.33  62.07 --      58.06 top_afe.dut.u_ctrl 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : controller
+
+             Line No.   Total   Covered  Percent
+TOTAL                       23       23   100.00
+ALWAYS            105        5        5   100.00
+ALWAYS            117        4        4   100.00
+ALWAYS            129       14       14   100.00
+
+104                         always @(posedge clk or posedge rst) begin
+105        1/1                  if (rst) begin
+106        1/1                      prescale_cnt <= 10'd0;
+107        1/1                  end else if (base_tick) begin
+108        1/1                      prescale_cnt <= 10'd0;
+109                             end else begin
+110        1/1                      prescale_cnt <= prescale_cnt + 10'd1;
+111                             end
+112                         end
+113                     
+114                         // 4-bit binary divider incremented at base_tick (20 kHz / 2, 4, 8, 16)
+115                         reg [3:0] clk_div_cnt;
+116                         always @(posedge clk or posedge rst) begin
+117        1/1                  if (rst)
+118        1/1                      clk_div_cnt <= 4'd0;
+119        1/1                  else if (base_tick)
+120        1/1                      clk_div_cnt <= clk_div_cnt + 4'd1;
+                        MISSING_ELSE
+121                         end
+122                     
+123                         reg [1:0] sel_reg_0;
+124                         reg [1:0] sel_reg_1;
+125                         reg [1:0] sel_reg_2;
+126                         reg [1:0] sel_reg_3;
+127                     
+128                         always @(posedge clk or posedge rst) begin
+129        1/1                  if (rst) begin
+130        1/1                      sel_reg_0 <= 2'd0;
+131        1/1                      sel_reg_1 <= 2'd0;
+132        1/1                      sel_reg_2 <= 2'd0;
+133        1/1                      sel_reg_3 <= 2'd0;
+134        1/1                      mode_out  <= 1'b0;
+135                             end else begin
+136        1/1                      if (cfg_wr) begin
+137        1/1                          case (lane_sel)
+138        1/1                              2'd0: sel_reg_0 <= f_sel;
+139        1/1                              2'd1: sel_reg_1 <= f_sel;
+140        1/1                              2'd2: sel_reg_2 <= f_sel;
+141        1/1                              2'd3: sel_reg_3 <= f_sel;
+                   ==>  MISSING_DEFAULT
+142                                     endcase
+143                                 end
+                        MISSING_ELSE
+144        1/1                      if (mode_wr)
+145        1/1                          mode_out <= mode_in;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : controller
+
+               Total   Covered  Percent
+Conditions         90       48    53.33
+Logical            90       48    53.33
+Non-Logical         0        0
+Event               0        0
+
+ LINE       102
+ EXPRESSION (prescale_cnt == PRESCALE_MAX)
+            ---------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       150
+ EXPRESSION (base_tick && (clk_div_cnt[0] == 1'b0))
+             ----1----    ------------2-----------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       150
+ SUB-EXPRESSION (clk_div_cnt[0] == 1'b0)
+                ------------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       151
+ EXPRESSION (base_tick && (clk_div_cnt[1:0] == 2'b0))
+             ----1----    -------------2------------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       151
+ SUB-EXPRESSION (clk_div_cnt[1:0] == 2'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       152
+ EXPRESSION (base_tick && (clk_div_cnt[2:0] == 3'b0))
+             ----1----    -------------2------------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       152
+ SUB-EXPRESSION (clk_div_cnt[2:0] == 3'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       153
+ EXPRESSION (base_tick && (clk_div_cnt[3:0] == 4'b0))
+             ----1----    -------------2------------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       153
+ SUB-EXPRESSION (clk_div_cnt[3:0] == 4'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ EXPRESSION ((LANE_CTRL[0].sel == 2'b0) ? tick_tap0 : ((LANE_CTRL[0].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[0].sel == 2'd2) ? tick_tap2 : tick_tap3)))
+             -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[0].sel == 2'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[0].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[0].sel == 2'd2) ? tick_tap2 : tick_tap3))
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[0].sel == 2'b1)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[0].sel == 2'd2) ? tick_tap2 : tick_tap3)
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[0].sel == 2'd2)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       170
+ EXPRESSION (LANE_CTRL[0].tick && LANE_CTRL[0].lane_active && ((!freeze)))
+             --------1--------    ------------2-----------    -----3-----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Not Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       165
+ EXPRESSION ((LANE_CTRL[1].sel == 2'b0) ? tick_tap0 : ((LANE_CTRL[1].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[1].sel == 2'd2) ? tick_tap2 : tick_tap3)))
+             -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[1].sel == 2'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[1].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[1].sel == 2'd2) ? tick_tap2 : tick_tap3))
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[1].sel == 2'b1)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[1].sel == 2'd2) ? tick_tap2 : tick_tap3)
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[1].sel == 2'd2)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       170
+ EXPRESSION (LANE_CTRL[1].tick && LANE_CTRL[1].lane_active && ((!freeze)))
+             --------1--------    ------------2-----------    -----3-----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Not Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       163
+ SUB-EXPRESSION (mode_out == 1'b0)
+                ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ EXPRESSION ((LANE_CTRL[2].sel == 2'b0) ? tick_tap0 : ((LANE_CTRL[2].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[2].sel == 2'd2) ? tick_tap2 : tick_tap3)))
+             -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[2].sel == 2'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[2].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[2].sel == 2'd2) ? tick_tap2 : tick_tap3))
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[2].sel == 2'b1)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[2].sel == 2'd2) ? tick_tap2 : tick_tap3)
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[2].sel == 2'd2)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       170
+ EXPRESSION (LANE_CTRL[2].tick && LANE_CTRL[2].lane_active && ((!freeze)))
+             --------1--------    ------------2-----------    -----3-----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       163
+ SUB-EXPRESSION (mode_out == 1'b0)
+                ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ EXPRESSION ((LANE_CTRL[3].sel == 2'b0) ? tick_tap0 : ((LANE_CTRL[3].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[3].sel == 2'd2) ? tick_tap2 : tick_tap3)))
+             -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[3].sel == 2'b0)
+                -------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[3].sel == 2'b1) ? tick_tap1 : ((LANE_CTRL[3].sel == 2'd2) ? tick_tap2 : tick_tap3))
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[3].sel == 2'b1)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION ((LANE_CTRL[3].sel == 2'd2) ? tick_tap2 : tick_tap3)
+                 -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       165
+ SUB-EXPRESSION (LANE_CTRL[3].sel == 2'd2)
+                -------------1------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       170
+ EXPRESSION (LANE_CTRL[3].tick && LANE_CTRL[3].lane_active && ((!freeze)))
+             --------1--------    ------------2-----------    -----3-----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : controller
+                Total Covered Percent 
+Totals          33    16      48.48   
+Total Bits      116   72      62.07   
+Total Bits 0->1 58    36      62.07   
+Total Bits 1->0 58    36      62.07   
+
+                            
+Ports          10 6  60.00  
+Port Bits      30 25 83.33  
+Port Bits 0->1 15 13 86.67  
+Port Bits 1->0 15 12 80.00  
+
+                              
+Signals          23 10 43.48  
+Signal Bits      86 47 54.65  
+Signal Bits 0->1 43 23 53.49  
+Signal Bits 1->0 43 24 55.81  
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+rst               No     Yes         No          INPUT     
+cfg_wr            Yes    Yes         Yes         INPUT     
+lane_sel[1:0]     Yes    Yes         Yes         INPUT     
+f_sel[0]          Yes    Yes         Yes         INPUT     
+f_sel[1]          No     No          Yes         INPUT     
+mode_wr           Yes    Yes         Yes         INPUT     
+mode_in           Yes    Yes         Yes         INPUT     
+mode_out          No     No          Yes         OUTPUT    
+freeze            No     No          No          INPUT     
+lane_tick_en[3:0] Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                         Toggle Toggle 1->0 Toggle 0->1 
+prescale_cnt[9:0]        Yes    Yes         Yes         
+base_tick                Yes    Yes         Yes         
+clk_div_cnt[2:0]         Yes    Yes         Yes         
+clk_div_cnt[3]           No     No          Yes         
+sel_reg_0[1:0]           No     No          No          
+sel_reg_1[1:0]           No     No          No          
+sel_reg_2[1:0]           No     No          No          
+sel_reg_3[1:0]           No     No          No          
+tick_tap0                Yes    Yes         Yes         
+tick_tap1                Yes    Yes         Yes         
+tick_tap2                Yes    Yes         Yes         
+tick_tap3                Yes    Yes         Yes         
+LANE_CTRL[0].sel[1:0]    No     No          No          
+LANE_CTRL[0].lane_active No     No          No          
+LANE_CTRL[0].tick        Yes    Yes         Yes         
+LANE_CTRL[1].sel[1:0]    No     No          No          
+LANE_CTRL[1].lane_active No     No          No          
+LANE_CTRL[1].tick        Yes    Yes         Yes         
+LANE_CTRL[2].sel[1:0]    No     No          No          
+LANE_CTRL[2].lane_active No     Yes         No          
+LANE_CTRL[2].tick        Yes    Yes         Yes         
+LANE_CTRL[3].sel[1:0]    No     No          No          
+LANE_CTRL[3].lane_active No     Yes         No          
+LANE_CTRL[3].tick        Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : controller
+         Line No. Total Covered Percent 
+Branches          31    18      58.06   
+TERNARY  165      4     1       25.00   
+TERNARY  165      4     1       25.00   
+TERNARY  165      4     1       25.00   
+TERNARY  165      4     1       25.00   
+IF       105      3     3       100.00  
+IF       117      3     3       100.00  
+IF       129      9     8       88.89   
+
+
+165                    wire tick = (sel == 2'd0) ? tick_tap0 :
+                                                 -1-  
+                                                 ==>  
+166                                (sel == 2'd1) ? tick_tap1 :
+                                                 -2-  
+                                                 ==>  
+167                                (sel == 2'd2) ? tick_tap2 :
+                                                 -3-  
+                                                 ==>  
+                                                 ==>  
+
+Branches:
+
+-1- -2- -3- Status      
+1   -   -   Covered     
+0   1   -   Not Covered 
+0   0   1   Not Covered 
+0   0   0   Not Covered 
+
+
+165                    wire tick = (sel == 2'd0) ? tick_tap0 :
+                                                 -1-  
+                                                 ==>  
+166                                (sel == 2'd1) ? tick_tap1 :
+                                                 -2-  
+                                                 ==>  
+167                                (sel == 2'd2) ? tick_tap2 :
+                                                 -3-  
+                                                 ==>  
+                                                 ==>  
+
+Branches:
+
+-1- -2- -3- Status      
+1   -   -   Covered     
+0   1   -   Not Covered 
+0   0   1   Not Covered 
+0   0   0   Not Covered 
+
+
+165                    wire tick = (sel == 2'd0) ? tick_tap0 :
+                                                 -1-  
+                                                 ==>  
+166                                (sel == 2'd1) ? tick_tap1 :
+                                                 -2-  
+                                                 ==>  
+167                                (sel == 2'd2) ? tick_tap2 :
+                                                 -3-  
+                                                 ==>  
+                                                 ==>  
+
+Branches:
+
+-1- -2- -3- Status      
+1   -   -   Covered     
+0   1   -   Not Covered 
+0   0   1   Not Covered 
+0   0   0   Not Covered 
+
+
+165                    wire tick = (sel == 2'd0) ? tick_tap0 :
+                                                 -1-  
+                                                 ==>  
+166                                (sel == 2'd1) ? tick_tap1 :
+                                                 -2-  
+                                                 ==>  
+167                                (sel == 2'd2) ? tick_tap2 :
+                                                 -3-  
+                                                 ==>  
+                                                 ==>  
+
+Branches:
+
+-1- -2- -3- Status      
+1   -   -   Covered     
+0   1   -   Not Covered 
+0   0   1   Not Covered 
+0   0   0   Not Covered 
+
+
+105                if (rst) begin
+                   -1-  
+106                    prescale_cnt <= 10'd0;
+                       ==>
+107                end else if (base_tick) begin
+                            -2-  
+108                    prescale_cnt <= 10'd0;
+                       ==>
+109                end else begin
+110                    prescale_cnt <= prescale_cnt + 10'd1;
+                       ==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+117                if (rst)
+                   -1-  
+118                    clk_div_cnt <= 4'd0;
+                       ==>
+119                else if (base_tick)
+                        -2-  
+120                    clk_div_cnt <= clk_div_cnt + 4'd1;
+                       ==>
+                       MISSING_ELSE
+                       ==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+129                if (rst) begin
+                   -1-  
+130                    sel_reg_0 <= 2'd0;
+                       ==>
+131                    sel_reg_1 <= 2'd0;
+132                    sel_reg_2 <= 2'd0;
+133                    sel_reg_3 <= 2'd0;
+134                    mode_out  <= 1'b0;
+135                end else begin
+136                    if (cfg_wr) begin
+                       -2-  
+137                        case (lane_sel)
+                           -3-  
+138                            2'd0: sel_reg_0 <= f_sel;
+                               ==>
+139                            2'd1: sel_reg_1 <= f_sel;
+                               ==>
+140                            2'd2: sel_reg_2 <= f_sel;
+                               ==>
+141                            2'd3: sel_reg_3 <= f_sel;
+                               ==>
+                               MISSING_DEFAULT
+                               ==>
+142                        endcase
+143                    end
+                       MISSING_ELSE
+                       ==>
+144                    if (mode_wr)
+                       -4-  
+145                        mode_out <= mode_in;
+                           ==>
+                           MISSING_ELSE
+                           ==>
+
+Branches:
+
+-1- -2- -3-             -4- Status      
+1   -   -               -   Covered     
+0   1   2'b0            -   Covered     
+0   1   2'b1            -   Covered     
+0   1   2'd2            -   Covered     
+0   1   2'd3            -   Covered     
+0   1   MISSING_DEFAULT -   Not Covered 
+0   0   -               -   Covered     
+0   -   -               1   Covered     
+0   -   -               0   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_ctrl
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 68.37 100.00  53.33  62.07 --      58.06 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 68.37 100.00  53.33  62.07 --      58.06 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME       
+ 68.37 100.00  53.33  62.07 --      58.06 controller 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME 
+ 95.40 100.00 --      86.21 --     100.00 dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : addr_counter
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 73.33 100.00  50.00  63.33 --      80.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                          
+ 69.17 100.00  50.00  46.67 --      80.00 top_afe.dut.u_sensor.G1[0].U1 
+ 69.17 100.00  50.00  46.67 --      80.00 top_afe.dut.u_sensor.G1[1].U1 
+ 77.50 100.00  50.00  80.00 --      80.00 top_afe.dut.u_sensor.G0[0].U0 
+ 77.50 100.00  50.00  80.00 --      80.00 top_afe.dut.u_sensor.G0[1].U0 
+ 77.50 100.00  50.00  80.00 --      80.00 top_afe.dut.u_sensor.G0[2].U0 
+ 77.50 100.00  50.00  80.00 --      80.00 top_afe.dut.u_sensor.G0[3].U0 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : addr_counter
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : addr_counter ( parameter WIDTH=2,MAX_COUNT=3 ) 
+Cond Coverage for Module self-instances : 
+top_afe.dut.u_sensor.G0[0].U0
+----------------
+SCORE  COND   
+ 77.50  50.00 
+
+top_afe.dut.u_sensor.G0[1].U0
+----------------
+SCORE  COND   
+ 77.50  50.00 
+
+top_afe.dut.u_sensor.G0[2].U0
+----------------
+SCORE  COND   
+ 77.50  50.00 
+
+top_afe.dut.u_sensor.G0[3].U0
+----------------
+SCORE  COND   
+ 77.50  50.00 
+
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : addr_counter ( parameter WIDTH=3,MAX_COUNT=7 ) 
+Cond Coverage for Module self-instances : 
+top_afe.dut.u_sensor.G1[0].U1
+----------------
+SCORE  COND   
+ 69.17  50.00 
+
+top_afe.dut.u_sensor.G1[1].U1
+----------------
+SCORE  COND   
+ 69.17  50.00 
+
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : addr_counter ( parameter WIDTH=2,MAX_COUNT=3 ) 
+Toggle Coverage for Module self-instances : 
+top_afe.dut.u_sensor.G0[0].U0
+----------------
+SCORE  TOGGLE 
+ 77.50  80.00 
+
+top_afe.dut.u_sensor.G0[1].U0
+----------------
+SCORE  TOGGLE 
+ 77.50  80.00 
+
+top_afe.dut.u_sensor.G0[2].U0
+----------------
+SCORE  TOGGLE 
+ 77.50  80.00 
+
+top_afe.dut.u_sensor.G0[3].U0
+----------------
+SCORE  TOGGLE 
+ 77.50  80.00 
+
+                Total Covered Percent 
+Totals          6     3       50.00   
+Total Bits      20    16      80.00   
+Total Bits 0->1 10    7       70.00   
+Total Bits 1->0 10    9       90.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      16 12 75.00  
+Port Bits 0->1 8  5  62.50  
+Port Bits 1->0 8  7  87.50  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      4 4 100.00 
+Signal Bits 0->1 2 2 100.00 
+Signal Bits 1->0 2 2 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     Yes         No          INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[2:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]   No     No          No          OUTPUT    
+
+Signal Details
+         Toggle Toggle 1->0 Toggle 0->1 
+cnt[1:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : addr_counter ( parameter WIDTH=3,MAX_COUNT=7 ) 
+Toggle Coverage for Module self-instances : 
+top_afe.dut.u_sensor.G1[0].U1
+----------------
+SCORE  TOGGLE 
+ 69.17  46.67 
+
+top_afe.dut.u_sensor.G1[1].U1
+----------------
+SCORE  TOGGLE 
+ 69.17  46.67 
+
+                Total Covered Percent 
+Totals          6     2       33.33   
+Total Bits      30    14      46.67   
+Total Bits 0->1 15    8       53.33   
+Total Bits 1->0 15    6       40.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      24 11 45.83  
+Port Bits 0->1 12 6  50.00  
+Port Bits 1->0 12 5  41.67  
+
+                            
+Signals          1 0 0.00   
+Signal Bits      6 3 50.00  
+Signal Bits 0->1 3 2 66.67  
+Signal Bits 1->0 3 1 33.33  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     No          Yes         INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[1:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[2]   No     No          Yes         OUTPUT    
+sensor_sel[7:3] No     No          No          OUTPUT    
+
+Signal Details
+       Toggle Toggle 1->0 Toggle 0->1 
+cnt[0] Yes    Yes         Yes         
+cnt[1] No     No          Yes         
+cnt[2] No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : addr_counter
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor.G1[0].U1
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 69.17 100.00  50.00  46.67 --      80.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 69.17 100.00  50.00  46.67 --      80.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME         
+ 73.33 100.00  50.00  63.33 --      80.00 addr_counter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 86.52 --     100.00  59.55 --     100.00 u_sensor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_sensor.G1[0].U1
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_sensor.G1[0].U1
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_sensor.G1[0].U1
+                Total Covered Percent 
+Totals          6     2       33.33   
+Total Bits      30    14      46.67   
+Total Bits 0->1 15    8       53.33   
+Total Bits 1->0 15    6       40.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      24 11 45.83  
+Port Bits 0->1 12 6  50.00  
+Port Bits 1->0 12 5  41.67  
+
+                            
+Signals          1 0 0.00   
+Signal Bits      6 3 50.00  
+Signal Bits 0->1 3 2 66.67  
+Signal Bits 1->0 3 1 33.33  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     No          Yes         INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[1:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[2]   No     No          Yes         OUTPUT    
+sensor_sel[7:3] No     No          No          OUTPUT    
+
+Signal Details
+       Toggle Toggle 1->0 Toggle 0->1 
+cnt[0] Yes    Yes         Yes         
+cnt[1] No     No          Yes         
+cnt[2] No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_sensor.G1[0].U1
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor.G1[1].U1
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 69.17 100.00  50.00  46.67 --      80.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 69.17 100.00  50.00  46.67 --      80.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME         
+ 73.33 100.00  50.00  63.33 --      80.00 addr_counter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 86.52 --     100.00  59.55 --     100.00 u_sensor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_sensor.G1[1].U1
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_sensor.G1[1].U1
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_sensor.G1[1].U1
+                Total Covered Percent 
+Totals          6     2       33.33   
+Total Bits      30    14      46.67   
+Total Bits 0->1 15    8       53.33   
+Total Bits 1->0 15    6       40.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      24 11 45.83  
+Port Bits 0->1 12 6  50.00  
+Port Bits 1->0 12 5  41.67  
+
+                            
+Signals          1 0 0.00   
+Signal Bits      6 3 50.00  
+Signal Bits 0->1 3 2 66.67  
+Signal Bits 1->0 3 1 33.33  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     No          Yes         INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[1:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[2]   No     No          Yes         OUTPUT    
+sensor_sel[7:3] No     No          No          OUTPUT    
+
+Signal Details
+       Toggle Toggle 1->0 Toggle 0->1 
+cnt[0] Yes    Yes         Yes         
+cnt[1] No     No          Yes         
+cnt[2] No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_sensor.G1[1].U1
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor.G0[0].U0
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME         
+ 73.33 100.00  50.00  63.33 --      80.00 addr_counter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 86.52 --     100.00  59.55 --     100.00 u_sensor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_sensor.G0[0].U0
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_sensor.G0[0].U0
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_sensor.G0[0].U0
+                Total Covered Percent 
+Totals          6     3       50.00   
+Total Bits      20    16      80.00   
+Total Bits 0->1 10    7       70.00   
+Total Bits 1->0 10    9       90.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      16 12 75.00  
+Port Bits 0->1 8  5  62.50  
+Port Bits 1->0 8  7  87.50  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      4 4 100.00 
+Signal Bits 0->1 2 2 100.00 
+Signal Bits 1->0 2 2 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     Yes         No          INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[2:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]   No     No          No          OUTPUT    
+
+Signal Details
+         Toggle Toggle 1->0 Toggle 0->1 
+cnt[1:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_sensor.G0[0].U0
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor.G0[1].U0
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME         
+ 73.33 100.00  50.00  63.33 --      80.00 addr_counter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 86.52 --     100.00  59.55 --     100.00 u_sensor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_sensor.G0[1].U0
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_sensor.G0[1].U0
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_sensor.G0[1].U0
+                Total Covered Percent 
+Totals          6     3       50.00   
+Total Bits      20    16      80.00   
+Total Bits 0->1 10    7       70.00   
+Total Bits 1->0 10    9       90.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      16 12 75.00  
+Port Bits 0->1 8  5  62.50  
+Port Bits 1->0 8  7  87.50  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      4 4 100.00 
+Signal Bits 0->1 2 2 100.00 
+Signal Bits 1->0 2 2 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     Yes         No          INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[2:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]   No     No          No          OUTPUT    
+
+Signal Details
+         Toggle Toggle 1->0 Toggle 0->1 
+cnt[1:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_sensor.G0[1].U0
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor.G0[2].U0
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME         
+ 73.33 100.00  50.00  63.33 --      80.00 addr_counter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 86.52 --     100.00  59.55 --     100.00 u_sensor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_sensor.G0[2].U0
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_sensor.G0[2].U0
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_sensor.G0[2].U0
+                Total Covered Percent 
+Totals          6     3       50.00   
+Total Bits      20    16      80.00   
+Total Bits 0->1 10    7       70.00   
+Total Bits 1->0 10    9       90.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      16 12 75.00  
+Port Bits 0->1 8  5  62.50  
+Port Bits 1->0 8  7  87.50  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      4 4 100.00 
+Signal Bits 0->1 2 2 100.00 
+Signal Bits 1->0 2 2 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     Yes         No          INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[2:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]   No     No          No          OUTPUT    
+
+Signal Details
+         Toggle Toggle 1->0 Toggle 0->1 
+cnt[1:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_sensor.G0[2].U0
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor.G0[3].U0
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 77.50 100.00  50.00  80.00 --      80.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME         
+ 73.33 100.00  50.00  63.33 --      80.00 addr_counter 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 86.52 --     100.00  59.55 --     100.00 u_sensor 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_sensor.G0[3].U0
+
+             Line No.   Total   Covered  Percent
+TOTAL                        9        9   100.00
+ALWAYS            256        9        9   100.00
+
+255                         always @(posedge clk or posedge rst) begin
+256        1/1                  if (rst) begin
+257        1/1                      cnt        <= {WIDTH{1'b0}};
+258        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259        1/1                  end else if (!mode_en) begin
+260        1/1                      cnt        <= {WIDTH{1'b0}};
+261        1/1                      sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262        1/1                  end else if (tick_en) begin
+263        1/1                      cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+264        1/1                      sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_sensor.G0[3].U0
+
+               Total   Covered  Percent
+Conditions          4        2    50.00
+Logical             4        2    50.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       263
+ EXPRESSION ((cnt == MAX_COUNT[(WIDTH - 1):0]) ? ({WIDTH {1'b0}}) : ((cnt + {{(WIDTH - 1) {1'b0}}, 1'b1})))
+             ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       263
+ SUB-EXPRESSION (cnt == MAX_COUNT[(WIDTH - 1):0])
+                ----------------1----------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_sensor.G0[3].U0
+                Total Covered Percent 
+Totals          6     3       50.00   
+Total Bits      20    16      80.00   
+Total Bits 0->1 10    7       70.00   
+Total Bits 1->0 10    9       90.00   
+
+                            
+Ports          5  2  40.00  
+Port Bits      16 12 75.00  
+Port Bits 0->1 8  5  62.50  
+Port Bits 1->0 8  7  87.50  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      4 4 100.00 
+Signal Bits 0->1 2 2 100.00 
+Signal Bits 1->0 2 2 100.00 
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+rst             No     Yes         No          INPUT     
+mode_en         No     Yes         No          INPUT     
+tick_en         Yes    Yes         Yes         INPUT     
+sensor_sel[2:0] Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]   No     No          No          OUTPUT    
+
+Signal Details
+         Toggle Toggle 1->0 Toggle 0->1 
+cnt[1:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_sensor.G0[3].U0
+         Line No. Total Covered Percent 
+Branches          5     4       80.00   
+IF       256      5     4       80.00   
+
+
+256                if (rst) begin
+                   -1-  
+257                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+258                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+259                end else if (!mode_en) begin
+                            -2-  
+260                    cnt        <= {WIDTH{1'b0}};
+                       ==>
+261                    sensor_sel <= {(MAX_COUNT+1){1'b0}};
+262                end else if (tick_en) begin
+                            -3-  
+263                    cnt        <= (cnt == MAX_COUNT[WIDTH-1:0]) ? {WIDTH{1'b0}} : (cnt + {{WIDTH-1{1'b0}}, 1'b1});
+                                                                   -4-  
+                                                                   ==>  
+                                                                   ==>  
+264                    sensor_sel <= ({{MAX_COUNT{1'b0}}, 1'b1}) << cnt;
+265                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Covered     
+0   1   -   -   Covered     
+0   0   1   1   Not Covered 
+0   0   1   0   Covered     
+0   0   0   -   Covered     
+
+
+===============================================================================
+Module : top_afe
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 75.94 100.00 100.00   3.75 --     100.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/tb/top_afe.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 75.94 100.00 100.00   3.75 --     100.00 top_afe 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : top_afe
+
+             Line No.   Total   Covered  Percent
+TOTAL                       37       37   100.00
+ALWAYS             56        2        2   100.00
+ALWAYS             59        8        8   100.00
+INITIAL            72       19       19   100.00
+INITIAL            96        5        5   100.00
+INITIAL           102        3        3   100.00
+
+55                      
+56         2/2              always #25 clk = ~clk;
+57                      
+58                          always_ff @(posedge clk or posedge rst) begin
+59         1/1                  if (rst) begin
+60         1/1                      sample_divider <= 5'd0;
+61         1/1                      sample_strobe <= 1'b0;
+62         1/1                  end else if (sample_divider == 5'd19) begin
+63         1/1                      sample_divider <= 5'd0;
+64         1/1                      sample_strobe <= 1'b1;
+65                              end else begin
+66         1/1                      sample_divider <= sample_divider + 5'd1;
+67         1/1                      sample_strobe <= 1'b0;
+68                              end
+69                          end
+70                      
+71                          initial begin
+72         1/1                  rst = 1'b1;
+73                      
+74         1/1                  pressure_sensor_mv = '0;
+75         1/1                  pressure_sensor_mv[0*12 +: 12] = 12'd400;
+76         1/1                  pressure_sensor_mv[1*12 +: 12] = 12'd600;
+77         1/1                  pressure_sensor_mv[2*12 +: 12] = 12'd800;
+78         1/1                  pressure_sensor_mv[3*12 +: 12] = 12'd1000;
+79         1/1                  pressure_sensor_mv[4*12 +: 12] = 12'd500;
+80         1/1                  pressure_sensor_mv[5*12 +: 12] = 12'd700;
+81         1/1                  pressure_sensor_mv[6*12 +: 12] = 12'd900;
+82         1/1                  pressure_sensor_mv[7*12 +: 12] = 12'd1100;
+83                      
+84         1/1                  temperature_sensor_mv = '0;
+85         1/1                  temperature_sensor_mv[0*12 +: 12] = 12'd160;
+86         1/1                  temperature_sensor_mv[1*12 +: 12] = 12'd200;
+87         1/1                  temperature_sensor_mv[2*12 +: 12] = 12'd250;
+88         1/1                  temperature_sensor_mv[3*12 +: 12] = 12'd320;
+89         1/1                  temperature_sensor_mv[4*12 +: 12] = 12'd180;
+90         1/1                  temperature_sensor_mv[5*12 +: 12] = 12'd220;
+91         1/1                  temperature_sensor_mv[6*12 +: 12] = 12'd280;
+92         1/1                  temperature_sensor_mv[7*12 +: 12] = 12'd360;
+93                          end
+94                      
+95                          initial begin
+96         2/2                  #250;
+97         2/2                  @(posedge clk);
+98         1/1                  rst = 1'b0;
+99                          end
+100                     
+101                         initial begin
+102        1/1                  uvm_config_db#(virtual asic_if)::set(null, "*", "vif", vif);
+103        1/1                  uvm_config_db#(virtual afe_if)::set(null, "*", "afe_vif", afe_vif);
+104        1/1                  run_test();
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : top_afe
+
+               Total   Covered  Percent
+Conditions          2        2   100.00
+Logical             2        2   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       62
+ EXPRESSION (sample_divider == 5'd19)
+            ------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : top_afe
+                Total Covered Percent 
+Totals          6     3       50.00   
+Total Bits      400   15      3.75    
+Total Bits 0->1 200   7       3.50    
+Total Bits 1->0 200   8       4.00    
+
+                               
+Signals          6   3  50.00  
+Signal Bits      400 15 3.75   
+Signal Bits 0->1 200 7  3.50   
+Signal Bits 1->0 200 8  4.00   
+
+Signal Details
+                            Toggle Toggle 1->0 Toggle 0->1 
+clk                         Yes    Yes         Yes         
+rst                         No     Yes         No          
+sample_strobe               Yes    Yes         Yes         
+sample_divider[4:0]         Yes    Yes         Yes         
+pressure_sensor_mv[95:0]    No     No          No          
+temperature_sensor_mv[95:0] No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : top_afe
+         Line No. Total Covered Percent 
+Branches          3     3       100.00  
+IF       59       3     3       100.00  
+
+
+59                 if (rst) begin
+                   -1-  
+60                     sample_divider <= 5'd0;
+                       ==>
+61                     sample_strobe <= 1'b0;
+62                 end else if (sample_divider == 5'd19) begin
+                            -2-  
+63                     sample_divider <= 5'd0;
+                       ==>
+64                     sample_strobe <= 1'b1;
+65                 end else begin
+66                     sample_divider <= sample_divider + 5'd1;
+                       ==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 75.94 100.00 100.00   3.75 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 72.96  98.61  65.14  49.24 --      78.85 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 75.94 100.00 100.00   3.75 --     100.00 top_afe 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME      
+ 64.65  91.67  66.67  25.27 --      75.00 afe_model 
+ 84.29 --     --      84.29 --     --     afe_vif   
+ 79.41 100.00  64.67  74.32 --      78.65 dut       
+ 90.48 --     --      90.48 --     --     vif       
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : afe_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 84.29 --     --      84.29 --     --     
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/tb/afe_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME            
+ 84.29 --     --      84.29 --     --     top_afe.afe_vif 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : afe_if
+                Total Covered Percent 
+Totals          4     2       50.00   
+Total Bits      70    59      84.29   
+Total Bits 0->1 35    29      82.86   
+Total Bits 1->0 35    30      85.71   
+
+                          
+Ports          2 1 50.00  
+Port Bits      4 3 75.00  
+Port Bits 0->1 2 1 50.00  
+Port Bits 1->0 2 2 100.00 
+
+                              
+Signals          2  1  50.00  
+Signal Bits      66 56 84.85  
+Signal Bits 0->1 33 28 84.85  
+Signal Bits 1->0 33 28 84.85  
+
+Port Details
+    Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk Yes    Yes         Yes         INPUT     
+rst No     Yes         No          INPUT     
+
+Signal Details
+                        Toggle Toggle 1->0 Toggle 0->1 
+afe_data_valid          Yes    Yes         Yes         
+afe_digital_data[6:0]   Yes    Yes         Yes         
+afe_digital_data[7]     No     No          No          
+afe_digital_data[11:8]  Yes    Yes         Yes         
+afe_digital_data[12]    No     No          No          
+afe_digital_data[23:13] Yes    Yes         Yes         
+afe_digital_data[24]    No     No          No          
+afe_digital_data[25]    Yes    Yes         Yes         
+afe_digital_data[26]    No     No          No          
+afe_digital_data[27]    Yes    Yes         Yes         
+afe_digital_data[28]    No     No          No          
+afe_digital_data[31:29] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.afe_vif
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 84.29 --     --      84.29 --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 84.29 --     --      84.29 --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME   
+ 84.29 --     --      84.29 --     --     afe_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 75.94 100.00 100.00   3.75 --     100.00 top_afe 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : reconfigurable_sensor_system_16
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 86.52 --     100.00  59.55 --     100.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                 
+ 86.52 --     100.00  59.55 --     100.00 top_afe.dut.u_sensor 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : reconfigurable_sensor_system_16
+
+               Total   Covered  Percent
+Conditions          8        8   100.00
+Logical             8        8   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       195
+ EXPRESSION (mode == 1'b0)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       213
+ EXPRESSION (mode == 1'b1)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       235
+ EXPRESSION ((mode == 1'b0) ? sel_m0 : sel_m1)
+             -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       235
+ SUB-EXPRESSION (mode == 1'b0)
+                -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : reconfigurable_sensor_system_16
+                Total Covered Percent 
+Totals          15    2       13.33   
+Total Bits      178   106     59.55   
+Total Bits 0->1 89    55      61.80   
+Total Bits 1->0 89    51      57.30   
+
+                            
+Ports          5  2  40.00  
+Port Bits      46 36 78.26  
+Port Bits 0->1 23 18 78.26  
+Port Bits 1->0 23 18 78.26  
+
+                               
+Signals          10  0  0.00   
+Signal Bits      132 70 53.03  
+Signal Bits 0->1 66  37 56.06  
+Signal Bits 1->0 66  33 50.00  
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+rst               No     Yes         No          INPUT     
+mode              No     No          Yes         INPUT     
+lane_tick_en[3:0] Yes    Yes         Yes         INPUT     
+sensor_sel[2:0]   Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]     No     No          No          OUTPUT    
+sensor_sel[6:4]   Yes    Yes         Yes         OUTPUT    
+sensor_sel[7]     No     No          No          OUTPUT    
+sensor_sel[10:8]  Yes    Yes         Yes         OUTPUT    
+sensor_sel[11]    No     No          No          OUTPUT    
+sensor_sel[14:12] Yes    Yes         Yes         OUTPUT    
+sensor_sel[15]    No     No          No          OUTPUT    
+
+Signal Details
+                     Toggle Toggle 1->0 Toggle 0->1 
+en_m0                No     Yes         No          
+sel_m0[2:0]          Yes    Yes         Yes         
+sel_m0[3]            No     No          No          
+sel_m0[6:4]          Yes    Yes         Yes         
+sel_m0[7]            No     No          No          
+sel_m0[10:8]         Yes    Yes         Yes         
+sel_m0[11]           No     No          No          
+sel_m0[14:12]        Yes    Yes         Yes         
+sel_m0[15]           No     No          No          
+en_m1                No     No          Yes         
+sel_m1[0]            Yes    Yes         Yes         
+sel_m1[1]            No     No          Yes         
+sel_m1[3:2]          No     No          No          
+sel_m1[4]            Yes    Yes         Yes         
+sel_m1[5]            No     No          Yes         
+sel_m1[7:6]          No     No          No          
+sel_m1[8]            Yes    Yes         Yes         
+sel_m1[11:9]         No     No          No          
+sel_m1[12]           Yes    Yes         Yes         
+sel_m1[15:13]        No     No          No          
+G0[0].sel_local[2:0] Yes    Yes         Yes         
+G0[0].sel_local[3]   No     No          No          
+G0[1].sel_local[2:0] Yes    Yes         Yes         
+G0[1].sel_local[3]   No     No          No          
+G0[2].sel_local[2:0] Yes    Yes         Yes         
+G0[2].sel_local[3]   No     No          No          
+G0[3].sel_local[2:0] Yes    Yes         Yes         
+G0[3].sel_local[3]   No     No          No          
+G1[0].sel_local[1:0] Yes    Yes         Yes         
+G1[0].sel_local[2]   No     No          Yes         
+G1[0].sel_local[7:3] No     No          No          
+G1[1].sel_local[1:0] Yes    Yes         Yes         
+G1[1].sel_local[2]   No     No          Yes         
+G1[1].sel_local[7:3] No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : reconfigurable_sensor_system_16
+         Line No. Total Covered Percent 
+Branches          2     2       100.00  
+TERNARY  235      2     2       100.00  
+
+
+235            assign sensor_sel = (mode == 1'b0) ? sel_m0 : sel_m1;
+                                                  -1-  
+                                                  ==>  
+                                                  ==>  
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_sensor
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 86.52 --     100.00  59.55 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 76.50 100.00  62.50  62.26 --      81.25 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                            
+ 86.52 --     100.00  59.55 --     100.00 reconfigurable_sensor_system_16 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME 
+ 95.40 100.00 --      86.21 --     100.00 dut  
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME     
+ 77.50 100.00  50.00  80.00 --      80.00 G0[0].U0 
+ 77.50 100.00  50.00  80.00 --      80.00 G0[1].U0 
+ 77.50 100.00  50.00  80.00 --      80.00 G0[2].U0 
+ 77.50 100.00  50.00  80.00 --      80.00 G0[3].U0 
+ 69.17 100.00  50.00  46.67 --      80.00 G1[0].U1 
+ 69.17 100.00  50.00  46.67 --      80.00 G1[1].U1 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : asic_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 90.48 --     --      90.48 --     --     
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/tb/asic_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 90.48 --     --      90.48 --     --     top_afe.vif 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : asic_if
+                Total Covered Percent 
+Totals          12    8       66.67   
+Total Bits      126   114     90.48   
+Total Bits 0->1 63    57      90.48   
+Total Bits 1->0 63    57      90.48   
+
+                          
+Ports          2 1 50.00  
+Port Bits      4 3 75.00  
+Port Bits 0->1 2 1 50.00  
+Port Bits 1->0 2 2 100.00 
+
+                                
+Signals          10  7   70.00  
+Signal Bits      122 111 90.98  
+Signal Bits 0->1 61  56  91.80  
+Signal Bits 1->0 61  55  90.16  
+
+Port Details
+    Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk Yes    Yes         Yes         INPUT     
+rst No     Yes         No          INPUT     
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+cfg_wr             Yes    Yes         Yes         
+lane_sel[1:0]      Yes    Yes         Yes         
+f_sel[0]           Yes    Yes         Yes         
+f_sel[1]           No     No          Yes         
+mode_wr            Yes    Yes         Yes         
+mode_in            Yes    Yes         Yes         
+data_valid         Yes    Yes         Yes         
+digital_data[31:0] Yes    Yes         Yes         
+freeze             No     No          No          
+sensor_sel[2:0]    Yes    Yes         Yes         
+sensor_sel[3]      No     No          No          
+sensor_sel[6:4]    Yes    Yes         Yes         
+sensor_sel[7]      No     No          No          
+sensor_sel[10:8]   Yes    Yes         Yes         
+sensor_sel[11]     No     No          No          
+sensor_sel[14:12]  Yes    Yes         Yes         
+sensor_sel[15]     No     No          No          
+pwm_out[3:0]       Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.vif
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 90.48 --     --      90.48 --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 90.48 --     --      90.48 --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 90.48 --     --      90.48 --     --     asic_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 75.94 100.00 100.00   3.75 --     100.00 top_afe 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : asic
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 95.40 100.00 --      86.21 --     100.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 95.40 100.00 --      86.21 --     100.00 top_afe.dut 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : asic
+
+             Line No.   Total   Covered  Percent
+TOTAL                        5        5   100.00
+ALWAYS             30        5        5   100.00
+
+29                          always @(posedge clk or posedge rst) begin
+30         1/1                  if (rst) begin
+31         1/1                      rst_clk_sync1 <= 1'b1;
+32         1/1                      rst_clk_sync2 <= 1'b1;
+33                              end else begin
+34         1/1                      rst_clk_sync1 <= 1'b0;
+35         1/1                      rst_clk_sync2 <= rst_clk_sync1;
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : asic
+                Total Covered Percent 
+Totals          18    9       50.00   
+Total Bits      174   150     86.21   
+Total Bits 0->1 87    74      85.06   
+Total Bits 1->0 87    76      87.36   
+
+                              
+Ports          12  8   66.67  
+Port Bits      126 114 90.48  
+Port Bits 0->1 63  57  90.48  
+Port Bits 1->0 63  57  90.48  
+
+                              
+Signals          6  1  16.67  
+Signal Bits      48 36 75.00  
+Signal Bits 0->1 24 17 70.83  
+Signal Bits 1->0 24 19 79.17  
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+cfg_wr             Yes    Yes         Yes         INPUT     
+lane_sel[1:0]      Yes    Yes         Yes         INPUT     
+f_sel[0]           Yes    Yes         Yes         INPUT     
+f_sel[1]           No     No          Yes         INPUT     
+mode_wr            Yes    Yes         Yes         INPUT     
+mode_in            Yes    Yes         Yes         INPUT     
+data_valid         Yes    Yes         Yes         INPUT     
+digital_data[31:0] Yes    Yes         Yes         INPUT     
+freeze             No     No          No          INPUT     
+sensor_sel[2:0]    Yes    Yes         Yes         OUTPUT    
+sensor_sel[3]      No     No          No          OUTPUT    
+sensor_sel[6:4]    Yes    Yes         Yes         OUTPUT    
+sensor_sel[7]      No     No          No          OUTPUT    
+sensor_sel[10:8]   Yes    Yes         Yes         OUTPUT    
+sensor_sel[11]     No     No          No          OUTPUT    
+sensor_sel[14:12]  Yes    Yes         Yes         OUTPUT    
+sensor_sel[15]     No     No          No          OUTPUT    
+pwm_out[3:0]       Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                    Toggle Toggle 1->0 Toggle 0->1 
+rst_clk_sync1       No     Yes         No          
+rst_clk_sync2       No     Yes         No          
+rst_clk             No     Yes         No          
+lane_tick_en_w[3:0] Yes    Yes         Yes         
+mode_out_w          No     No          Yes         
+sensor_sel_w[2:0]   Yes    Yes         Yes         
+sensor_sel_w[3]     No     No          No          
+sensor_sel_w[6:4]   Yes    Yes         Yes         
+sensor_sel_w[7]     No     No          No          
+sensor_sel_w[10:8]  Yes    Yes         Yes         
+sensor_sel_w[11]    No     No          No          
+sensor_sel_w[14:12] Yes    Yes         Yes         
+sensor_sel_w[15]    No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : asic
+         Line No. Total Covered Percent 
+Branches          2     2       100.00  
+IF       30       2     2       100.00  
+
+
+30                 if (rst) begin
+                   -1-  
+31                     rst_clk_sync1 <= 1'b1;
+                       ==>
+32                     rst_clk_sync2 <= 1'b1;
+33                 end else begin
+34                     rst_clk_sync1 <= 1'b0;
+                       ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 95.40 100.00 --      86.21 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 79.41 100.00  64.67  74.32 --      78.65 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME 
+ 95.40 100.00 --      86.21 --     100.00 asic 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 75.94 100.00 100.00   3.75 --     100.00 top_afe 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 93.13 100.00  88.89  83.63 --     100.00 u_actuators 
+ 68.37 100.00  53.33  62.07 --      58.06 u_ctrl      
+ 76.50 100.00  62.50  62.26 --      81.25 u_sensor    
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : actuator_pwm_gen
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 95.67 100.00  87.50  95.16 --     100.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                                        
+ 87.60 100.00  87.50  62.90 --     100.00 top_afe.dut.u_actuators.PWM_GEN[3].pwm_inst 
+ 92.44 100.00  87.50  82.26 --     100.00 top_afe.dut.u_actuators.PWM_GEN[0].pwm_inst 
+ 92.44 100.00  87.50  82.26 --     100.00 top_afe.dut.u_actuators.PWM_GEN[2].pwm_inst 
+ 94.05 100.00  87.50  88.71 --     100.00 top_afe.dut.u_actuators.PWM_GEN[1].pwm_inst 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : actuator_pwm_gen
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS            358       10       10   100.00
+
+357                         always @(posedge clk or posedge rst) begin
+358        1/1                  if (rst) begin
+359        1/1                      pwm_duty    <= 8'd0;
+360        1/1                      pwm_counter <= 8'd0;
+361        1/1                      pwm_out_reg <= 1'b0;
+362        1/1                  end else if (clk_en) begin
+363        1/1                      if (pwm_counter == 8'd0) begin
+364        1/1                          pwm_duty <= duty_cycle_in;
+365                                 end
+                        MISSING_ELSE
+366        1/1                      pwm_out_reg <= (pwm_counter < pwm_duty);
+367        1/1                      pwm_counter <= pwm_counter + 8'd1;
+368                             end else begin
+369        1/1                      pwm_out_reg <= 1'b0;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : actuator_pwm_gen
+
+               Total   Covered  Percent
+Conditions          8        7    87.50
+Logical             8        7    87.50
+Non-Logical         0        0
+Event               0        0
+
+ LINE       363
+ EXPRESSION (pwm_counter == 8'b0)
+            ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       355
+ EXPRESSION (active && ((!freeze)))
+             ---1--    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       373
+ EXPRESSION (pwm_out_reg && clk_en)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : actuator_pwm_gen
+                Total Covered Percent 
+Totals          10    8       80.00   
+Total Bits      62    59      95.16   
+Total Bits 0->1 31    29      93.55   
+Total Bits 1->0 31    30      96.77   
+
+                            
+Ports          6  4  66.67  
+Port Bits      26 23 88.46  
+Port Bits 0->1 13 11 84.62  
+Port Bits 1->0 13 12 92.31  
+
+                              
+Signals          4  4  100.00 
+Signal Bits      36 36 100.00 
+Signal Bits 0->1 18 18 100.00 
+Signal Bits 1->0 18 18 100.00 
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+duty_cycle_in[7:0] Yes    Yes         Yes         INPUT     
+freeze             No     No          No          INPUT     
+active             Yes    Yes         Yes         INPUT     
+pwm_out            Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+pwm_duty[7:0]    Yes    Yes         Yes         
+pwm_counter[7:0] Yes    Yes         Yes         
+pwm_out_reg      Yes    Yes         Yes         
+clk_en           Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : actuator_pwm_gen
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       358      4     4       100.00  
+
+
+358                if (rst) begin
+                   -1-  
+359                    pwm_duty    <= 8'd0;
+                       ==>
+360                    pwm_counter <= 8'd0;
+361                    pwm_out_reg <= 1'b0;
+362                end else if (clk_en) begin
+                            -2-  
+363                    if (pwm_counter == 8'd0) begin
+                       -3-  
+364                        pwm_duty <= duty_cycle_in;
+                           ==>
+365                    end
+                       MISSING_ELSE
+                       ==>
+366                    pwm_out_reg <= (pwm_counter < pwm_duty);
+367                    pwm_counter <= pwm_counter + 8'd1;
+368                end else begin
+369                    pwm_out_reg <= 1'b0;
+                       ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   1   Covered 
+0   1   0   Covered 
+0   0   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_actuators.PWM_GEN[3].pwm_inst
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 87.60 100.00  87.50  62.90 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 87.60 100.00  87.50  62.90 --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME             
+ 95.67 100.00  87.50  95.16 --     100.00 actuator_pwm_gen 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 97.01 100.00  92.31  95.74 --     100.00 u_actuators 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[3].pwm_inst
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS            358       10       10   100.00
+
+357                         always @(posedge clk or posedge rst) begin
+358        1/1                  if (rst) begin
+359        1/1                      pwm_duty    <= 8'd0;
+360        1/1                      pwm_counter <= 8'd0;
+361        1/1                      pwm_out_reg <= 1'b0;
+362        1/1                  end else if (clk_en) begin
+363        1/1                      if (pwm_counter == 8'd0) begin
+364        1/1                          pwm_duty <= duty_cycle_in;
+365                                 end
+                        MISSING_ELSE
+366        1/1                      pwm_out_reg <= (pwm_counter < pwm_duty);
+367        1/1                      pwm_counter <= pwm_counter + 8'd1;
+368                             end else begin
+369        1/1                      pwm_out_reg <= 1'b0;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[3].pwm_inst
+
+               Total   Covered  Percent
+Conditions          8        7    87.50
+Logical             8        7    87.50
+Non-Logical         0        0
+Event               0        0
+
+ LINE       363
+ EXPRESSION (pwm_counter == 8'b0)
+            ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       355
+ EXPRESSION (active && ((!freeze)))
+             ---1--    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       373
+ EXPRESSION (pwm_out_reg && clk_en)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[3].pwm_inst
+                Total Covered Percent 
+Totals          10    6       60.00   
+Total Bits      62    39      62.90   
+Total Bits 0->1 31    19      61.29   
+Total Bits 1->0 31    20      64.52   
+
+                            
+Ports          6  3  50.00  
+Port Bits      26 13 50.00  
+Port Bits 0->1 13 6  46.15  
+Port Bits 1->0 13 7  53.85  
+
+                              
+Signals          4  3  75.00  
+Signal Bits      36 26 72.22  
+Signal Bits 0->1 18 13 72.22  
+Signal Bits 1->0 18 13 72.22  
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+duty_cycle_in[0]   No     No          No          INPUT     
+duty_cycle_in[1]   Yes    Yes         Yes         INPUT     
+duty_cycle_in[4:2] No     No          No          INPUT     
+duty_cycle_in[5]   Yes    Yes         Yes         INPUT     
+duty_cycle_in[6]   No     No          No          INPUT     
+duty_cycle_in[7]   Yes    Yes         Yes         INPUT     
+freeze             No     No          No          INPUT     
+active             Yes    Yes         Yes         INPUT     
+pwm_out            Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+pwm_duty[0]      No     No          No          
+pwm_duty[1]      Yes    Yes         Yes         
+pwm_duty[4:2]    No     No          No          
+pwm_duty[5]      Yes    Yes         Yes         
+pwm_duty[6]      No     No          No          
+pwm_duty[7]      Yes    Yes         Yes         
+pwm_counter[7:0] Yes    Yes         Yes         
+pwm_out_reg      Yes    Yes         Yes         
+clk_en           Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[3].pwm_inst
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       358      4     4       100.00  
+
+
+358                if (rst) begin
+                   -1-  
+359                    pwm_duty    <= 8'd0;
+                       ==>
+360                    pwm_counter <= 8'd0;
+361                    pwm_out_reg <= 1'b0;
+362                end else if (clk_en) begin
+                            -2-  
+363                    if (pwm_counter == 8'd0) begin
+                       -3-  
+364                        pwm_duty <= duty_cycle_in;
+                           ==>
+365                    end
+                       MISSING_ELSE
+                       ==>
+366                    pwm_out_reg <= (pwm_counter < pwm_duty);
+367                    pwm_counter <= pwm_counter + 8'd1;
+368                end else begin
+369                    pwm_out_reg <= 1'b0;
+                       ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   1   Covered 
+0   1   0   Covered 
+0   0   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_actuators.PWM_GEN[0].pwm_inst
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 92.44 100.00  87.50  82.26 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 92.44 100.00  87.50  82.26 --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME             
+ 95.67 100.00  87.50  95.16 --     100.00 actuator_pwm_gen 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 97.01 100.00  92.31  95.74 --     100.00 u_actuators 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[0].pwm_inst
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS            358       10       10   100.00
+
+357                         always @(posedge clk or posedge rst) begin
+358        1/1                  if (rst) begin
+359        1/1                      pwm_duty    <= 8'd0;
+360        1/1                      pwm_counter <= 8'd0;
+361        1/1                      pwm_out_reg <= 1'b0;
+362        1/1                  end else if (clk_en) begin
+363        1/1                      if (pwm_counter == 8'd0) begin
+364        1/1                          pwm_duty <= duty_cycle_in;
+365                                 end
+                        MISSING_ELSE
+366        1/1                      pwm_out_reg <= (pwm_counter < pwm_duty);
+367        1/1                      pwm_counter <= pwm_counter + 8'd1;
+368                             end else begin
+369        1/1                      pwm_out_reg <= 1'b0;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[0].pwm_inst
+
+               Total   Covered  Percent
+Conditions          8        7    87.50
+Logical             8        7    87.50
+Non-Logical         0        0
+Event               0        0
+
+ LINE       363
+ EXPRESSION (pwm_counter == 8'b0)
+            ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       355
+ EXPRESSION (active && ((!freeze)))
+             ---1--    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       373
+ EXPRESSION (pwm_out_reg && clk_en)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[0].pwm_inst
+                Total Covered Percent 
+Totals          10    6       60.00   
+Total Bits      62    51      82.26   
+Total Bits 0->1 31    25      80.65   
+Total Bits 1->0 31    26      83.87   
+
+                            
+Ports          6  3  50.00  
+Port Bits      26 19 73.08  
+Port Bits 0->1 13 9  69.23  
+Port Bits 1->0 13 10 76.92  
+
+                              
+Signals          4  3  75.00  
+Signal Bits      36 32 88.89  
+Signal Bits 0->1 18 16 88.89  
+Signal Bits 1->0 18 16 88.89  
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+duty_cycle_in[0]   Yes    Yes         Yes         INPUT     
+duty_cycle_in[1]   No     No          No          INPUT     
+duty_cycle_in[6:2] Yes    Yes         Yes         INPUT     
+duty_cycle_in[7]   No     No          No          INPUT     
+freeze             No     No          No          INPUT     
+active             Yes    Yes         Yes         INPUT     
+pwm_out            Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+pwm_duty[0]      Yes    Yes         Yes         
+pwm_duty[1]      No     No          No          
+pwm_duty[6:2]    Yes    Yes         Yes         
+pwm_duty[7]      No     No          No          
+pwm_counter[7:0] Yes    Yes         Yes         
+pwm_out_reg      Yes    Yes         Yes         
+clk_en           Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[0].pwm_inst
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       358      4     4       100.00  
+
+
+358                if (rst) begin
+                   -1-  
+359                    pwm_duty    <= 8'd0;
+                       ==>
+360                    pwm_counter <= 8'd0;
+361                    pwm_out_reg <= 1'b0;
+362                end else if (clk_en) begin
+                            -2-  
+363                    if (pwm_counter == 8'd0) begin
+                       -3-  
+364                        pwm_duty <= duty_cycle_in;
+                           ==>
+365                    end
+                       MISSING_ELSE
+                       ==>
+366                    pwm_out_reg <= (pwm_counter < pwm_duty);
+367                    pwm_counter <= pwm_counter + 8'd1;
+368                end else begin
+369                    pwm_out_reg <= 1'b0;
+                       ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   1   Covered 
+0   1   0   Covered 
+0   0   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_actuators.PWM_GEN[2].pwm_inst
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 92.44 100.00  87.50  82.26 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 92.44 100.00  87.50  82.26 --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME             
+ 95.67 100.00  87.50  95.16 --     100.00 actuator_pwm_gen 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 97.01 100.00  92.31  95.74 --     100.00 u_actuators 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[2].pwm_inst
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS            358       10       10   100.00
+
+357                         always @(posedge clk or posedge rst) begin
+358        1/1                  if (rst) begin
+359        1/1                      pwm_duty    <= 8'd0;
+360        1/1                      pwm_counter <= 8'd0;
+361        1/1                      pwm_out_reg <= 1'b0;
+362        1/1                  end else if (clk_en) begin
+363        1/1                      if (pwm_counter == 8'd0) begin
+364        1/1                          pwm_duty <= duty_cycle_in;
+365                                 end
+                        MISSING_ELSE
+366        1/1                      pwm_out_reg <= (pwm_counter < pwm_duty);
+367        1/1                      pwm_counter <= pwm_counter + 8'd1;
+368                             end else begin
+369        1/1                      pwm_out_reg <= 1'b0;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[2].pwm_inst
+
+               Total   Covered  Percent
+Conditions          8        7    87.50
+Logical             8        7    87.50
+Non-Logical         0        0
+Event               0        0
+
+ LINE       363
+ EXPRESSION (pwm_counter == 8'b0)
+            ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       355
+ EXPRESSION (active && ((!freeze)))
+             ---1--    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       373
+ EXPRESSION (pwm_out_reg && clk_en)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[2].pwm_inst
+                Total Covered Percent 
+Totals          10    6       60.00   
+Total Bits      62    51      82.26   
+Total Bits 0->1 31    25      80.65   
+Total Bits 1->0 31    26      83.87   
+
+                            
+Ports          6  3  50.00  
+Port Bits      26 19 73.08  
+Port Bits 0->1 13 9  69.23  
+Port Bits 1->0 13 10 76.92  
+
+                              
+Signals          4  3  75.00  
+Signal Bits      36 32 88.89  
+Signal Bits 0->1 18 16 88.89  
+Signal Bits 1->0 18 16 88.89  
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+duty_cycle_in[0]   Yes    Yes         Yes         INPUT     
+duty_cycle_in[1]   No     No          No          INPUT     
+duty_cycle_in[2]   Yes    Yes         Yes         INPUT     
+duty_cycle_in[3]   No     No          No          INPUT     
+duty_cycle_in[7:4] Yes    Yes         Yes         INPUT     
+freeze             No     No          No          INPUT     
+active             Yes    Yes         Yes         INPUT     
+pwm_out            Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+pwm_duty[0]      Yes    Yes         Yes         
+pwm_duty[1]      No     No          No          
+pwm_duty[2]      Yes    Yes         Yes         
+pwm_duty[3]      No     No          No          
+pwm_duty[7:4]    Yes    Yes         Yes         
+pwm_counter[7:0] Yes    Yes         Yes         
+pwm_out_reg      Yes    Yes         Yes         
+clk_en           Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[2].pwm_inst
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       358      4     4       100.00  
+
+
+358                if (rst) begin
+                   -1-  
+359                    pwm_duty    <= 8'd0;
+                       ==>
+360                    pwm_counter <= 8'd0;
+361                    pwm_out_reg <= 1'b0;
+362                end else if (clk_en) begin
+                            -2-  
+363                    if (pwm_counter == 8'd0) begin
+                       -3-  
+364                        pwm_duty <= duty_cycle_in;
+                           ==>
+365                    end
+                       MISSING_ELSE
+                       ==>
+366                    pwm_out_reg <= (pwm_counter < pwm_duty);
+367                    pwm_counter <= pwm_counter + 8'd1;
+368                end else begin
+369                    pwm_out_reg <= 1'b0;
+                       ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   1   Covered 
+0   1   0   Covered 
+0   0   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_actuators.PWM_GEN[1].pwm_inst
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 94.05 100.00  87.50  88.71 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 94.05 100.00  87.50  88.71 --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME             
+ 95.67 100.00  87.50  95.16 --     100.00 actuator_pwm_gen 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME        
+ 97.01 100.00  92.31  95.74 --     100.00 u_actuators 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[1].pwm_inst
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS            358       10       10   100.00
+
+357                         always @(posedge clk or posedge rst) begin
+358        1/1                  if (rst) begin
+359        1/1                      pwm_duty    <= 8'd0;
+360        1/1                      pwm_counter <= 8'd0;
+361        1/1                      pwm_out_reg <= 1'b0;
+362        1/1                  end else if (clk_en) begin
+363        1/1                      if (pwm_counter == 8'd0) begin
+364        1/1                          pwm_duty <= duty_cycle_in;
+365                                 end
+                        MISSING_ELSE
+366        1/1                      pwm_out_reg <= (pwm_counter < pwm_duty);
+367        1/1                      pwm_counter <= pwm_counter + 8'd1;
+368                             end else begin
+369        1/1                      pwm_out_reg <= 1'b0;
+
+-------------------------------------------------------------------------------
+Cond Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[1].pwm_inst
+
+               Total   Covered  Percent
+Conditions          8        7    87.50
+Logical             8        7    87.50
+Non-Logical         0        0
+Event               0        0
+
+ LINE       363
+ EXPRESSION (pwm_counter == 8'b0)
+            ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       355
+ EXPRESSION (active && ((!freeze)))
+             ---1--    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       373
+ EXPRESSION (pwm_out_reg && clk_en)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[1].pwm_inst
+                Total Covered Percent 
+Totals          10    6       60.00   
+Total Bits      62    55      88.71   
+Total Bits 0->1 31    27      87.10   
+Total Bits 1->0 31    28      90.32   
+
+                            
+Ports          6  3  50.00  
+Port Bits      26 21 80.77  
+Port Bits 0->1 13 10 76.92  
+Port Bits 1->0 13 11 84.62  
+
+                              
+Signals          4  3  75.00  
+Signal Bits      36 34 94.44  
+Signal Bits 0->1 18 17 94.44  
+Signal Bits 1->0 18 17 94.44  
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+duty_cycle_in[3:0] Yes    Yes         Yes         INPUT     
+duty_cycle_in[4]   No     No          No          INPUT     
+duty_cycle_in[7:5] Yes    Yes         Yes         INPUT     
+freeze             No     No          No          INPUT     
+active             Yes    Yes         Yes         INPUT     
+pwm_out            Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+pwm_duty[3:0]    Yes    Yes         Yes         
+pwm_duty[4]      No     No          No          
+pwm_duty[7:5]    Yes    Yes         Yes         
+pwm_counter[7:0] Yes    Yes         Yes         
+pwm_out_reg      Yes    Yes         Yes         
+clk_en           Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Instance : top_afe.dut.u_actuators.PWM_GEN[1].pwm_inst
+         Line No. Total Covered Percent 
+Branches          4     4       100.00  
+IF       358      4     4       100.00  
+
+
+358                if (rst) begin
+                   -1-  
+359                    pwm_duty    <= 8'd0;
+                       ==>
+360                    pwm_counter <= 8'd0;
+361                    pwm_out_reg <= 1'b0;
+362                end else if (clk_en) begin
+                            -2-  
+363                    if (pwm_counter == 8'd0) begin
+                       -3-  
+364                        pwm_duty <= duty_cycle_in;
+                           ==>
+365                    end
+                       MISSING_ELSE
+                       ==>
+366                    pwm_out_reg <= (pwm_counter < pwm_duty);
+367                    pwm_counter <= pwm_counter + 8'd1;
+368                end else begin
+369                    pwm_out_reg <= 1'b0;
+                       ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   1   Covered 
+0   1   0   Covered 
+0   0   -   Covered 
+
+
+===============================================================================
+Module : reconfigurable_signal_fixed_actuators
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 97.01 100.00  92.31  95.74 --     100.00 
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                    
+ 97.01 100.00  92.31  95.74 --     100.00 top_afe.dut.u_actuators 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : reconfigurable_signal_fixed_actuators
+
+             Line No.   Total   Covered  Percent
+TOTAL                       21       21   100.00
+ALWAYS            290        3        3   100.00
+ALWAYS            298       18       18   100.00
+
+289                         always @(*) begin
+290        1/1                  if (mode == 1'b0) begin
+291        1/1                      actuator_active_mask = 4'b1111;
+292                             end else begin
+293        1/1                      actuator_active_mask = (bank == 1'b0) ? 4'b0011 : 4'b1100;
+294                             end
+295                         end
+296                     
+297                         always @(posedge clk or posedge rst) begin
+298        1/1                  if (rst) begin
+299        1/1                      bank <= 1'b0;
+300        1/1                      for (k = 0; k < 4; k = k + 1)
+301        1/1                          actuator_duty_cycles[k] <= 8'd0;
+302        1/1                  end else if (update_en) begin
+303        1/1                      if (mode == 1'b0) begin
+304        1/1                          actuator_duty_cycles[0] <= digital_data[7:0];
+305        1/1                          actuator_duty_cycles[1] <= digital_data[15:8];
+306        1/1                          actuator_duty_cycles[2] <= digital_data[23:16];
+307        1/1                          actuator_duty_cycles[3] <= digital_data[31:24];
+308        1/1                          bank <= 1'b0;
+309                                 end else begin
+310        1/1                          if (bank == 1'b0) begin
+311        1/1                              actuator_duty_cycles[0] <= digital_data[7:0];
+312        1/1                              actuator_duty_cycles[1] <= digital_data[23:16];
+313        1/1                              bank <= 1'b1;
+314                                     end else begin
+315        1/1                              actuator_duty_cycles[2] <= digital_data[15:8];
+316        1/1                              actuator_duty_cycles[3] <= digital_data[31:24];
+317        1/1                              bank <= 1'b0;
+318                                     end
+319                                 end
+320                             end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : reconfigurable_signal_fixed_actuators
+
+               Total   Covered  Percent
+Conditions         13       12    92.31
+Logical            13       12    92.31
+Non-Logical         0        0
+Event               0        0
+
+ LINE       290
+ EXPRESSION (mode == 1'b0)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       293
+ EXPRESSION ((bank == 1'b0) ? 4'b0011 : 4'b1100)
+             -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       293
+ SUB-EXPRESSION (bank == 1'b0)
+                -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       303
+ EXPRESSION (mode == 1'b0)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       310
+ EXPRESSION (bank == 1'b0)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       285
+ EXPRESSION (data_valid && ((!freeze)))
+             -----1----    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : reconfigurable_signal_fixed_actuators
+                Total Covered Percent 
+Totals          10    7       70.00   
+Total Bits      94    90      95.74   
+Total Bits 0->1 47    45      95.74   
+Total Bits 1->0 47    45      95.74   
+
+                            
+Ports          7  4  57.14  
+Port Bits      82 78 95.12  
+Port Bits 0->1 41 39 95.12  
+Port Bits 1->0 41 39 95.12  
+
+                              
+Signals          3  3  100.00 
+Signal Bits      12 12 100.00 
+Signal Bits 0->1 6  6  100.00 
+Signal Bits 1->0 6  6  100.00 
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                Yes    Yes         Yes         INPUT     
+rst                No     Yes         No          INPUT     
+mode               No     No          Yes         INPUT     
+data_valid         Yes    Yes         Yes         INPUT     
+digital_data[31:0] Yes    Yes         Yes         INPUT     
+freeze             No     No          No          INPUT     
+pwm_out[3:0]       Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                          Toggle Toggle 1->0 Toggle 0->1 
+bank                      Yes    Yes         Yes         
+update_en                 Yes    Yes         Yes         
+actuator_active_mask[3:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : reconfigurable_signal_fixed_actuators
+         Line No. Total Covered Percent 
+Branches          8     8       100.00  
+IF       290      3     3       100.00  
+IF       298      5     5       100.00  
+
+
+290                if (mode == 1'b0) begin
+                   -1-  
+291                    actuator_active_mask = 4'b1111;
+                       ==>
+292                end else begin
+293                    actuator_active_mask = (bank == 1'b0) ? 4'b0011 : 4'b1100;
+                                                             -2-  
+                                                             ==>  
+                                                             ==>  
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+298                if (rst) begin
+                   -1-  
+299                    bank <= 1'b0;
+                       ==>
+300                    for (k = 0; k < 4; k = k + 1)
+301                        actuator_duty_cycles[k] <= 8'd0;
+302                end else if (update_en) begin
+                            -2-  
+303                    if (mode == 1'b0) begin
+                       -3-  
+304                        actuator_duty_cycles[0] <= digital_data[7:0];
+                           ==>
+305                        actuator_duty_cycles[1] <= digital_data[15:8];
+306                        actuator_duty_cycles[2] <= digital_data[23:16];
+307                        actuator_duty_cycles[3] <= digital_data[31:24];
+308                        bank <= 1'b0;
+309                    end else begin
+310                        if (bank == 1'b0) begin
+                           -4-  
+311                            actuator_duty_cycles[0] <= digital_data[7:0];
+                               ==>
+312                            actuator_duty_cycles[1] <= digital_data[23:16];
+313                            bank <= 1'b1;
+314                        end else begin
+315                            actuator_duty_cycles[2] <= digital_data[15:8];
+                               ==>
+316                            actuator_duty_cycles[3] <= digital_data[31:24];
+317                            bank <= 1'b0;
+318                        end
+319                    end
+320                end
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- -2- -3- -4- Status  
+1   -   -   -   Covered 
+0   1   1   -   Covered 
+0   1   0   1   Covered 
+0   1   0   0   Covered 
+0   0   -   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top_afe.dut.u_actuators
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 97.01 100.00  92.31  95.74 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 93.13 100.00  88.89  83.63 --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                                  
+ 97.01 100.00  92.31  95.74 --     100.00 reconfigurable_signal_fixed_actuators 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME 
+ 95.40 100.00 --      86.21 --     100.00 dut  
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                
+ 92.44 100.00  87.50  82.26 --     100.00 PWM_GEN[0].pwm_inst 
+ 94.05 100.00  87.50  88.71 --     100.00 PWM_GEN[1].pwm_inst 
+ 92.44 100.00  87.50  82.26 --     100.00 PWM_GEN[2].pwm_inst 
+ 87.60 100.00  87.50  62.90 --     100.00 PWM_GEN[3].pwm_inst 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

@@ -3,7 +3,7 @@ Report : power
         -significant_digits 2
 Design : asic
 Version: W-2024.09-SP1
-Date   : Mon Dec  7 14:37:03 2026
+Date   : Wed Dec  9 15:36:24 2026
 ****************************************
 Information: Activity propagation will be performed for scenario func_ss.
 Information: Doing activity propagation for mode 'func_ss_m' and corner 'ss_125c' with effort level 'medium'. (POW-024)

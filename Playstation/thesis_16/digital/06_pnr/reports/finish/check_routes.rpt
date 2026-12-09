@@ -26,7 +26,7 @@ Check 793 nets, 0 have Errors
 [CHECK OPEN NETS] Elapsed real time: 0:00:00 
 [CHECK OPEN NETS] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
 [CHECK OPEN NETS] Stage (MB): Used    0  Alloctr    0  Proc    0 
-[CHECK OPEN NETS] Total (MB): Used   13  Alloctr   14  Proc 5003 
+[CHECK OPEN NETS] Total (MB): Used   13  Alloctr   14  Proc 5018 
 Printing options for 'route.common.*'
 common.eco_route_fix_existing_drc                       :	 true                
 common.net_min_layer_mode                               :	 allow_pin_connection
@@ -115,14 +115,14 @@ Checked	4/4 Partitions, Violations =	0
 [DRC CHECK] Elapsed real time: 0:00:00 
 [DRC CHECK] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
 [DRC CHECK] Stage (MB): Used    0  Alloctr    0  Proc    0 
-[DRC CHECK] Total (MB): Used   95  Alloctr   96  Proc 5003 
+[DRC CHECK] Total (MB): Used   95  Alloctr   96  Proc 5018 
 Start net based rule analysis
 Found 0 antenna instance ports
 End net based rule analysis
 [Antenna analysis] Elapsed real time: 0:00:00 
 [Antenna analysis] Elapsed cpu  time: sys=0:00:00 usr=0:00:00 total=0:00:00
 [Antenna analysis] Stage (MB): Used    0  Alloctr    0  Proc    0 
-[Antenna analysis] Total (MB): Used   96  Alloctr   96  Proc 5003 
+[Antenna analysis] Total (MB): Used   96  Alloctr   96  Proc 5018 
 
 DRC-SUMMARY:
 	@@@@@@@ TOTAL VIOLATIONS =	0

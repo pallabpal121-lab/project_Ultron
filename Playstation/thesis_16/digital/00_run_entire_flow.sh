@@ -38,7 +38,14 @@ run_step() {
 
 run_step "00" "Preflight Environment & Library Validation" "00_preflight_check.sh"
 run_step "01" "RTL & UVM Verification (Synopsys VCS)"      "01_run_rtl_simulation.sh"
-run_step "02" "RTL Lint & CDC (Synopsys VC SpyGlass)"      "02_run_lint_cdc.sh"
+if [ "${CONTINUE_ON_LINT_BLOCKED:-0}" = "1" ]; then
+    if ! run_step "02" "RTL Lint & CDC (Synopsys VC SpyGlass)" "02_run_lint_cdc.sh"; then
+        echo ">>> [STAGE 02 BLOCKED/FAILED] Continuing downstream stages (CONTINUE_ON_LINT_BLOCKED=1); Stage 11 will still FAIL signoff." >&2
+        echo ""
+    fi
+else
+    run_step "02" "RTL Lint & CDC (Synopsys VC SpyGlass)"  "02_run_lint_cdc.sh"
+fi
 run_step "03" "Logic Synthesis (Synopsys Design Compiler)" "03_run_logic_synthesis.sh"
 run_step "04" "DFT Scan Insertion (Synopsys TestMAX DFT)"  "04_run_dft_scan_insertion.sh"
 run_step "05" "ATPG Pattern Gen (Synopsys TestMAX ATPG)"   "05_run_atpg_pattern_gen.sh"
@@ -47,6 +54,7 @@ run_step "07" "Parasitic RC Extraction (SPEF)"             "07_run_parasitic_ext
 run_step "08" "Signoff STA with SPEF (Synopsys PrimeTime)" "08_run_timing_analysis_sta.sh"
 run_step "09" "Physical DRC & PG/LVS Verification"         "09_run_physical_verification.sh"
 run_step "10" "Post-Layout Gate-Level Sim (Synopsys VCS)"  "10_run_gate_level_simulation.sh"
+run_step "10b" "Logical Equivalence Check (Synopsys Formality)" "10b_run_equivalence.sh"
 run_step "11" "Final Signoff Summary Dashboard"            "11_generate_final_summary.sh"
 
 FLOW_END=$(date +%s)

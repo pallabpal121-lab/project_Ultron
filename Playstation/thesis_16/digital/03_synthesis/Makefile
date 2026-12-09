@@ -3,6 +3,7 @@
 # ==============================================================================
 
 SHELL := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
 
 SYN_DIR     := $(shell pwd)
 DIGITAL_DIR := $(shell dirname $(SYN_DIR))
@@ -26,7 +27,7 @@ define run_dc_stage
 		    "$(DC_SHELL)" -64bit -f "$(SCRIPT_DIR)/run_stage.tcl" |& tee "$(LOG_DIR)/dc_$(1).log"
 endef
 
-.PHONY: all synth import elaborate compile finish gui clean
+.PHONY: all synth import elaborate compile finish gui clean clean-all
 
 all synth:
 	$(call run_dc_stage,all)
@@ -47,5 +48,9 @@ gui:
 	@cd "$(WORK_DIR)" && "$(DESIGN_VISION)" &
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
-	@echo "[INFO] Synthesis workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] Synthesis work and logs cleaned (reports/outputs preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
+	@echo "[INFO] Synthesis workspace, reports, and outputs cleaned."

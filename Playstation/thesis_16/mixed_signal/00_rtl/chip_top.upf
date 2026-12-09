@@ -1,0 +1,83 @@
+# ==============================================================================
+# IEEE 1801 UPF 2.1 Dual-Rail Specification for chip_top (SCL 180nm)
+# ==============================================================================
+# Matches what SCL 180nm supports without unavailable MV standard cells:
+#   - PD_TOP / PD_DIGITAL: Always-on 1.8 V VDD / VSS domain (digital core uses
+#     synchronous RTL clock-enable freeze gating in asic.v, with no unavailable
+#     tsl18fs120 MTCMOS power switches, retention flops, or isolation cells).
+#   - PD_ANALOG: 3.3 V VDDA / VSSA domain for analog_afe.
+#   - Crossings (ls_adc_h2l, ls_ctrl_l2h): 1.8 V <-> 3.3 V boundary strategies
+#     matching custom n18/p18 + nhv/phv boundary shifters verified in
+#     analog/05b_level_shifter_1v8_3v3/.
+# Validated cleanly by vc_static_shell (check_lp -stage upf), dc_shell
+# (load_upf + check_upf), and vcs -upf. Cannot be PnR-implemented until
+# characterized analog_afe (.db/.lef/.gds/.cdl) views exist.
+# ==============================================================================
+
+upf_version 2.1
+
+create_supply_port VDD
+create_supply_port VSS
+create_supply_port VDDA
+create_supply_port VSSA
+
+create_supply_net VDD
+create_supply_net VSS
+create_supply_net VDDA
+create_supply_net VSSA
+
+connect_supply_net VDD  -ports {VDD}
+connect_supply_net VSS  -ports {VSS}
+connect_supply_net VDDA -ports {VDDA}
+connect_supply_net VSSA -ports {VSSA}
+
+create_supply_set SS_DIG -function {power VDD}  -function {ground VSS}
+create_supply_set SS_ANA -function {power VDDA} -function {ground VSSA}
+
+create_power_domain PD_TOP \
+    -include_scope \
+    -supply {primary SS_DIG}
+
+create_power_domain PD_DIGITAL \
+    -elements {u_digital_core} \
+    -supply {primary SS_DIG}
+
+create_power_domain PD_ANALOG \
+    -elements {u_analog_afe} \
+    -supply {primary SS_ANA}
+
+set_port_attributes -ports {p_in t_in} -driver_supply SS_ANA
+
+# 3.3 V Analog -> 1.8 V Digital Inputs
+set_level_shifter ls_adc_h2l \
+    -domain PD_DIGITAL \
+    -elements {u_digital_core/digital_data u_digital_core/data_valid} \
+    -rule high_to_low \
+    -location self
+
+# 1.8 V Digital -> 3.3 V Analog Control & Sample Clock
+set_level_shifter ls_ctrl_l2h \
+    -domain PD_ANALOG \
+    -elements {u_analog_afe/sensor_sel u_analog_afe/mode_ctrl u_analog_afe/sample_clk} \
+    -rule low_to_high \
+    -location self
+
+add_power_state SS_DIG \
+    -state ACTIVE { -supply_expr {power == {FULL_ON 1.80} && ground == {FULL_ON 0.00}} } \
+    -state OFF    { -supply_expr {power == OFF && ground == {FULL_ON 0.00}} }
+
+add_power_state SS_ANA \
+    -state ACTIVE { -supply_expr {power == {FULL_ON 3.30} && ground == {FULL_ON 0.00}} } \
+    -state OFF    { -supply_expr {power == OFF && ground == {FULL_ON 0.00}} }
+
+add_port_state VDD  -state {V180 1.80} -state {OFF off}
+add_port_state VSS  -state {GND  0.00}
+add_port_state VDDA -state {V330 3.30} -state {OFF off}
+add_port_state VSSA -state {GND  0.00}
+
+create_pst pst_chip_top -supplies {VDD VSS VDDA VSSA}
+
+# Both domains power up/down together (independent analog power-down while core is
+# active requires MV isolation cells unavailable in single-rail tsl18fs120).
+add_pst_state PST_ACTIVE   -pst pst_chip_top -state {V180 GND V330 GND}
+add_pst_state PST_CHIP_OFF -pst pst_chip_top -state {OFF  GND OFF  GND}

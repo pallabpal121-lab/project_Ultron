@@ -1,18 +1,18 @@
 ========================================================================
-         THESIS 16 - ASIC MULTI-DOMAIN SIGNOFF FLOW SUMMARY
+         THESIS 16 - DIGITAL ASIC CORE SIGNOFF FLOW SUMMARY
 ========================================================================
 Project path: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital
-Date/time:    2026-12-07 14:39:55
-Technology:   SCL 180nm CMOS (4 Metal, 1 Poly)
-Design:       asic (16-Sensor Reconfigurable Tactile Interface)
+Date/time:    2026-12-09 15:54:41
+Technology:   SCL 180nm CMOS (tsl18fs120 1.8V single-rail, 4M1L)
+Design:       asic (69-pin digital core macro; 04_dft asic_scan -> PnR)
 
-Domain Verification Summary:
+Digital Stage Verification Summary:
   01a. Directed RTL Sim (VCS):     PASS (19/19 checks passed, 0 errors)
   01b. UVM-1.2 & Coverage (VCS):   PASS (0 UVM errors/fatals, 97.03% code / 98.61% functional cov)
   02.  Lint & CDC (VC SpyGlass):   PASS (0 CDC errors, single 1 clock domain)
-       Lint Status:                PASS (0 RTL lint errors; host VC SpyGlass lacks py_exec)
+       Lint Status:                PASS (0 lint errors, 0 fatals)
        CDC Status:                 PASS (0 CDC errors, single 1 clock domain)
-  03.  Logic Synthesis (DC):       PASS
+  03.  Logic Synthesis (DC):       PASS (pre-DFT baseline)
   04.  DFT Scan (TestMAX):         PASS (1 scan chain(s), 172 scan cells)
   05.  ATPG Patterns (TestMAX):    PASS (43 STIL patterns, 99.94% cov, 0 sim mismatches)
   06.  Physical PnR (ICC2):        PASS (0 route DRCs, 0 opens, 0 antennas, 93.34% double-via)
@@ -24,6 +24,12 @@ Domain Verification Summary:
   10a. GLS SS Max SDF (VCS):       PASS (19/19 checks, 0 errors, 0 SDF/timing viol)
   10b. GLS FF Min SDF (VCS):       PASS (19/19 checks, 0 errors, 0 SDF/timing viol)
   10c. GLS Post-PnR Scan (VCS+SDF):PASS (52 patterns, 99.94% cov, 0 mismatches, 0 SDF/timing viol)
+  10d. LEC RTL vs Synth (FM):      PASS (192 compare points, 0 failing)
+  10e. LEC RTL vs DFT (FM):        PASS (192 compare points, 0 failing)
+  10f. LEC RTL vs PnR (FM):        PASS (192 compare points, 0 failing)
+
+Supplemental Functional Co-Simulation (Non-Signoff):
+  01c. Behavioral AFE UVM (VCS):   PASS (functional model: Mode 0/1 U1/U2 checks passed, 0 UVM errors)
 
 ------------------------------------------------------------------------
 Key Metrics & Timing Health:
@@ -33,9 +39,10 @@ FF Setup / Hold WNS:          MET (44.7736 ns) / MET (0.0707 ns)
 Unclocked Registers:          0
 Unconstrained Endpoints:      0
 STA Violated Checks:          0 timing / 0 DRC
-Area Estimate:                21463.410158 um^2
-Cell Count (Synth):           743
-Power Estimate:               213.5419 uW
+Pre-DFT Synth Area / Cells:   21463.410158 um^2 / 743 cells
+Post-DFT Area / Cells (to PnR): 26960.820256 um^2 / 753 cells
+Post-PnR LVS Size (incl fill):3005 stdcells / 10876 transistors
+Pre-DFT Synth Power Estimate: 213.5419 uW
 
 ------------------------------------------------------------------------
 Signoff Deliverables (digital/12_outputs & 08_sta/outputs):
@@ -52,9 +59,12 @@ Extracted SPEF (asic.spef):       PRESENT (854.68 KB)
 Signoff SDF SS / FF:              PRESENT (544.73 KB) / PRESENT (544.07 KB)
 
 Signoff Scope & Environment Notes:
-  - Digital block verified as a core macro (no external IO pad ring/bondpads).
-  - UPF (00_config/asic.upf) is architectural intent only (tsl18fs120 has 0 MV cells).
-  - Host VC SpyGlass ML summary helper lacks py_exec; RTL lint and CDC reported 0 design errors.
+  - Digital block verified as a 69-pin core macro (no external IO pad ring/ESD/bondpads).
+  - Physical PnR implements scan-inserted 04_dft/outputs/asic_scan.v (not asic_synth.v).
+  - Single-rail 1.8V VDD/VSS implementation: UPF (00_config/asic.upf) is architectural
+    intent only and is NOT loaded by synthesis/DFT/PnR/STA (tsl18fs120 has 0 MV cells).
+  - Analog AFE macro receives no scan, no ATPG, no digital PnR, and no ICV LVS.
+  - VC SpyGlass RTL lint is blocked when py_exec is missing; CDC is reported separately.
 ========================================================================
 Final Signoff Verdict:        PASS
 ========================================================================

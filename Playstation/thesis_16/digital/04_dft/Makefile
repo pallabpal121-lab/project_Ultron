@@ -3,6 +3,7 @@
 # ==============================================================================
 
 SHELL := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
 
 DFT_DIR     := $(shell pwd)
 DIGITAL_DIR := $(shell dirname $(DFT_DIR))
@@ -25,7 +26,7 @@ define run_dft_stage
 		    "$(DC_SHELL)" -64bit -f "$(SCRIPT_DIR)/run_stage.tcl" |& tee "$(LOG_DIR)/dft_$(1).log"
 endef
 
-.PHONY: all dft import elaborate dft_setup insert_dft finish clean
+.PHONY: all dft import elaborate dft_setup insert_dft finish clean clean-all
 
 all dft:
 	$(call run_dft_stage,all)
@@ -46,5 +47,9 @@ finish:
 	$(call run_dft_stage,finish)
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
-	@echo "[INFO] DFT workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] DFT work and logs cleaned (reports/outputs preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
+	@echo "[INFO] DFT workspace, reports, and outputs cleaned."

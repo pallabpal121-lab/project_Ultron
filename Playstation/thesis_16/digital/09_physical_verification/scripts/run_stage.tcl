@@ -38,7 +38,8 @@ set v_file     [file join $FLOW_ROOT "06_pnr" "outputs" "${design_name}.v"]
 set lvs_v_file [file join $FLOW_ROOT "06_pnr" "outputs" "${design_name}_lvs.v"]
 set cdl_file   [flow::global_value STDCELL_CDL_FILE]
 if {$cdl_file eq ""} {
-    set cdl_file "/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/cdl/scl18fs120_supply_pins.cdl"
+    set _pdk [expr {[info exists ::env(SCL180_PDK)] && $::env(SCL180_PDK) ne "" ? $::env(SCL180_PDK) : "/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180"}]
+    set cdl_file [file join $_pdk "stdcell/fs120/4M1IL/cdl/scl18fs120_supply_pins.cdl"]
 }
 set routes_rpt [file join $FLOW_ROOT "06_pnr" "reports" "finish" "check_routes.rpt"]
 set pg_rpt     [file join $FLOW_ROOT "06_pnr" "reports" "finish" "pg_connectivity.rpt"]

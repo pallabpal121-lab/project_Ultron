@@ -5,9 +5,9 @@
   Stage  Family       Fatals    Errors  Warnings     Infos
   -----  ---------  --------  --------  --------  --------
   SETUP  CLKPROP           0         0         1        11
-  SETUP  RESET             0         0         1         2
+  SETUP  RESET             0         0         0         1
   -----  ---------  --------  --------  --------  --------
-  Total                    0         0         2        13
+  Total                    0         0         1        12
 
 
   -----------------------------------------------------------------------------
@@ -16,12 +16,11 @@
   Severity  Stage  Tag                          Count
   --------  -----  ---------------------------  -----
   warning   SETUP  SETUP_CLOCK_GROUP_MISSING        1
-  warning   SETUP  SETUP_RESET_OVERLAP              1
-  info      SETUP  SETUP_DOMAIN_INFER               1
+  info      SETUP  SETUP_CLOCK_PROPAGATED           1
   info      SETUP  SETUP_PORT_CONSTRAINED          10
-  info      SETUP  SETUP_RESET_PROPAGATED           2
+  info      SETUP  SETUP_RESET_PROPAGATED           1
   --------  -----  ---------------------------  -----
-  Total                                            15
+  Total                                            13
 
 
 
@@ -30,7 +29,7 @@
   -----------------------------------------------------------------------------
   Tag          : SETUP_CLOCK_GROUP_MISSING
   Description  : [ClkType] [SdcClkName] is not specified in any user-defined clock group.
-  Violation    : CDC:14
+  Violation    : CDC:13
   ClkType      : Primary Clock
   SdcClkName   : clk
   SrcFileInfo
@@ -39,27 +38,11 @@
 
 
   -----------------------------------------------------------------------------
-  SETUP_RESET_OVERLAP  (1 warning/0 waived)
+  SETUP_CLOCK_PROPAGATED  (1 info/0 waived)
   -----------------------------------------------------------------------------
-  Tag               : SETUP_RESET_OVERLAP
-  Description       : Reset [SrcRstInfo] has reached reset [DesRstInfo]
-  Violation         : CDC:15
-  SrcRstInfo
-    ResetName       : rst
-    ResetObject     : rst
-  DesRstInfo
-    ResetName       : rst_clk_sync2/Q
-    ResetObject     : rst_clk_sync2/Q
-  ContainerInstance : asic
-  Module            : asic
-
-
-  -----------------------------------------------------------------------------
-  SETUP_DOMAIN_INFER  (1 info/0 waived)
-  -----------------------------------------------------------------------------
-  Tag                 : SETUP_DOMAIN_INFER
+  Tag                 : SETUP_CLOCK_PROPAGATED
   Description         : Clock domain [ClkDomainId], consisting of the clock(s) [ClksPropagated], has been inferred by the tool. It reaches to [SeqPinReachable] sequential pin(s)
-  Violation           : CDC:3
+  Violation           : CDC:2
   ClkDomainId         : 1
   ClksPropagated
     Clock
@@ -78,7 +61,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:4
+  Violation                 : CDC:3
   PortName                  : clk
   Direction                 : Input
   Status                    : Fully constrained
@@ -91,13 +74,15 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:5
+  Violation                 : CDC:4
   PortName                  : rst
   Direction                 : Input
   Status                    : Fully constrained
   ConstraintInfoList
     ConstraintInfo
       SDCConstraintName     : create_reset
+      FileName              : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/02_lint_cdc/scripts/run_lint_cdc.tcl
+      LineNumber            : 68
     ConstraintInfo
       SDCConstraintName     : set_input_delay
       FileName              : //home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_constraints/asic.sdc
@@ -106,7 +91,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:6
+  Violation                 : CDC:5
   PortName                  : cfg_wr
   Direction                 : Input
   Status                    : Fully constrained
@@ -119,7 +104,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:7
+  Violation                 : CDC:6
   PortName                  : lane_sel[1:0]
   Direction                 : Input
   Status                    : Fully constrained
@@ -132,7 +117,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:8
+  Violation                 : CDC:7
   PortName                  : f_sel[1:0]
   Direction                 : Input
   Status                    : Fully constrained
@@ -145,7 +130,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:9
+  Violation                 : CDC:8
   PortName                  : mode_wr
   Direction                 : Input
   Status                    : Fully constrained
@@ -158,7 +143,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:10
+  Violation                 : CDC:9
   PortName                  : mode_in
   Direction                 : Input
   Status                    : Fully constrained
@@ -171,7 +156,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:11
+  Violation                 : CDC:10
   PortName                  : data_valid
   Direction                 : Input
   Status                    : Fully constrained
@@ -184,7 +169,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:12
+  Violation                 : CDC:11
   PortName                  : digital_data[31:0]
   Direction                 : Input
   Status                    : Fully constrained
@@ -197,7 +182,7 @@
   -----------------------------------------------------------------------------
   Tag                       : SETUP_PORT_CONSTRAINED
   Description               : Port [PortName] is fully constrained
-  Violation                 : CDC:13
+  Violation                 : CDC:12
   PortName                  : freeze
   Direction                 : Input
   Status                    : Fully constrained
@@ -209,7 +194,7 @@
 
 
   -----------------------------------------------------------------------------
-  SETUP_RESET_PROPAGATED  (2 infos/0 waived)
+  SETUP_RESET_PROPAGATED  (1 info/0 waived)
   -----------------------------------------------------------------------------
   Tag               : SETUP_RESET_PROPAGATED
   Description       : Reset [Reset] reaches to set/reset pin of [SeqPinReachable] sequential(s)
@@ -219,20 +204,7 @@
     RstType         : Async
     RstRootList
       RstRoot       : rst
-  SeqPinReachable   : 2
-  ContainerInstance : asic
-  Module            : asic
-
-  -----------------------------------------------------------------------------
-  Tag               : SETUP_RESET_PROPAGATED
-  Description       : Reset [Reset] reaches to set/reset pin of [SeqPinReachable] sequential(s)
-  Violation         : CDC:2
-  Reset
-    ResetName       : rst_clk_sync2/Q
-    RstType         : Async
-    RstRootList
-      RstRoot       : rst_clk_sync2/Q
-  SeqPinReachable   : 170
+  SeqPinReachable   : 172
   ContainerInstance : asic
   Module            : asic
 

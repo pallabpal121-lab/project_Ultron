@@ -1,7 +1,7 @@
 Command: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/05_atpg/work/./simv_atpg +tmax_serial -l /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/05_atpg/logs/atpg_sim.log
 Chronologic VCS simulator copyright 1991-2024
 Contains Synopsys proprietary information.
-Compiler version W-2024.09_Full64; Runtime version W-2024.09_Full64;  Dec  7 14:36 2026
+Compiler version W-2024.09_Full64; Runtime version W-2024.09_Full64;  Dec  9 15:35 2026
 #############################################################################
  MAX TB Version W-2024.09-SP1
  Test Protocol File generated from original file "/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/05_atpg/outputs/asic_patterns.stil"

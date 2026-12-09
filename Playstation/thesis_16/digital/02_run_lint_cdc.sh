@@ -19,9 +19,16 @@ echo "========================================================================"
 mkdir -p "$SCRIPT_DIR/11_reports/02_lint_cdc"
 
 cd "$SCRIPT_DIR/02_lint_cdc"
-make all
+rc=0
+make all || rc=$?
 
-cp -f "$SCRIPT_DIR/02_lint_cdc/reports/"* "$SCRIPT_DIR/11_reports/02_lint_cdc/"
+cp -f "$SCRIPT_DIR/02_lint_cdc/reports/"* "$SCRIPT_DIR/11_reports/02_lint_cdc/" 2>/dev/null || true
+cp -f "$SCRIPT_DIR/02_lint_cdc/logs/vc_static.log" "$SCRIPT_DIR/11_reports/02_lint_cdc/" 2>/dev/null || true
 
-echo " [STATUS] STEP 02 COMPLETE: VC SpyGlass Lint & CDC finished."
+if [ "$rc" -ne 0 ]; then
+    echo " [STATUS] STEP 02 BLOCKED/FAILED (exit code $rc). See $SCRIPT_DIR/11_reports/02_lint_cdc/ for details." >&2
+    exit "$rc"
+fi
+
+echo " [STATUS] STEP 02 COMPLETE: VC SpyGlass Lint & CDC passed."
 echo "========================================================================"

@@ -412,6 +412,8 @@ def generate_report(stats: Dict, transition: Dict, pwm_corr: Dict,
     with report_path.open("w", encoding="utf-8", newline="\n") as f:
         f.write("# 16-Sensor Mixed-Signal ASIC — Data Analysis Report\n\n")
         f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
+        f.write("> Scope: File-based decoupled VCS control -> HSPICE AFE -> quantized ADC -> VCS PWM replay.\n")
+        f.write("> Not a simultaneous electrical AMS simulation; 1.8V/3.3V interface assumes external level shifting.\n\n")
         f.write("---\n\n")
 
         # Section: Mode switch
@@ -520,6 +522,7 @@ def main() -> None:
     parser.add_argument("--adc", type=str, default=None, help="Path to adc_samples.csv")
     parser.add_argument("--pwm", type=str, default=None, help="Path to pwm_output.csv")
     parser.add_argument("--output", type=str, default=None, help="Output directory for report/plots")
+    parser.add_argument("--allow-missing-pwm", action="store_true", help="Allow analysis without pwm_output.csv")
     args = parser.parse_args()
 
     # Find files
@@ -533,6 +536,8 @@ def main() -> None:
         print("PWM data:  {}".format(pwm_path))
         pwm_rows = load_pwm(pwm_path)
     except FileNotFoundError:
+        if not args.allow_missing_pwm:
+            raise
         print("PWM data:  Not found (PWM analysis will be limited)")
 
     output_dir = Path(args.output) if args.output else REPORT_DIR
@@ -540,6 +545,10 @@ def main() -> None:
     print(f"Output:    {output_dir}\n")
 
     adc_rows = load_adc(adc_path)
+    if not adc_rows:
+        raise RuntimeError("ADC dataset is empty: {}".format(adc_path))
+    if not args.allow_missing_pwm and not pwm_rows:
+        raise RuntimeError("PWM output dataset is empty: {}".format(pwm_path))
     print(f"Loaded {len(adc_rows)} ADC samples, {len(pwm_rows)} PWM rows\n")
 
     # 4a: ADC statistics per mode
@@ -585,6 +594,8 @@ def main() -> None:
     print(f"\n{'='*60}")
     print(f"Analysis complete. Report: {report}")
     print(f"{'='*60}")
+    if not transition.get("detected") or not transition.get("u1_isolation_verified"):
+        raise RuntimeError("Mixed-signal Mode 1 U1 isolation verification failed or no transition detected.")
 
 
 if __name__ == "__main__":

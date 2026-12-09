@@ -34,8 +34,20 @@ coverage/
 *.svf
 *.ems
 *.sum
+*.vcd
+*.nlib/
+*.ddc
+*.lock
+default.svf
+alib-52/
+.synopsys_*
 .rce/
 .nodeIdDynamicRanges
+vcst_rtdb*/
+Synopsys_stack_trace_*
+crte_*
+core.*
+mixed_signal/04_analysis/plots/
 
 # Compiled foundry binary caches (kept locally, excluded from GitHub)
 digital/00_lib/scl180_ss_ff.ndm/

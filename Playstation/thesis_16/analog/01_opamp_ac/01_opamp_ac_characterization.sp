@@ -4,8 +4,8 @@
 * Nominal Middlebrook Closed-Loop DC / Open-Loop AC Characterization (TT, 25C)
 * ==============================================================================
 
-.lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' tt_hv
-.lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' res2t_typ
+.lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" tt_hv
+.lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" res2t_typ
 
 .param VDD_VAL = 3.3
 .param VCM_VAL = 1.65

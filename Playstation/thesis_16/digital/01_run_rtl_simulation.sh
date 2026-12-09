@@ -25,6 +25,7 @@ make uvm
 cp -rf "$SCRIPT_DIR/01_simulation/reports/"* "$SCRIPT_DIR/11_reports/01_simulation/"
 cp -f "$SCRIPT_DIR/01_simulation/logs/vcs_sim.log" "$SCRIPT_DIR/11_reports/01_simulation/"
 cp -f "$SCRIPT_DIR/01_simulation/logs/uvm_run.log" "$SCRIPT_DIR/11_reports/01_simulation/"
+cp -f "$SCRIPT_DIR/01_simulation/logs/uvm_default.log" "$SCRIPT_DIR/11_reports/01_simulation/" 2>/dev/null || true
 
 echo " [STATUS] STEP 01 COMPLETE: Directed RTL + UVM Simulation PASSED."
 echo "========================================================================"

@@ -4,8 +4,8 @@
 * Multi-Corner PVT Characterization: TT (3.3V/25C), SS (3.0V/125C), FF (3.6V/-40C)
 * ==============================================================================
 
-.lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' tt_hv
-.lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' res2t_typ
+.lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" tt_hv
+.lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" res2t_typ
 
 .param VDD_VAL = 3.3
 .param VCM_VAL = 1.65
@@ -45,16 +45,16 @@ Vinm inm 0 DC=VCM_VAL AC=1.0
 
 * Corner 2: Slow-Slow, Low Voltage (3.0V), Hot (+125C)
 .alter SS_3V0_125C
-.del lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' tt_hv
-.lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' ss_hv
+.del lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" tt_hv
+.lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" ss_hv
 .param VDD_VAL = 3.0
 .param VCM_VAL = 1.50
 .temp 125
 
 * Corner 3: Fast-Fast, High Voltage (3.6V), Cold (-40C)
 .alter FF_3V6_M40C
-.del lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' ss_hv
-.lib '/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib' ff_hv
+.del lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" ss_hv
+.lib "$SCL180_PDK/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib" ff_hv
 .param VDD_VAL = 3.6
 .param VCM_VAL = 1.80
 .temp -40

@@ -5,9 +5,9 @@
   Stage  Family       Fatals    Errors  Warnings     Infos
   -----  ---------  --------  --------  --------  --------
   SETUP  CLKPROP           0         0         1        11
-  SETUP  RESET             0         0         1         2
+  SETUP  RESET             0         0         0         1
   -----  ---------  --------  --------  --------  --------
-  Total                    0         0         2        13
+  Total                    0         0         1        12
 
 
   -----------------------------------------------------------------------------
@@ -16,12 +16,11 @@
   Severity  Stage  Tag                          Count
   --------  -----  ---------------------------  -----
   warning   SETUP  SETUP_CLOCK_GROUP_MISSING        1
-  warning   SETUP  SETUP_RESET_OVERLAP              1
-  info      SETUP  SETUP_DOMAIN_INFER               1
+  info      SETUP  SETUP_CLOCK_PROPAGATED           1
   info      SETUP  SETUP_PORT_CONSTRAINED          10
-  info      SETUP  SETUP_RESET_PROPAGATED           2
+  info      SETUP  SETUP_RESET_PROPAGATED           1
   --------  -----  ---------------------------  -----
-  Total                                            15
+  Total                                            13
 
 
 

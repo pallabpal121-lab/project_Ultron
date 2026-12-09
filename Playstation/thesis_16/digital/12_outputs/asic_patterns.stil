@@ -1,10 +1,10 @@
 STIL 1.0 { Design 2005; }
 Header {
    Title "  TetraMAX(R)  W-2024.09-SP1-i20241018_184514 STIL output";
-   Date "Mon Dec  7 14:36:20 2026";
+   Date "Wed Dec  9 15:35:43 2026";
    Source "Minimal STIL for design `asic'";
    History {
-      Ann {*  Incoming_Date "Mon Dec  7 14:35:45 2026"  *}
+      Ann {*  Incoming_Date "Wed Dec  9 15:35:09 2026"  *}
       Ann {*  Incoming_Src "DFT Compiler W-2024.09-SP1"  *}
       Ann {*     Uncollapsed Stuck Fault Summary Report *}
       Ann {* ----------------------------------------------- *}

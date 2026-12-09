@@ -1,0 +1,42 @@
+<session version="1.1" release="W-2024.09" timestp="2026-12-09 10:10:13 GMT">
+  <info>
+    <attr name="datetime" value="Wed Dec  9 15:40:17 2026
+"/>
+    <attr name="command" value="urg -dir /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/01_simulation/work/simv_behavioral_afe.vdb -report /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/01_simulation/reports/coverage_behavioral_afe -format text"/>
+    <attr name="top_instance" value="top_afe"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Line" value="213/216" />
+    <metric name="Cond" value="114/175" />
+    <metric name="Toggle" value="1034/2100" />
+    <metric name="Branch" value="82/104" />
+    <metric name="Group" value="75.5952%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="asic_env_pkg::asic_coverage::data_cg">
+      <metric name="Group" value="70.8333%" />
+    </scope>
+    <scope type="group" name="asic_env_pkg::asic_coverage::cfg_cg">
+      <metric name="Group" value="75%" />
+    </scope>
+    <scope type="group" name="asic_env_pkg::asic_coverage::out_cg">
+      <metric name="Group" value="80.9524%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+  </scope>
+  </old_coverage>
+</session>

@@ -1,6 +1,8 @@
 Mixed-Signal Closed-Loop Verification Summary (Thesis 16)
 =========================================================
 
+Flow type:     File-based decoupled VCS + HSPICE co-simulation (not simultaneous AMS)
+ADC source:    Live Synopsys HSPICE AFE co-simulation (02_adc_interface/work/ms_afe_cosim.sp)
 Control trace: /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/01_control_capture/control_trace.csv
 ADC samples:   /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/02_adc_interface/adc_samples.csv
 ADC memory:    /home/user17/Desktop/project_Ultron/Playstation/thesis_16/mixed_signal/02_adc_interface/adc_samples.mem

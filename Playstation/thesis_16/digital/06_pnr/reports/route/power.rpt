@@ -3,7 +3,7 @@ Report : power
         -significant_digits 2
 Design : asic
 Version: W-2024.09-SP1
-Date   : Mon Dec  7 14:37:27 2026
+Date   : Wed Dec  9 15:36:47 2026
 ****************************************
 Information: Activity for scenario func_ss was cached, no propagation required. (POW-005)
 Mode: func_ss_m

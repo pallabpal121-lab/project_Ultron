@@ -2,8 +2,9 @@
       THESIS 16 - ANALOG FRONT-END (AFE) HSPICE SIGN-OFF REPORT
 ========================================================================
 Technology:   SCL 180nm High-Voltage CMOS (nhv / phv / res2t, VDDA=3.3V)
-Scope:        Pre-layout SPICE schematic simulation (no analog PEX deck)
-Generated:    2026-12-07 14:40:16
+Scope:        Pre-layout SPICE schematic simulation (behavioral E-source ADC;
+              no custom analog layout or analog PEX extraction).
+Generated:    2026-12-09 15:39:27
 
 1. Op-Amp Nominal AC Characterization (TT, 3.3 V, 25 C)
 ------------------------------------------------------------------------
@@ -27,7 +28,7 @@ Generated:    2026-12-07 14:40:16
   SS_3V0_125C  | 125.0000 | 82.8656      | 2.592e+07    | 60.8747    | 2.166e-05
   FF_3V6_M40C  | -40.0000 | 90.1519      | 3.801e+07    | 69.7643    | 3.858e-05
 
-4. Pressure AFE Conditioning Stage (2.0x Gain, 12-bit ADC)
+4. Pressure AFE Conditioning Stage (2.0x Gain, behavioral 12-bit ADC)
 ------------------------------------------------------------------------
   U2 Vout @ 0.8V in:  1.5999 V (Gain = 1.9998x, ADC = 1.986e+03)
   U1 Vout @ 1.2V in:  2.3998 V (Gain = 1.9998x, ADC = 2.979e+03)
@@ -38,6 +39,13 @@ Generated:    2026-12-07 14:40:16
   Mode 0 (t=15 us):   U2=1.5990 V (ADC=1.985e+03), U1=1.7989 V (ADC=2.233e+03)
   Mode 1 (t=150 us):  U2=2.1985 V (ADC=2.729e+03), U1=2.301e-02 V (ADC=28.5573)
   U1 Isolation Settle:4.017e-07 s
+
+6. Boundary 1.8V <-> 3.3V Level Shifters (n18/p18 + nhv/phv, 50 fF load)
+------------------------------------------------------------------------
+  Corner            | L2H tpLH (s) | L2H tpHL (s) | L2H VOH  | H2L tpLH (s) | H2L tpHL (s) | H2L VOH
+  TT_1V8_3V3_25C    | 3.349e-10    | 4.892e-10    | 3.3000   | 1.808e-10    | 3.161e-10    | 1.8000
+  SS_1V62_3V00_125C | 5.596e-10    | 7.850e-10    | 3.0000   | 4.644e-10    | 4.712e-10    | 1.6200
+  FF_1V98_3V60_M40C | 2.392e-10    | 3.420e-10    | 3.6000   | 6.541e-11    | 2.494e-10    | 1.9800
 
 ========================================================================
 Overall Analog SPICE Status: PASS (0 errors)

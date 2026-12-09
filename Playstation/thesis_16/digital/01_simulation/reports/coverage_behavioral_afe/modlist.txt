@@ -1,0 +1,30 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 70.31  97.87  62.96  45.78 --      74.63 
+
+
+Total modules in report: 10
+-------------------------------------------------------------------------------
+SCORE              LINE     COND     TOGGLE   FSM      BRANCH   NAME                                              
+ 64.65              91.67    66.67    25.27   --        75.00   afe_adc_behavioral_model                          
+ 68.37             100.00    53.33    62.07   --        58.06   controller                                        
+ 73.33             100.00    50.00    63.33   --        80.00   addr_counter                                      
+                   
+  ---------------- 
+  SCORE              LINE     COND     TOGGLE   FSM      BRANCH   NAME                                            
+   90.00             100.00   --       --       --        80.00   addr_counter                                    
+   65.00             --        50.00    80.00   --       --       addr_counter ( parameter WIDTH=2,MAX_COUNT=3 )  
+   48.33             --        50.00    46.67   --       --       addr_counter ( parameter WIDTH=3,MAX_COUNT=7 )  
+                   
+----------------   
+SCORE              LINE     COND     TOGGLE   FSM      BRANCH   NAME                                              
+ 75.94             100.00   100.00     3.75   --       100.00   top_afe                                           
+ 84.29             --       --        84.29   --       --       afe_if                                            
+ 86.52             --       100.00    59.55   --       100.00   reconfigurable_sensor_system_16                   
+ 90.48             --       --        90.48   --       --       asic_if                                           
+ 95.40             100.00   --        86.21   --       100.00   asic                                              
+ 95.67             100.00    87.50    95.16   --       100.00   actuator_pwm_gen                                  
+ 97.01             100.00    92.31    95.74   --       100.00   reconfigurable_signal_fixed_actuators             
+

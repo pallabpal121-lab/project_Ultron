@@ -1,10 +1,10 @@
 Information: Deserialized np data
-INFO: timer data loaded from /tmp/asic_37080_542924066.timdat
+INFO: timer data loaded from /tmp/asic_40611_540874018.timdat
 ****************************************
 Report : qor
 Design : asic
 Version: W-2024.09-SP1
-Date   : Mon Dec  7 14:37:28 2026
+Date   : Wed Dec  9 15:36:48 2026
 ****************************************
 Information: The RC mode used is DR for design 'asic'. (NEX-022)
 Extracting design: asic 

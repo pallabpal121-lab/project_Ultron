@@ -1,0 +1,42 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH         
+ 72.96  98.61  65.14  49.24 --      78.85 top_afe 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH           
+   64.65  91.67  66.67  25.27 --      75.00 afe_model 
+   84.29 --     --      84.29 --     --     afe_vif   
+   79.41 100.00  64.67  74.32 --      78.65 dut       
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH             
+     93.13 100.00  88.89  83.63 --     100.00 u_actuators 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH                     
+       92.44 100.00  87.50  82.26 --     100.00 PWM_GEN[0].pwm_inst 
+       94.05 100.00  87.50  88.71 --     100.00 PWM_GEN[1].pwm_inst 
+       92.44 100.00  87.50  82.26 --     100.00 PWM_GEN[2].pwm_inst 
+       87.60 100.00  87.50  62.90 --     100.00 PWM_GEN[3].pwm_inst 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH          
+     68.37 100.00  53.33  62.07 --      58.06 u_ctrl   
+     76.50 100.00  62.50  62.26 --      81.25 u_sensor 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH          
+       77.50 100.00  50.00  80.00 --      80.00 G0[0].U0 
+       77.50 100.00  50.00  80.00 --      80.00 G0[1].U0 
+       77.50 100.00  50.00  80.00 --      80.00 G0[2].U0 
+       77.50 100.00  50.00  80.00 --      80.00 G0[3].U0 
+       69.17 100.00  50.00  46.67 --      80.00 G1[0].U1 
+       69.17 100.00  50.00  46.67 --      80.00 G1[1].U1 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH     
+   90.48 --     --      90.48 --     --     vif 
+

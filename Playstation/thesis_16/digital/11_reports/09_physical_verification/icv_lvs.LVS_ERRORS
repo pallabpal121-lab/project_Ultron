@@ -15,7 +15,7 @@ Layout netlist     = /home/user17/Desktop/project_Ultron/Playstation/thesis_16/d
 Runset file        = /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/rules/scl180_4lm_lvs.rs
 Working directory  = /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/lvs_run
 Compare directory  = run_details/compare
-Compare start time = 2026-12-07 14:39:11
+Compare start time = 2026-12-09 15:38:28
 
 
 

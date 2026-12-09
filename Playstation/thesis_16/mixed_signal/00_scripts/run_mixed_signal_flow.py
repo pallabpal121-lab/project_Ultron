@@ -51,7 +51,10 @@ LOGIC_HIGH_V = 3.3
 ADC_VREF_V = 3.3
 SENSOR_PRESSURE_DIR = PROJECT_ROOT / "analog" / "00_sensor_data" / "pressure"
 SENSOR_TEMP_DIR = PROJECT_ROOT / "analog" / "00_sensor_data" / "temperature"
-SCL_HV_LIB = "/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/models/ts18scl/v2.0/hspice/ts18sl_scl.lib"
+SCL180_PDK = os.environ.get("SCL180_PDK") or "/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180"
+SCL_HV_LIB = os.path.join(
+    SCL180_PDK, "pdk", "cdns", "sclpdk_v3", "HOTCODE", "models", "ts18scl", "v2.0", "hspice", "ts18sl_scl.lib"
+)
 ADC_WORK_DIR = ADC_DIR / "work"
 ADC_LOG_DIR = ADC_DIR / "logs"
 
@@ -106,7 +109,7 @@ def check_vcs():
     vcs_bin = shutil.which("vcs")
     if not vcs_bin:
         raise RuntimeError(
-            "Synopsys 'vcs' not found in PATH. Run 'source ../../source_eda.sh' first."
+            "Synopsys 'vcs' not found in PATH. Run 'source ../../../source_eda.sh' first."
         )
     return vcs_bin
 
@@ -458,9 +461,11 @@ def prepare_adc_samples(from_raw=False, extra_signals=None, use_cached_adc=False
     mem_path = ADC_DIR / "adc_samples.mem"
     csv_path = ADC_DIR / "adc_samples.csv"
 
+    adc_source = "Unknown"
     hspice_bin = check_hspice()
     if hspice_bin and not from_raw and not use_cached_adc and SENSOR_PRESSURE_DIR.is_dir():
         times, values = run_hspice_afe_cosim(hspice_bin)
+        adc_source = "Live Synopsys HSPICE AFE co-simulation (02_adc_interface/work/ms_afe_cosim.sp)"
         with mem_path.open("w", encoding="utf-8", newline="\n") as mem, csv_path.open("w", encoding="utf-8", newline="\n") as cf:
             writer = csv.writer(cf)
             writer.writerow([
@@ -488,10 +493,12 @@ def prepare_adc_samples(from_raw=False, extra_signals=None, use_cached_adc=False
                 mem.write("{:08x}\n".format(packed))
                 writer.writerow([idx, "{:.12e}".format(ts), p_u2, p_u1, t_u2, t_u1, "{:08x}".format(packed)])
         print("      Generated {} live HSPICE ADC vectors into {}".format(ADC_SAMPLE_COUNT, csv_path))
+        (ADC_DIR / "adc_source.txt").write_text(adc_source + "\n", encoding="utf-8")
         return mem_path
 
     if from_raw and PRESSURE_RAW.is_file() and TEMPERATURE_RAW.is_file():
         print("[STEP 02] Extracting 12-bit ADC samples from LTspice .raw waveforms...")
+        adc_source = "LTspice .raw extraction"
         p_names, p_times, p_values = read_ltspice_raw(PRESSURE_RAW)
         t_names, t_times, t_values = read_ltspice_raw(TEMPERATURE_RAW)
 
@@ -531,6 +538,7 @@ def prepare_adc_samples(from_raw=False, extra_signals=None, use_cached_adc=False
                     row.append("{:.6f}".format(value_at(t_names, t_times, t_values, sig, ts)))
                 mem.write("{:08x}\n".format(packed))
                 writer.writerow(row)
+        (ADC_DIR / "adc_source.txt").write_text(adc_source + "\n", encoding="utf-8")
         return mem_path
 
     if not csv_path.is_file():
@@ -538,7 +546,8 @@ def prepare_adc_samples(from_raw=False, extra_signals=None, use_cached_adc=False
             "Missing ADC dataset {} (and no .raw files found).".format(csv_path)
         )
 
-    print("[STEP 02] Validating existing analog ADC dataset & synchronizing adc_samples.mem...")
+    print("[STEP 02] WARNING: Using cached analog ADC CSV dataset (live HSPICE not executed); synchronizing adc_samples.mem...")
+    adc_source = "Cached CSV dataset (02_adc_interface/adc_samples.csv; live HSPICE not re-run)"
     with csv_path.open("r", encoding="utf-8") as cf, mem_path.open("w", encoding="utf-8", newline="\n") as mem:
         reader = csv.DictReader(cf)
         count = 0
@@ -550,6 +559,9 @@ def prepare_adc_samples(from_raw=False, extra_signals=None, use_cached_adc=False
             packed = ((t_u1 >> 4) << 24) | ((t_u2 >> 4) << 16) | ((p_u1 >> 4) << 8) | (p_u2 >> 4)
             mem.write("{:08x}\n".format(packed))
             count += 1
+    if count == 0:
+        raise RuntimeError("Cached ADC CSV {} has 0 data rows.".format(csv_path))
+    (ADC_DIR / "adc_source.txt").write_text(adc_source + "\n", encoding="utf-8")
     print("      Synchronized {} ADC sample vectors into {}".format(count, mem_path))
     return mem_path
 
@@ -615,9 +627,14 @@ def write_summary():
         vals = [int(row[field]) for row in adc_rows]
         return min(vals), max(vals)
 
+    adc_src_file = ADC_DIR / "adc_source.txt"
+    adc_source = adc_src_file.read_text(encoding="utf-8").strip() if adc_src_file.is_file() else "Existing 02_adc_interface/adc_samples.csv"
+
     with summary.open("w", encoding="utf-8", newline="\n") as f:
         f.write("Mixed-Signal Closed-Loop Verification Summary (Thesis 16)\n")
         f.write("=========================================================\n\n")
+        f.write("Flow type:     File-based decoupled VCS + HSPICE co-simulation (not simultaneous AMS)\n")
+        f.write("ADC source:    {}\n".format(adc_source))
         f.write("Control trace: {}\n".format(CONTROL_DIR / "control_trace.csv"))
         f.write("ADC samples:   {}\n".format(adc_csv))
         f.write("ADC memory:    {}\n".format(ADC_DIR / "adc_samples.mem"))

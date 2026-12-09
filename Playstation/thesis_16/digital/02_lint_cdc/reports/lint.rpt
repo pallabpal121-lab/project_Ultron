@@ -4,10 +4,10 @@
   -----------------------------------------------------------------------------
   Stage             Family      Fatals    Errors  Warnings     Infos
   -----             --------  --------  --------  --------  --------
-  BUILTIN_CHECK     CODING           1         0         0         0
+  LANGUAGE_CHECK    CODING           0         0         1         1
   STRUCTURAL_CHECK  CODING           0         0         0         7
   -----             --------  --------  --------  --------  --------
-  Total                              1         0         0         7
+  Total                              0         0         1         8
 
 
   -----------------------------------------------------------------------------
@@ -15,31 +15,34 @@
   -----------------------------------------------------------------------------
   Severity  Stage             Tag                  Count
   --------  -----             -------------------  -----
-  fatal     BUILTIN_CHECK     RTLCheckerSummary        1
+  warning   LANGUAGE_CHECK    STARC05-2.11.3.1         1
+  info      LANGUAGE_CHECK    ReportPortInfo-ML        1
   info      STRUCTURAL_CHECK  RegInputOutput-ML        7
   --------  -----             -------------------  -----
-  Total                                                8
+  Total                                                9
 
 
 
   -----------------------------------------------------------------------------
-  RTLCheckerSummary  (1 fatal/0 waived)
+  STARC05-2.11.3.1  (1 warning/0 waived)
   -----------------------------------------------------------------------------
-  Tag          : RTLCheckerSummary
-  Description  : '[String1]'
-  Violation    : Lint:1
-  FileName     : Unknown
-  LineNumber   : 1
-  Statement    : File not found
-  String1      : Unexpected internal fatal during RTL checker execution.Please refer the /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/02_lint_cdc/work/vcst_rtdb/.internal/spyglass/vc_lint0/spyglass.out for details
-  Goal         : lint_rtl
+  Tag           : STARC05-2.11.3.1
+  Description   : Combinational and sequential parts of an FSM '[Module_Name].[Signal]' described in same always block
+  Violation     : Lint:8
+  Goal          : lint_rtl
+  Module        : reconfigurable_signal_fixed_actuators
+  FileName      : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
+  LineNumber    : 310
+  Statement     :                 if (bank == 1'b0) begin
+  Module_Name   : reconfigurable_signal_fixed_actuators
+  Signal        : bank
 
   -----------------------------------------------------------------------------
   RegInputOutput-ML  (7 infos/0 waived)
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:2
+  Violation           : Lint:1
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 137
@@ -50,7 +53,7 @@
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:3
+  Violation           : Lint:2
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 285
@@ -61,7 +64,7 @@
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:4
+  Violation           : Lint:3
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 170
@@ -72,7 +75,7 @@
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:5
+  Violation           : Lint:4
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 24
@@ -83,7 +86,7 @@
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:6
+  Violation           : Lint:5
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 304
@@ -94,7 +97,7 @@
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:7
+  Violation           : Lint:6
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 137
@@ -105,7 +108,7 @@
   -----------------------------------------------------------------------------
   Tag                 : RegInputOutput-ML
   Description         : Port '[Signal]' is not registered [Hierarchy: '[DesignObjHierarchy]']
-  Violation           : Lint:8
+  Violation           : Lint:7
   Goal                : lint_rtl
   FileName            : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_rtl/asic.v
   LineNumber          : 25
@@ -113,4 +116,15 @@
   Signal              : pwm_out[3:0]
   Module              : asic
   DesignObjHierarchy  : asic
+
+  -----------------------------------------------------------------------------
+  ReportPortInfo-ML  (1 info/0 waived)
+  -----------------------------------------------------------------------------
+  Tag           : ReportPortInfo-ML
+  Description   : Port Information for top design unit has been generated. For details see report ReportPortInfo.rpt
+  Violation     : Lint:9
+  Goal          : lint_rtl
+  FileName      : /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/02_lint_cdc/work/lint/vcst_rtdb/.internal/spyglass/vc_lint0/asic/VC_GOAL0/spyglass_reports/morelint/ReportPortInfo
+  LineNumber    : 1
+  Statement     : #     Comment          : Report Top Level Module Port Info
 

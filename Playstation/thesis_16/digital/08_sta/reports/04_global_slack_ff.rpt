@@ -4,7 +4,7 @@ Information: It is recommended that the variable timing_save_pin_arrival_and_sla
 Report : report_global_slack
 Design : asic
 Version: W-2024.09-SP1
-Date   : Mon Dec  7 14:38:59 2026
+Date   : Wed Dec  9 15:38:17 2026
 ****************************************
 
         Max_Rise        Max_Fall        Min_Rise        Min_Fall Point

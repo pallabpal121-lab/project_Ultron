@@ -253,4 +253,4 @@ Skipping antenna analysis for 46 nets as they don't have enough gate area info.
 >>> No over promoted nets.
 
 End of check_routability
-rtapiOptAttrInterf: set attribute check_routability_called=1796634449 
+rtapiOptAttrInterf: set attribute check_routability_called=1796810809 

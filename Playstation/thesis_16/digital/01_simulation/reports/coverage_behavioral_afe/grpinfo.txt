@@ -1,0 +1,1668 @@
+Group : asic_env_pkg::asic_coverage::data_cg
+
+===============================================================================
+Group : asic_env_pkg::asic_coverage::data_cg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 70.83  70.83    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/env/asic_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME             
+ 70.83 1      100    1        64           64            cg_asic_datapath 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   asic_env_pkg::asic_coverage::data_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 10       3         7       75.00   
+Crosses   8        3         5       62.50   
+
+
+Variables for Group  asic_env_pkg::asic_coverage::data_cg
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_data_valid 2        0         2       100.00  100  1      1        0                    
+cp_freeze     2        1         1       50.00   100  1      1        0                    
+cp_mode_data  2        0         2       100.00  100  1      1        0                    
+cp_duty_ch0   4        2         2       50.00   100  1      1        0                    
+
+
+Crosses for Group  asic_env_pkg::asic_coverage::data_cg
+
+
+CROSS                EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cross_valid_x_freeze 4        2         2       50.00   100  1      1        0                     
+cross_valid_x_mode   4        1         3       75.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_data_valid
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_data_valid
+
+
+Bins
+
+NAME             COUNT AT LEAST 
+valid_deasserted 1     1        
+valid_asserted   200   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        1         1       50.00   
+
+
+User Defined Bins for cp_freeze
+
+
+Uncovered bins
+
+NAME          COUNT AT LEAST NUMBER 
+freeze_active 0     1        1      
+
+
+Covered bins
+
+NAME             COUNT AT LEAST 
+normal_operation 201   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_data
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode_data
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+mode_1_2x8 100   1        
+mode_0_4x4 101   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_duty_ch0
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        2         2       50.00   
+
+
+User Defined Bins for cp_duty_ch0
+
+
+Uncovered bins
+
+NAME     COUNT AT LEAST NUMBER 
+max_duty 0     1        1      
+high_rng 0     1        1      
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+low_rng 150   1        
+zero    50    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_valid_x_freeze
+
+
+Samples crossed: cp_data_valid cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        2         2       50.00   2       
+
+
+Automatically Generated Cross Bins for cross_valid_x_freeze
+
+
+Element holes
+
+cp_data_valid cp_freeze       COUNT AT LEAST NUMBER 
+*             [freeze_active] --    --       2      
+
+
+Covered bins
+
+cp_data_valid    cp_freeze        COUNT AT LEAST 
+valid_deasserted normal_operation 1     1        
+valid_asserted   normal_operation 200   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_valid_x_mode
+
+
+Samples crossed: cp_data_valid cp_mode_data
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        1         3       75.00   1       
+
+
+Automatically Generated Cross Bins for cross_valid_x_mode
+
+
+Uncovered bins
+
+cp_data_valid      cp_mode_data COUNT AT LEAST NUMBER 
+[valid_deasserted] [mode_1_2x8] 0     1        1      
+
+
+Covered bins
+
+cp_data_valid    cp_mode_data COUNT AT LEAST 
+valid_deasserted mode_0_4x4   1     1        
+valid_asserted   mode_1_2x8   100   1        
+valid_asserted   mode_0_4x4   100   1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : cg_asic_datapath
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 70.83 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                 
+ 70.83  70.83    1      100    1        1            64           64                    asic_env_pkg::asic_coverage::data_cg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   cg_asic_datapath
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 10       3         7       75.00   
+Crosses   8        3         5       62.50   
+
+
+Variables for Group Instance  cg_asic_datapath
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_data_valid 2        0         2       100.00  100  1      1        0                    
+cp_freeze     2        1         1       50.00   100  1      1        0                    
+cp_mode_data  2        0         2       100.00  100  1      1        0                    
+cp_duty_ch0   4        2         2       50.00   100  1      1        0                    
+
+
+Crosses for Group Instance  cg_asic_datapath
+
+
+CROSS                EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cross_valid_x_freeze 4        2         2       50.00   100  1      1        0                     
+cross_valid_x_mode   4        1         3       75.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_data_valid
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_data_valid
+
+
+Bins
+
+NAME             COUNT AT LEAST 
+valid_deasserted 1     1        
+valid_asserted   200   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        1         1       50.00   
+
+
+User Defined Bins for cp_freeze
+
+
+Uncovered bins
+
+NAME          COUNT AT LEAST NUMBER 
+freeze_active 0     1        1      
+
+
+Covered bins
+
+NAME             COUNT AT LEAST 
+normal_operation 201   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_data
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode_data
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+mode_1_2x8 100   1        
+mode_0_4x4 101   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_duty_ch0
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        2         2       50.00   
+
+
+User Defined Bins for cp_duty_ch0
+
+
+Uncovered bins
+
+NAME     COUNT AT LEAST NUMBER 
+max_duty 0     1        1      
+high_rng 0     1        1      
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+low_rng 150   1        
+zero    50    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_valid_x_freeze
+
+
+Samples crossed: cp_data_valid cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        2         2       50.00   2       
+
+
+Automatically Generated Cross Bins for cross_valid_x_freeze
+
+
+Element holes
+
+cp_data_valid cp_freeze       COUNT AT LEAST NUMBER 
+*             [freeze_active] --    --       2      
+
+
+Covered bins
+
+cp_data_valid    cp_freeze        COUNT AT LEAST 
+valid_deasserted normal_operation 1     1        
+valid_asserted   normal_operation 200   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_valid_x_mode
+
+
+Samples crossed: cp_data_valid cp_mode_data
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        1         3       75.00   1       
+
+
+Automatically Generated Cross Bins for cross_valid_x_mode
+
+
+Uncovered bins
+
+cp_data_valid      cp_mode_data COUNT AT LEAST NUMBER 
+[valid_deasserted] [mode_1_2x8] 0     1        1      
+
+
+Covered bins
+
+cp_data_valid    cp_mode_data COUNT AT LEAST 
+valid_deasserted mode_0_4x4   1     1        
+valid_asserted   mode_1_2x8   100   1        
+valid_asserted   mode_0_4x4   100   1        
+
+
+Group : asic_env_pkg::asic_coverage::cfg_cg
+
+===============================================================================
+Group : asic_env_pkg::asic_coverage::cfg_cg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 75.00  75.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/env/asic_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                  
+ 75.00 1      100    1        64           64            cg_asic_configuration 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   asic_env_pkg::asic_coverage::cfg_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 14       2         12      90.00   
+Crosses   24       16        8       37.50   
+
+
+Variables for Group  asic_env_pkg::asic_coverage::cfg_cg
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_cfg_wr   2        0         2       100.00  100  1      1        0                    
+cp_lane_sel 4        0         4       100.00  100  1      1        0                    
+cp_f_sel    4        2         2       50.00   100  1      1        0                    
+cp_mode_wr  2        0         2       100.00  100  1      1        0                    
+cp_mode_in  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  asic_env_pkg::asic_coverage::cfg_cg
+
+
+CROSS             EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cross_lane_x_fdiv 16       12        4       25.00   100  1      1        0                     
+cross_lane_x_mode 8        4         4       50.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_cfg_wr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_cfg_wr
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+write_disabled 2     1        
+write_enabled  4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_lane_sel
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_lane_sel
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+lane3 1     1        
+lane2 2     1        
+lane1 1     1        
+lane0 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_f_sel
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        2         2       50.00   
+
+
+User Defined Bins for cp_f_sel
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+div8 0     1        1      
+div4 0     1        1      
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+div16 1     1        
+div2  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_wr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode_wr
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+mode_write_dis 4     1        
+mode_write_en  2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_in
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode_in
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+mode_1_2x8 1     1        
+mode_0_4x4 5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_lane_x_fdiv
+
+
+Samples crossed: cp_lane_sel cp_f_sel
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       12        4       25.00   12      
+
+
+Automatically Generated Cross Bins for cross_lane_x_fdiv
+
+
+Element holes
+
+cp_lane_sel cp_f_sel              COUNT AT LEAST NUMBER 
+*           [div16 , div8 , div4] --    --       12     
+
+
+Covered bins
+
+cp_lane_sel cp_f_sel COUNT AT LEAST 
+lane3       div2     1     1        
+lane2       div2     1     1        
+lane1       div2     1     1        
+lane0       div2     1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_lane_x_mode
+
+
+Samples crossed: cp_lane_sel cp_mode_in
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        4         4       50.00   4       
+
+
+Automatically Generated Cross Bins for cross_lane_x_mode
+
+
+Element holes
+
+cp_lane_sel cp_mode_in   COUNT AT LEAST NUMBER 
+*           [mode_1_2x8] --    --       4      
+
+
+Covered bins
+
+cp_lane_sel cp_mode_in COUNT AT LEAST 
+lane3       mode_0_4x4 1     1        
+lane2       mode_0_4x4 1     1        
+lane1       mode_0_4x4 1     1        
+lane0       mode_0_4x4 1     1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : cg_asic_configuration
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 75.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                
+ 75.00  75.00    1      100    1        1            64           64                    asic_env_pkg::asic_coverage::cfg_cg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   cg_asic_configuration
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 14       2         12      90.00   
+Crosses   24       16        8       37.50   
+
+
+Variables for Group Instance  cg_asic_configuration
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_cfg_wr   2        0         2       100.00  100  1      1        0                    
+cp_lane_sel 4        0         4       100.00  100  1      1        0                    
+cp_f_sel    4        2         2       50.00   100  1      1        0                    
+cp_mode_wr  2        0         2       100.00  100  1      1        0                    
+cp_mode_in  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  cg_asic_configuration
+
+
+CROSS             EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cross_lane_x_fdiv 16       12        4       25.00   100  1      1        0                     
+cross_lane_x_mode 8        4         4       50.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_cfg_wr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_cfg_wr
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+write_disabled 2     1        
+write_enabled  4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_lane_sel
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_lane_sel
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+lane3 1     1        
+lane2 2     1        
+lane1 1     1        
+lane0 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_f_sel
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        2         2       50.00   
+
+
+User Defined Bins for cp_f_sel
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+div8 0     1        1      
+div4 0     1        1      
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+div16 1     1        
+div2  5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_wr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode_wr
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+mode_write_dis 4     1        
+mode_write_en  2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_in
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mode_in
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+mode_1_2x8 1     1        
+mode_0_4x4 5     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_lane_x_fdiv
+
+
+Samples crossed: cp_lane_sel cp_f_sel
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       12        4       25.00   12      
+
+
+Automatically Generated Cross Bins for cross_lane_x_fdiv
+
+
+Element holes
+
+cp_lane_sel cp_f_sel              COUNT AT LEAST NUMBER 
+*           [div16 , div8 , div4] --    --       12     
+
+
+Covered bins
+
+cp_lane_sel cp_f_sel COUNT AT LEAST 
+lane3       div2     1     1        
+lane2       div2     1     1        
+lane1       div2     1     1        
+lane0       div2     1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cross_lane_x_mode
+
+
+Samples crossed: cp_lane_sel cp_mode_in
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        4         4       50.00   4       
+
+
+Automatically Generated Cross Bins for cross_lane_x_mode
+
+
+Element holes
+
+cp_lane_sel cp_mode_in   COUNT AT LEAST NUMBER 
+*           [mode_1_2x8] --    --       4      
+
+
+Covered bins
+
+cp_lane_sel cp_mode_in COUNT AT LEAST 
+lane3       mode_0_4x4 1     1        
+lane2       mode_0_4x4 1     1        
+lane1       mode_0_4x4 1     1        
+lane0       mode_0_4x4 1     1        
+
+
+Group : asic_env_pkg::asic_coverage::out_cg
+
+===============================================================================
+Group : asic_env_pkg::asic_coverage::out_cg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 80.95  80.95    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/00_dv/env/asic_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME            
+ 80.95 1      100    1        64           64            cg_asic_outputs 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   asic_env_pkg::asic_coverage::out_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 26       4         22      80.95   
+
+
+Variables for Group  asic_env_pkg::asic_coverage::out_cg
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_s0       1        0         1       100.00  100  1      1        0                    
+cp_s1       1        0         1       100.00  100  1      1        0                    
+cp_s2       1        0         1       100.00  100  1      1        0                    
+cp_s3       1        1         0       0.00    100  1      1        0                    
+cp_s4       1        0         1       100.00  100  1      1        0                    
+cp_s5       1        0         1       100.00  100  1      1        0                    
+cp_s6       1        0         1       100.00  100  1      1        0                    
+cp_s7       1        1         0       0.00    100  1      1        0                    
+cp_s8       1        0         1       100.00  100  1      1        0                    
+cp_s9       1        0         1       100.00  100  1      1        0                    
+cp_s10      1        0         1       100.00  100  1      1        0                    
+cp_s11      1        1         0       0.00    100  1      1        0                    
+cp_s12      1        0         1       100.00  100  1      1        0                    
+cp_s13      1        0         1       100.00  100  1      1        0                    
+cp_s14      1        0         1       100.00  100  1      1        0                    
+cp_s15      1        1         0       0.00    100  1      1        0                    
+cp_pwm0     2        0         2       100.00  100  1      1        0                    
+cp_pwm1     2        0         2       100.00  100  1      1        0                    
+cp_pwm2     2        0         2       100.00  100  1      1        0                    
+cp_pwm3     2        0         2       100.00  100  1      1        0                    
+cp_out_mode 2        0         2       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s0
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s0
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  42    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s1
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  57    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s2
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s3
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s4
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s4
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  42    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s5
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s5
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  57    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s6
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s6
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s7
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s7
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s8
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s8
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  64    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s9
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s9
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  29    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s10
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s10
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s11
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s11
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s12
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s12
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  64    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s13
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s13
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  29    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s14
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s14
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s15
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s15
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm0
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm0
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 39    1        
+low  156   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm1
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 72    1        
+low  123   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm2
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 24    1        
+low  171   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm3
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 33    1        
+low  162   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_out_mode
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_out_mode
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+mode_1_2x8 133   1        
+mode_0_4x4 62    1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : cg_asic_outputs
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 80.95 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                
+ 80.95  80.95    1      100    1        1            64           64                    asic_env_pkg::asic_coverage::out_cg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   cg_asic_outputs
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 26       4         22      80.95   
+
+
+Variables for Group Instance  cg_asic_outputs
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_s0       1        0         1       100.00  100  1      1        0                    
+cp_s1       1        0         1       100.00  100  1      1        0                    
+cp_s2       1        0         1       100.00  100  1      1        0                    
+cp_s3       1        1         0       0.00    100  1      1        0                    
+cp_s4       1        0         1       100.00  100  1      1        0                    
+cp_s5       1        0         1       100.00  100  1      1        0                    
+cp_s6       1        0         1       100.00  100  1      1        0                    
+cp_s7       1        1         0       0.00    100  1      1        0                    
+cp_s8       1        0         1       100.00  100  1      1        0                    
+cp_s9       1        0         1       100.00  100  1      1        0                    
+cp_s10      1        0         1       100.00  100  1      1        0                    
+cp_s11      1        1         0       0.00    100  1      1        0                    
+cp_s12      1        0         1       100.00  100  1      1        0                    
+cp_s13      1        0         1       100.00  100  1      1        0                    
+cp_s14      1        0         1       100.00  100  1      1        0                    
+cp_s15      1        1         0       0.00    100  1      1        0                    
+cp_pwm0     2        0         2       100.00  100  1      1        0                    
+cp_pwm1     2        0         2       100.00  100  1      1        0                    
+cp_pwm2     2        0         2       100.00  100  1      1        0                    
+cp_pwm3     2        0         2       100.00  100  1      1        0                    
+cp_out_mode 2        0         2       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s0
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s0
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  42    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s1
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  57    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s2
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s3
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s4
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s4
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  42    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s5
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s5
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  57    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s6
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s6
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s7
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s7
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s8
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s8
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  64    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s9
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s9
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  29    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s10
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s10
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s11
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s11
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s12
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s12
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  64    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s13
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s13
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  29    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s14
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_s14
+
+
+Bins
+
+NAME COUNT AT LEAST 
+hit  21    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_s15
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        1         0       0.00    
+
+
+User Defined Bins for cp_s15
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER 
+hit  0     1        1      
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm0
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm0
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 39    1        
+low  156   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm1
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 72    1        
+low  123   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm2
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 24    1        
+low  171   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pwm3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pwm3
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 33    1        
+low  162   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_out_mode
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_out_mode
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+mode_1_2x8 133   1        
+mode_0_4x4 62    1        
+
+

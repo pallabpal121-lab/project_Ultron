@@ -16,9 +16,10 @@ fi
 
 GDS_FILE="$STEP05_DIR/mixed_signal_top.gds"
 OA_DIR="$STEP05_DIR/oa_view"
-SCL_TECH_DIR="/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/amslibs/cds_oa/cdslibs/ts18scl/devices/ts018_oa_compana_4M1L/rev2.0/ref_libs/ts018_scl_prim"
+SCL180_PDK_DIR="${SCL180_PDK:-/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180}"
+SCL_TECH_DIR="$SCL180_PDK_DIR/pdk/cdns/sclpdk_v3/HOTCODE/amslibs/cds_oa/cdslibs/ts18scl/devices/ts018_oa_compana_4M1L/rev2.0/ref_libs/ts018_scl_prim"
 LAYER_MAP="$SCL_TECH_DIR/ts018_scl_prim.layermap"
-DISPLAY_DRF="/home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/pdk/cdns/sclpdk_v3/HOTCODE/amslibs/cds_oa/etc/display.drf"
+DISPLAY_DRF="$SCL180_PDK_DIR/pdk/cdns/sclpdk_v3/HOTCODE/amslibs/cds_oa/etc/display.drf"
 
 if [ ! -f "$GDS_FILE" ]; then
     echo "ERROR: Missing $GDS_FILE. Run 'make gds' first." >&2

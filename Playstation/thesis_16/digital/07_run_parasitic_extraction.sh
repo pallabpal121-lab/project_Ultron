@@ -8,7 +8,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 cd "$SCRIPT_DIR"
 
-if [ -f "$REPO_ROOT/source_eda.sh" ] && ! command -v starrc_shell >/dev/null 2>&1; then
+if [ -f "$REPO_ROOT/source_eda.sh" ] && ! command -v StarXtract >/dev/null 2>&1; then
     source "$REPO_ROOT/source_eda.sh" > /dev/null 2>&1
 fi
 

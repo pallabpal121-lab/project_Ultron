@@ -7,11 +7,11 @@ SHELL := /bin/bash
 DIGITAL_DIR := $(shell pwd)
 CONFIG      := $(DIGITAL_DIR)/00_config/design_setup.tcl
 
-SUBDIRS := 01_simulation 02_lint_cdc 03_synthesis 04_dft 05_atpg 06_pnr 07_extraction 08_sta 09_physical_verification 10_gls
+SUBDIRS := 01_simulation 02_lint_cdc 03_synthesis 04_dft 05_atpg 06_pnr 07_extraction 08_sta 09_physical_verification 10_gls 10b_equivalence
 
-.PHONY: all flow help check preflight sim sim-mode uvm verdi lint-cdc \
+.PHONY: all flow help check preflight sim sim-mode uvm uvm-afe verdi lint-cdc \
         synth dc dc-gui dft atpg pnr icc2 icc2-init icc2-place icc2-cts icc2-route icc2-finish icc2-gui \
-        starrc sta sta-prelayout pt pt-gui icv gls summary clean clean-all
+        starrc sta sta-prelayout pt pt-gui icv gls lec fm formality fm-gui summary clean clean-all
 
 # Complete sequential signoff flow
 all flow:
@@ -20,9 +20,9 @@ all flow:
 # Tool binaries check
 check:
 	@echo "=== Checking Synopsys EDA Tool Binaries ==="
-	@for tool in vcs urg vc_static_shell dc_shell pt_shell tmax stil2verilog icc2_shell StarXtract grdgenxo icv icv_nettran; do \
+	@for tool in vcs urg vc_static_shell dc_shell pt_shell tmax stil2verilog icc2_shell StarXtract grdgenxo icv icv_nettran fm_shell; do \
 		if ! command -v $$tool >/dev/null 2>&1; then \
-			echo "ERROR: Missing tool '$$tool' in PATH. Run 'source ../../source_eda.sh' first." >&2; \
+			echo "ERROR: Missing tool '$$tool' in PATH. Run 'source ../../../source_eda.sh' first." >&2; \
 			exit 1; \
 		fi; \
 	done
@@ -45,16 +45,24 @@ uvm: check
 	@$(MAKE) -C 01_simulation uvm
 	@mkdir -p 11_reports/01_simulation
 	@cp -rf 01_simulation/reports/* 11_reports/01_simulation/ 2>/dev/null || true
-	@cp -f 01_simulation/logs/uvm_run.log 11_reports/01_simulation/ 2>/dev/null || true
+	@cp -f 01_simulation/logs/uvm_run.log 01_simulation/logs/uvm_default.log 11_reports/01_simulation/ 2>/dev/null || true
+
+uvm-afe: check
+	@$(MAKE) -C 01_simulation uvm-afe
+	@mkdir -p 11_reports/01_simulation
+	@cp -rf 01_simulation/reports/coverage_behavioral_afe 01_simulation/reports/uvm_behavioral_afe_summary.rpt 11_reports/01_simulation/ 2>/dev/null || true
+	@cp -f 01_simulation/logs/uvm_behavioral_afe.log 11_reports/01_simulation/ 2>/dev/null || true
 
 verdi: check
 	@$(MAKE) -C 01_simulation verdi
 
 # Stage 02: VC SpyGlass RTL Lint & CDC
 lint-cdc: check
-	@$(MAKE) -C 02_lint_cdc all
-	@mkdir -p 11_reports/02_lint_cdc
-	@cp -f 02_lint_cdc/reports/* 11_reports/02_lint_cdc/ 2>/dev/null || true
+	@rc=0; $(MAKE) -C 02_lint_cdc all || rc=$$?; \
+	mkdir -p 11_reports/02_lint_cdc; \
+	cp -f 02_lint_cdc/reports/* 11_reports/02_lint_cdc/ 2>/dev/null || true; \
+	cp -f 02_lint_cdc/logs/vc_static.log 11_reports/02_lint_cdc/ 2>/dev/null || true; \
+	exit $$rc
 
 # Stage 03: Design Compiler Logic Synthesis
 synth dc: check preflight
@@ -150,6 +158,16 @@ gls: check
 	@cp -f 10_gls/reports/* 11_reports/10_gls/ 2>/dev/null || true
 	@cp -f 10_gls/logs/gls_sim.log 11_reports/10_gls/ 2>/dev/null || true
 
+# Stage 10b: Formality Logical Equivalence Checking (LEC)
+lec fm formality: check preflight
+	@$(MAKE) -C 10b_equivalence all
+	@mkdir -p 11_reports/10b_equivalence
+	@cp -f 10b_equivalence/reports/* 11_reports/10b_equivalence/ 2>/dev/null || true
+	@cp -f 10b_equivalence/logs/*.log 11_reports/10b_equivalence/ 2>/dev/null || true
+
+fm-gui: check
+	@$(MAKE) -C 10b_equivalence gui
+
 # Stage 11: Final Signoff Summary
 summary:
 	@bash "$(DIGITAL_DIR)/11_generate_final_summary.sh"
@@ -160,9 +178,14 @@ clean:
 			$(MAKE) -C $$d clean; \
 		fi; \
 	done
-	@echo "[INFO] All stage workspaces cleaned."
+	@echo "[INFO] All stage work and log directories cleaned (reports/outputs preserved)."
 
-clean-all: clean
+clean-all:
+	@for d in $(SUBDIRS); do \
+		if [ -f "$$d/Makefile" ]; then \
+			$(MAKE) -C $$d clean-all 2>/dev/null || $(MAKE) -C $$d clean; \
+		fi; \
+	done
 	@rm -rf 12_outputs/* 11_reports/*
 	@echo "[INFO] Cleaned consolidated signoff outputs and reports."
 
@@ -174,6 +197,7 @@ help:
 	@echo "    make preflight      - Validate tools, licenses, PDK libraries, RTL & SDC"
 	@echo "    make sim            - Step 01a: VCS directed self-checking RTL testbench"
 	@echo "    make uvm            - Step 01b: VCS UVM-1.2 testbench + coverage report"
+	@echo "    make uvm-afe        - Step 01c: Behavioral AFE/ADC UVM integration test (supplemental)"
 	@echo "    make lint-cdc       - Step 02:  VC SpyGlass RTL Lint & CDC checks"
 	@echo "    make synth          - Step 03:  Design Compiler logic synthesis"
 	@echo "    make dft            - Step 04:  TestMAX DFT scan chain insertion"
@@ -183,6 +207,7 @@ help:
 	@echo "    make sta            - Step 08:  PrimeTime post-layout signoff STA (SPEF)"
 	@echo "    make icv            - Step 09:  Physical DRC & PG/LVS signoff verification"
 	@echo "    make gls            - Step 10:  VCS post-layout gate-level simulation"
+	@echo "    make lec            - Step 10b: Formality RTL-to-Synth/DFT/PnR equivalence check"
 	@echo "    make summary        - Step 11:  Generate master signoff summary dashboard"
 	@echo "    make all            - Run complete RTL-to-GDSII flow (Steps 00-11)"
 	@echo "    make clean          - Clean intermediate logs, work DBs, and stage outputs"

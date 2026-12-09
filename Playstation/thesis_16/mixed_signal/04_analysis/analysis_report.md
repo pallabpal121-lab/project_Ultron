@@ -1,6 +1,9 @@
 # 16-Sensor Mixed-Signal ASIC — Data Analysis Report
 
-Generated: 2026-12-07 14:40:41
+Generated: 2026-12-09 15:39:47
+
+> Scope: File-based decoupled VCS control -> HSPICE AFE -> quantized ADC -> VCS PWM replay.
+> Not a simultaneous electrical AMS simulation; 1.8V/3.3V interface assumes external level shifting.
 
 ---
 

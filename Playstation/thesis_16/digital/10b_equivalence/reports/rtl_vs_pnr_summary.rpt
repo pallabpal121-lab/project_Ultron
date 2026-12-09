@@ -1,0 +1,797 @@
+Formality Equivalence Check: rtl_vs_pnr (asic)
+Status: SUCCEEDED
+**************************************************
+Report         : matched_points
+
+Reference      : r:/WORK/asic
+Implementation : i:/WORK/asic
+Version        : Y-2026.03-SP3
+Date           : Wed Dec  9 15:54:41 2026
+**************************************************
+
+235 Matched points:
+
+  Ref  DFF        Name(Last) r:/WORK/asic/rst_clk_sync1_reg
+  Impl DFF        Name(Last) i:/WORK/asic/rst_clk_sync1_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/rst_clk_sync2_reg
+  Impl DFF        Name(Last) i:/WORK/asic/rst_clk_sync2_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_counter_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_duty_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_out_reg_reg
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_0__pwm_inst/pwm_out_reg_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_counter_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_duty_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_out_reg_reg
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_1__pwm_inst/pwm_out_reg_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_counter_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_duty_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_out_reg_reg
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_2__pwm_inst/pwm_out_reg_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_counter_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_duty_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_out_reg_reg
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/PWM_GEN_3__pwm_inst/pwm_out_reg_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_0__7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_1__7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_2__7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/actuator_duty_cycles_reg_3__7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_actuators/bank_reg
+  Impl DFF        Name(Last) i:/WORK/asic/u_actuators/bank_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/clk_div_cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/clk_div_cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/clk_div_cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/clk_div_cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/clk_div_cnt_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/clk_div_cnt_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/clk_div_cnt_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/clk_div_cnt_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/mode_out_reg
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/mode_out_reg
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_8_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_8_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/prescale_cnt_reg_9_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/prescale_cnt_reg_9_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_0_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_0_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_0_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_0_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_1_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_1_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_1_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_1_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_2_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_2_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_2_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_2_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_3_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_3_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_ctrl/sel_reg_3_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_ctrl/sel_reg_3_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_0__U0/cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_0__U0/cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_0__U0/cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_0__U0/cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_0__U0/sensor_sel_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_1__U0/cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_1__U0/cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_1__U0/cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_1__U0/cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_1__U0/sensor_sel_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_2__U0/cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_2__U0/cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_2__U0/cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_2__U0/cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_2__U0/sensor_sel_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_3__U0/cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_3__U0/cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_3__U0/cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_3__U0/cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G0_3__U0/sensor_sel_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/cnt_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/cnt_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_0__U1/sensor_sel_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/cnt_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/cnt_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/cnt_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/cnt_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/cnt_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/cnt_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_0_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_1_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_2_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_3_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_4_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_5_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_6_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_7_
+  Impl DFF        Name(Last) i:/WORK/asic/u_sensor/G1_1__U1/sensor_sel_reg_7_
+
+  Ref  Port       Name(Last) r:/WORK/asic/cfg_wr
+  Impl Port       Name(Last) i:/WORK/asic/cfg_wr
+
+  Ref  Port       Name(Last) r:/WORK/asic/clk
+  Impl Port       Name(Last) i:/WORK/asic/clk
+
+  Ref  Port       Name(Last) r:/WORK/asic/data_valid
+  Impl Port       Name(Last) i:/WORK/asic/data_valid
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[0]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[0]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[10]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[10]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[11]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[11]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[12]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[12]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[13]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[13]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[14]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[14]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[15]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[15]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[16]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[16]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[17]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[17]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[18]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[18]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[19]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[19]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[1]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[1]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[20]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[20]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[21]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[21]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[22]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[22]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[23]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[23]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[24]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[24]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[25]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[25]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[26]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[26]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[27]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[27]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[28]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[28]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[29]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[29]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[2]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[2]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[30]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[30]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[31]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[31]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[3]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[3]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[4]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[4]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[5]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[5]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[6]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[6]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[7]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[7]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[8]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[8]
+
+  Ref  Port       Name(Last) r:/WORK/asic/digital_data[9]
+  Impl Port       Name(Last) i:/WORK/asic/digital_data[9]
+
+  Ref  Port       Name(Last) r:/WORK/asic/f_sel[0]
+  Impl Port       Name(Last) i:/WORK/asic/f_sel[0]
+
+  Ref  Port       Name(Last) r:/WORK/asic/f_sel[1]
+  Impl Port       Name(Last) i:/WORK/asic/f_sel[1]
+
+  Ref  Port       Name(Last) r:/WORK/asic/freeze
+  Impl Port       Name(Last) i:/WORK/asic/freeze
+
+  Ref  Port       Name(Last) r:/WORK/asic/lane_sel[0]
+  Impl Port       Name(Last) i:/WORK/asic/lane_sel[0]
+
+  Ref  Port       Name(Last) r:/WORK/asic/lane_sel[1]
+  Impl Port       Name(Last) i:/WORK/asic/lane_sel[1]
+
+  Ref  Port       Name(Last) r:/WORK/asic/mode_in
+  Impl Port       Name(Last) i:/WORK/asic/mode_in
+
+  Ref  Port       Name(Last) r:/WORK/asic/mode_wr
+  Impl Port       Name(Last) i:/WORK/asic/mode_wr
+
+  Ref  Port       Name(Last) r:/WORK/asic/pwm_out[0]
+  Impl Port       Name(Last) i:/WORK/asic/pwm_out[0]
+
+  Ref  Port       Name(Last) r:/WORK/asic/pwm_out[1]
+  Impl Port       Name(Last) i:/WORK/asic/pwm_out[1]
+
+  Ref  Port       Name(Last) r:/WORK/asic/pwm_out[2]
+  Impl Port       Name(Last) i:/WORK/asic/pwm_out[2]
+
+  Ref  Port       Name(Last) r:/WORK/asic/pwm_out[3]
+  Impl Port       Name(Last) i:/WORK/asic/pwm_out[3]
+
+  Ref  Port       Name(Last) r:/WORK/asic/rst
+  Impl Port       Name(Last) i:/WORK/asic/rst
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[0]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[0]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[10]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[10]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[11]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[11]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[12]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[12]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[13]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[13]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[14]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[14]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[15]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[15]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[1]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[1]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[2]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[2]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[3]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[3]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[4]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[4]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[5]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[5]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[6]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[6]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[7]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[7]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[8]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[8]
+
+  Ref  Port       Name(Last) r:/WORK/asic/sensor_sel[9]
+  Impl Port       Name(Last) i:/WORK/asic/sensor_sel[9]
+
+ [BBNet: multiply-driven net
+  BBox:  black-box
+  BBPin: black-box pin
+  Block: hierarchical block
+  BlPin: hierarchical block pin
+  Cut:   cut-point
+  DFF:   non-constant DFF register
+  DFF0:  constant 0 DFF register
+  DFF1:  constant 1 DFF register
+  DFFX:  constant X DFF register
+  DFF0X: constrained 0X DFF register
+  DFF1X: constrained 1X DFF register
+  LAT:   non-constant latch register
+  LAT0:  constant 0 latch register
+  LAT1:  constant 1 latch register
+  LATX:  constant X latch register
+  LAT0X: constrained 0X latch register
+  LAT1X: constrained 1X latch register
+  LATCG: clock-gating latch register
+  TLA:   transparent latch register
+  TLA0X: transparent constrained 0X latch register
+  TLA1X: transparent constrained 1X latch register
+  Loop:  cycle break point
+  Net:   matchable net
+  Port:  primary (top-level) port
+  Und:   undriven signal cut-point
+  Unk:   unknown signal cut-point
+
+  Func:  matched by function
+  Name:  matched by name
+  Topo:  matched by topology
+  User:  matched by user
+
+  Last:  matched during most recent matching]
+
+**************************************************
+Report         : unmatched_points
+
+Reference      : r:/WORK/asic
+Implementation : i:/WORK/asic
+Version        : Y-2026.03-SP3
+Date           : Wed Dec  9 15:54:41 2026
+**************************************************
+
+2 Unmatched points (0 reference, 2 implementation):
+
+  Impl Port       i:/WORK/asic/test_mode
+
+  Impl Port       i:/WORK/asic/test_se
+
+ [BBNet: multiply-driven net
+  BBox:  black-box
+  BBPin: black-box pin
+  Block: hierarchical block
+  BlPin: hierarchical block pin
+  Cut:   cut-point
+  DFF:   non-constant DFF register
+  DFF0:  constant 0 DFF register
+  DFF1:  constant 1 DFF register
+  DFFX:  constant X DFF register
+  DFF0X: constrained 0X DFF register
+  DFF1X: constrained 1X DFF register
+  LAT:   non-constant latch register
+  LAT0:  constant 0 latch register
+  LAT1:  constant 1 latch register
+  LATX:  constant X latch register
+  LAT0X: constrained 0X latch register
+  LAT1X: constrained 1X latch register
+  LATCG: clock-gating latch register
+  TLA:   transparent latch register
+  TLA0X: transparent constrained 0X latch register
+  TLA1X: transparent constrained 1X latch register
+  Loop:  cycle break point
+  Net:   matchable net
+  Port:  primary (top-level) port
+  Und:   undriven signal cut-point
+  Unk:   unknown signal cut-point]
+
+1

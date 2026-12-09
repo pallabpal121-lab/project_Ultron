@@ -1,5 +1,5 @@
 // IC Compiler II Version W-2024.09-SP1 Verilog Writer
-// Generated on 12/7/2026 at 14:37:28
+// Generated on 12/9/2026 at 15:36:48
 // Library Name: asic.nlib
 // Block Name: asic
 // User Label: 

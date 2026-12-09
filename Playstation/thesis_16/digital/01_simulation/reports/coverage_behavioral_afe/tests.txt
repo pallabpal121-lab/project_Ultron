@@ -1,0 +1,12 @@
+Tests
+
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH GROUP  
+ 73.49  98.61  65.14  49.24 --      78.85  75.60 
+
+
+Total tests in report: 1
+-------------------------------------------------------------------------------
+Data from the following tests was used to generate this report
+/home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/01_simulation/work/simv_behavioral_afe/asic_behavioral_afe_test 
+

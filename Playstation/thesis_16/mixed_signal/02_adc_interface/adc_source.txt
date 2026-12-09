@@ -1,0 +1,1 @@
+Live Synopsys HSPICE AFE co-simulation (02_adc_interface/work/ms_afe_cosim.sp)

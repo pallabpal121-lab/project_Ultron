@@ -1,0 +1,34 @@
+Dashboard
+
+Date: Wed Dec  9 15:40:17 2026
+
+User: user17
+
+Version: W-2024.09
+Command line: urg -dir /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/01_simulation/work/simv_behavioral_afe.vdb -report /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/01_simulation/reports/coverage_behavioral_afe -format text 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH GROUP  
+ 73.49  98.61  65.14  49.24 --      78.85  75.60 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME    
+ 72.96  98.61  65.14  49.24 --      78.85 top_afe 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 70.31  97.87  62.96  45.78 --      74.63 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 75.60  75.60     1      
+

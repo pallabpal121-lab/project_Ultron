@@ -1,7 +1,7 @@
 {netlist /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/lvs_run/asic_sch.netlist
 {version 2 1 0}
 /* ICV_Nettran: RHEL64 W-2024.09-3.10932488 2024/10/28 */
-/* Created:  12/07/2026  14:39   */
+/* Created:  12/09/2026  15:38   */
 /* Options: -verilog /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/06_pnr/outputs/asic_lvs.v -sp /home/user17/Synopsys/SCLPDK_V3.0_KIT/scl180/stdcell/fs120/4M1IL/cdl/scl18fs120_supply_pins.cdl -cell asic -outType ICV -outName /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/work/lvs_run/asic_sch.netlist -logFile /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/logs/icv_nettran.log -sumFile /home/user17/Desktop/project_Ultron/Playstation/thesis_16/digital/09_physical_verification/logs/icv_nettran.sum  */
 
 {net_global VSS VDD }

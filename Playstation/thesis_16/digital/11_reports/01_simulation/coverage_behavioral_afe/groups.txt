@@ -1,0 +1,14 @@
+Testbench Group List
+
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 75.60  75.60     1      
+
+
+Total groups in report: 3
+-------------------------------------------------------------------------------
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                 
+ 70.83  70.83    1      100    1        1            64           64                    asic_env_pkg::asic_coverage::data_cg 
+ 75.00  75.00    1      100    1        1            64           64                    asic_env_pkg::asic_coverage::cfg_cg  
+ 80.95  80.95    1      100    1        1            64           64                    asic_env_pkg::asic_coverage::out_cg  
+

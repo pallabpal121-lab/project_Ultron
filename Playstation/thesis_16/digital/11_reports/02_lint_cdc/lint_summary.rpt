@@ -4,10 +4,10 @@
   -----------------------------------------------------------------------------
   Stage             Family      Fatals    Errors  Warnings     Infos
   -----             --------  --------  --------  --------  --------
-  BUILTIN_CHECK     CODING           1         0         0         0
+  LANGUAGE_CHECK    CODING           0         0         1         1
   STRUCTURAL_CHECK  CODING           0         0         0         7
   -----             --------  --------  --------  --------  --------
-  Total                              1         0         0         7
+  Total                              0         0         1         8
 
 
   -----------------------------------------------------------------------------
@@ -15,10 +15,11 @@
   -----------------------------------------------------------------------------
   Severity  Stage             Tag                  Count
   --------  -----             -------------------  -----
-  fatal     BUILTIN_CHECK     RTLCheckerSummary        1
+  warning   LANGUAGE_CHECK    STARC05-2.11.3.1         1
+  info      LANGUAGE_CHECK    ReportPortInfo-ML        1
   info      STRUCTURAL_CHECK  RegInputOutput-ML        7
   --------  -----             -------------------  -----
-  Total                                                8
+  Total                                                9
 
 
 

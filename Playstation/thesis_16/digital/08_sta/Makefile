@@ -31,7 +31,7 @@ define run_pt_corner_stage
 		    "$(PT_SHELL)" -f "$(SCRIPT_DIR)/run_stage.tcl" < /dev/null |& tee "$(LOG_DIR)/pt_$(1)_$(2).log"
 endef
 
-.PHONY: all sta sta-prelayout sta-ss sta-ff read_design read_constraints update_timing report_timing gui clean
+.PHONY: all sta sta-prelayout sta-ss sta-ff read_design read_constraints update_timing report_timing gui clean clean-all
 
 all sta:
 	$(call run_pt_corner_stage,all,ss)
@@ -65,5 +65,9 @@ gui:
 	@cd "$(WORK_DIR)" && "$(PT_SHELL)" -gui &
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
-	@echo "[INFO] PrimeTime workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] PrimeTime work and logs cleaned (reports/outputs preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
+	@echo "[INFO] PrimeTime workspace, reports, and outputs cleaned."

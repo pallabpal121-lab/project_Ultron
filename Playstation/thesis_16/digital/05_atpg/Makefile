@@ -27,13 +27,13 @@ define run_atpg_stage
 		    "$(TMAX)" -shell "$(SCRIPT_DIR)/run_stage.tcl" |& tee "$(LOG_DIR)/atpg_$(1).log"
 endef
 
-.PHONY: all atpg build drc run finish clean
+.PHONY: all atpg build drc run finish clean clean-all
 
 all atpg:
 	$(call run_atpg_stage,all)
 	@echo "[INFO] Generating MAX TB Verilog testbench from STIL (stil2verilog)..."
 	@env SYNOPSYS="$$(dirname "$$(dirname "$$(command -v $(TMAX) 2>/dev/null || echo $(TMAX))")")" \
-		stil2verilog "$(OUTPUT_DIR)/asic_patterns.stil" "$(OUTPUT_DIR)/asic_patterns_tb" | tee "$(LOG_DIR)/stil2verilog.log"
+		stil2verilog -replace "$(OUTPUT_DIR)/asic_patterns.stil" "$(OUTPUT_DIR)/asic_patterns_tb" | tee "$(LOG_DIR)/stil2verilog.log"
 	@if [ -f "$(OUTPUT_DIR)/asic_patterns_tb.v" ]; then \
 		echo "[INFO] Validating ATPG patterns via VCS Verilog serial scan simulation..."; \
 		cd "$(WORK_DIR)" && \
@@ -62,5 +62,9 @@ finish:
 	$(call run_atpg_stage,finish)
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
-	@echo "[INFO] ATPG workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] ATPG work and logs cleaned (reports/outputs preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
+	@echo "[INFO] ATPG workspace, reports, and outputs cleaned."

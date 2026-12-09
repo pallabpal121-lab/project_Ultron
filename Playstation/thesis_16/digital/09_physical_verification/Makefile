@@ -17,7 +17,7 @@ WORK_DIR    := $(ICV_DIR)/work
 
 TCLSH       := tclsh
 
-.PHONY: all icv drc lvs clean
+.PHONY: all icv drc lvs clean clean-all
 
 all icv:
 	@command -v icv >/dev/null 2>&1 || { echo "[ERROR] icv not found in PATH!"; exit 1; }
@@ -44,5 +44,9 @@ lvs:
 		    "$(TCLSH)" "$(SCRIPT_DIR)/run_stage.tcl" |& tee "$(LOG_DIR)/icv_lvs.log"
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
-	@echo "[INFO] IC Validator workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] IC Validator work and logs cleaned (reports/outputs preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
+	@echo "[INFO] IC Validator workspace, reports, and outputs cleaned."

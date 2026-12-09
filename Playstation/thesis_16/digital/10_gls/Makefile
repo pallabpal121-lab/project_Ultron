@@ -28,7 +28,7 @@ SPF_FILE    := $(DIGITAL_DIR)/04_dft/outputs/asic_scan.spf
 TB_FILE     := $(DV_DIR)/testbenches/asic_tb.v
 ATPG_TB     := $(ATPG_OUT)/asic_patterns_tb.v
 
-.PHONY: all gls gls-ss gls-ff gls-scan gls-zero-delay clean
+.PHONY: all gls gls-ss gls-ff gls-scan gls-zero-delay clean clean-all
 
 all gls: gls-ss gls-ff gls-scan
 	@echo "[INFO] All Post-Layout SDF Timing GLS & Scan GLS suites completed."
@@ -136,5 +136,9 @@ gls-scan:
 	} > "$(REPORT_DIR)/gls_scan_summary.rpt"
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/*
-	@echo "[INFO] GLS workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] GLS work and logs cleaned (reports preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/*
+	@echo "[INFO] GLS work, logs, and reports cleaned."

@@ -3,6 +3,7 @@
 # ==============================================================================
 
 SHELL := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
 
 STARRC_DIR  := $(shell pwd)
 DIGITAL_DIR := $(shell dirname $(STARRC_DIR))
@@ -17,7 +18,7 @@ WORK_DIR    := $(STARRC_DIR)/work
 STARRC      := tclsh
 STARXTRACT  := StarXtract
 
-.PHONY: all starrc clean
+.PHONY: all starrc clean clean-all
 
 all starrc:
 	@command -v "$(STARXTRACT)" >/dev/null 2>&1 || { echo "[ERROR] StarXtract not found in PATH!"; exit 1; }
@@ -29,5 +30,9 @@ all starrc:
 		    "$(STARRC)" "$(SCRIPT_DIR)/run_stage.tcl" |& tee "$(LOG_DIR)/starrc.log"
 
 clean:
-	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/* "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
-	@echo "[INFO] StarRC workspace cleaned."
+	@rm -rf "$(LOG_DIR)"/* "$(WORK_DIR)"/*
+	@echo "[INFO] StarRC work and logs cleaned (reports/outputs preserved)."
+
+clean-all: clean
+	@rm -rf "$(REPORT_DIR)"/* "$(OUTPUT_DIR)"/*
+	@echo "[INFO] StarRC workspace, reports, and outputs cleaned."

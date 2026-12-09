@@ -1,127 +1,77 @@
 # ==============================================================================
-# IEEE 1801 Unified Power Format (UPF) - Thesis 16 Multi-Domain Power Intent
-# NOTE (Scope / Library Limitation):
-#   The foundry standard-cell library (tsl18fs120, SCL 180nm 4M1L) provides
-#   single-rail 1.8V logic cells with 0 MV/UPF power-management cells (no header
-#   switches, isolation cells, retention flops, or level shifters). Accordingly,
-#   this UPF captures architectural chip-level power intent (1.8V VDD digital
-#   core + 3.3V VDDA analog front-end) and has not been physically implemented
-#   as switched/isolated power domains inside the single-rail digital core.
+# IEEE 1801 UPF 2.1 Dual-Rail Interface Spec for Digital Core Macro (asic)
+# ==============================================================================
+# Matches the actual SCL 180nm (tsl18fs120 4M1L) physical capabilities:
+#   - tsl18fs120 ships 534 single-rail 1.8 V logic cells with 0 pg_pin defs
+#     and 0 MV cells (no header switches, isolation cells, or retention flops).
+#   - Freeze mode is implemented synchronously via RTL clock-enable gating inside
+#     asic.v rather than MTCMOS power gating (future MTCMOS would require an MV
+#     cell kit plus staggered PMU iso_en -> save -> pwr_down control sequencing).
+#   - 1.8 V <-> 3.3 V boundary crossings (ls_adc_in, ls_ctrl_out) are declared
+#     against external VDDA/VSSA (3.3 V analog_afe) and realized at the custom
+#     analog/IO boundaries (analog/05b_level_shifter_1v8_3v3/ & tsl18cio250).
+# Validated cleanly (0 errors) by vc_static_shell check_lp -stage upf and
+# dc_shell load_upf + check_upf.
 # ==============================================================================
 
 upf_version 2.1
 
-# ------------------------------------------------------------------------------
-# 1. Power Domains Definition
-# ------------------------------------------------------------------------------
-# Top-level chip domain (covers I/O, pad boundaries, and analog interface)
-create_power_domain PD_TOP
-
-# Digital core domain (covers digital controller, sensor scanning, PWM actuators)
-create_power_domain PD_DIGITAL \
-    -elements {u_ctrl u_sensor u_actuators}
-
-# ------------------------------------------------------------------------------
-# 2. Supply Ports & Supply Nets
-# ------------------------------------------------------------------------------
-# Digital Core Supplies (1.8 V nominal)
 create_supply_port VDD
 create_supply_port VSS
-
-create_supply_net VDD -domain PD_TOP
-create_supply_net VSS -domain PD_TOP
-
-create_supply_net VDD -domain PD_DIGITAL -reuse
-create_supply_net VSS -domain PD_DIGITAL -reuse
-
-# Gated Digital Core Supply for Power Gating in Freeze Mode
-create_supply_net VDD_GATED -domain PD_DIGITAL
-
-# Analog Front-End Supplies (3.3 V nominal for high sensor dynamic range)
 create_supply_port VDDA
 create_supply_port VSSA
 
-create_supply_net VDDA -domain PD_TOP
-create_supply_net VSSA -domain PD_TOP
+create_supply_net VDD
+create_supply_net VSS
+create_supply_net VDDA
+create_supply_net VSSA
 
-# ------------------------------------------------------------------------------
-# 3. Supply Nets Binding & Domain Primary Supplies
-# ------------------------------------------------------------------------------
-set_domain_supply_net PD_TOP \
-    -primary_power_net VDD \
-    -primary_ground_net VSS
-
-set_domain_supply_net PD_DIGITAL \
-    -primary_power_net VDD_GATED \
-    -primary_ground_net VSS
-
-# Connect top-level supply ports to supply nets
 connect_supply_net VDD  -ports {VDD}
 connect_supply_net VSS  -ports {VSS}
 connect_supply_net VDDA -ports {VDDA}
 connect_supply_net VSSA -ports {VSSA}
 
-# ------------------------------------------------------------------------------
-# 4. Power Switch for Low-Power Freeze Mode (Header Sleep Transistor)
-# ------------------------------------------------------------------------------
-create_power_switch pswitch_freeze \
-    -domain PD_DIGITAL \
-    -input_supply_port  {in_vdd VDD} \
-    -output_supply_port {out_vdd VDD_GATED} \
-    -control_port       {sleep_ctrl freeze} \
-    -on_state           {PWR_ON in_vdd {!sleep_ctrl}} \
-    -off_state          {PWR_OFF {sleep_ctrl}}
+create_supply_set SS_DIG -function {power VDD}  -function {ground VSS}
+create_supply_set SS_ANA -function {power VDDA} -function {ground VSSA}
 
-# ------------------------------------------------------------------------------
-# 4b. Retention Strategy for State Preservation During Freeze Mode
-# ------------------------------------------------------------------------------
-set_retention ret_freeze \
-    -domain PD_DIGITAL \
-    -retention_power_net VDD \
-    -retention_ground_net VSS \
-    -save_signal {freeze high} \
-    -restore_signal {freeze low}
+create_power_domain PD_TOP \
+    -include_scope \
+    -supply {primary SS_DIG}
 
-# ------------------------------------------------------------------------------
-# 5. Isolation Policy (Clamps outputs to safe 0 when digital domain is frozen)
-# ------------------------------------------------------------------------------
-set_isolation iso_freeze_out \
-    -domain PD_DIGITAL \
-    -isolation_power_net VDD \
-    -isolation_ground_net VSS \
-    -clamp_value 0 \
-    -applies_to outputs
+# Boundary electrical domain attribution for 3.3 V AFE-coupled core ports
+set_port_attributes -ports {digital_data data_valid} -driver_supply   SS_ANA
+set_port_attributes -ports {sensor_sel}              -receiver_supply SS_ANA
 
-set_isolation_control iso_freeze_out \
-    -domain PD_DIGITAL \
-    -isolation_signal freeze \
-    -isolation_sense high \
-    -location parent
-
-# ------------------------------------------------------------------------------
-# 6. Level Shifter Strategy (Interfacing 3.3 V Analog Signals to 1.8 V Digital)
-# ------------------------------------------------------------------------------
+# High-to-Low (3.3 V analog ADC -> 1.8 V digital inputs)
 set_level_shifter ls_adc_in \
-    -domain PD_DIGITAL \
-    -applies_to inputs \
+    -domain PD_TOP \
+    -elements {digital_data data_valid} \
     -rule high_to_low \
     -location self
 
-# ------------------------------------------------------------------------------
-# 7. Power State Table (PST) Definition
-# ------------------------------------------------------------------------------
-add_port_state VDD  -state {V180 1.80} -state {OFF 0.00}
+# Low-to-High (1.8 V digital control -> 3.3 V analog MUX gates)
+set_level_shifter ls_ctrl_out \
+    -domain PD_TOP \
+    -elements {sensor_sel} \
+    -rule low_to_high \
+    -location self
+
+add_power_state SS_DIG \
+    -state ACTIVE { -supply_expr {power == {FULL_ON 1.80} && ground == {FULL_ON 0.00}} } \
+    -state OFF    { -supply_expr {power == OFF && ground == {FULL_ON 0.00}} }
+
+add_power_state SS_ANA \
+    -state ACTIVE { -supply_expr {power == {FULL_ON 3.30} && ground == {FULL_ON 0.00}} } \
+    -state OFF    { -supply_expr {power == OFF && ground == {FULL_ON 0.00}} }
+
+add_port_state VDD  -state {V180 1.80} -state {OFF off}
 add_port_state VSS  -state {GND  0.00}
-add_port_state VDDA -state {V330 3.30} -state {OFF 0.00}
+add_port_state VDDA -state {V330 3.30} -state {OFF off}
 add_port_state VSSA -state {GND  0.00}
 
-create_pst pst_thesis16 -supplies {VDD VSS VDDA VSSA VDD_GATED}
+create_pst pst_thesis16 -supplies {VDD VSS VDDA VSSA}
 
-# State 1: Mode 0 (Full Active 4x4 matrix, all domains powered)
-add_pst_state PST_ACTIVE_MODE0 -pst pst_thesis16 -state {V180 GND V330 GND V180}
-
-# State 2: Mode 1 (Reconfigured 2x8 matrix, lanes 2/3 clock-gated, analog U1 isolated)
-add_pst_state PST_ACTIVE_MODE1 -pst pst_thesis16 -state {V180 GND V330 GND V180}
-
-# State 3: Freeze Mode (Digital core gated, analog in standby, outputs clamped to 0)
-add_pst_state PST_FREEZE_MODE  -pst pst_thesis16 -state {V180 GND V330 GND OFF}
+# Both domains power up/down together (independent analog power-down while core is
+# active requires MV isolation cells unavailable in single-rail tsl18fs120).
+add_pst_state PST_ACTIVE   -pst pst_thesis16 -state {V180 GND V330 GND}
+add_pst_state PST_CHIP_OFF -pst pst_thesis16 -state {OFF  GND OFF  GND}

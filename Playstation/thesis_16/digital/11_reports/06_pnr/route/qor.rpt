@@ -2,7 +2,7 @@
 Report : qor
 Design : asic
 Version: W-2024.09-SP1
-Date   : Mon Dec  7 14:37:27 2026
+Date   : Wed Dec  9 15:36:47 2026
 ****************************************
 Information: The stitching and editing of coupling caps is turned OFF for design 'asic.nlib:asic.design'. (TIM-125)
 Information: Design asic has 793 nets, 0 global routed, 791 detail routed. (NEX-024)
